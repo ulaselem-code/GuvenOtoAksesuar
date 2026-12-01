@@ -77,6 +77,14 @@ const carData = {
     "Voyah": ["Free"]
 };
 
+// Resimdeki gibi kasa / yıl aralıkları
+const YEAR_RANGES = [
+    "2024 -",
+    "2016-2023",
+    "2007-2015",
+    "2001-2006"
+];
+
 const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar", "Kaput Rüzgarlığı", "Krom Paspas"];
 
 const defaultProducts = [
@@ -87,7 +95,7 @@ const defaultProducts = [
         brand: "Volkswagen",
         model: "Passat",
         category: "Multimedya",
-        yearGroup: "2016-2026",
+        yearGroup: "2016-2023",
         price: "7.800 TL",
         oldPrice: "9.200 TL",
         discount: "%15",
@@ -96,7 +104,7 @@ const defaultProducts = [
     {
         id: 2,
         code: "GVN-703SDC",
-        title: "Audi A4 / Q7 Android Multimedya Sistemi (2010-2016)",
+        title: "Audi A4 / Q7 Android Multimedya Sistemi (2007-2015)",
         brand: "Audi",
         model: "Q7",
         category: "Multimedya",
@@ -126,7 +134,7 @@ const defaultProducts = [
         brand: "Nissan",
         model: "Qashqai",
         category: "Yan Basamak",
-        yearGroup: "2016-2026",
+        yearGroup: "2016-2023",
         price: "6.400 TL",
         oldPrice: "7.500 TL",
         discount: "%15",
@@ -135,12 +143,12 @@ const defaultProducts = [
     {
         id: 102,
         code: "BSK-310VW",
-        title: "Volkswagen Tiguan Yan Basamak Takımı (Sağ - Sol + Braket)",
+        title: "Volkswagen Tiguan Yan Basamak Takımı (2024 ve Sonrası)",
         brand: "Volkswagen",
         model: "Tiguan",
         category: "Yan Basamak",
-        yearGroup: "2016-2026",
-        price: "7.200 TL",
+        yearGroup: "2024 -",
+        price: "7.800 TL",
         oldPrice: "",
         discount: "",
         img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80"
@@ -152,7 +160,7 @@ const defaultProducts = [
         brand: "Hyundai",
         model: "Tucson",
         category: "Yan Basamak",
-        yearGroup: "2016-2026",
+        yearGroup: "2016-2023",
         price: "6.850 TL",
         oldPrice: "7.900 TL",
         discount: "%13",
@@ -164,7 +172,7 @@ const defaultProducts = [
         brand: "Volkswagen",
         model: "Passat",
         category: "Body Kit",
-        yearGroup: "2016-2026",
+        yearGroup: "2016-2023",
         price: "9.500 TL",
         img: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80"
     },
@@ -174,7 +182,7 @@ const defaultProducts = [
         brand: "Volkswagen",
         model: "Passat",
         category: "Araç Aksesuarları",
-        yearGroup: "2016-2026",
+        yearGroup: "2016-2023",
         price: "1.450 TL",
         img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80"
     },
@@ -415,12 +423,12 @@ function enableYears() {
     yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
     if (modelEl.value) {
         yearSelect.disabled = false;
-        for (let y = 2026; y >= 2001; y--) {
+        YEAR_RANGES.forEach(range => {
             const opt = document.createElement("option");
-            opt.value = y;
-            opt.textContent = y;
+            opt.value = range;
+            opt.textContent = range;
             yearSelect.appendChild(opt);
-        }
+        });
     } else {
         yearSelect.disabled = true;
     }
@@ -440,11 +448,11 @@ function filterVehicle() {
     }
 
     activeVehicle = { brand, model, year };
-    const titleStr = `${brand}${model && model !== "Diğer" ? " " + model : ""} — Uyumlu Parçalar & Hizmetler`;
+    const titleStr = `${brand}${model && model !== "Diğer" ? " " + model : ""}${year ? " (" + year + ")" : ""} — Uyumlu Parçalar & Hizmetler`;
     const titleEl = document.getElementById("selectedVehicleTitle");
     if (titleEl) titleEl.innerText = titleStr;
 
-    const infoStr = `${year ? year + " " : ""}${brand}${model && model !== "Diğer" ? " " + model : ""}`;
+    const infoStr = `${brand}${model && model !== "Diğer" ? " " + model : ""}${year ? " (" + year + ")" : ""}`;
     if (resultText) {
         resultText.innerHTML = `<strong>${infoStr}</strong> için multimedya, yan basamak, body kit, aksesuar ve yıkama hizmetleri listelenmiştir.`;
     }
@@ -556,7 +564,7 @@ function searchCatalog() {
 }
 
 function getProductsData() {
-    const raw = localStorage.getItem("guven_oto_products_v9");
+    const raw = localStorage.getItem("guven_oto_products_v10");
     let list = [];
     if (!raw) {
         list = [...defaultProducts];
@@ -568,19 +576,22 @@ function getProductsData() {
         }
     }
     const cleaned = list.filter(item => !removedCategories.includes(item.category));
-    localStorage.setItem("guven_oto_products_v9", JSON.stringify(cleaned));
+    localStorage.setItem("guven_oto_products_v10", JSON.stringify(cleaned));
     return cleaned;
 }
 
 function saveProductsData(list) {
     const cleaned = list.filter(item => !removedCategories.includes(item.category));
-    localStorage.setItem("guven_oto_products_v9", JSON.stringify(cleaned));
+    localStorage.setItem("guven_oto_products_v10", JSON.stringify(cleaned));
 }
 
-function getYearGroupForYear(yearNum) {
-    const y = parseInt(yearNum, 10);
-    if (!y) return "";
-    if (y >= 2016) return "2016-2026";
+function normalizeYearGroup(yearVal) {
+    if (!yearVal || yearVal === "Tümü") return yearVal || "";
+    if (YEAR_RANGES.includes(yearVal)) return yearVal;
+    const y = parseInt(yearVal, 10);
+    if (!y) return yearVal;
+    if (y >= 2024) return "2024 -";
+    if (y >= 2016) return "2016-2023";
     if (y >= 2007) return "2007-2015";
     return "2001-2006";
 }
@@ -608,13 +619,15 @@ function renderBrandShowcase(categoryName, allProducts, checkedYears, searchQuer
             return false;
         }
         if (activeVehicle.year && !isUniversal) {
-            const yg = getYearGroupForYear(activeVehicle.year);
-            if (yg && item.yearGroup && item.yearGroup !== "Tümü" && item.yearGroup !== yg) {
+            const selectedYg = normalizeYearGroup(activeVehicle.year);
+            const itemYg = normalizeYearGroup(item.yearGroup);
+            if (selectedYg && itemYg && itemYg !== "Tümü" && itemYg !== selectedYg) {
                 return false;
             }
         }
-        if (checkedYears.length > 0 && item.yearGroup !== "Tümü" && !checkedYears.includes(item.yearGroup)) {
-            return false;
+        if (checkedYears.length > 0 && item.yearGroup !== "Tümü") {
+            const itemYg = normalizeYearGroup(item.yearGroup);
+            if (!checkedYears.includes(itemYg)) return false;
         }
         if (searchQuery) {
             const hay = `${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase();
@@ -751,16 +764,18 @@ function renderCatalog() {
             return false;
         }
         if (activeVehicle.year && !isUniversal) {
-            const yg = getYearGroupForYear(activeVehicle.year);
-            if (yg && item.yearGroup && item.yearGroup !== "Tümü" && item.yearGroup !== yg) {
+            const selectedYg = normalizeYearGroup(activeVehicle.year);
+            const itemYg = normalizeYearGroup(item.yearGroup);
+            if (selectedYg && itemYg && itemYg !== "Tümü" && itemYg !== selectedYg) {
                 return false;
             }
         }
         if (checkedCategories.length > 0 && !checkedCategories.includes(item.category)) {
             return false;
         }
-        if (checkedYears.length > 0 && item.yearGroup !== "Tümü" && !checkedYears.includes(item.yearGroup)) {
-            return false;
+        if (checkedYears.length > 0 && item.yearGroup !== "Tümü") {
+            const itemYg = normalizeYearGroup(item.yearGroup);
+            if (!checkedYears.includes(itemYg)) return false;
         }
         if (searchQuery) {
             const hay = `${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase();
@@ -775,7 +790,7 @@ function renderCatalog() {
 
     if (filtered.length === 0) {
         const currentLabel = activeVehicle.brand
-            ? `${activeVehicle.brand}${activeVehicle.model && activeVehicle.model !== "Diğer" ? " " + activeVehicle.model : ""}`
+            ? `${activeVehicle.brand}${activeVehicle.model && activeVehicle.model !== "Diğer" ? " " + activeVehicle.model : ""}${activeVehicle.year ? " (" + activeVehicle.year + ")" : ""}`
             : "seçili kriterlere";
         grid.innerHTML = `
             <div style="grid-column: 1 / -1; background:#F8FAFC; padding:28px; border-radius:8px; text-align:center;">
@@ -910,7 +925,7 @@ function renderManageList() {
     list.forEach((item, idx) => {
         container.innerHTML += `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #F1F5F9; font-size:13px;">
-                <span><strong>[${item.brand}${item.model && item.model !== "Tümü" ? " " + item.model : ""} • ${item.category}]</strong> ${item.title}</span>
+                <span><strong>[${item.brand}${item.model && item.model !== "Tümü" ? " " + item.model : ""} • ${item.category}${item.yearGroup && item.yearGroup !== "Tümü" ? " • " + item.yearGroup : ""}]</strong> ${item.title}</span>
                 <button onclick="deleteProductByIndex(${idx})" style="background:#EF4444; color:#fff; border:none; padding:4px 10px; border-radius:4px; cursor:pointer;">Sil</button>
             </div>
         `;
