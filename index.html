@@ -57,7 +57,7 @@
 
   <main class="container">
     <section class="vehicle-finder">
-      <h2 class="finder-title">Aracını Seç — Uyumlu Parça & Hizmetleri Gör</h2>
+      <h2 class="finder-title">Aracımı Bul</h2>
       <div class="finder-grid">
         <div class="form-group">
           <label for="brandSelect">Marka</label>
@@ -80,7 +80,7 @@
           </select>
         </div>
 
-        <button class="filter-btn" onclick="filterVehicle()">Parçaları Göster</button>
+        <button class="filter-btn" onclick="filterVehicle()">Filtrele</button>
       </div>
 
       <div class="filter-result" id="filterResult">
@@ -90,7 +90,7 @@
     </section>
 
     <section class="categories-section" id="kategoriler">
-      <h1 class="section-title">Hizmet & Ürün Kategorileri</h1>
+      <h1 class="section-title">Kategoriler</h1>
 
       <div class="carousel-wrapper">
         <button class="carousel-arrow arrow-left" id="prevBtn">❮</button>
@@ -214,9 +214,10 @@
               <span>⌃</span>
             </div>
             <div class="filter-options" id="yearFilterList">
-              <label class="checkbox-label"><input type="checkbox" value="2001-2006" onchange="applySidebarFilters()"> 2001-2006</label>
+              <label class="checkbox-label"><input type="checkbox" value="2024 -" onchange="applySidebarFilters()"> 2024 -</label>
+              <label class="checkbox-label"><input type="checkbox" value="2016-2023" onchange="applySidebarFilters()"> 2016-2023</label>
               <label class="checkbox-label"><input type="checkbox" value="2007-2015" onchange="applySidebarFilters()"> 2007-2015</label>
-              <label class="checkbox-label"><input type="checkbox" value="2016-2026" onchange="applySidebarFilters()"> 2016 -</label>
+              <label class="checkbox-label"><input type="checkbox" value="2001-2006" onchange="applySidebarFilters()"> 2001-2006</label>
             </div>
           </div>
         </aside>
@@ -304,7 +305,8 @@
             <label for="prodYearGroup">Yıl Aralığı</label>
             <select id="prodYearGroup">
               <option value="Tümü">Tüm Yıllar</option>
-              <option value="2016-2026">2016 -</option>
+              <option value="2024 -">2024 -</option>
+              <option value="2016-2023">2016-2023</option>
               <option value="2007-2015">2007-2015</option>
               <option value="2001-2006">2001-2006</option>
             </select>
