@@ -94,6 +94,36 @@ const YEAR_RANGES = [
 
 const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar", "Kaput Rüzgarlığı", "Krom Paspas"];
 
+const CATEGORY_MOCKUP_IMAGES = {
+    "Yan Basamak": encodeURI("yan basamak.webp"),
+    "Dodik": encodeURI("dodik.webp"),
+    "Multimedya": encodeURI("10 inch.webp"),
+    "Body Kit": encodeURI("body kit.webp"),
+    "Araç Aksesuarları": encodeURI("araç aksesuarları.webp"),
+    "Oto Yıkama": encodeURI("oto yıkama.webp"),
+    "Cam Kireç Temizliği": encodeURI("kireç.webp"),
+    "Ön Korumalar": encodeURI("ön koruma .webp"),
+    "Arka Korumalar": encodeURI("arka koruma.webp"),
+    "Tavan Çıtaları": encodeURI("tavan ürünleri.webp")
+};
+
+const androidShowcaseData = [
+    {
+        img: encodeURI("9 inch.webp"),
+        label: "9 İNÇ ANDROİD MULTİMEDYA"
+    },
+    {
+        img: encodeURI("10 inch.webp"),
+        label: "10 İNÇ ANDROİD MULTİMEDYA"
+    },
+    {
+        img: encodeURI("tesla.webp"),
+        label: "TESLA EKRAN ANDROİD MULTİMEDYA"
+    }
+];
+
+let androidShowcaseIndex = 0;
+
 const amarokProducts = [
     // --- VW AMAROK 2010-2022 ---
     { id: 1001, code: "AMK-1001", title: "VW Amarok Omback V2 Sürgülü Bagaj Kapama Siyah 2011-2022 Arası", brand: "Volkswagen", model: "Amarok", category: "Rollback / Bagaj Kapama", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-omback-v2-surgulu-bagaj-kapama-siyah.webp" },
@@ -349,14 +379,215 @@ let activeDetailProductId = null;
 let activeGalleryIndex = 0;
 
 document.addEventListener("DOMContentLoaded", () => {
+    try { injectShowcaseStyles(); } catch (e) {}
     try { ensureBrandsPopulated(); } catch (e) {}
-    try { renderBrandCategoryCards(); } catch (e) {}
+    try { applyCategoryMockups(); } catch (e) {}
+    try { replaceBrandsWithAndroidShowcase(); } catch (e) {}
     try { initCarousel("categoriesTrack", "nextBtn", "prevBtn"); } catch (e) {}
-    try { initCarousel("brandsTrack", "brandNextBtn", "brandPrevBtn"); } catch (e) {}
     try { renderCatalog(); } catch (e) {}
     try { handleFileInput(); } catch (e) {}
     try { bindModals(); } catch (e) {}
 });
+
+function injectShowcaseStyles() {
+    if (document.getElementById("guvenOtoMockupStyles")) return;
+    const style = document.createElement("style");
+    style.id = "guvenOtoMockupStyles";
+    style.textContent = `
+        #categoriesTrack .category-card .circle-img {
+            overflow: hidden !important;
+            background: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            padding: 0 !important;
+        }
+        #categoriesTrack .category-card .circle-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .interactive-showcase {
+            padding: 36px 16px;
+            background: #F8FAFC;
+            border-top: 1px solid #E2E8F0;
+            border-bottom: 1px solid #E2E8F0;
+            margin: 24px 0;
+        }
+        .showcase-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0F172A;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 0.3px;
+        }
+        .showcase-viewer {
+            position: relative;
+            max-width: 780px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+        }
+        .showcase-viewer img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-height: 520px;
+            object-fit: contain;
+            background: #FFFFFF;
+        }
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid #CBD5E1;
+            background: rgba(255, 255, 255, 0.94);
+            color: #0047AB;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+            z-index: 5;
+        }
+        .nav-arrow:hover {
+            background: #EFF6FF;
+            transform: translateY(-50%) scale(1.05);
+        }
+        .nav-arrow.prev { left: 16px; }
+        .nav-arrow.next { right: 16px; }
+        .screen-label {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.88);
+            color: #FFFFFF;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+        .showcase-thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .thumb-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: none;
+            background: #CBD5E1;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .thumb-dot.active {
+            background: #0047AB;
+            transform: scale(1.2);
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+function applyCategoryMockups() {
+    document.querySelectorAll("#categoriesTrack .category-card").forEach(card => {
+        const name = card.querySelector(".category-name")?.textContent?.trim();
+        const imgSrc = name ? CATEGORY_MOCKUP_IMAGES[name] : "";
+        if (!imgSrc) return;
+
+        const circle = card.querySelector(".circle-img");
+        if (circle) {
+            circle.innerHTML = `<img src="${imgSrc}" alt="${name}">`;
+        }
+    });
+}
+
+function replaceBrandsWithAndroidShowcase() {
+    const brandsTrack = document.getElementById("brandsTrack");
+    if (!brandsTrack) return;
+
+    const brandsSection = brandsTrack.closest("section") || brandsTrack.parentElement?.parentElement;
+    if (!brandsSection) return;
+
+    const showcaseSection = document.createElement("section");
+    showcaseSection.className = "interactive-showcase";
+    showcaseSection.id = "multimedyaVitrin";
+    showcaseSection.innerHTML = `
+        <div class="showcase-title">Android Multimedya Ekran Vitrini (9" • 10" • Tesla)</div>
+        <div class="showcase-viewer">
+            <img id="mainDashboardView" src="${androidShowcaseData[0].img}" alt="${androidShowcaseData[0].label}">
+            <button type="button" id="showcasePrev" class="nav-arrow prev" title="Önceki Ekran">❮</button>
+            <button type="button" id="showcaseNext" class="nav-arrow next" title="Sonraki Ekran">❯</button>
+            <div id="screenLabel" class="screen-label">${androidShowcaseData[0].label}</div>
+        </div>
+        <div class="showcase-thumbnails">
+            ${androidShowcaseData.map((item, idx) => `
+                <button type="button" class="thumb-dot ${idx === 0 ? "active" : ""}" data-index="${idx}" title="${item.label}"></button>
+            `).join("")}
+        </div>
+    `;
+
+    brandsSection.replaceWith(showcaseSection);
+    initAndroidShowcase();
+}
+
+function initAndroidShowcase() {
+    const prevBtn = document.getElementById("showcasePrev");
+    const nextBtn = document.getElementById("showcaseNext");
+    const dots = document.querySelectorAll("#multimedyaVitrin .thumb-dot");
+
+    if (!prevBtn || !nextBtn) return;
+
+    prevBtn.addEventListener("click", () => {
+        androidShowcaseIndex = (androidShowcaseIndex - 1 + androidShowcaseData.length) % androidShowcaseData.length;
+        renderAndroidShowcase();
+    });
+
+    nextBtn.addEventListener("click", () => {
+        androidShowcaseIndex = (androidShowcaseIndex + 1) % androidShowcaseData.length;
+        renderAndroidShowcase();
+    });
+
+    dots.forEach(dot => {
+        dot.addEventListener("click", () => {
+            const idx = parseInt(dot.getAttribute("data-index"), 10);
+            if (Number.isNaN(idx)) return;
+            androidShowcaseIndex = idx;
+            renderAndroidShowcase();
+        });
+    });
+
+    renderAndroidShowcase();
+}
+
+function renderAndroidShowcase() {
+    const mainView = document.getElementById("mainDashboardView");
+    const label = document.getElementById("screenLabel");
+    const dots = document.querySelectorAll("#multimedyaVitrin .thumb-dot");
+
+    if (!mainView || !label) return;
+
+    const current = androidShowcaseData[androidShowcaseIndex];
+    mainView.src = current.img;
+    mainView.alt = current.label;
+    label.textContent = current.label;
+
+    dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === androidShowcaseIndex);
+    });
+}
 
 function getProductGallery(item) {
     if (Array.isArray(item.gallery) && item.gallery.length > 0) {
@@ -376,9 +607,11 @@ function openProductDetail(productId) {
     const detailEl = document.getElementById("urunDetayAlani");
     const catalogEl = document.getElementById("katalog-alani");
     const categoriesEl = document.getElementById("kategoriler");
+    const showcaseEl = document.getElementById("multimedyaVitrin");
 
     if (catalogEl) catalogEl.style.display = "none";
     if (categoriesEl) categoriesEl.style.display = "none";
+    if (showcaseEl) showcaseEl.style.display = "none";
     if (detailEl) detailEl.style.display = "block";
 
     renderProductDetailView(product, allProducts);
@@ -392,12 +625,14 @@ function closeProductDetail() {
     const detailEl = document.getElementById("urunDetayAlani");
     const catalogEl = document.getElementById("katalog-alani");
     const categoriesEl = document.getElementById("kategoriler");
+    const showcaseEl = document.getElementById("multimedyaVitrin");
 
     if (detailEl) {
         detailEl.style.display = "none";
         detailEl.innerHTML = "";
     }
     if (categoriesEl) categoriesEl.style.display = "";
+    if (showcaseEl) showcaseEl.style.display = "";
     if (catalogEl) catalogEl.style.display = "";
 
     renderCatalog();
@@ -654,43 +889,16 @@ function updatePanelModels() {
     }
 }
 
-function renderBrandCategoryCards() {
-    const brandsTrack = document.getElementById("brandsTrack");
-    if (!brandsTrack) return;
-
-    const brandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
-    brandsTrack.innerHTML = "";
-
-    brandNames.forEach(brand => {
-        const initials = brand
-            .replace(/\(.*\)/g, "")
-            .trim()
-            .split(/\s+/)
-            .slice(0, 2)
-            .map(w => w[0])
-            .join("")
-            .toUpperCase();
-
-        const safeBrand = brand.replace(/'/g, "\\'");
-        brandsTrack.innerHTML += `
-            <div class="category-card" onclick="quickBrandFilter('${safeBrand}')" title="${brand} modellerini ve parçalarını gör">
-                <div class="circle-img" style="font-weight:800; font-size:20px; color:#0047AB; background:#EFF6FF;">
-                    ${initials}
-                </div>
-                <span class="category-name">${brand}</span>
-            </div>
-        `;
-    });
-}
-
 function quickBrandFilter(brandName) {
     if (activeDetailProductId) {
         const detailEl = document.getElementById("urunDetayAlani");
         const catalogEl = document.getElementById("katalog-alani");
         const categoriesEl = document.getElementById("kategoriler");
+        const showcaseEl = document.getElementById("multimedyaVitrin");
         activeDetailProductId = null;
         if (detailEl) { detailEl.style.display = "none"; detailEl.innerHTML = ""; }
         if (categoriesEl) categoriesEl.style.display = "";
+        if (showcaseEl) showcaseEl.style.display = "";
         if (catalogEl) catalogEl.style.display = "";
     }
 
@@ -787,9 +995,11 @@ function filterVehicle() {
         const detailEl = document.getElementById("urunDetayAlani");
         const catalogEl = document.getElementById("katalog-alani");
         const categoriesEl = document.getElementById("kategoriler");
+        const showcaseEl = document.getElementById("multimedyaVitrin");
         activeDetailProductId = null;
         if (detailEl) { detailEl.style.display = "none"; detailEl.innerHTML = ""; }
         if (categoriesEl) categoriesEl.style.display = "";
+        if (showcaseEl) showcaseEl.style.display = "";
         if (catalogEl) catalogEl.style.display = "";
     }
 
@@ -828,9 +1038,11 @@ function quickCategoryFilter(categoryName) {
         const detailEl = document.getElementById("urunDetayAlani");
         const catalogEl = document.getElementById("katalog-alani");
         const categoriesEl = document.getElementById("kategoriler");
+        const showcaseEl = document.getElementById("multimedyaVitrin");
         activeDetailProductId = null;
         if (detailEl) { detailEl.style.display = "none"; detailEl.innerHTML = ""; }
         if (categoriesEl) categoriesEl.style.display = "";
+        if (showcaseEl) showcaseEl.style.display = "";
         if (catalogEl) catalogEl.style.display = "";
     }
 
@@ -856,8 +1068,10 @@ function resetCatalogView() {
     const detailEl = document.getElementById("urunDetayAlani");
     const catalogEl = document.getElementById("katalog-alani");
     const categoriesEl = document.getElementById("kategoriler");
+    const showcaseEl = document.getElementById("multimedyaVitrin");
     if (detailEl) { detailEl.style.display = "none"; detailEl.innerHTML = ""; }
     if (categoriesEl) categoriesEl.style.display = "";
+    if (showcaseEl) showcaseEl.style.display = "";
     if (catalogEl) catalogEl.style.display = "";
 
     activeVehicle = { brand: "", model: "", year: "" };
@@ -893,9 +1107,11 @@ function searchCatalog() {
         const detailEl = document.getElementById("urunDetayAlani");
         const catalogEl = document.getElementById("katalog-alani");
         const categoriesEl = document.getElementById("kategoriler");
+        const showcaseEl = document.getElementById("multimedyaVitrin");
         activeDetailProductId = null;
         if (detailEl) { detailEl.style.display = "none"; detailEl.innerHTML = ""; }
         if (categoriesEl) categoriesEl.style.display = "";
+        if (showcaseEl) showcaseEl.style.display = "";
         if (catalogEl) catalogEl.style.display = "";
     }
 
