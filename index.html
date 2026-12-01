@@ -110,6 +110,16 @@
             <span class="category-name">Yan Basamak</span>
           </div>
 
+          <div class="category-card" onclick="quickCategoryFilter('Dodik')">
+            <div class="circle-img">
+              <svg viewBox="0 0 100 100" width="84" height="84" fill="none" stroke="#334155" stroke-width="2.5">
+                <path d="M22 66 A28 28 0 0 1 78 66" stroke="#0047AB" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="50" cy="66" r="14" fill="#E2E8F0"/>
+              </svg>
+            </div>
+            <span class="category-name">Dodik</span>
+          </div>
+
           <div class="category-card" onclick="quickCategoryFilter('Multimedya')">
             <div class="circle-img">
               <svg viewBox="0 0 100 100" width="84" height="84" fill="none" stroke="#334155" stroke-width="2.5">
@@ -200,6 +210,17 @@
             </div>
             <div class="filter-options" id="categoryFilterList">
               <label class="checkbox-label"><input type="checkbox" value="Yan Basamak" onchange="applySidebarFilters()"> Yan Basamak</label>
+              <label class="checkbox-label"><input type="checkbox" value="Dodik" onchange="applySidebarFilters()"> Dodik</label>
+              <label class="checkbox-label"><input type="checkbox" value="Pick-Up Cabin" onchange="applySidebarFilters()"> Pick-Up Cabin</label>
+              <label class="checkbox-label"><input type="checkbox" value="Rollback / Bagaj Kapama" onchange="applySidebarFilters()"> Rollback / Bagaj Kapama</label>
+              <label class="checkbox-label"><input type="checkbox" value="Ara Atkılar" onchange="applySidebarFilters()"> Ara Atkılar</label>
+              <label class="checkbox-label"><input type="checkbox" value="Kasa Havuzu & Koruma" onchange="applySidebarFilters()"> Kasa Havuzu & Koruma</label>
+              <label class="checkbox-label"><input type="checkbox" value="Bagaj Amortisörü" onchange="applySidebarFilters()"> Bagaj Amortisörü</label>
+              <label class="checkbox-label"><input type="checkbox" value="Çeki Demiri" onchange="applySidebarFilters()"> Çeki Demiri</label>
+              <label class="checkbox-label"><input type="checkbox" value="Ön Korumalar" onchange="applySidebarFilters()"> Ön Korumalar</label>
+              <label class="checkbox-label"><input type="checkbox" value="Arka Korumalar" onchange="applySidebarFilters()"> Arka Korumalar</label>
+              <label class="checkbox-label"><input type="checkbox" value="Tavan Çıtaları" onchange="applySidebarFilters()"> Tavan Çıtaları</label>
+              <label class="checkbox-label"><input type="checkbox" value="Kaput & Gövde Aksesuarları" onchange="applySidebarFilters()"> Kaput & Gövde Aksesuarları</label>
               <label class="checkbox-label"><input type="checkbox" value="Multimedya" onchange="applySidebarFilters()"> Multimedya</label>
               <label class="checkbox-label"><input type="checkbox" value="Body Kit" onchange="applySidebarFilters()"> Body Kit</label>
               <label class="checkbox-label"><input type="checkbox" value="Araç Aksesuarları" onchange="applySidebarFilters()"> Araç Aksesuarları</label>
@@ -215,7 +236,9 @@
             </div>
             <div class="filter-options" id="yearFilterList">
               <label class="checkbox-label"><input type="checkbox" value="2024 -" onchange="applySidebarFilters()"> 2024 -</label>
+              <label class="checkbox-label"><input type="checkbox" value="2022 -" onchange="applySidebarFilters()"> 2022 -</label>
               <label class="checkbox-label"><input type="checkbox" value="2016-2023" onchange="applySidebarFilters()"> 2016-2023</label>
+              <label class="checkbox-label"><input type="checkbox" value="2010-2022" onchange="applySidebarFilters()"> 2010-2022</label>
               <label class="checkbox-label"><input type="checkbox" value="2007-2015" onchange="applySidebarFilters()"> 2007-2015</label>
               <label class="checkbox-label"><input type="checkbox" value="2001-2006" onchange="applySidebarFilters()"> 2001-2006</label>
             </div>
@@ -294,6 +317,17 @@
             <label for="prodCategory">Kategori</label>
             <select id="prodCategory">
               <option value="Yan Basamak">Yan Basamak</option>
+              <option value="Dodik">Dodik</option>
+              <option value="Pick-Up Cabin">Pick-Up Cabin</option>
+              <option value="Rollback / Bagaj Kapama">Rollback / Bagaj Kapama</option>
+              <option value="Ara Atkılar">Ara Atkılar</option>
+              <option value="Kasa Havuzu & Koruma">Kasa Havuzu & Koruma</option>
+              <option value="Bagaj Amortisörü">Bagaj Amortisörü</option>
+              <option value="Çeki Demiri">Çeki Demiri</option>
+              <option value="Ön Korumalar">Ön Korumalar</option>
+              <option value="Arka Korumalar">Arka Korumalar</option>
+              <option value="Tavan Çıtaları">Tavan Çıtaları</option>
+              <option value="Kaput & Gövde Aksesuarları">Kaput & Gövde Aksesuarları</option>
               <option value="Multimedya">Multimedya</option>
               <option value="Body Kit">Body Kit</option>
               <option value="Araç Aksesuarları">Araç Aksesuarları</option>
@@ -306,7 +340,9 @@
             <select id="prodYearGroup">
               <option value="Tümü">Tüm Yıllar</option>
               <option value="2024 -">2024 -</option>
+              <option value="2022 -">2022 -</option>
               <option value="2016-2023">2016-2023</option>
+              <option value="2010-2022">2010-2022</option>
               <option value="2007-2015">2007-2015</option>
               <option value="2001-2006">2001-2006</option>
             </select>
