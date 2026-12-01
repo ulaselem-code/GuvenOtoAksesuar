@@ -105,7 +105,6 @@ const SHOWCASE_SLIDES = CATEGORY_LIST_DATA.map(item => ({
 }));
 
 const defaultProducts = [
-    // YAN BASAMAKLAR (2010-2022)
     { id: 1003, code: "AMK-1003", title: "VW Amarok Sideline Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-sideline-yan-basamak-siyah.webp", fallback: "yan basamak.webp" },
     { id: 1004, code: "AMK-1004", title: "VW Amarok Sideline Yan Basamak Alüminyum 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-sideline-yan-basamak-aluminyum.webp", fallback: "yan basamak.webp" },
     { id: 1005, code: "AMK-1005", title: "VW Amarok Sideline Yan Basamak Krom 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-sideline-yan-basamak-krom.webp", fallback: "yan basamak.webp" },
@@ -118,14 +117,10 @@ const defaultProducts = [
     { id: 1036, code: "AMK-1036", title: "VW Amarok Dakar Yan Koruma Siyah V2 Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-dakar-yan-koruma-siyah-v2-ledli.webp", fallback: "yan basamak.webp" },
     { id: 1039, code: "AMK-1039", title: "VW Amarok Faba Yan Basamak Gri 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-faba-yan-basamak-gri.webp", fallback: "yan basamak.webp" },
     { id: 1040, code: "AMK-1040", title: "VW Amarok Faba Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-faba-yan-basamak-siyah.webp", fallback: "yan basamak.webp" },
-
-    // YAN BASAMAKLAR (2022 -)
     { id: 2001, code: "AMK-2001", title: "VW Amarok Sideline Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-siyah-2022-ve-sonrasi-147708-19-B.webp", fallback: "yan basamak.webp" },
     { id: 2002, code: "AMK-2002", title: "VW Amarok Sideline Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-aluminyum-2022-ve-sonrasi-147666-19-B.webp", fallback: "yan basamak.webp" },
     { id: 2003, code: "AMK-2003", title: "VW Amarok Sideline Yan Basamak Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-krom-2022-ve-sonrasi-147624-19-B.webp", fallback: "yan basamak.webp" },
     { id: 2022, code: "AMK-2022", title: "VW Amarok Dakar Yan Basamak Siyah V1 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127635-16-B.webp", fallback: "yan basamak.webp", gallery: ["vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127635-16-B.webp", "omsa-vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127640-16-B.webp"] },
-
-    // DODİKLER
     { id: 1019, code: "AMK-1019", title: "VW Amarok Çamurluk Dodikleri Vidalı AdBlue 4 Parça 2017-2022 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-camurluk-dodikleri-vidali-adblue-4.webp", fallback: "dodik.webp" },
     { id: 1020, code: "AMK-1020", title: "VW Amarok Çamurluk Dodikleri AdBlue 4 Parça 2017-2022 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-camurluk-dodikleri-adblue-4.webp", fallback: "dodik.webp" },
     { id: 1021, code: "AMK-1021", title: "VW Amarok Bagaj Kapağı Dodik 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-bagaj-kapagi-dodik.webp", fallback: "dodik.webp" },
@@ -135,8 +130,6 @@ const defaultProducts = [
     { id: 1043, code: "AMK-1043", title: "VW Amarok Çamurluk Dodik Seti (19 cm Depo Kapaklı) Abs 4 Parça 2012-2017 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-camurluk-dodik-19cm-4.webp", fallback: "dodik.webp" },
     { id: 1045, code: "AMK-1045", title: "VW Amarok Dodik Seti Ledli Mat Siyah Depo Kapağı 23 cm Vidalı 4 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-dodik-seti-ledli-mat-siyah-23cm-vidali-4.webp", fallback: "dodik.webp" },
     { id: 2024, code: "AMK-2024", title: "VW Amarok Yarasa Kapı Dodik Seti 6 Parça 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2022 -", price: "", img: "vw-amarok-yarasa-kapi-ustu-dodik-seti-6-parca-2022-ve-sonrasi-123834-16-B.webp", fallback: "dodik.webp" },
-
-    // ÖN & ARKA KORUMALAR & TAVAN
     { id: 1033, code: "AMK-1033", title: "VW Amarok Dakar Çelik Ön Tampon Sensörlü-Sensörsüz 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2010-2022", price: "", img: "amarok-dakar-celik-on-tampon.webp", fallback: "ön koruma .webp" },
     { id: 1038, code: "AMK-1038", title: "VW Amarok Dakar Ön Tampon Çamurluk Ucu Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2010-2022", price: "", img: "amarok-dakar-on-tampon-camurluk-ucu-siyah.webp", fallback: "ön koruma .webp" },
     { id: 1044, code: "AMK-1044", title: "VW Amarok Jaguar Ön Koruma 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2010-2022", price: "", img: "amarok-jaguar-on-koruma.webp", fallback: "ön koruma .webp" },
@@ -144,8 +137,6 @@ const defaultProducts = [
     { id: 1028, code: "AMK-1028", title: "VW Amarok Dakar V2 Çelik Arka Tampon Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Arka Korumalar", yearGroup: "2010-2022", price: "", img: "amarok-dakar-v2-celik-arka-tampon-ledli.webp", fallback: "arka koruma.webp" },
     { id: 2013, code: "AMK-2013", title: "VW Amarok Dakar V2 Çelik Arka Tampon Ledli 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Arka Korumalar", yearGroup: "2022 -", price: "", img: "VW Amarok Dakar V2 Çelik Arka Tampon Ledli Kör Nokta Sistemi Özel Tasarım 2022 ve Sonrası.webp", fallback: "arka koruma.webp" },
     { id: 2009, code: "AMK-2009", title: "VW Amarok Solid Tavan Çıtası Yapıştırma Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Tavan Çıtaları", yearGroup: "2022 -", price: "", img: "vw-amarok-solid-tavan-citasi-yapistirma-siyah-2022-ve-sonrasi-138012-17-B.webp", fallback: "tavan ürünleri.webp" },
-
-    // EKRANLAR, BODY KİT, AKSESUAR & YIKAMA
     { id: 1, code: "GVN-901", title: "9 İnç Android Multimedya Ekran CarPlay & Android Auto", brand: "Tüm Araçlar", model: "Tümü", category: "9 İnç Android", yearGroup: "2016-2023", price: "7.800 TL", img: "9 inch.webp", fallback: "9 inch.webp" },
     { id: 2, code: "GVN-1001", title: "10 İnç Android Multimedya Ekran DSP + CarPlay", brand: "Tüm Araçlar", model: "Tümü", category: "10 İnç Android", yearGroup: "2016-2023", price: "9.500 TL", img: "10 inch.webp", fallback: "10 inch.webp" },
     { id: 3, code: "GVN-TSL1", title: "Tesla Ekran Android Multimedya Sistemi", brand: "Tüm Araçlar", model: "Tümü", category: "Tesla Ekran Android", yearGroup: "2022 -", price: "16.500 TL", img: "tesla.webp", fallback: "tesla.webp" },
@@ -203,6 +194,8 @@ function applySidebarFilters() {
     if (panel) panel.style.display = "none";
     renderCatalog();
 }
+
+window.applySidebarFilters = applySidebarFilters;
 
 function quickCategoryFilter(categoryName) {
     if (activeDetailProductId) closeProductDetail();
@@ -264,231 +257,37 @@ function injectShowcaseStyles() {
     const style = document.createElement("style");
     style.id = "guvenOtoMockupStyles";
     style.textContent = `
-        .auto-cat-section {
-            max-width: 1200px;
-            margin: 24px auto 8px;
-            padding: 0 16px;
-        }
-        .auto-cat-title {
-            text-align: center;
-            font-size: 20px;
-            font-weight: 700;
-            color: #0F172A;
-            margin-bottom: 18px;
-        }
-        .auto-cat-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-            gap: 14px;
-        }
-        .auto-cat-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 10px;
-            text-align: center;
-            cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-        }
-        .auto-cat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
-        }
-        .auto-cat-card.active {
-            border-color: #0047AB;
-            background: #EFF6FF;
-        }
-        .auto-cat-circle {
-            width: 96px;
-            height: 96px;
-            margin: 0 auto 8px;
-            border-radius: 50%;
-            overflow: hidden;
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-        }
-        .auto-cat-circle img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
-        .auto-cat-name {
-            font-size: 12px;
-            font-weight: 600;
-            color: #1E293B;
-        }
-        .category-products-panel {
-            max-width: 1200px;
-            margin: 24px auto;
-            padding: 20px 16px;
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 14px;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-        }
-        .category-products-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 18px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #E2E8F0;
-        }
-        .category-products-title {
-            font-size: 19px;
-            font-weight: 700;
-            color: #0F172A;
-            margin: 0;
-        }
-        .category-reset-btn {
-            border: 1px solid #CBD5E1;
-            background: #F8FAFC;
-            color: #0F172A;
-            padding: 7px 14px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .category-products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 16px;
-        }
-        .cat-prod-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        .cat-prod-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
-        }
-        .cat-prod-img {
-            width: 100%;
-            height: 155px;
-            object-fit: contain;
-            background: #F8FAFC;
-            border-radius: 8px;
-        }
-        .cat-prod-badge {
-            display: inline-block;
-            align-self: flex-start;
-            font-size: 11px;
-            font-weight: 600;
-            color: #0047AB;
-            background: #EFF6FF;
-            padding: 2px 8px;
-            border-radius: 999px;
-        }
-        .cat-prod-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: #0F172A;
-            line-height: 1.4;
-            margin: 0;
-        }
-        .cat-prod-price {
-            font-size: 14px;
-            font-weight: 700;
-            color: #0047AB;
-            margin-top: auto;
-        }
-        .interactive-showcase {
-            padding: 36px 16px;
-            background: #F8FAFC;
-            border-top: 1px solid #E2E8F0;
-            border-bottom: 1px solid #E2E8F0;
-            margin: 24px 0;
-        }
-        .showcase-title {
-            font-size: 17px;
-            font-weight: 700;
-            color: #0F172A;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .showcase-viewer {
-            position: relative;
-            max-width: 780px;
-            margin: 0 auto;
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
-        }
-        .showcase-viewer img {
-            display: block;
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            max-height: 520px;
-            object-fit: contain;
-            background: #FFFFFF;
-            cursor: pointer;
-        }
-        .nav-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1px solid #CBD5E1;
-            background: rgba(255, 255, 255, 0.94);
-            color: #0047AB;
-            font-size: 20px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            z-index: 5;
-        }
+        .auto-cat-section { max-width: 1200px; margin: 24px auto 8px; padding: 0 16px; }
+        .auto-cat-title { text-align: center; font-size: 20px; font-weight: 700; color: #0F172A; margin-bottom: 18px; }
+        .auto-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 14px; }
+        .auto-cat-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px; text-align: center; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+        .auto-cat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06); }
+        .auto-cat-card.active { border-color: #0047AB; background: #EFF6FF; }
+        .auto-cat-circle { width: 96px; height: 96px; margin: 0 auto 8px; border-radius: 50%; overflow: hidden; background: #FFFFFF; border: 1px solid #E2E8F0; }
+        .auto-cat-circle img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .auto-cat-name { font-size: 12px; font-weight: 600; color: #1E293B; }
+        .category-products-panel { max-width: 1200px; margin: 24px auto; padding: 20px 16px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04); }
+        .category-products-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #E2E8F0; }
+        .category-products-title { font-size: 19px; font-weight: 700; color: #0F172A; margin: 0; }
+        .category-reset-btn { border: 1px solid #CBD5E1; background: #F8FAFC; color: #0F172A; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .category-products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+        .cat-prod-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .cat-prod-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06); }
+        .cat-prod-img { width: 100%; height: 155px; object-fit: contain; background: #F8FAFC; border-radius: 8px; }
+        .cat-prod-badge { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 600; color: #0047AB; background: #EFF6FF; padding: 2px 8px; border-radius: 999px; }
+        .cat-prod-title { font-size: 13px; font-weight: 600; color: #0F172A; line-height: 1.4; margin: 0; }
+        .cat-prod-price { font-size: 14px; font-weight: 700; color: #0047AB; margin-top: auto; }
+        .interactive-showcase { padding: 36px 16px; background: #F8FAFC; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; margin: 24px 0; }
+        .showcase-title { font-size: 17px; font-weight: 700; color: #0F172A; text-align: center; margin-bottom: 20px; }
+        .showcase-viewer { position: relative; max-width: 780px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06); }
+        .showcase-viewer img { display: block; width: 100%; aspect-ratio: 1 / 1; max-height: 520px; object-fit: contain; background: #FFFFFF; cursor: pointer; }
+        .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid #CBD5E1; background: rgba(255, 255, 255, 0.94); color: #0047AB; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); z-index: 5; }
         .nav-arrow.prev { left: 16px; }
         .nav-arrow.next { right: 16px; }
-        .screen-label {
-            position: absolute;
-            bottom: 16px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(15, 23, 42, 0.88);
-            color: #FFFFFF;
-            padding: 8px 18px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-        }
-        .showcase-thumbnails {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 16px;
-        }
-        .thumb-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            border: none;
-            background: #CBD5E1;
-            cursor: pointer;
-        }
-        .thumb-dot.active {
-            background: #0047AB;
-            transform: scale(1.2);
-        }
+        .screen-label { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.88); color: #FFFFFF; padding: 8px 18px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+        .showcase-thumbnails { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+        .thumb-dot { width: 12px; height: 12px; border-radius: 50%; border: none; background: #CBD5E1; cursor: pointer; }
+        .thumb-dot.active { background: #0047AB; transform: scale(1.2); }
     `;
     document.head.appendChild(style);
 }
@@ -749,14 +548,14 @@ function filterVehicle() {
 }
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v15";
+    const storageKey = "guven_oto_products_v16";
     let list = [];
     try { list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts]; } catch (e) { list = [...defaultProducts]; }
     return list.filter(item => !removedCategories.includes(item.category));
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v15", JSON.stringify(list.filter(item => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v16", JSON.stringify(list.filter(item => !removedCategories.includes(item.category))));
 }
 
 function normalizeYearGroup(yearVal) {
