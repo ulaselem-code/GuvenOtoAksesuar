@@ -77,7 +77,14 @@ const carData = {
     "Voyah": ["Free"]
 };
 
-// Resimdeki gibi kasa / yıl aralıkları
+// Model bazlı özel yıl aralıkları (Tanımlı değilse varsayılan YEAR_RANGES kullanılır)
+const MODEL_YEAR_RANGES = {
+    "Volkswagen": {
+        "Amarok": ["2022 -", "2010-2022"]
+    }
+};
+
+// Varsayılan kasa / yıl aralıkları
 const YEAR_RANGES = [
     "2024 -",
     "2016-2023",
@@ -87,7 +94,99 @@ const YEAR_RANGES = [
 
 const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar", "Kaput Rüzgarlığı", "Krom Paspas"];
 
+// VW Amarok (2010-2022 & 2022 -) onaylı ürünleri + mevcut ürünler
+const amarokProducts = [
+    // --- VW AMAROK 2010-2022 ---
+    { id: 1001, code: "AMK-1001", title: "VW Amarok Omback V2 Sürgülü Bagaj Kapama Siyah 2011-2022 Arası", brand: "Volkswagen", model: "Amarok", category: "Rollback / Bagaj Kapama", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-omback-v2-surgulu-bagaj-kapama-siyah.webp" },
+    { id: 1002, code: "AMK-1002", title: "VW Amarok E-Omback Elektrikli Sürgülü Bagaj Kapama Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Rollback / Bagaj Kapama", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-e-omback-elektrikli-surgulu-bagaj-kapama-siyah.webp" },
+    { id: 1003, code: "AMK-1003", title: "VW Amarok Sideline Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-sideline-yan-basamak-siyah.webp" },
+    { id: 1004, code: "AMK-1004", title: "VW Amarok Sideline Yan Basamak Alüminyum 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-sideline-yan-basamak-aluminyum.webp" },
+    { id: 1005, code: "AMK-1005", title: "VW Amarok Sideline Yan Basamak Krom 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-sideline-yan-basamak-krom.webp" },
+    { id: 1006, code: "AMK-1006", title: "VW Amarok Omcap Yan Kapak Rafı Sol Taraf 1 Adet 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-omcap-yan-kapak-rafi-sol.webp" },
+    { id: 1007, code: "AMK-1007", title: "VW Amarok Dakar Çeki Demiri 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Çeki Demiri", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-ceki-demiri.webp" },
+    { id: 1008, code: "AMK-1008", title: "VW Amarok Omcap Kapalı Kabin Paslanmaz Çelik 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-omcap-kapali-kabin-paslanmaz-celik.webp" },
+    { id: 1009, code: "AMK-1009", title: "VW Amarok Omcap Camlı Kabin Camp Paslanmaz Çelik 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-omcap-camli-kabin-camp-paslanmaz-celik.webp" },
+    { id: 1010, code: "AMK-1010", title: "VW Amarok Omcap Camlı Kabin Paslanmaz Çelik Sürgülü Yan Camlar 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-omcap-camli-kabin-surgulu-yan-camlar.webp" },
+    { id: 1011, code: "AMK-1011", title: "VW Amarok Omcap Camlı Kabin Paslanmaz Çelik 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-omcap-camli-kabin-paslanmaz-celik.webp" },
+    { id: 1012, code: "AMK-1012", title: "VW Amarok Dakar Kasa Üstü Ara Atkı 2 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ara Atkılar", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-kasa-ustu-ara-atki-2.webp" },
+    { id: 1013, code: "AMK-1013", title: "VW Amarok Dakar Rollbar Kısa 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Rollback / Bagaj Kapama", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-rollbar-kisa.webp" },
+    { id: 1014, code: "AMK-1014", title: "VW Amarok Nevada Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-nevada-yan-basamak-siyah.webp" },
+    { id: 1015, code: "AMK-1015", title: "VW Amarok Orijinal Oluklu Ara Atkı Siyah 2 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ara Atkılar", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-orijinal-oluklu-ara-atki-siyah-2.webp" },
+    { id: 1016, code: "AMK-1016", title: "VW Amarok Orijinal Oluklu Ara Atkı Gri 2 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ara Atkılar", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-orijinal-oluklu-ara-atki-gri-2.webp" },
+    { id: 1017, code: "AMK-1017", title: "VW Amarok Dakar Sepetli Rollbar V2 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Rollback / Bagaj Kapama", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-sepetli-rollbar-v2.webp" },
+    { id: 1018, code: "AMK-1018", title: "VW Amarok Dakar Rollbar V2 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Rollback / Bagaj Kapama", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-rollbar-v2.webp" },
+    { id: 1019, code: "AMK-1019", title: "VW Amarok Çamurluk Dodikleri Vidalı AdBlue 4 Parça 2017-2022 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-camurluk-dodikleri-vidali-adblue-4.webp" },
+    { id: 1020, code: "AMK-1020", title: "VW Amarok Çamurluk Dodikleri AdBlue 4 Parça 2017-2022 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-camurluk-dodikleri-adblue-4.webp" },
+    { id: 1021, code: "AMK-1021", title: "VW Amarok Bagaj Kapağı Dodik 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-bagaj-kapagi-dodik.webp" },
+    { id: 1022, code: "AMK-1022", title: "VW Amarok Kapı Eşiği Abs 4 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Kaput & Gövde Aksesuarları", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-kapi-esigi-abs-4.webp" },
+    { id: 1023, code: "AMK-1023", title: "VW Amarok Opa Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-opa-yan-basamak-siyah.webp" },
+    { id: 1024, code: "AMK-1024", title: "VW Amarok Opa Yan Basamak Gri 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-opa-yan-basamak-gri.webp" },
+    { id: 1025, code: "AMK-1025", title: "VW Amarok Dakar Yan Basamak Siyah V1 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-yan-basamak-siyah-v1.webp" },
+    { id: 1026, code: "AMK-1026", title: "VW Amarok Dakar Çadır Rollbarı Bed Rack 2016-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Rollback / Bagaj Kapama", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-cadir-rollbari-bed-rack.webp" },
+    { id: 1027, code: "AMK-1027", title: "VW Amarok Kasa Kenar Koruma 3 Parça Abs 2012-2017 Arası", brand: "Volkswagen", model: "Amarok", category: "Kasa Havuzu & Koruma", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-kasa-kenar-koruma-3-abs.webp" },
+    { id: 1028, code: "AMK-1028", title: "VW Amarok Dakar V2 Çelik Arka Tampon Ledli Sensörlü-Sensörsüz 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Arka Korumalar", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-v2-celik-arka-tampon-ledli.webp" },
+    { id: 1029, code: "AMK-1029", title: "VW Amarok Yarasa Kapı Dodik Seti 6 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-yarasa-kapi-dodik-seti-6.webp" },
+    { id: 1030, code: "AMK-1030", title: "VW Amarok Dakar Yan Basamak Siyah V2 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-yan-basamak-siyah-v2.webp" },
+    { id: 1031, code: "AMK-1031", title: "VW Amarok Dakar Yan Basamak Siyah V1 Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-yan-basamak-siyah-v1-ledli.webp" },
+    { id: 1032, code: "AMK-1032", title: "VW Amarok Dragon Ön Kaput Koruyucu 3 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Kaput & Gövde Aksesuarları", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dragon-on-kaput-koruyucu-3.webp" },
+    { id: 1033, code: "AMK-1033", title: "VW Amarok Dakar Çelik Ön Tampon Sensörlü-Sensörsüz 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-celik-on-tampon.webp" },
+    { id: 1034, code: "AMK-1034", title: "VW Amarok Siyah Ara Atkı Bold Bar 2 Parça 110-132cm 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ara Atkılar", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-siyah-ara-atki-bold-bar-110-132cm.webp" },
+    { id: 1035, code: "AMK-1035", title: "VW Amarok Gri Ara Atkı Bold Bar 2 Parça 110-132cm 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ara Atkılar", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-gri-ara-atki-bold-bar-110-132cm.webp" },
+    { id: 1036, code: "AMK-1036", title: "VW Amarok Dakar Yan Koruma Siyah V2 Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-yan-koruma-siyah-v2-ledli.webp" },
+    { id: 1037, code: "AMK-1037", title: "VW Amarok Ön Kaput Scoop 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Kaput & Gövde Aksesuarları", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-on-kaput-scoop.webp" },
+    { id: 1038, code: "AMK-1038", title: "VW Amarok Dakar Ön Tampon Çamurluk Ucu Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dakar-on-tampon-camurluk-ucu-siyah.webp" },
+    { id: 1039, code: "AMK-1039", title: "VW Amarok Faba Yan Basamak Gri 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-faba-yan-basamak-gri.webp" },
+    { id: 1040, code: "AMK-1040", title: "VW Amarok Faba Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-faba-yan-basamak-siyah.webp" },
+    { id: 1041, code: "AMK-1041", title: "VW Amarok Kapı Dodik Seti Abs 6 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-kapi-dodik-seti-abs-6.webp" },
+    { id: 1042, code: "AMK-1042", title: "VW Amarok Çamurluk Dodik Seti (19 cm Depo Kapaklı) Vidalı Abs 4 Parça 2012-2017 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-camurluk-dodik-19cm-vidali-4.webp" },
+    { id: 1043, code: "AMK-1043", title: "VW Amarok Çamurluk Dodik Seti (19 cm Depo Kapaklı) Abs 4 Parça 2012-2017 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-camurluk-dodik-19cm-4.webp" },
+    { id: 1044, code: "AMK-1044", title: "VW Amarok Jaguar Ön Koruma 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-jaguar-on-koruma.webp" },
+    { id: 1045, code: "AMK-1045", title: "VW Amarok Dodik Seti Ledli Mat Siyah Depo Kapağı 23 cm Vidalı 4 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", oldPrice: "", discount: "", img: "amarok-dodik-seti-ledli-mat-siyah-23cm-vidali-4.webp" },
+
+    // --- VW AMAROK 2022 - ---
+    { id: 2001, code: "AMK-2001", title: "VW Amarok Sideline Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-sideline-yan-basamak-siyah.webp" },
+    { id: 2002, code: "AMK-2002", title: "VW Amarok Sideline Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-sideline-yan-basamak-aluminyum.webp" },
+    { id: 2003, code: "AMK-2003", title: "VW Amarok Sideline Yan Basamak Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-sideline-yan-basamak-krom.webp" },
+    { id: 2004, code: "AMK-2004", title: "VW Amarok Omcap Kapalı Kabin Paslanmaz Çelik 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-omcap-kapali-kabin-paslanmaz-celik.webp" },
+    { id: 2005, code: "AMK-2005", title: "VW Amarok Omcap Yan Kapak Rafı Sol Taraf 1 Adet 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-omcap-yan-kapak-rafi-sol.webp" },
+    { id: 2006, code: "AMK-2006", title: "VW Amarok Dakar Çeki Demiri 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Çeki Demiri", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-dakar-ceki-demiri.webp" },
+    { id: 2007, code: "AMK-2007", title: "VW Amarok Kasa İç Havuzu 5 Parça Set 2023 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Kasa Havuzu & Koruma", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2023-kasa-ic-havuzu-5-parca-set.webp" },
+    { id: 2008, code: "AMK-2008", title: "VW Amarok Kasa İç Havuzu Taban 2023 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Kasa Havuzu & Koruma", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2023-kasa-ic-havuzu-taban.webp" },
+    { id: 2009, code: "AMK-2009", title: "VW Amarok Solid Tavan Çıtası Yapıştırma Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Tavan Çıtaları", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-solid-tavan-citasi-yapistirma-siyah.webp" },
+    { id: 2010, code: "AMK-2010", title: "VW Amarok Solid Tavan Çıtası Yapıştırma Gri 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Tavan Çıtaları", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-solid-tavan-citasi-yapistirma-gri.webp" },
+    { id: 2011, code: "AMK-2011", title: "VW Amarok Kasa Sızdırmazlık Kiti 4 Parça 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Kasa Havuzu & Koruma", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-kasa-sizdirmazlik-kiti-4.webp" },
+    { id: 2012, code: "AMK-2012", title: "VW Amarok Texas Ön Alt Koruma Çap:76 Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-texas-on-alt-koruma-cap76-krom.webp" },
+    { id: 2013, code: "AMK-2013", title: "VW Amarok Dakar V2 Çelik Arka Tampon Ledli Kör Nokta Sistemi Özel Tasarım 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Arka Korumalar", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-dakar-v2-celik-arka-tampon-ledli-kor-nokta.webp" },
+    { id: 2014, code: "AMK-2014", title: "VW Amarok Omcap Camlı Kabin Camp Paslanmaz Çelik 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-omcap-camli-kabin-camp-paslanmaz-celik.webp" },
+    { id: 2015, code: "AMK-2015", title: "VW Amarok Omcap Camlı Kabin Paslanmaz Çelik Sürgülü Yan Camlar 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-omcap-camli-kabin-surgulu-yan-camlar.webp" },
+    { id: 2016, code: "AMK-2016", title: "VW Amarok Omcap Camlı Kabin Paslanmaz Çelik 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-omcap-camli-kabin-paslanmaz-celik.webp" },
+    { id: 2017, code: "AMK-2017", title: "VW Amarok Solid Tavan Çıtası Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Tavan Çıtaları", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-solid-tavan-citasi-siyah.webp" },
+    { id: 2018, code: "AMK-2018", title: "VW Amarok Solid Tavan Çıtası Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Tavan Çıtaları", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-solid-tavan-citasi-aluminyum.webp" },
+    { id: 2019, code: "AMK-2019", title: "VW Amarok Dakar Kasa Üstü Ara Atkı 2 Parça Siyah 130-177cm 2023 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Ara Atkılar", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2023-dakar-kasa-ustu-ara-atki-siyah-130-177cm.webp" },
+    { id: 2020, code: "AMK-2020", title: "VW Amarok Omback Sürgülü Bagaj Kapama Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Rollback / Bagaj Kapama", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-omback-surgulu-bagaj-kapama-siyah.webp" },
+    { id: 2021, code: "AMK-2021", title: "VW Amarok Kasa Havuzu 5 Parça 2023 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Kasa Havuzu & Koruma", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2023-kasa-havuzu-5.webp" },
+    { id: 2022, code: "AMK-2022", title: "VW Amarok Dakar Yan Basamak Siyah V2 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-dakar-yan-basamak-siyah-v2.webp" },
+    { id: 2023, code: "AMK-2023", title: "VW Amarok Dakar Yan Basamak Siyah V2 Ledli 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-dakar-yan-basamak-siyah-v2-ledli.webp" },
+    { id: 2024, code: "AMK-2024", title: "VW Amarok Dakar Yan Basamak Siyah V1 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-dakar-yan-basamak-siyah-v1.webp" },
+    { id: 2025, code: "AMK-2025", title: "VW Amarok Dakar Yan Basamak Siyah V1 Ledli 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-dakar-yan-basamak-siyah-v1-ledli.webp" },
+    { id: 2026, code: "AMK-2026", title: "VW Amarok Yarasa Kapı Dodik Seti 6 Parça 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-yarasa-kapi-dodik-seti-6.webp" },
+    { id: 2027, code: "AMK-2027", title: "VW Amarok Kapı Dodik Seti 4 Parça 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-kapi-dodik-seti-4.webp" },
+    { id: 2028, code: "AMK-2028", title: "VW Amarok Bagaj Kapağı Amortisörü 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Bagaj Amortisörü", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-bagaj-kapagi-amortisoru.webp" },
+    { id: 2029, code: "AMK-2029", title: "VW Amarok Texas Ön Alt Koruma Çap:76 Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-texas-on-alt-koruma-cap76-siyah.webp" },
+    { id: 2030, code: "AMK-2030", title: "VW Amarok Amazon Siyah Yan Basamak Çap:76 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-amazon-siyah-yan-basamak-cap76.webp" },
+    { id: 2031, code: "AMK-2031", title: "VW Amarok Amazon Krom Yan Basamak Çap:76 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-amazon-krom-yan-basamak-cap76.webp" },
+    { id: 2032, code: "AMK-2032", title: "VW Amarok Amazon Arka Koruma Çap:76 Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Arka Korumalar", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-amazon-arka-koruma-cap76-siyah.webp" },
+    { id: 2033, code: "AMK-2033", title: "VW Amarok Amazon Arka Koruma Çap:76 Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Arka Korumalar", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-amazon-arka-koruma-cap76-krom.webp" },
+    { id: 2034, code: "AMK-2034", title: "VW Amarok Proside Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-proside-yan-basamak-siyah.webp" },
+    { id: 2035, code: "AMK-2035", title: "VW Amarok Proside Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-proside-yan-basamak-aluminyum.webp" },
+    { id: 2036, code: "AMK-2036", title: "VW Amarok Proside Yan Basamak Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-proside-yan-basamak-krom.webp" },
+    { id: 2037, code: "AMK-2037", title: "VW Amarok Blackline Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-blackline-yan-basamak-siyah.webp" },
+    { id: 2038, code: "AMK-2038", title: "VW Amarok Blackline Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-blackline-yan-basamak-aluminyum.webp" },
+    { id: 2039, code: "AMK-2039", title: "VW Amarok Blackline Yan Basamak Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "amarok-2022-blackline-yan-basamak-krom.webp" }
+];
+
 const defaultProducts = [
+    ...amarokProducts,
     {
         id: 1,
         code: "GVN-704SDC",
@@ -208,7 +307,21 @@ const defaultProducts = [
     }
 ];
 
-const SHOWCASE_CATEGORIES = ["Multimedya", "Yan Basamak"];
+const SHOWCASE_CATEGORIES = [
+    "Multimedya",
+    "Yan Basamak",
+    "Dodik",
+    "Pick-Up Cabin",
+    "Rollback / Bagaj Kapama",
+    "Ara Atkılar",
+    "Kasa Havuzu & Koruma",
+    "Bagaj Amortisörü",
+    "Çeki Demiri",
+    "Ön Korumalar",
+    "Arka Korumalar",
+    "Tavan Çıtaları",
+    "Kaput & Gövde Aksesuarları"
+];
 
 let activeVehicle = { brand: "", model: "", year: "" };
 let activeShowcaseBrand = "";
@@ -416,6 +529,7 @@ function updateModels() {
 }
 
 function enableYears() {
+    const brandVal = document.getElementById("brandSelect")?.value || "";
     const modelEl = document.getElementById("modelSelect");
     const yearSelect = document.getElementById("yearSelect");
     if (!modelEl || !yearSelect) return;
@@ -423,7 +537,9 @@ function enableYears() {
     yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
     if (modelEl.value) {
         yearSelect.disabled = false;
-        YEAR_RANGES.forEach(range => {
+        const customRanges = MODEL_YEAR_RANGES?.[brandVal]?.[modelEl.value];
+        const rangesToUse = customRanges || YEAR_RANGES;
+        rangesToUse.forEach(range => {
             const opt = document.createElement("option");
             opt.value = range;
             opt.textContent = range;
@@ -564,7 +680,8 @@ function searchCatalog() {
 }
 
 function getProductsData() {
-    const raw = localStorage.getItem("guven_oto_products_v10");
+    const storageKey = "guven_oto_products_v11";
+    const raw = localStorage.getItem(storageKey);
     let list = [];
     if (!raw) {
         list = [...defaultProducts];
@@ -576,17 +693,18 @@ function getProductsData() {
         }
     }
     const cleaned = list.filter(item => !removedCategories.includes(item.category));
-    localStorage.setItem("guven_oto_products_v10", JSON.stringify(cleaned));
+    localStorage.setItem(storageKey, JSON.stringify(cleaned));
     return cleaned;
 }
 
 function saveProductsData(list) {
     const cleaned = list.filter(item => !removedCategories.includes(item.category));
-    localStorage.setItem("guven_oto_products_v10", JSON.stringify(cleaned));
+    localStorage.setItem("guven_oto_products_v11", JSON.stringify(cleaned));
 }
 
 function normalizeYearGroup(yearVal) {
     if (!yearVal || yearVal === "Tümü") return yearVal || "";
+    if (yearVal === "2010-2022" || yearVal === "2022 -") return yearVal;
     if (YEAR_RANGES.includes(yearVal)) return yearVal;
     const y = parseInt(yearVal, 10);
     if (!y) return yearVal;
