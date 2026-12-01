@@ -164,7 +164,23 @@ const amarokProducts = [
     { id: 2019, code: "AMK-2019", title: "VW Amarok Omback Sürgülü Bagaj Kapama Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Rollback / Bagaj Kapama", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "vw-amarok-omback-surgulu-bagaj-kapama-siyah-2022-ve-sonrasi-128684-16-B.webp" },
     { id: 2020, code: "AMK-2020", title: "VW Amarok Dakar Yan Basamak Siyah V2 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "vw-amarok-dakar-yan-basamak-siyah-v2-2022-ve-sonrasi-127417-16-B.webp" },
     { id: 2021, code: "AMK-2021", title: "VW Amarok Dakar Yan Basamak Siyah V2 Ledli 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "vw-amarok-dakar-yan-basamak-siyah-v2-ledli-2022-ve-sonrasi-127288-16-B.webp" },
-    { id: 2022, code: "AMK-2022", title: "VW Amarok Dakar Yan Basamak Siyah V1 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127635-16-B.webp" },
+    {
+        id: 2022,
+        code: "AMK-2022",
+        title: "VW Amarok Dakar Yan Basamak Siyah V1 2022 ve Sonrası",
+        brand: "Volkswagen",
+        model: "Amarok",
+        category: "Yan Basamak",
+        yearGroup: "2022 -",
+        price: "",
+        oldPrice: "",
+        discount: "",
+        img: "vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127635-16-B.webp",
+        gallery: [
+            "vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127635-16-B.webp",
+            "omsa-vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127640-16-B.webp"
+        ]
+    },
     { id: 2023, code: "AMK-2023", title: "VW Amarok Dakar Yan Basamak Siyah V1 Ledli 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "vw-amarok-dakar-yan-basamak-siyah-v1-ledli-2022-ve-sonrasi-127533-16-B.webp" },
     { id: 2024, code: "AMK-2024", title: "VW Amarok Yarasa Kapı Dodik Seti 6 Parça 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "vw-amarok-yarasa-kapi-ustu-dodik-seti-6-parca-2022-ve-sonrasi-123834-16-B.webp" },
     { id: 2025, code: "AMK-2025", title: "VW Amarok Kapı Dodik Seti 4 Parça 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2022 -", price: "", oldPrice: "", discount: "", img: "vw-amarok-kapi-dodik-seti-4-parca-2022-ve-sonrasi-123828-16-B.webp" },
@@ -935,7 +951,7 @@ function searchCatalog() {
 }
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v12";
+    const storageKey = "guven_oto_products_v13";
     const raw = localStorage.getItem(storageKey);
     let list = [];
     if (!raw) {
@@ -954,7 +970,7 @@ function getProductsData() {
 
 function saveProductsData(list) {
     const cleaned = list.filter(item => !removedCategories.includes(item.category));
-    localStorage.setItem("guven_oto_products_v12", JSON.stringify(cleaned));
+    localStorage.setItem("guven_oto_products_v13", JSON.stringify(cleaned));
 }
 
 function normalizeYearGroup(yearVal) {
