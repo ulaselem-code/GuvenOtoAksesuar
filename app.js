@@ -157,17 +157,17 @@ const defaultProducts = [
     { id: 2038, code: "AMK-2038", title: "VW Amarok Omcap Kapalı Kabin Paslanmaz Çelik 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2022 -", price: "", img: "vw-amarok-omcap-kapali-kabin-paslanmaz-celik-2022-ve-sonrasi-137721-17-B.webp" },
     { id: 2039, code: "AMK-2039", title: "VW Amarok Omcap Yan Kapak Rafı Sol Taraf 1 Adet 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2022 -", price: "", img: "vw-amarok-omcap-yan-kapak-rafi-sol-taraf-1-adet-2022-ve-sonrasi-142124-18-B.webp" },
 
-    // YAN BASAMAKLAR (2010-2022) - Resim alanları hazır, sonra ekleyeceğin dosyalar için boş bırakıldı
-    { id: 1003, code: "AMK-1003", title: "VW Amarok Sideline Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
-    { id: 1004, code: "AMK-1004", title: "VW Amarok Sideline Yan Basamak Alüminyum 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
-    { id: 1005, code: "AMK-1005", title: "VW Amarok Sideline Yan Basamak Krom 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    // YAN BASAMAKLAR (2010-2022) - Aynı basamak modellerinde mevcut 2022 görselleri kullanıldı
+    { id: 1003, code: "AMK-1003", title: "VW Amarok Sideline Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "vw-amarok-sideline-yan-basamak-siyah-2022-ve-sonrasi-147708-19-B.webp" },
+    { id: 1004, code: "AMK-1004", title: "VW Amarok Sideline Yan Basamak Alüminyum 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "vw-amarok-sideline-yan-basamak-aluminyum-2022-ve-sonrasi-147666-19-B.webp" },
+    { id: 1005, code: "AMK-1005", title: "VW Amarok Sideline Yan Basamak Krom 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "vw-amarok-sideline-yan-basamak-krom-2022-ve-sonrasi-147624-19-B.webp" },
     { id: 1014, code: "AMK-1014", title: "VW Amarok Nevada Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
     { id: 1023, code: "AMK-1023", title: "VW Amarok Opa Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
     { id: 1024, code: "AMK-1024", title: "VW Amarok Opa Yan Basamak Gri 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
-    { id: 1025, code: "AMK-1025", title: "VW Amarok Dakar Yan Basamak Siyah V1 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
-    { id: 1030, code: "AMK-1030", title: "VW Amarok Dakar Yan Basamak Siyah V2 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
-    { id: 1031, code: "AMK-1031", title: "VW Amarok Dakar Yan Basamak Siyah V1 Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
-    { id: 1036, code: "AMK-1036", title: "VW Amarok Dakar Yan Koruma Siyah V2 Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1025, code: "AMK-1025", title: "VW Amarok Dakar Yan Basamak Siyah V1 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127635-16-B.webp" },
+    { id: 1030, code: "AMK-1030", title: "VW Amarok Dakar Yan Basamak Siyah V2 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "vw-amarok-dakar-yan-basamak-siyah-v2-2022-ve-sonrasi-127417-16-B.webp" },
+    { id: 1031, code: "AMK-1031", title: "VW Amarok Dakar Yan Basamak Siyah V1 Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "vw-amarok-dakar-yan-basamak-siyah-v1-ledli-2022-ve-sonrasi-127533-16-B.webp" },
+    { id: 1036, code: "AMK-1036", title: "VW Amarok Dakar Yan Koruma Siyah V2 Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "vw-amarok-dakar-yan-basamak-siyah-v2-ledli-2022-ve-sonrasi-127288-16-B.webp" },
     { id: 1039, code: "AMK-1039", title: "VW Amarok Faba Yan Basamak Gri 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
     { id: 1040, code: "AMK-1040", title: "VW Amarok Faba Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
 
@@ -633,7 +633,7 @@ function filterVehicle() {
 window.filterVehicle = filterVehicle;
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v19";
+    const storageKey = "guven_oto_products_v20";
     let list = [];
     try {
         list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
@@ -644,7 +644,7 @@ function getProductsData() {
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v19", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v20", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
 }
 
 function normalizeYearGroup(yearVal) {
