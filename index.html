@@ -30,7 +30,58 @@
       <div class="header-right">
         <div class="search-box">
           <input type="text" id="searchInput" list="turkeyBrandsList" placeholder="Marka, model veya ürün arayın">
-          <datalist id="turkeyBrandsList"></datalist>
+          <datalist id="turkeyBrandsList">
+            <option value="Abarth">
+            <option value="Alfa Romeo">
+            <option value="Aston Martin">
+            <option value="Audi">
+            <option value="BMW">
+            <option value="BYD">
+            <option value="Chery">
+            <option value="Chevrolet">
+            <option value="Citroën">
+            <option value="Cupra">
+            <option value="Dacia">
+            <option value="DS Automobiles">
+            <option value="Ferrari">
+            <option value="Fiat">
+            <option value="Ford">
+            <option value="Geely">
+            <option value="Honda">
+            <option value="Hyundai">
+            <option value="Isuzu">
+            <option value="Iveco">
+            <option value="Jaguar">
+            <option value="Jeep">
+            <option value="Kia">
+            <option value="KGM (SsangYong)">
+            <option value="Lada">
+            <option value="Lamborghini">
+            <option value="Land Rover">
+            <option value="Leapmotor">
+            <option value="Lexus">
+            <option value="Maserati">
+            <option value="Mazda">
+            <option value="Mercedes-Benz">
+            <option value="MG">
+            <option value="Mini">
+            <option value="Mitsubishi">
+            <option value="Nissan">
+            <option value="Opel">
+            <option value="Omoda">
+            <option value="Peugeot">
+            <option value="Porsche">
+            <option value="Renault">
+            <option value="Seat">
+            <option value="Skoda">
+            <option value="Subaru">
+            <option value="Suzuki">
+            <option value="Tesla">
+            <option value="Togg">
+            <option value="Toyota">
+            <option value="Volkswagen">
+            <option value="Volvo">
+          </datalist>
           <button class="search-btn" onclick="searchCatalog()" title="Ara">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
@@ -63,6 +114,56 @@
           <label for="brandSelect">Marka</label>
           <select id="brandSelect" onchange="updateModels()">
             <option value="">Marka Seçiniz</option>
+            <option value="Abarth">Abarth</option>
+            <option value="Alfa Romeo">Alfa Romeo</option>
+            <option value="Aston Martin">Aston Martin</option>
+            <option value="Audi">Audi</option>
+            <option value="BMW">BMW</option>
+            <option value="BYD">BYD</option>
+            <option value="Chery">Chery</option>
+            <option value="Chevrolet">Chevrolet</option>
+            <option value="Citroën">Citroën</option>
+            <option value="Cupra">Cupra</option>
+            <option value="Dacia">Dacia</option>
+            <option value="DS Automobiles">DS Automobiles</option>
+            <option value="Ferrari">Ferrari</option>
+            <option value="Fiat">Fiat</option>
+            <option value="Ford">Ford</option>
+            <option value="Geely">Geely</option>
+            <option value="Honda">Honda</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="Isuzu">Isuzu</option>
+            <option value="Iveco">Iveco</option>
+            <option value="Jaguar">Jaguar</option>
+            <option value="Jeep">Jeep</option>
+            <option value="Kia">Kia</option>
+            <option value="KGM (SsangYong)">KGM (SsangYong)</option>
+            <option value="Lada">Lada</option>
+            <option value="Lamborghini">Lamborghini</option>
+            <option value="Land Rover">Land Rover</option>
+            <option value="Leapmotor">Leapmotor</option>
+            <option value="Lexus">Lexus</option>
+            <option value="Maserati">Maserati</option>
+            <option value="Mazda">Mazda</option>
+            <option value="Mercedes-Benz">Mercedes-Benz</option>
+            <option value="MG">MG</option>
+            <option value="Mini">Mini</option>
+            <option value="Mitsubishi">Mitsubishi</option>
+            <option value="Nissan">Nissan</option>
+            <option value="Opel">Opel</option>
+            <option value="Omoda">Omoda</option>
+            <option value="Peugeot">Peugeot</option>
+            <option value="Porsche">Porsche</option>
+            <option value="Renault">Renault</option>
+            <option value="Seat">Seat</option>
+            <option value="Skoda">Skoda</option>
+            <option value="Subaru">Subaru</option>
+            <option value="Suzuki">Suzuki</option>
+            <option value="Tesla">Tesla</option>
+            <option value="Togg">Togg</option>
+            <option value="Toyota">Toyota</option>
+            <option value="Volkswagen">Volkswagen</option>
+            <option value="Volvo">Volvo</option>
           </select>
         </div>
 
@@ -178,3 +279,53 @@
             </div>
             <span class="category-name">Oto Yıkama</span>
           </div>
+        </div>
+
+        <button class="carousel-arrow arrow-right" id="nextBtn">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- Sol Filtreli + Sağ Ürün Kartlı Katalog Alanı -->
+    <section class="catalog-section" id="katalog-alani">
+      <div class="catalog-header">
+        <h2 class="selected-vehicle-heading" id="selectedVehicleTitle">Tüm Multimedya & Aksesuar Ürünleri</h2>
+        <button class="clear-all-btn" onclick="resetCatalogView()">Filtreleri Temizle</button>
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="sidebar-filters">
+          <div class="sidebar-top">
+            <span id="productCountBadge">(0)</span>
+            <button class="collapse-all-btn" onclick="resetCatalogView()" title="Sıfırla">&#8249;</button>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-group-title">
+              <span>Kategori</span>
+              <span>&#8963;</span>
+            </div>
+            <div class="filter-options" id="categoryFilterList">
+              <label class="checkbox-label"><input type="checkbox" value="Multimedya" onchange="applySidebarFilters()"> Multimedya</label>
+              <label class="checkbox-label"><input type="checkbox" value="3D Paspas" onchange="applySidebarFilters()"> 3D Paspas</label>
+              <label class="checkbox-label"><input type="checkbox" value="Ara Atkıları" onchange="applySidebarFilters()"> Ara Atkıları</label>
+              <label class="checkbox-label"><input type="checkbox" value="Bagaj Havuzu" onchange="applySidebarFilters()"> Bagaj Havuzu</label>
+              <label class="checkbox-label"><input type="checkbox" value="Krom Aksesuar" onchange="applySidebarFilters()"> Krom Aksesuar</label>
+              <label class="checkbox-label"><input type="checkbox" value="Yan Basamak" onchange="applySidebarFilters()"> Yan Basamak</label>
+              <label class="checkbox-label"><input type="checkbox" value="Oto Yıkama" onchange="applySidebarFilters()"> Oto Yıkama</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-group-title">
+              <span>Yıl</span>
+              <span>&#8963;</span>
+            </div>
+            <div class="filter-options" id="yearFilterList">
+              <label class="checkbox-label"><input type="checkbox" value="2001-2006" onchange="applySidebarFilters()"> 2001-2006</label>
+              <label class="checkbox-label"><input type="checkbox" value="2007-2015" onchange="applySidebarFilters()"> 2007-2015</label>
+              <label class="checkbox-label"><input type="checkbox" value="2016-2026" onchange="applySidebarFilters()"> 2016 -</label>
+            </div>
+          </div>
+        </aside>
+
+        <div class="catalog-grid" id
