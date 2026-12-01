@@ -82,16 +82,45 @@ const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar"];
 const defaultProducts = [
     {
         id: 1,
+        code: "GVN-704SDC",
         title: "Volkswagen Passat B8 Android Multimedya Ekran CarPlay",
         brand: "Volkswagen",
         model: "Passat",
         category: "Multimedya",
         yearGroup: "2016-2026",
         price: "7.800 TL",
+        oldPrice: "9.200 TL",
+        discount: "%15",
         img: "passat.webp"
     },
     {
         id: 2,
+        code: "GVN-703SDC",
+        title: "Audi A4 / Q7 Android Multimedya Sistemi (2010-2016)",
+        brand: "Audi",
+        model: "Q7",
+        category: "Multimedya",
+        yearGroup: "2007-2015",
+        price: "32.000 TL",
+        oldPrice: "",
+        discount: "",
+        img: "passat.webp"
+    },
+    {
+        id: 3,
+        code: "GVN-478XDC",
+        title: "BMW 3 Serisi / F20 Android Multimedya Sistemi",
+        brand: "BMW",
+        model: "3 Serisi",
+        category: "Multimedya",
+        yearGroup: "2007-2015",
+        price: "19.999 TL",
+        oldPrice: "28.799 TL",
+        discount: "%31",
+        img: "passat.webp"
+    },
+    {
+        id: 4,
         title: "Volkswagen Passat B8 R-Line Ön Tampon Eki & Body Kit Seti",
         brand: "Volkswagen",
         model: "Passat",
@@ -101,7 +130,7 @@ const defaultProducts = [
         img: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80"
     },
     {
-        id: 3,
+        id: 5,
         title: "Volkswagen Passat Yarasa Ayna Kapağı & Bagaj Spoyler Aksesuar",
         brand: "Volkswagen",
         model: "Passat",
@@ -111,7 +140,7 @@ const defaultProducts = [
         img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80"
     },
     {
-        id: 4,
+        id: 6,
         title: "Profesyonel Cam Kireç & Su Lekesi Temizliği + Su İtici Kaplama",
         brand: "Tüm Araçlar",
         model: "Tümü",
@@ -121,7 +150,7 @@ const defaultProducts = [
         img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&q=80"
     },
     {
-        id: 5,
+        id: 7,
         title: "İç & Dış Cilalı Köpük Oto Yıkama + Detaylı Jant Temizliği",
         brand: "Tüm Araçlar",
         model: "Tümü",
@@ -133,6 +162,9 @@ const defaultProducts = [
 ];
 
 let activeVehicle = { brand: "", model: "", year: "" };
+let activeMultimediaBrand = "";
+let multimediaSort = "recommended";
+let favoriteIds = new Set(JSON.parse(localStorage.getItem("guven_oto_favs_v1") || "[]"));
 let uploadedImageBase64 = "";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -144,6 +176,40 @@ document.addEventListener("DOMContentLoaded", () => {
     try { handleFileInput(); } catch (e) {}
     try { bindModals(); } catch (e) {}
 });
+
+function parsePriceNumber(priceStr) {
+    if (!priceStr) return 0;
+    const cleaned = String(priceStr)
+        .replace(/[^\d,.-]/g, "")
+        .replace(/\./g, "")
+        .replace(",", ".");
+    const num = parseFloat(cleaned);
+    return Number.isNaN(num) ? 0 : num;
+}
+
+function toggleFavorite(id, event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    if (favoriteIds.has(id)) {
+        favoriteIds.delete(id);
+    } else {
+        favoriteIds.add(id);
+    }
+    localStorage.setItem("guven_oto_favs_v1", JSON.stringify(Array.from(favoriteIds)));
+    renderCatalog();
+}
+
+function selectMultimediaBrand(brandName) {
+    activeMultimediaBrand = (activeMultimediaBrand === brandName) ? "" : brandName;
+    renderCatalog();
+}
+
+function changeMultimediaSort(sortVal) {
+    multimediaSort = sortVal;
+    renderCatalog();
+}
 
 function ensureBrandsPopulated() {
     const brandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
@@ -351,6 +417,7 @@ function filterVehicle() {
 }
 
 function quickCategoryFilter(categoryName) {
+    activeMultimediaBrand = "";
     document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach(cb => {
         cb.checked = (cb.value === categoryName);
     });
@@ -368,6 +435,9 @@ function applySidebarFilters() {
 
 function resetCatalogView() {
     activeVehicle = { brand: "", model: "", year: "" };
+    activeMultimediaBrand = "";
+    multimediaSort = "recommended";
+
     const brandSelect = document.getElementById("brandSelect");
     const modelSelect = document.getElementById("modelSelect");
     const yearSelect = document.getElementById("yearSelect");
@@ -474,6 +544,141 @@ function getYearGroupForYear(yearNum) {
     return "2001-2006";
 }
 
+function renderMultimediaShowcase(allProducts, checkedCategories, checkedYears, searchQuery) {
+    const grid = document.getElementById("catalogGrid");
+    const badge = document.getElementById("productCountBadge");
+    const catalogLayout = document.getElementById("catalogLayout");
+    const catalogSidebar = document.getElementById("catalogSidebar");
+
+    if (catalogLayout) catalogLayout.style.gridTemplateColumns = "1fr";
+    if (catalogSidebar) catalogSidebar.style.display = "none";
+
+    const mmProducts = allProducts.filter(item => {
+        if (item.category !== "Multimedya") return false;
+        const isUniversal = (item.brand === "Tüm Araçlar");
+
+        if (activeMultimediaBrand && item.brand.toLowerCase() !== activeMultimediaBrand.toLowerCase()) {
+            return false;
+        }
+        if (activeVehicle.brand && !isUniversal && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) {
+            return false;
+        }
+        if (activeVehicle.model && activeVehicle.model !== "Diğer" && !isUniversal && item.model && item.model.toLowerCase() !== "tümü" && item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) {
+            return false;
+        }
+        if (activeVehicle.year && !isUniversal) {
+            const yg = getYearGroupForYear(activeVehicle.year);
+            if (yg && item.yearGroup && item.yearGroup !== "Tümü" && item.yearGroup !== yg) {
+                return false;
+            }
+        }
+        if (checkedYears.length > 0 && item.yearGroup !== "Tümü" && !checkedYears.includes(item.yearGroup)) {
+            return false;
+        }
+        if (searchQuery) {
+            const hay = `${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase();
+            if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+    });
+
+    if (multimediaSort === "price-asc") {
+        mmProducts.sort((a, b) => parsePriceNumber(a.price) - parsePriceNumber(b.price));
+    } else if (multimediaSort === "price-desc") {
+        mmProducts.sort((a, b) => parsePriceNumber(b.price) - parsePriceNumber(a.price));
+    }
+
+    if (badge) badge.innerText = `(${mmProducts.length})`;
+
+    const brandList = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
+
+    const cardsHtml = mmProducts.length === 0
+        ? `
+            <div style="grid-column: 1 / -1; background:#F8FAFC; padding:28px; border-radius:8px; text-align:center;">
+                <p style="color:#475569; margin-bottom:12px;">
+                    <strong>${activeMultimediaBrand || activeVehicle.brand || "Multimedya"}</strong> için henüz ürün eklenmedi. Sağ üstteki <strong>⚙️ Panel</strong> butonundan ürün ekleyebilirsiniz.
+                </p>
+                <button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button>
+            </div>
+        `
+        : mmProducts.map(item => {
+            const codeText = item.code || `GVN-${String(item.id).slice(-4)}`;
+            const isFav = favoriteIds.has(item.id);
+            const waMsg = encodeURIComponent(`Merhaba Güven Oto, ${codeText} - "${item.title}" hakkında bilgi ve fiyat almak istiyorum.`);
+
+            return `
+                <div class="mm-card">
+                    <div class="mm-card-top">
+                        ${item.discount ? `<span class="mm-discount-badge">${item.discount}</span>` : `<span></span>`}
+                        <button type="button" class="mm-fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite(${item.id}, event)" title="Favorilere Ekle">
+                            ${isFav ? "♥" : "♡"}
+                        </button>
+                    </div>
+
+                    <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="mm-img-wrap">
+                        <img src="${item.img}" alt="${item.title}">
+                    </a>
+
+                    <div class="mm-code">${codeText}</div>
+                    <div class="mm-title">${item.title}</div>
+
+                    <div class="mm-price-box">
+                        <span class="mm-price ${item.oldPrice ? "sale" : ""}">${item.price || "Fiyat Sorunuz"}</span>
+                        ${item.oldPrice ? `<span class="mm-old-price">${item.oldPrice}</span>` : ""}
+                    </div>
+
+                    <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="mm-wa-btn">
+                        WhatsApp'tan Bilgi Al
+                    </a>
+                </div>
+            `;
+        }).join("");
+
+    grid.innerHTML = `
+        <div style="grid-column: 1 / -1;">
+            <div class="mm-toolbar">
+                <div class="mm-breadcrumb">ÜRÜN GRUPLARI / <span>MULTİMEDYA</span>${activeMultimediaBrand ? ` / <span>${activeMultimediaBrand.toUpperCase()}</span>` : ""}</div>
+                <div class="mm-sort-controls">
+                    <span class="mm-total-count">Toplam <strong>${mmProducts.length}</strong> ürün</span>
+                    <select class="mm-sort-select" onchange="changeMultimediaSort(this.value)">
+                        <option value="recommended" ${multimediaSort === "recommended" ? "selected" : ""}>Önerilen sıralama</option>
+                        <option value="price-asc" ${multimediaSort === "price-asc" ? "selected" : ""}>Fiyat: Düşükten Yükseğe</option>
+                        <option value="price-desc" ${multimediaSort === "price-desc" ? "selected" : ""}>Fiyat: Yüksekten Düşüğe</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mm-layout">
+                <aside class="mm-sidebar">
+                    <div class="mm-sidebar-title">MULTİMEDYA MARKALARI</div>
+                    <ul class="mm-brand-list">
+                        <li>
+                            <button type="button" class="mm-brand-btn ${activeMultimediaBrand === "" ? "active" : ""}" onclick="selectMultimediaBrand('')">
+                                TÜM MARKALAR
+                            </button>
+                        </li>
+                        ${brandList.map(b => {
+                            const safeB = b.replace(/'/g, "\\'");
+                            const isActive = activeMultimediaBrand.toLowerCase() === b.toLowerCase();
+                            return `
+                                <li>
+                                    <button type="button" class="mm-brand-btn ${isActive ? "active" : ""}" onclick="selectMultimediaBrand('${safeB}')">
+                                        ${b.toUpperCase()}
+                                    </button>
+                                </li>
+                            `;
+                        }).join("")}
+                    </ul>
+                </aside>
+
+                <div class="mm-products-grid">
+                    ${cardsHtml}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
 function renderCatalog() {
     const grid = document.getElementById("catalogGrid");
     if (!grid) return;
@@ -482,6 +687,16 @@ function renderCatalog() {
     const checkedCategories = Array.from(document.querySelectorAll('#categoryFilterList input:checked')).map(c => c.value);
     const checkedYears = Array.from(document.querySelectorAll('#yearFilterList input:checked')).map(c => c.value);
     const searchQuery = document.getElementById("searchInput")?.value.trim().toLowerCase() || "";
+
+    if (checkedCategories.length === 1 && checkedCategories[0] === "Multimedya") {
+        renderMultimediaShowcase(allProducts, checkedCategories, checkedYears, searchQuery);
+        return;
+    }
+
+    const catalogLayout = document.getElementById("catalogLayout");
+    const catalogSidebar = document.getElementById("catalogSidebar");
+    if (catalogLayout) catalogLayout.style.gridTemplateColumns = "";
+    if (catalogSidebar) catalogSidebar.style.display = "";
 
     const filtered = allProducts.filter(item => {
         const isUniversal = (item.brand === "Tüm Araçlar");
@@ -505,7 +720,7 @@ function renderCatalog() {
             return false;
         }
         if (searchQuery) {
-            const hay = `${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase();
+            const hay = `${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase();
             if (!hay.includes(searchQuery)) return false;
         }
         return true;
@@ -611,12 +826,15 @@ function bindModals() {
             const list = getProductsData();
             list.unshift({
                 id: Date.now(),
+                code: `GVN-${String(Date.now()).slice(-4)}`,
                 title,
                 brand,
                 model,
                 category,
                 yearGroup,
                 price,
+                oldPrice: "",
+                discount: "",
                 img: finalImg
             });
             saveProductsData(list);
