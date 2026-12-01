@@ -3,57 +3,78 @@ const staffPasswords = {
     "Personel": "1234"
 };
 
+// Türkiye'de bulunan otomobil, SUV ve hafif ticari markalar ve modelleri
 const carData = {
-    "Abarth": ["595", "695"],
-    "Alfa Romeo": ["Giulia", "Stelvio", "Tonale"],
-    "Aston Martin": ["DB12", "Vantage", "DBX"],
-    "Audi": ["A3", "A4", "A5", "A6", "Q2", "Q3", "Q5", "Q7", "Q8"],
-    "BMW": ["1 Serisi", "2 Serisi", "3 Serisi", "4 Serisi", "5 Serisi", "X1", "X3", "X5"],
-    "BYD": ["Atto 3", "Dolphin", "Seal", "Seal U"],
-    "Chery": ["Omoda 5", "Tiggo 7 Pro", "Tiggo 8 Pro"],
-    "Chevrolet": ["Cruze", "Captiva", "Aveo", "Spark"],
-    "Citroën": ["C3", "C4", "C4 X", "C5 Aircross", "Berlingo"],
-    "Cupra": ["Formentor", "Leon", "Ateca", "Born"],
-    "Dacia": ["Duster", "Sandero", "Jogger", "Spring"],
-    "DS Automobiles": ["DS 3", "DS 4", "DS 7"],
-    "Ferrari": ["Roma", "296 GTB", "Purosangue"],
-    "Fiat": ["Egea", "Linea", "Doblo", "Fiorino", "500", "Panda", "Ducato"],
-    "Ford": ["Focus", "Fiesta", "Kuga", "Puma", "Ranger", "Tourneo Courier", "Transit"],
-    "Geely": ["Emgrand", "CK"],
-    "Honda": ["Civic", "CR-V", "HR-V", "Jazz", "City"],
-    "Hyundai": ["i10", "i20", "Bayon", "Tucson", "Kona", "Elantra", "Accent Blue"],
+    "Abarth": ["500", "595", "695"],
+    "Alfa Romeo": ["147", "156", "159", "Giulietta", "Giulia", "MiTo", "Stelvio", "Tonale"],
+    "Aston Martin": ["DB9", "DB11", "DB12", "DBX", "Rapide", "Vantage"],
+    "Audi": ["A1", "A3", "A4", "A5", "A6", "A7", "A8", "Q2", "Q3", "Q5", "Q7", "Q8", "TT", "e-tron"],
+    "Bentley": ["Bentayga", "Continental GT", "Flying Spur"],
+    "BMW": ["1 Serisi", "2 Serisi", "3 Serisi", "4 Serisi", "5 Serisi", "6 Serisi", "7 Serisi", "X1", "X2", "X3", "X4", "X5", "X6", "X7", "Z4", "iX", "i4"],
+    "BYD": ["Atto 3", "Dolphin", "Han", "Seal", "Seal U", "Tang"],
+    "Chery": ["Alia", "Kimo", "Niche", "Omoda 5", "Tiggo 3", "Tiggo 7 Pro", "Tiggo 8 Pro"],
+    "Chevrolet": ["Aveo", "Camaro", "Captiva", "Cruze", "Epica", "Kalos", "Lacetti", "Spark", "Trax"],
+    "Chrysler": ["300C", "PT Cruiser", "Sebring", "Voyager"],
+    "Citroën": ["Ami", "Berlingo", "C-Elysée", "C1", "C2", "C3", "C3 Aircross", "C4", "C4 Cactus", "C4 X", "C5", "C5 Aircross", "Jumper", "Jumpy", "Nemo", "Saxo", "Xsara"],
+    "Cupra": ["Ateca", "Born", "Formentor", "Leon"],
+    "Dacia": ["Dokker", "Duster", "Jogger", "Lodgy", "Logan", "Sandero", "Sandero Stepway", "Solenza", "Spring"],
+    "Daewoo": ["Lanos", "Matiz", "Nubira"],
+    "Daihatsu": ["Cuore", "Materia", "Sirion", "Terios"],
+    "DFSK": ["Fengon 5", "Fengon 500", "Glory 580", "Seres 3"],
+    "Dodge": ["Caliber", "Challenger", "Charger", "Nitro", "RAM"],
+    "DS Automobiles": ["DS 3", "DS 4", "DS 5", "DS 7", "DS 9"],
+    "Ferrari": ["296 GTB", "458", "488", "F8", "Portofino", "Purosangue", "Roma", "SF90"],
+    "Fiat": ["124 Spider", "500", "500L", "500X", "Albea", "Brava", "Bravo", "Doblo", "Ducato", "Egea", "Fiorino", "Freemont", "Grande Punto", "Idea", "Linea", "Marea", "Palio", "Panda", "Pratico", "Punto", "Scudo", "Siena", "Stilo", "Tempra", "Tipo", "Uno"],
+    "Ford": ["B-Max", "C-Max", "Courier", "EcoSport", "Edge", "Escort", "Explorer", "Fiesta", "Focus", "Fusion", "Galaxy", "Ka", "Kuga", "Mondeo", "Mustang", "Puma", "Ranger", "S-Max", "Taunus", "Tourneo Connect", "Tourneo Courier", "Tourneo Custom", "Transit"],
+    "Geely": ["Echo", "Emgrand", "Familia", "FC"],
+    "Honda": ["Accord", "City", "Civic", "CR-V", "CR-Z", "HR-V", "Jazz", "Prelude", "S2000", "ZR-V"],
+    "Hyundai": ["Accent", "Accent Blue", "Accent Era", "Atos", "Bayon", "Elantra", "Getz", "Grand Starex", "H-100", "i10", "i20", "i30", "i40", "Ioniq 5", "Ioniq 6", "ix35", "Kona", "Matrix", "Santa Fe", "Sonata", "Staria", "Tucson"],
+    "Infiniti": ["FX", "G37", "Q30", "Q50", "QX70"],
     "Isuzu": ["D-Max", "N-Serisi"],
     "Iveco": ["Daily"],
-    "Jaguar": ["E-Pace", "F-Pace", "XE", "XF"],
-    "Jeep": ["Renegade", "Compass", "Wrangler", "Avenger"],
-    "Kia": ["Stonic", "Sportage", "XCeed", "Picanto", "Rio", "Sorento"],
-    "KGM (SsangYong)": ["Torres", "Korando", "Musso Grand", "Tivoli"],
-    "Lada": ["Niva", "Vesta"],
-    "Lamborghini": ["Urus", "Revuelto"],
-    "Land Rover": ["Range Rover", "Range Rover Sport", "Evoque", "Defender"],
-    "Leapmotor": ["T03", "C10"],
-    "Lexus": ["NX", "RX", "UX", "ES"],
-    "Maserati": ["Ghibli", "Levante", "Grecale"],
-    "Mazda": ["3", "CX-30", "CX-5"],
-    "Mercedes-Benz": ["A Serisi", "C Serisi", "E Serisi", "CLA", "GLA", "GLB", "GLC", "Vito", "Sprinter"],
-    "MG": ["ZS", "HS", "MG4", "Marvel R"],
-    "Mini": ["Cooper", "Countryman"],
-    "Mitsubishi": ["L200", "ASX", "Eclipse Cross", "Space Star"],
-    "Nissan": ["Qashqai", "Juke", "X-Trail", "Micra", "Navara"],
-    "Opel": ["Corsa", "Astra", "Mokka", "Crossland", "Grandland", "Combo"],
+    "Jaecoo": ["Jaecoo 7"],
+    "Jaguar": ["E-Pace", "F-Pace", "F-Type", "I-Pace", "S-Type", "X-Type", "XE", "XF", "XJ"],
+    "Jeep": ["Avenger", "Cherokee", "Commander", "Compass", "Grand Cherokee", "Patriot", "Renegade", "Wrangler"],
+    "KGM (SsangYong)": ["Actyon", "Korando", "Kyron", "Musso Grand", "Rexton", "Tivoli", "Torres"],
+    "Kia": ["Bongo", "Carens", "Carnival", "Ceed", "Cerato", "EV6", "EV9", "Magentis", "Niro", "Picanto", "ProCeed", "Rio", "Sorento", "Soul", "Sportage", "Stonic", "Venga", "XCeed"],
+    "Lada": ["Kalina", "Niva", "Samara", "Vega", "Vesta"],
+    "Lamborghini": ["Aventador", "Huracán", "Revuelto", "Urus"],
+    "Lancia": ["Delta", "Thema", "Ypsilon"],
+    "Land Rover": ["Defender", "Discovery", "Discovery Sport", "Freelander", "Range Rover", "Range Rover Evoque", "Range Rover Sport", "Range Rover Velar"],
+    "Leapmotor": ["C10", "T03"],
+    "Lexus": ["CT", "ES", "GS", "IS", "LBX", "LS", "NX", "RX", "UX"],
+    "Maserati": ["Ghibli", "GranTurismo", "Grecale", "Levante", "Quattroporte"],
+    "Maxus": ["Deliver 9", "eDeliver 3"],
+    "Mazda": ["2", "3", "5", "6", "323", "626", "CX-3", "CX-30", "CX-5", "CX-9", "MX-5"],
+    "Mercedes-Benz": ["A Serisi", "B Serisi", "C Serisi", "CL", "CLA", "CLC", "CLK", "CLS", "E Serisi", "EQA", "EQB", "EQC", "EQE", "EQS", "G Serisi", "GL", "GLA", "GLB", "GLC", "GLE", "GLK", "GLS", "ML", "S Serisi", "SL", "SLC", "SLK", "Sprinter", "Vaneo", "Viano", "Vito", "X-Class"],
+    "MG": ["EHS", "HS", "Marvel R", "MG4", "ZS", "ZS EV"],
+    "Mini": ["Clubman", "Cooper", "Countryman", "One", "Paceman"],
+    "Mitsubishi": ["ASX", "Attrage", "Carisma", "Colt", "Eclipse Cross", "L200", "L300", "Lancer", "Outlander", "Pajero", "Space Star"],
+    "Neta": ["Neta U", "Neta X"],
+    "Nissan": ["Almera", "Juke", "Micra", "Navara", "Note", "Pathfinder", "Primera", "Pulsar", "Qashqai", "Skystar", "Sunny", "Terrano", "X-Trail"],
     "Omoda": ["Omoda 5"],
-    "Peugeot": ["208", "308", "408", "2008", "3008", "5008", "Rifter"],
-    "Porsche": ["911", "Cayenne", "Macan", "Taycan", "Panamera"],
-    "Renault": ["Clio", "Megane", "Austral", "Captur", "Taliant", "Symbol", "Kangoo", "Express"],
-    "Seat": ["Leon", "Ibiza", "Ateca", "Arona"],
-    "Skoda": ["Octavia", "Superb", "Fabia", "Kamiq", "Karoq", "Kodiaq"],
-    "Subaru": ["XV", "Forester", "Outback"],
-    "Suzuki": ["Vitara", "Swift", "S-Cross", "Jimny"],
-    "Tesla": ["Model Y", "Model 3"],
-    "Togg": ["T10X", "T10F"],
-    "Toyota": ["Corolla", "C-HR", "Yaris", "RAV4", "Hilux", "Corolla Cross", "Proace City"],
-    "Volkswagen": ["Passat", "Golf", "Polo", "Tiguan", "T-Roc", "Taigo", "Caddy", "Caravelle", "Transporter"],
-    "Volvo": ["XC40", "XC60", "XC90", "S60", "S90", "EX30"]
+    "Opel": ["Adam", "Agila", "Antara", "Astra", "Cascada", "Combo", "Corsa", "Crossland", "Frontera", "Grandland", "Insignia", "Meriva", "Mokka", "Movano", "Omega", "Signum", "Tigra", "Vectra", "Vivaro", "Zafira"],
+    "Peugeot": ["106", "107", "108", "2008", "206", "207", "208", "3008", "301", "306", "307", "308", "406", "407", "408", "5008", "508", "607", "Bipper", "Boxer", "Expert", "Partner", "RCZ", "Rifter"],
+    "Porsche": ["718 Boxster", "718 Cayman", "911", "Cayenne", "Macan", "Panamera", "Taycan"],
+    "Proton": ["Gen-2", "Persona", "Saga", "Waja"],
+    "Renault": ["Austral", "Captur", "Clio", "Espace", "Express", "Fluence", "Grand Scenic", "Kadjar", "Kangoo", "Koleos", "Laguna", "Latitude", "Master", "Megane", "Modus", "R9", "R11", "R12", "R19", "R21", "Rafale", "Safrane", "Scenic", "Symbol", "Taliant", "Talisman", "Trafic", "Twingo", "Zoe"],
+    "Rolls-Royce": ["Cullinan", "Ghost", "Phantom", "Wraith"],
+    "Rover": ["25", "45", "75", "200", "400"],
+    "Saab": ["9-3", "9-5"],
+    "Seat": ["Alhambra", "Altea", "Arona", "Ateca", "Cordoba", "Exeo", "Ibiza", "Leon", "Tarraco", "Toledo"],
+    "Skoda": ["Citigo", "Enyaq", "Fabia", "Favorit", "Felicia", "Kamiq", "Karoq", "Kodiaq", "Octavia", "Rapid", "Roomster", "Scala", "Superb", "Yeti"],
+    "Skywell": ["ET5"],
+    "Smart": ["ForFour", "ForTwo"],
+    "Subaru": ["BRZ", "Forester", "Impreza", "Legacy", "Levorg", "Outback", "Solterra", "XV"],
+    "Suzuki": ["Alto", "Baleno", "Grand Vitara", "Ignis", "Jimny", "S-Cross", "Splash", "Swift", "SX4", "Vitara"],
+    "Tata": ["Indica", "Indigo", "Manza", "Safari", "Telcoline", "Vista", "Xenon"],
+    "Tesla": ["Model 3", "Model S", "Model X", "Model Y"],
+    "Tofaş": ["Doğan", "Kartal", "Murat 131", "Serçe", "Şahin"],
+    "Togg": ["T10F", "T10X"],
+    "Toyota": ["Auris", "Avensis", "C-HR", "Camry", "Carina", "Celica", "Corolla", "Corolla Cross", "Corona", "GT86", "Hiace", "Hilux", "Land Cruiser", "Proace City", "RAV4", "Supra", "Urban Cruiser", "Verso", "Yaris", "Yaris Cross"],
+    "Volkswagen": ["Amarok", "Arteon", "Beetle", "Bora", "Caddy", "Caravelle", "CC", "Crafter", "Eos", "Golf", "ID.3", "ID.4", "ID.7", "Jetta", "Lupo", "Multivan", "Passat", "Passat Alltrack", "Passat Variant", "Phaeton", "Polo", "Scirocco", "Sharan", "T-Cross", "T-Roc", "Taigo", "Tiguan", "Touareg", "Touran", "Transporter", "Up!"],
+    "Volvo": ["C30", "C40", "C70", "EX30", "EX90", "S40", "S60", "S70", "S80", "S90", "V40", "V50", "V60", "V70", "V90", "XC40", "XC60", "XC70", "XC90"],
+    "Voyah": ["Free"]
 };
 
 const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar"];
@@ -71,23 +92,43 @@ const defaultProducts = [
     },
     {
         id: 2,
-        title: "Toyota Corolla CarPlay Android Auto Multimedya Sistemi",
-        brand: "Toyota",
-        model: "Corolla",
-        category: "Multimedya",
+        title: "Volkswagen Passat B8 R-Line Ön Tampon Eki & Body Kit Seti",
+        brand: "Volkswagen",
+        model: "Passat",
+        category: "Body Kit",
         yearGroup: "2016-2026",
-        price: "7.200 TL",
-        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80"
+        price: "9.500 TL",
+        img: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80"
     },
     {
         id: 3,
-        title: "Fiat Egea Multimedya Ekran & Geri Görüş Kamerası",
-        brand: "Fiat",
-        model: "Egea",
-        category: "Multimedya",
+        title: "Volkswagen Passat Yarasa Ayna Kapağı & Bagaj Spoyler Aksesuar",
+        brand: "Volkswagen",
+        model: "Passat",
+        category: "Araç Aksesuarları",
         yearGroup: "2016-2026",
-        price: "6.500 TL",
-        img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80"
+        price: "1.450 TL",
+        img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id: 4,
+        title: "Profesyonel Cam Kireç & Su Lekesi Temizliği + Su İtici Kaplama",
+        brand: "Tüm Araçlar",
+        model: "Tümü",
+        category: "Cam Kireç Temizliği",
+        yearGroup: "Tümü",
+        price: "900 TL",
+        img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id: 5,
+        title: "İç & Dış Cilalı Köpük Oto Yıkama + Detaylı Jant Temizliği",
+        brand: "Tüm Araçlar",
+        model: "Tümü",
+        category: "Oto Yıkama",
+        yearGroup: "Tümü",
+        price: "400 TL",
+        img: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=600&q=80"
     }
 ];
 
@@ -108,7 +149,7 @@ function ensureBrandsPopulated() {
     const brandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
     const brandSelect = document.getElementById("brandSelect");
     const prodBrandSelect = document.getElementById("prodBrand");
-    const datalist = document.getElementById("turkeyBrandsList");
+    const datalist = document.getElementById("turkeyVehiclesList");
 
     if (brandSelect) {
         brandSelect.innerHTML = '<option value="">Marka Seçiniz</option>';
@@ -121,21 +162,44 @@ function ensureBrandsPopulated() {
     }
 
     if (prodBrandSelect) {
-        prodBrandSelect.innerHTML = '<option value="Tüm Araçlar">Tüm Araçlar</option>';
+        prodBrandSelect.innerHTML = '<option value="Tüm Araçlar">Tüm Araçlar (Genel Hizmet / Aksesuar)</option>';
         brandNames.forEach(brand => {
             const opt = document.createElement("option");
             opt.value = brand;
             opt.textContent = brand;
             prodBrandSelect.appendChild(opt);
         });
+        prodBrandSelect.onchange = updatePanelModels;
     }
 
     if (datalist) {
         datalist.innerHTML = "";
         brandNames.forEach(brand => {
+            const bOpt = document.createElement("option");
+            bOpt.value = brand;
+            datalist.appendChild(bOpt);
+
+            carData[brand].forEach(model => {
+                const mOpt = document.createElement("option");
+                mOpt.value = `${brand} ${model}`;
+                datalist.appendChild(mOpt);
+            });
+        });
+    }
+}
+
+function updatePanelModels() {
+    const brand = document.getElementById("prodBrand")?.value || "";
+    const prodModelSelect = document.getElementById("prodModel");
+    if (!prodModelSelect) return;
+
+    prodModelSelect.innerHTML = '<option value="Tümü">Tüm Modeller</option>';
+    if (brand && carData[brand]) {
+        carData[brand].forEach(m => {
             const opt = document.createElement("option");
-            opt.value = brand;
-            datalist.appendChild(opt);
+            opt.value = m;
+            opt.textContent = m;
+            prodModelSelect.appendChild(opt);
         });
     }
 }
@@ -144,4 +208,457 @@ function renderBrandCategoryCards() {
     const brandsTrack = document.getElementById("brandsTrack");
     if (!brandsTrack) return;
 
-    const brandNames = Object.keys(car
+    const brandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
+    brandsTrack.innerHTML = "";
+
+    brandNames.forEach(brand => {
+        const initials = brand
+            .replace(/\(.*\)/g, "")
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(w => w[0])
+            .join("")
+            .toUpperCase();
+
+        const safeBrand = brand.replace(/'/g, "\\'");
+        brandsTrack.innerHTML += `
+            <div class="category-card" onclick="quickBrandFilter('${safeBrand}')" title="${brand} modellerini ve parçalarını gör">
+                <div class="circle-img" style="font-weight:800; font-size:20px; color:#0047AB; background:#EFF6FF;">
+                    ${initials}
+                </div>
+                <span class="category-name">${brand}</span>
+            </div>
+        `;
+    });
+}
+
+function quickBrandFilter(brandName) {
+    activeVehicle = { brand: brandName, model: "", year: "" };
+
+    const brandSelect = document.getElementById("brandSelect");
+    if (brandSelect) {
+        brandSelect.value = brandName;
+        updateModels();
+    }
+
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    if (titleEl) titleEl.innerText = `${brandName} — Parçalar & Hizmetler`;
+
+    const resultBox = document.getElementById("filterResult");
+    const resultText = document.getElementById("resultText");
+    const waLink = document.getElementById("waLink");
+    if (resultText) {
+        resultText.innerHTML = `<strong>${brandName}</strong> için uyumlu parçalar ve yıkama/bakım hizmetleri aşağıda listelenmiştir.`;
+    }
+    if (waLink) {
+        waLink.href = `https://wa.me/905000000000?text=${encodeURIComponent("Merhaba Güven Oto, " + brandName + " için parça ve hizmet bilgisi almak istiyorum.")}`;
+    }
+    if (resultBox) resultBox.style.display = "flex";
+
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function initCarousel(trackId, nextId, prevId) {
+    const track = document.getElementById(trackId);
+    const nextBtn = document.getElementById(nextId);
+    const prevBtn = document.getElementById(prevId);
+    if (!track || !nextBtn || !prevBtn) return;
+
+    nextBtn.addEventListener("click", () => track.scrollBy({ left: 320, behavior: "smooth" }));
+    prevBtn.addEventListener("click", () => track.scrollBy({ left: -320, behavior: "smooth" }));
+}
+
+function updateModels() {
+    const brandEl = document.getElementById("brandSelect");
+    const modelSelect = document.getElementById("modelSelect");
+    const yearSelect = document.getElementById("yearSelect");
+    if (!brandEl || !modelSelect) return;
+
+    const brand = brandEl.value;
+    modelSelect.innerHTML = '<option value="">Model Seçiniz</option>';
+    if (yearSelect) {
+        yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
+        yearSelect.disabled = true;
+    }
+
+    if (brand && carData[brand]) {
+        modelSelect.disabled = false;
+        carData[brand].forEach(model => {
+            const opt = document.createElement("option");
+            opt.value = model;
+            opt.textContent = model;
+            modelSelect.appendChild(opt);
+        });
+        const otherOpt = document.createElement("option");
+        otherOpt.value = "Diğer";
+        otherOpt.textContent = "Diğer / Tüm Modeller";
+        modelSelect.appendChild(otherOpt);
+    } else {
+        modelSelect.disabled = true;
+    }
+}
+
+function enableYears() {
+    const modelEl = document.getElementById("modelSelect");
+    const yearSelect = document.getElementById("yearSelect");
+    if (!modelEl || !yearSelect) return;
+
+    yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
+    if (modelEl.value) {
+        yearSelect.disabled = false;
+        for (let y = 2026; y >= 2001; y--) {
+            const opt = document.createElement("option");
+            opt.value = y;
+            opt.textContent = y;
+            yearSelect.appendChild(opt);
+        }
+    } else {
+        yearSelect.disabled = true;
+    }
+}
+
+function filterVehicle() {
+    const brand = document.getElementById("brandSelect")?.value || "";
+    const model = document.getElementById("modelSelect")?.value || "";
+    const year = document.getElementById("yearSelect")?.value || "";
+    const resultBox = document.getElementById("filterResult");
+    const resultText = document.getElementById("resultText");
+    const waLink = document.getElementById("waLink");
+
+    if (!brand) {
+        alert("Lütfen önce araç markası seçiniz.");
+        return;
+    }
+
+    activeVehicle = { brand, model, year };
+    const titleStr = `${brand}${model && model !== "Diğer" ? " " + model : ""} — Uyumlu Parçalar & Hizmetler`;
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    if (titleEl) titleEl.innerText = titleStr;
+
+    const infoStr = `${year ? year + " " : ""}${brand}${model && model !== "Diğer" ? " " + model : ""}`;
+    if (resultText) {
+        resultText.innerHTML = `<strong>${infoStr}</strong> için multimedya, body kit, aksesuar ve yıkama hizmetleri listelenmiştir.`;
+    }
+    if (waLink) {
+        waLink.href = `https://wa.me/905000000000?text=${encodeURIComponent("Merhaba Güven Oto, " + infoStr + " için parça ve hizmet bilgisi almak istiyorum.")}`;
+    }
+    if (resultBox) resultBox.style.display = "flex";
+
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function quickCategoryFilter(categoryName) {
+    document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach(cb => {
+        cb.checked = (cb.value === categoryName);
+    });
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    if (titleEl && !activeVehicle.brand) {
+        titleEl.innerText = categoryName;
+    }
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function applySidebarFilters() {
+    renderCatalog();
+}
+
+function resetCatalogView() {
+    activeVehicle = { brand: "", model: "", year: "" };
+    const brandSelect = document.getElementById("brandSelect");
+    const modelSelect = document.getElementById("modelSelect");
+    const yearSelect = document.getElementById("yearSelect");
+    const searchInput = document.getElementById("searchInput");
+    const filterResult = document.getElementById("filterResult");
+    const titleEl = document.getElementById("selectedVehicleTitle");
+
+    if (brandSelect) brandSelect.value = "";
+    if (modelSelect) {
+        modelSelect.innerHTML = '<option value="">Model Seçiniz</option>';
+        modelSelect.disabled = true;
+    }
+    if (yearSelect) {
+        yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
+        yearSelect.disabled = true;
+    }
+    if (searchInput) searchInput.value = "";
+    if (filterResult) filterResult.style.display = "none";
+    if (titleEl) titleEl.innerText = "Tüm Parça, Aksesuar & Yıkama Hizmetleri";
+
+    document.querySelectorAll('.sidebar-filters input[type="checkbox"]').forEach(cb => cb.checked = false);
+    renderCatalog();
+}
+
+function searchCatalog() {
+    const typed = document.getElementById("searchInput")?.value.trim() || "";
+    if (!typed) {
+        resetCatalogView();
+        return;
+    }
+
+    const lowerTyped = typed.toLowerCase();
+    let matchedBrand = "";
+    let matchedModel = "";
+
+    for (const brand of Object.keys(carData)) {
+        if (brand.toLowerCase() === lowerTyped) {
+            matchedBrand = brand;
+            break;
+        }
+        const foundModel = carData[brand].find(m =>
+            m.toLowerCase() === lowerTyped ||
+            `${brand} ${m}`.toLowerCase() === lowerTyped
+        );
+        if (foundModel) {
+            matchedBrand = brand;
+            matchedModel = foundModel;
+            break;
+        }
+    }
+
+    if (matchedBrand) {
+        activeVehicle = { brand: matchedBrand, model: matchedModel, year: "" };
+        const brandSelect = document.getElementById("brandSelect");
+        if (brandSelect) {
+            brandSelect.value = matchedBrand;
+            updateModels();
+            if (matchedModel) {
+                const modelSelect = document.getElementById("modelSelect");
+                if (modelSelect) {
+                    modelSelect.value = matchedModel;
+                    enableYears();
+                }
+            }
+        }
+        document.getElementById("searchInput").value = "";
+        const titleEl = document.getElementById("selectedVehicleTitle");
+        if (titleEl) {
+            titleEl.innerText = `${matchedBrand}${matchedModel ? " " + matchedModel : ""} — Uyumlu Parçalar & Hizmetler`;
+        }
+    }
+
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function getProductsData() {
+    const raw = localStorage.getItem("guven_oto_products_v8");
+    let list = [];
+    if (!raw) {
+        list = [...defaultProducts];
+    } else {
+        try {
+            list = JSON.parse(raw);
+        } catch (e) {
+            list = [...defaultProducts];
+        }
+    }
+    const cleaned = list.filter(item => !removedCategories.includes(item.category));
+    localStorage.setItem("guven_oto_products_v8", JSON.stringify(cleaned));
+    return cleaned;
+}
+
+function saveProductsData(list) {
+    const cleaned = list.filter(item => !removedCategories.includes(item.category));
+    localStorage.setItem("guven_oto_products_v8", JSON.stringify(cleaned));
+}
+
+function getYearGroupForYear(yearNum) {
+    const y = parseInt(yearNum, 10);
+    if (!y) return "";
+    if (y >= 2016) return "2016-2026";
+    if (y >= 2007) return "2007-2015";
+    return "2001-2006";
+}
+
+function renderCatalog() {
+    const grid = document.getElementById("catalogGrid");
+    if (!grid) return;
+
+    const allProducts = getProductsData();
+    const checkedCategories = Array.from(document.querySelectorAll('#categoryFilterList input:checked')).map(c => c.value);
+    const checkedYears = Array.from(document.querySelectorAll('#yearFilterList input:checked')).map(c => c.value);
+    const searchQuery = document.getElementById("searchInput")?.value.trim().toLowerCase() || "";
+
+    const filtered = allProducts.filter(item => {
+        const isUniversal = (item.brand === "Tüm Araçlar");
+
+        if (activeVehicle.brand && !isUniversal && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) {
+            return false;
+        }
+        if (activeVehicle.model && activeVehicle.model !== "Diğer" && !isUniversal && item.model && item.model.toLowerCase() !== "tümü" && item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) {
+            return false;
+        }
+        if (activeVehicle.year && !isUniversal) {
+            const yg = getYearGroupForYear(activeVehicle.year);
+            if (yg && item.yearGroup && item.yearGroup !== "Tümü" && item.yearGroup !== yg) {
+                return false;
+            }
+        }
+        if (checkedCategories.length > 0 && !checkedCategories.includes(item.category)) {
+            return false;
+        }
+        if (checkedYears.length > 0 && item.yearGroup !== "Tümü" && !checkedYears.includes(item.yearGroup)) {
+            return false;
+        }
+        if (searchQuery) {
+            const hay = `${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase();
+            if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+    });
+
+    const badge = document.getElementById("productCountBadge");
+    if (badge) badge.innerText = `(${filtered.length})`;
+    grid.innerHTML = "";
+
+    if (filtered.length === 0) {
+        const currentLabel = activeVehicle.brand
+            ? `${activeVehicle.brand}${activeVehicle.model && activeVehicle.model !== "Diğer" ? " " + activeVehicle.model : ""}`
+            : "seçili kriterlere";
+        grid.innerHTML = `
+            <div style="grid-column: 1 / -1; background:#F8FAFC; padding:28px; border-radius:8px; text-align:center;">
+                <p style="color:#475569; margin-bottom:12px;"><strong>${currentLabel}</strong> için henüz özel parça eklenmedi. Sağ üstteki <strong>⚙️ Panel</strong> butonundan bu araca ait multimedya, body kit veya aksesuar ekleyebilirsiniz.</p>
+                <button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürün & Hizmetleri Göster</button>
+            </div>
+        `;
+        return;
+    }
+
+    filtered.forEach(item => {
+        const waMsg = encodeURIComponent(`Merhaba Güven Oto, "${item.title}" (${item.category}) hakkında bilgi ve fiyat almak istiyorum.`);
+        grid.innerHTML += `
+            <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="catalog-card" style="text-decoration:none;">
+                <div class="catalog-img-box">
+                    <img src="${item.img}" alt="${item.title}">
+                </div>
+                <span style="display:inline-block; font-size:11px; font-weight:600; color:#0047AB; background:#EFF6FF; padding:2px 8px; border-radius:4px; margin-bottom:6px;">${item.category}</span>
+                <p class="catalog-card-title">${item.title}</p>
+                ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : ""}
+            </a>
+        `;
+    });
+}
+
+function handleFileInput() {
+    const fileInput = document.getElementById("prodFile");
+    if (!fileInput) return;
+    fileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) {
+            uploadedImageBase64 = "";
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+            uploadedImageBase64 = reader.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+function bindModals() {
+    const authModal = document.getElementById("authModal");
+    const uploadModal = document.getElementById("uploadModal");
+    const openBtn = document.getElementById("openModalBtn");
+    const closeAuth = document.querySelector(".close");
+    const closeUpload = document.querySelector(".close-upload");
+    const loginForm = document.getElementById("loginForm");
+    const addBtn = document.getElementById("addProductBtn");
+
+    if (openBtn && authModal) openBtn.onclick = () => authModal.style.display = "flex";
+    if (closeAuth && authModal) closeAuth.onclick = () => authModal.style.display = "none";
+    if (closeUpload && uploadModal) closeUpload.onclick = () => uploadModal.style.display = "none";
+
+    if (loginForm) {
+        loginForm.onsubmit = (e) => {
+            e.preventDefault();
+            const staff = document.getElementById("staffSelect").value;
+            const pass = document.getElementById("staffPassword").value;
+
+            if (staffPasswords[staff] === pass) {
+                if (authModal) authModal.style.display = "none";
+                const panelTitle = document.getElementById("panelTitle");
+                if (panelTitle) panelTitle.innerText = `GÜVEN OTO // ${staff.toUpperCase()}`;
+                if (uploadModal) uploadModal.style.display = "flex";
+                renderManageList();
+            } else {
+                alert("Hatalı şifre! Varsayılan şifre: 1234");
+            }
+        };
+    }
+
+    if (addBtn) {
+        addBtn.onclick = () => {
+            const title = document.getElementById("prodTitle").value.trim();
+            const brand = document.getElementById("prodBrand").value;
+            const model = document.getElementById("prodModel").value || "Tümü";
+            const category = document.getElementById("prodCategory").value;
+            const yearGroup = document.getElementById("prodYearGroup").value;
+            const urlInput = document.getElementById("prodUrl").value.trim();
+            const price = document.getElementById("prodPrice").value.trim();
+
+            if (!title) {
+                alert("Lütfen ürün veya hizmet adını giriniz.");
+                return;
+            }
+
+            const finalImg = uploadedImageBase64 || urlInput || "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80";
+
+            const list = getProductsData();
+            list.unshift({
+                id: Date.now(),
+                title,
+                brand,
+                model,
+                category,
+                yearGroup,
+                price,
+                img: finalImg
+            });
+            saveProductsData(list);
+
+            document.getElementById("prodTitle").value = "";
+            document.getElementById("prodFile").value = "";
+            document.getElementById("prodUrl").value = "";
+            document.getElementById("prodPrice").value = "";
+            uploadedImageBase64 = "";
+
+            renderCatalog();
+            renderManageList();
+            alert("Ürün / hizmet başarıyla eklendi.");
+        };
+    }
+}
+
+function renderManageList() {
+    const container = document.getElementById("manageProductsList");
+    if (!container) return;
+    const list = getProductsData();
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+        container.innerHTML = "<p style='color:#64748B; font-size:13px;'>Henüz ürün yok.</p>";
+        return;
+    }
+
+    list.forEach((item, idx) => {
+        container.innerHTML += `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #F1F5F9; font-size:13px;">
+                <span><strong>[${item.brand}${item.model && item.model !== "Tümü" ? " " + item.model : ""} • ${item.category}]</strong> ${item.title}</span>
+                <button onclick="deleteProductByIndex(${idx})" style="background:#EF4444; color:#fff; border:none; padding:4px 10px; border-radius:4px; cursor:pointer;">Sil</button>
+            </div>
+        `;
+    });
+}
+
+function deleteProductByIndex(index) {
+    const list = getProductsData();
+    list.splice(index, 1);
+    saveProductsData(list);
+    renderCatalog();
+    renderManageList();
+}
