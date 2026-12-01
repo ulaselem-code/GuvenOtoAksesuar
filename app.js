@@ -162,10 +162,96 @@ document.addEventListener("DOMContentLoaded", () => {
     ensureCategoriesSection();
     replaceBrandsWithShowcase();
     ensureCategoryResultsSection();
+    bindSidebarFilters();
     renderCatalog();
     handleFileInput();
     bindModals();
 });
+
+function bindSidebarFilters() {
+    document.querySelectorAll('#categoryFilterList input[type="checkbox"], #yearFilterList input[type="checkbox"], .sidebar-filters input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", () => {
+            activeCategoryFilter = "";
+            document.querySelectorAll(".auto-cat-card").forEach(card => card.classList.remove("active"));
+            const panel = document.getElementById("categoryProductsPanel");
+            if (panel) panel.style.display = "none";
+            renderCatalog();
+        });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) {
+        searchInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                searchCatalog();
+            }
+        });
+    }
+}
+
+function applySidebarFilters() {
+    activeCategoryFilter = "";
+    document.querySelectorAll(".auto-cat-card").forEach(card => card.classList.remove("active"));
+    const panel = document.getElementById("categoryProductsPanel");
+    if (panel) panel.style.display = "none";
+    renderCatalog();
+}
+
+function quickCategoryFilter(categoryName) {
+    if (activeDetailProductId) closeProductDetail();
+    activeCategoryFilter = "";
+    document.querySelectorAll(".auto-cat-card").forEach(card => card.classList.remove("active"));
+    const panel = document.getElementById("categoryProductsPanel");
+    if (panel) panel.style.display = "none";
+
+    document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach(cb => {
+        cb.checked = (cb.value === categoryName);
+    });
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    if (titleEl && !activeVehicle.brand) titleEl.innerText = categoryName;
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetCatalogView() {
+    if (activeDetailProductId) closeProductDetail();
+    activeVehicle = { brand: "", model: "", year: "" };
+    activeCategoryFilter = "";
+    document.querySelectorAll(".auto-cat-card").forEach(card => card.classList.remove("active"));
+    const panel = document.getElementById("categoryProductsPanel");
+    if (panel) panel.style.display = "none";
+
+    if (document.getElementById("brandSelect")) document.getElementById("brandSelect").value = "";
+    if (document.getElementById("modelSelect")) {
+        document.getElementById("modelSelect").innerHTML = '<option value="">Model Seçiniz</option>';
+        document.getElementById("modelSelect").disabled = true;
+    }
+    if (document.getElementById("yearSelect")) {
+        document.getElementById("yearSelect").innerHTML = '<option value="">Yıl Seçiniz</option>';
+        document.getElementById("yearSelect").disabled = true;
+    }
+    if (document.getElementById("searchInput")) document.getElementById("searchInput").value = "";
+    if (document.getElementById("filterResult")) document.getElementById("filterResult").style.display = "none";
+    if (document.getElementById("selectedVehicleTitle")) {
+        document.getElementById("selectedVehicleTitle").innerText = "Tüm Parça, Aksesuar & Yıkama Hizmetleri";
+    }
+    document.querySelectorAll('.sidebar-filters input[type="checkbox"], #categoryFilterList input[type="checkbox"], #yearFilterList input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+    });
+    renderCatalog();
+}
+
+function searchCatalog() {
+    if (activeDetailProductId) closeProductDetail();
+    const typed = document.getElementById("searchInput")?.value.trim() || "";
+    if (!typed) {
+        resetCatalogView();
+        return;
+    }
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
 
 function injectShowcaseStyles() {
     if (document.getElementById("guvenOtoMockupStyles")) return;
@@ -458,6 +544,10 @@ function ensureCategoryResultsSection() {
 
 function openCategoryProducts(categoryName, slideIdx = null) {
     activeCategoryFilter = categoryName;
+    document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach(cb => {
+        cb.checked = (cb.value === categoryName);
+    });
+
     if (typeof slideIdx === "number" && SHOWCASE_SLIDES[slideIdx]) {
         showcaseSlideIndex = slideIdx;
         renderShowcaseSlide();
@@ -507,6 +597,7 @@ function openCategoryProducts(categoryName, slideIdx = null) {
 function clearCategoryFilter() {
     activeCategoryFilter = "";
     document.querySelectorAll(".auto-cat-card").forEach(card => card.classList.remove("active"));
+    document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach(cb => cb.checked = false);
     const panel = document.getElementById("categoryProductsPanel");
     if (panel) panel.style.display = "none";
     renderCatalog();
@@ -640,7 +731,15 @@ function filterVehicle() {
     const year = document.getElementById("yearSelect")?.value || "";
     if (!brand) { alert("Lütfen önce araç markası seçiniz."); return; }
     activeVehicle = { brand, model, year };
+    const infoStr = `${brand}${model && model !== "Diğer" ? " " + model : ""}${year ? " (" + year + ")" : ""}`;
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    if (titleEl) titleEl.innerText = `${infoStr} — Uyumlu Parçalar & Hizmetler`;
+    const resultText = document.getElementById("resultText");
+    if (resultText) resultText.innerHTML = `<strong>${infoStr}</strong> için ürünler listelenmiştir.`;
+    const resultBox = document.getElementById("filterResult");
+    if (resultBox) resultBox.style.display = "flex";
     renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
 }
 
 function getProductsData() {
@@ -654,24 +753,79 @@ function saveProductsData(list) {
     localStorage.setItem("guven_oto_products_v14", JSON.stringify(list.filter(item => !removedCategories.includes(item.category))));
 }
 
+function normalizeYearGroup(yearVal) {
+    if (!yearVal || yearVal === "Tümü" || YEAR_RANGES.includes(yearVal)) return yearVal || "";
+    const y = parseInt(yearVal, 10);
+    if (!y) return yearVal;
+    if (y >= 2024) return "2024 -";
+    if (y >= 2022) return "2022 -";
+    if (y >= 2016) return "2016-2023";
+    if (y >= 2010) return "2010-2022";
+    if (y >= 2007) return "2007-2015";
+    return "2001-2006";
+}
+
+function categoryMatchesCheckbox(itemCategory, checkedCategories) {
+    if (checkedCategories.length === 0) return true;
+    const cat = String(itemCategory || "").toLowerCase();
+    return checkedCategories.some(chk => {
+        const c = String(chk || "").toLowerCase();
+        if (c === "multimedya") {
+            return cat === "multimedya" || cat.includes("android") || cat.includes("tesla");
+        }
+        return cat === c;
+    });
+}
+
 function renderCatalog() {
     const grid = document.getElementById("catalogGrid");
     if (!grid) return;
     const allProducts = getProductsData();
+
+    const checkedCategories = Array.from(document.querySelectorAll('#categoryFilterList input:checked')).map(c => c.value);
+    const checkedYears = Array.from(document.querySelectorAll('#yearFilterList input:checked')).map(c => c.value);
+    const searchQuery = document.getElementById("searchInput")?.value.trim().toLowerCase() || "";
+
     const filtered = allProducts.filter(item => {
+        const isUniversal = item.brand === "Tüm Araçlar";
+        if (activeVehicle.brand && !isUniversal && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) return false;
+        if (activeVehicle.model && activeVehicle.model !== "Diğer" && !isUniversal && item.model && item.model.toLowerCase() !== "tümü" && item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) return false;
+        if (activeVehicle.year && !isUniversal) {
+            const sYg = normalizeYearGroup(activeVehicle.year);
+            const iYg = normalizeYearGroup(item.yearGroup);
+            if (sYg && iYg && iYg !== "Tümü" && iYg !== sYg) return false;
+        }
         if (activeCategoryFilter && String(item.category || "").toLowerCase() !== String(activeCategoryFilter).toLowerCase()) return false;
-        if (activeVehicle.brand && item.brand !== "Tüm Araçlar" && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) return false;
+        if (!categoryMatchesCheckbox(item.category, checkedCategories)) return false;
+        if (checkedYears.length > 0 && item.yearGroup !== "Tümü" && !checkedYears.includes(normalizeYearGroup(item.yearGroup))) return false;
+        if (searchQuery && !`${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase().includes(searchQuery)) return false;
         return true;
     });
 
-    grid.innerHTML = filtered.map(item => `
-        <div class="catalog-card" onclick="openProductDetail('${item.id}')" style="cursor:pointer;">
-            <div class="catalog-img-box"><img src="${item.img}" alt="${item.title}"></div>
-            <span style="display:inline-block;font-size:11px;font-weight:600;color:#0047AB;background:#EFF6FF;padding:2px 8px;border-radius:4px;margin-bottom:6px;align-self:flex-start;">${item.category}</span>
-            <p class="catalog-card-title">${item.title}</p>
-            ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : ""}
-        </div>
-    `).join("");
+    const badge = document.getElementById("productCountBadge");
+    if (badge) badge.innerText = `(${filtered.length})`;
+
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    if (titleEl && !activeVehicle.brand) {
+        if (checkedCategories.length === 1) {
+            titleEl.innerText = checkedCategories[0];
+        } else if (checkedCategories.length > 1) {
+            titleEl.innerText = checkedCategories.join(" • ");
+        } else {
+            titleEl.innerText = "Tüm Parça, Aksesuar & Yıkama Hizmetleri";
+        }
+    }
+
+    grid.innerHTML = filtered.length === 0
+        ? `<div style="grid-column:1/-1;background:#F8FAFC;padding:28px;border-radius:8px;text-align:center;"><p style="color:#475569;margin-bottom:12px;">Seçili kriterlere uygun ürün bulunamadı.</p><button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button></div>`
+        : filtered.map(item => `
+            <div class="catalog-card" onclick="openProductDetail('${item.id}')" style="cursor:pointer;">
+                <div class="catalog-img-box"><img src="${item.img}" alt="${item.title}"></div>
+                <span style="display:inline-block;font-size:11px;font-weight:600;color:#0047AB;background:#EFF6FF;padding:2px 8px;border-radius:4px;margin-bottom:6px;align-self:flex-start;">${item.category}</span>
+                <p class="catalog-card-title">${item.title}</p>
+                ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : ""}
+            </div>
+        `).join("");
 }
 
 function openProductDetail(productId) {
