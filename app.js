@@ -294,7 +294,7 @@ function ensureBrandsPopulated() {
 
             carData[brand].forEach(model => {
                 const mOpt = document.createElement("option");
-                mOpt.value = `${brand}${model}`;
+                mOpt.value = `${brand} ${model}`;
                 datalist.appendChild(mOpt);
             });
         });
@@ -356,14 +356,584 @@ function quickBrandFilter(brandName) {
     }
 
     const titleEl = document.getElementById("selectedVehicleTitle");
-    if (titleEl) titleEl.innerText = `${brandName} — Parçalar & Hizmetler`;  const resultBox = document.getElementById("filterResult"); const resultText = document.getElementById("resultText"); const waLink = document.getElementById("waLink"); if (resultText) { resultText.innerHTML = `<strong>${brandName}</strong> için uyumlu parçalar ve yıkama/bakım hizmetleri aşağıda listelenmiştir.`;
+    if (titleEl) titleEl.innerText = `${brandName} — Parçalar & Hizmetler`;
+
+    const resultBox = document.getElementById("filterResult");
+    const resultText = document.getElementById("resultText");
+    const waLink = document.getElementById("waLink");
+    if (resultText) {
+        resultText.innerHTML = `<strong>${brandName}</strong> için uyumlu parçalar ve yıkama/bakım hizmetleri aşağıda listelenmiştir.`;
     }
     if (waLink) {
-        waLink.href = `https://wa.me/905000000000?text=${encodeURIComponent("Merhaba Güven Oto, " + brandName + " için parça ve hizmet bilgisi almak istiyorum.")}`; } if (resultBox) resultBox.style.display = "flex";  renderCatalog(); document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" }); }  function initCarousel(trackId, nextId, prevId) { const track = document.getElementById(trackId); const nextBtn = document.getElementById(nextId); const prevBtn = document.getElementById(prevId); if (!track \vert{}\vert{} !nextBtn \vert{}\vert{} !prevBtn) return;  nextBtn.addEventListener("click", () => track.scrollBy({ left: 320, behavior: "smooth" })); prevBtn.addEventListener("click", () => track.scrollBy({ left: -320, behavior: "smooth" })); }  function updateModels() { const brandEl = document.getElementById("brandSelect"); const modelSelect = document.getElementById("modelSelect"); const yearSelect = document.getElementById("yearSelect"); if (!brandEl \vert{}\vert{} !modelSelect) return;  const brand = brandEl.value; modelSelect.innerHTML = '<option value="">Model Seçiniz</option>'; if (yearSelect) { yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>'; yearSelect.disabled = true; }  if (brand && carData[brand]) { modelSelect.disabled = false; carData[brand].forEach(model => { const opt = document.createElement("option"); opt.value = model; opt.textContent = model; modelSelect.appendChild(opt); }); const otherOpt = document.createElement("option"); otherOpt.value = "Diğer"; otherOpt.textContent = "Diğer / Tüm Modeller"; modelSelect.appendChild(otherOpt); } else { modelSelect.disabled = true; } }  function enableYears() { const modelEl = document.getElementById("modelSelect"); const yearSelect = document.getElementById("yearSelect"); if (!modelEl \vert{}\vert{} !yearSelect) return;  yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>'; if (modelEl.value) { yearSelect.disabled = false; YEAR_RANGES.forEach(range => { const opt = document.createElement("option"); opt.value = range; opt.textContent = range; yearSelect.appendChild(opt); }); } else { yearSelect.disabled = true; } }  function filterVehicle() { const brand = document.getElementById("brandSelect")?.value \vert{}\vert{} ""; const model = document.getElementById("modelSelect")?.value \vert{}\vert{} ""; const year = document.getElementById("yearSelect")?.value \vert{}\vert{} ""; const resultBox = document.getElementById("filterResult"); const resultText = document.getElementById("resultText"); const waLink = document.getElementById("waLink");  if (!brand) { alert("Lütfen önce araç markası seçiniz."); return; }  activeVehicle = { brand, model, year }; const titleStr = `${brand}${model && model !== "Diğer" ? " " + model : ""}${year ? " (" + year + ")" : ""} — Uyumlu Parçalar & Hizmetler`;
+        waLink.href = `https://wa.me/905000000000?text=${encodeURIComponent("Merhaba Güven Oto, " + brandName + " için parça ve hizmet bilgisi almak istiyorum.")}`;
+    }
+    if (resultBox) resultBox.style.display = "flex";
+
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function initCarousel(trackId, nextId, prevId) {
+    const track = document.getElementById(trackId);
+    const nextBtn = document.getElementById(nextId);
+    const prevBtn = document.getElementById(prevId);
+    if (!track || !nextBtn || !prevBtn) return;
+
+    nextBtn.addEventListener("click", () => track.scrollBy({ left: 320, behavior: "smooth" }));
+    prevBtn.addEventListener("click", () => track.scrollBy({ left: -320, behavior: "smooth" }));
+}
+
+function updateModels() {
+    const brandEl = document.getElementById("brandSelect");
+    const modelSelect = document.getElementById("modelSelect");
+    const yearSelect = document.getElementById("yearSelect");
+    if (!brandEl || !modelSelect) return;
+
+    const brand = brandEl.value;
+    modelSelect.innerHTML = '<option value="">Model Seçiniz</option>';
+    if (yearSelect) {
+        yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
+        yearSelect.disabled = true;
+    }
+
+    if (brand && carData[brand]) {
+        modelSelect.disabled = false;
+        carData[brand].forEach(model => {
+            const opt = document.createElement("option");
+            opt.value = model;
+            opt.textContent = model;
+            modelSelect.appendChild(opt);
+        });
+        const otherOpt = document.createElement("option");
+        otherOpt.value = "Diğer";
+        otherOpt.textContent = "Diğer / Tüm Modeller";
+        modelSelect.appendChild(otherOpt);
+    } else {
+        modelSelect.disabled = true;
+    }
+}
+
+function enableYears() {
+    const modelEl = document.getElementById("modelSelect");
+    const yearSelect = document.getElementById("yearSelect");
+    if (!modelEl || !yearSelect) return;
+
+    yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
+    if (modelEl.value) {
+        yearSelect.disabled = false;
+        YEAR_RANGES.forEach(range => {
+            const opt = document.createElement("option");
+            opt.value = range;
+            opt.textContent = range;
+            yearSelect.appendChild(opt);
+        });
+    } else {
+        yearSelect.disabled = true;
+    }
+}
+
+function filterVehicle() {
+    const brand = document.getElementById("brandSelect")?.value || "";
+    const model = document.getElementById("modelSelect")?.value || "";
+    const year = document.getElementById("yearSelect")?.value || "";
+    const resultBox = document.getElementById("filterResult");
+    const resultText = document.getElementById("resultText");
+    const waLink = document.getElementById("waLink");
+
+    if (!brand) {
+        alert("Lütfen önce araç markası seçiniz.");
+        return;
+    }
+
+    activeVehicle = { brand, model, year };
+    const titleStr = `${brand}${model && model !== "Diğer" ? " " + model : ""}${year ? " (" + year + ")" : ""} — Uyumlu Parçalar & Hizmetler`;
     const titleEl = document.getElementById("selectedVehicleTitle");
     if (titleEl) titleEl.innerText = titleStr;
 
-    const infoStr = `${brand}${model && model !== "Diğer" ? " " + model : ""}${year ? " (" + year + ")" : ""}`; if (resultText) { resultText.innerHTML = `<strong>${infoStr}</strong> için multimedya, yan basamak, body kit, aksesuar ve yıkama hizmetleri listelenmiştir.`;
+    const infoStr = `${brand}${model && model !== "Diğer" ? " " + model : ""}${year ? " (" + year + ")" : ""}`;
+    if (resultText) {
+        resultText.innerHTML = `<strong>${infoStr}</strong> için multimedya, yan basamak, body kit, aksesuar ve yıkama hizmetleri listelenmiştir.`;
     }
     if (waLink) {
-        waLink.href = `https://wa.me/905000000000?text=${encodeURIComponent("Merhaba Güven Oto, "
+        waLink.href = `https://wa.me/905000000000?text=${encodeURIComponent("Merhaba Güven Oto, " + infoStr + " için parça ve hizmet bilgisi almak istiyorum.")}`;
+    }
+    if (resultBox) resultBox.style.display = "flex";
+
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function quickCategoryFilter(categoryName) {
+    activeShowcaseBrand = "";
+    document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach(cb => {
+        cb.checked = (cb.value === categoryName);
+    });
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    if (titleEl && !activeVehicle.brand) {
+        titleEl.innerText = categoryName;
+    }
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function applySidebarFilters() {
+    renderCatalog();
+}
+
+function resetCatalogView() {
+    activeVehicle = { brand: "", model: "", year: "" };
+    activeShowcaseBrand = "";
+    showcaseSort = "recommended";
+
+    const brandSelect = document.getElementById("brandSelect");
+    const modelSelect = document.getElementById("modelSelect");
+    const yearSelect = document.getElementById("yearSelect");
+    const searchInput = document.getElementById("searchInput");
+    const filterResult = document.getElementById("filterResult");
+    const titleEl = document.getElementById("selectedVehicleTitle");
+
+    if (brandSelect) brandSelect.value = "";
+    if (modelSelect) {
+        modelSelect.innerHTML = '<option value="">Model Seçiniz</option>';
+        modelSelect.disabled = true;
+    }
+    if (yearSelect) {
+        yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
+        yearSelect.disabled = true;
+    }
+    if (searchInput) searchInput.value = "";
+    if (filterResult) filterResult.style.display = "none";
+    if (titleEl) titleEl.innerText = "Tüm Parça, Aksesuar & Yıkama Hizmetleri";
+
+    document.querySelectorAll('.sidebar-filters input[type="checkbox"]').forEach(cb => cb.checked = false);
+    renderCatalog();
+}
+
+function searchCatalog() {
+    const typed = document.getElementById("searchInput")?.value.trim() || "";
+    if (!typed) {
+        resetCatalogView();
+        return;
+    }
+
+    const lowerTyped = typed.toLowerCase();
+    let matchedBrand = "";
+    let matchedModel = "";
+
+    for (const brand of Object.keys(carData)) {
+        if (brand.toLowerCase() === lowerTyped) {
+            matchedBrand = brand;
+            break;
+        }
+        const foundModel = carData[brand].find(m =>
+            m.toLowerCase() === lowerTyped ||
+            `${brand} ${m}`.toLowerCase() === lowerTyped
+        );
+        if (foundModel) {
+            matchedBrand = brand;
+            matchedModel = foundModel;
+            break;
+        }
+    }
+
+    if (matchedBrand) {
+        activeVehicle = { brand: matchedBrand, model: matchedModel, year: "" };
+        const brandSelect = document.getElementById("brandSelect");
+        if (brandSelect) {
+            brandSelect.value = matchedBrand;
+            updateModels();
+            if (matchedModel) {
+                const modelSelect = document.getElementById("modelSelect");
+                if (modelSelect) {
+                    modelSelect.value = matchedModel;
+                    enableYears();
+                }
+            }
+        }
+        document.getElementById("searchInput").value = "";
+        const titleEl = document.getElementById("selectedVehicleTitle");
+        if (titleEl) {
+            titleEl.innerText = `${matchedBrand}${matchedModel ? " " + matchedModel : ""} — Uyumlu Parçalar & Hizmetler`;
+        }
+    }
+
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function getProductsData() {
+    const raw = localStorage.getItem("guven_oto_products_v10");
+    let list = [];
+    if (!raw) {
+        list = [...defaultProducts];
+    } else {
+        try {
+            list = JSON.parse(raw);
+        } catch (e) {
+            list = [...defaultProducts];
+        }
+    }
+    const cleaned = list.filter(item => !removedCategories.includes(item.category));
+    localStorage.setItem("guven_oto_products_v10", JSON.stringify(cleaned));
+    return cleaned;
+}
+
+function saveProductsData(list) {
+    const cleaned = list.filter(item => !removedCategories.includes(item.category));
+    localStorage.setItem("guven_oto_products_v10", JSON.stringify(cleaned));
+}
+
+function normalizeYearGroup(yearVal) {
+    if (!yearVal || yearVal === "Tümü") return yearVal || "";
+    if (YEAR_RANGES.includes(yearVal)) return yearVal;
+    const y = parseInt(yearVal, 10);
+    if (!y) return yearVal;
+    if (y >= 2024) return "2024 -";
+    if (y >= 2016) return "2016-2023";
+    if (y >= 2007) return "2007-2015";
+    return "2001-2006";
+}
+
+function renderBrandShowcase(categoryName, allProducts, checkedYears, searchQuery) {
+    const grid = document.getElementById("catalogGrid");
+    const badge = document.getElementById("productCountBadge");
+    const catalogLayout = document.getElementById("catalogLayout");
+    const catalogSidebar = document.getElementById("catalogSidebar");
+
+    if (catalogLayout) catalogLayout.style.gridTemplateColumns = "1fr";
+    if (catalogSidebar) catalogSidebar.style.display = "none";
+
+    const items = allProducts.filter(item => {
+        if (item.category !== categoryName) return false;
+        const isUniversal = (item.brand === "Tüm Araçlar");
+
+        if (activeShowcaseBrand && item.brand.toLowerCase() !== activeShowcaseBrand.toLowerCase()) {
+            return false;
+        }
+        if (activeVehicle.brand && !isUniversal && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) {
+            return false;
+        }
+        if (activeVehicle.model && activeVehicle.model !== "Diğer" && !isUniversal && item.model && item.model.toLowerCase() !== "tümü" && item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) {
+            return false;
+        }
+        if (activeVehicle.year && !isUniversal) {
+            const selectedYg = normalizeYearGroup(activeVehicle.year);
+            const itemYg = normalizeYearGroup(item.yearGroup);
+            if (selectedYg && itemYg && itemYg !== "Tümü" && itemYg !== selectedYg) {
+                return false;
+            }
+        }
+        if (checkedYears.length > 0 && item.yearGroup !== "Tümü") {
+            const itemYg = normalizeYearGroup(item.yearGroup);
+            if (!checkedYears.includes(itemYg)) return false;
+        }
+        if (searchQuery) {
+            const hay = `${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase();
+            if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+    });
+
+    if (showcaseSort === "price-asc") {
+        items.sort((a, b) => parsePriceNumber(a.price) - parsePriceNumber(b.price));
+    } else if (showcaseSort === "price-desc") {
+        items.sort((a, b) => parsePriceNumber(b.price) - parsePriceNumber(a.price));
+    }
+
+    if (badge) badge.innerText = `(${items.length})`;
+
+    const brandList = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
+    const upperCategory = categoryName.toUpperCase();
+
+    const cardsHtml = items.length === 0
+        ? `
+            <div style="grid-column: 1 / -1; background:#F8FAFC; padding:28px; border-radius:8px; text-align:center;">
+                <p style="color:#475569; margin-bottom:12px;">
+                    <strong>${activeShowcaseBrand || activeVehicle.brand || categoryName}</strong> için henüz ${categoryName.toLowerCase()} ürünü eklenmedi. Sağ üstteki <strong>⚙️ Panel</strong> butonundan ürün ekleyebilirsiniz.
+                </p>
+                <button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button>
+            </div>
+        `
+        : items.map(item => {
+            const prefix = categoryName === "Yan Basamak" ? "BSK" : "GVN";
+            const codeText = item.code || `${prefix}-${String(item.id).slice(-4)}`;
+            const isFav = favoriteIds.has(item.id);
+            const waMsg = encodeURIComponent(`Merhaba Güven Oto, ${codeText} - "${item.title}" (${categoryName}) hakkında bilgi ve fiyat almak istiyorum.`);
+
+            return `
+                <div class="mm-card">
+                    <div class="mm-card-top">
+                        ${item.discount ? `<span class="mm-discount-badge">${item.discount}</span>` : `<span></span>`}
+                        <button type="button" class="mm-fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite(${item.id}, event)" title="Favorilere Ekle">
+                            ${isFav ? "♥" : "♡"}
+                        </button>
+                    </div>
+
+                    <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="mm-img-wrap">
+                        <img src="${item.img}" alt="${item.title}">
+                    </a>
+
+                    <div class="mm-code">${codeText}</div>
+                    <div class="mm-title">${item.title}</div>
+
+                    <div class="mm-price-box">
+                        <span class="mm-price ${item.oldPrice ? "sale" : ""}">${item.price || "Fiyat Sorunuz"}</span>
+                        ${item.oldPrice ? `<span class="mm-old-price">${item.oldPrice}</span>` : ""}
+                    </div>
+
+                    <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="mm-wa-btn">
+                        WhatsApp'tan Bilgi Al
+                    </a>
+                </div>
+            `;
+        }).join("");
+
+    grid.innerHTML = `
+        <div style="grid-column: 1 / -1;">
+            <div class="mm-toolbar">
+                <div class="mm-breadcrumb">ÜRÜN GRUPLARI / <span>${upperCategory}</span>${activeShowcaseBrand ? ` / <span>${activeShowcaseBrand.toUpperCase()}</span>` : ""}</div>
+                <div class="mm-sort-controls">
+                    <span class="mm-total-count">Toplam <strong>${items.length}</strong> ürün</span>
+                    <select class="mm-sort-select" onchange="changeShowcaseSort(this.value)">
+                        <option value="recommended" ${showcaseSort === "recommended" ? "selected" : ""}>Önerilen sıralama</option>
+                        <option value="price-asc" ${showcaseSort === "price-asc" ? "selected" : ""}>Fiyat: Düşükten Yükseğe</option>
+                        <option value="price-desc" ${showcaseSort === "price-desc" ? "selected" : ""}>Fiyat: Yüksekten Düşüğe</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mm-layout">
+                <aside class="mm-sidebar">
+                    <div class="mm-sidebar-title">${upperCategory} MARKALARI</div>
+                    <ul class="mm-brand-list">
+                        <li>
+                            <button type="button" class="mm-brand-btn ${activeShowcaseBrand === "" ? "active" : ""}" onclick="selectShowcaseBrand('')">
+                                TÜM MARKALAR
+                            </button>
+                        </li>
+                        ${brandList.map(b => {
+                            const safeB = b.replace(/'/g, "\\'");
+                            const isActive = activeShowcaseBrand.toLowerCase() === b.toLowerCase();
+                            return `
+                                <li>
+                                    <button type="button" class="mm-brand-btn ${isActive ? "active" : ""}" onclick="selectShowcaseBrand('${safeB}')">
+                                        ${b.toUpperCase()}
+                                    </button>
+                                </li>
+                            `;
+                        }).join("")}
+                    </ul>
+                </aside>
+
+                <div class="mm-products-grid">
+                    ${cardsHtml}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderCatalog() {
+    const grid = document.getElementById("catalogGrid");
+    if (!grid) return;
+
+    const allProducts = getProductsData();
+    const checkedCategories = Array.from(document.querySelectorAll('#categoryFilterList input:checked')).map(c => c.value);
+    const checkedYears = Array.from(document.querySelectorAll('#yearFilterList input:checked')).map(c => c.value);
+    const searchQuery = document.getElementById("searchInput")?.value.trim().toLowerCase() || "";
+
+    if (checkedCategories.length === 1 && SHOWCASE_CATEGORIES.includes(checkedCategories[0])) {
+        renderBrandShowcase(checkedCategories[0], allProducts, checkedYears, searchQuery);
+        return;
+    }
+
+    const catalogLayout = document.getElementById("catalogLayout");
+    const catalogSidebar = document.getElementById("catalogSidebar");
+    if (catalogLayout) catalogLayout.style.gridTemplateColumns = "";
+    if (catalogSidebar) catalogSidebar.style.display = "";
+
+    const filtered = allProducts.filter(item => {
+        const isUniversal = (item.brand === "Tüm Araçlar");
+
+        if (activeVehicle.brand && !isUniversal && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) {
+            return false;
+        }
+        if (activeVehicle.model && activeVehicle.model !== "Diğer" && !isUniversal && item.model && item.model.toLowerCase() !== "tümü" && item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) {
+            return false;
+        }
+        if (activeVehicle.year && !isUniversal) {
+            const selectedYg = normalizeYearGroup(activeVehicle.year);
+            const itemYg = normalizeYearGroup(item.yearGroup);
+            if (selectedYg && itemYg && itemYg !== "Tümü" && itemYg !== selectedYg) {
+                return false;
+            }
+        }
+        if (checkedCategories.length > 0 && !checkedCategories.includes(item.category)) {
+            return false;
+        }
+        if (checkedYears.length > 0 && item.yearGroup !== "Tümü") {
+            const itemYg = normalizeYearGroup(item.yearGroup);
+            if (!checkedYears.includes(itemYg)) return false;
+        }
+        if (searchQuery) {
+            const hay = `${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase();
+            if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+    });
+
+    const badge = document.getElementById("productCountBadge");
+    if (badge) badge.innerText = `(${filtered.length})`;
+    grid.innerHTML = "";
+
+    if (filtered.length === 0) {
+        const currentLabel = activeVehicle.brand
+            ? `${activeVehicle.brand}${activeVehicle.model && activeVehicle.model !== "Diğer" ? " " + activeVehicle.model : ""}${activeVehicle.year ? " (" + activeVehicle.year + ")" : ""}`
+            : "seçili kriterlere";
+        grid.innerHTML = `
+            <div style="grid-column: 1 / -1; background:#F8FAFC; padding:28px; border-radius:8px; text-align:center;">
+                <p style="color:#475569; margin-bottom:12px;"><strong>${currentLabel}</strong> için henüz özel parça eklenmedi. Sağ üstteki <strong>⚙️ Panel</strong> butonundan bu araca ait yan basamak, multimedya, body kit veya aksesuar ekleyebilirsiniz.</p>
+                <button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürün & Hizmetleri Göster</button>
+            </div>
+        `;
+        return;
+    }
+
+    filtered.forEach(item => {
+        const waMsg = encodeURIComponent(`Merhaba Güven Oto, "${item.title}" (${item.category}) hakkında bilgi ve fiyat almak istiyorum.`);
+        grid.innerHTML += `
+            <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="catalog-card" style="text-decoration:none;">
+                <div class="catalog-img-box">
+                    <img src="${item.img}" alt="${item.title}">
+                </div>
+                <span style="display:inline-block; font-size:11px; font-weight:600; color:#0047AB; background:#EFF6FF; padding:2px 8px; border-radius:4px; margin-bottom:6px;">${item.category}</span>
+                <p class="catalog-card-title">${item.title}</p>
+                ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : ""}
+            </a>
+        `;
+    });
+}
+
+function handleFileInput() {
+    const fileInput = document.getElementById("prodFile");
+    if (!fileInput) return;
+    fileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) {
+            uploadedImageBase64 = "";
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+            uploadedImageBase64 = reader.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+function bindModals() {
+    const authModal = document.getElementById("authModal");
+    const uploadModal = document.getElementById("uploadModal");
+    const openBtn = document.getElementById("openModalBtn");
+    const closeAuth = document.querySelector(".close");
+    const closeUpload = document.querySelector(".close-upload");
+    const loginForm = document.getElementById("loginForm");
+    const addBtn = document.getElementById("addProductBtn");
+
+    if (openBtn && authModal) openBtn.onclick = () => authModal.style.display = "flex";
+    if (closeAuth && authModal) closeAuth.onclick = () => authModal.style.display = "none";
+    if (closeUpload && uploadModal) closeUpload.onclick = () => uploadModal.style.display = "none";
+
+    if (loginForm) {
+        loginForm.onsubmit = (e) => {
+            e.preventDefault();
+            const staff = document.getElementById("staffSelect").value;
+            const pass = document.getElementById("staffPassword").value;
+
+            if (staffPasswords[staff] === pass) {
+                if (authModal) authModal.style.display = "none";
+                const panelTitle = document.getElementById("panelTitle");
+                if (panelTitle) panelTitle.innerText = `GÜVEN OTO // ${staff.toUpperCase()}`;
+                if (uploadModal) uploadModal.style.display = "flex";
+                renderManageList();
+            } else {
+                alert("Hatalı şifre! Varsayılan şifre: 1234");
+            }
+        };
+    }
+
+    if (addBtn) {
+        addBtn.onclick = () => {
+            const title = document.getElementById("prodTitle").value.trim();
+            const brand = document.getElementById("prodBrand").value;
+            const model = document.getElementById("prodModel").value || "Tümü";
+            const category = document.getElementById("prodCategory").value;
+            const yearGroup = document.getElementById("prodYearGroup").value;
+            const urlInput = document.getElementById("prodUrl").value.trim();
+            const price = document.getElementById("prodPrice").value.trim();
+
+            if (!title) {
+                alert("Lütfen ürün veya hizmet adını giriniz.");
+                return;
+            }
+
+            const finalImg = uploadedImageBase64 || urlInput || "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80";
+
+            const list = getProductsData();
+            const prefix = category === "Yan Basamak" ? "BSK" : "GVN";
+            list.unshift({
+                id: Date.now(),
+                code: `${prefix}-${String(Date.now()).slice(-4)}`,
+                title,
+                brand,
+                model,
+                category,
+                yearGroup,
+                price,
+                oldPrice: "",
+                discount: "",
+                img: finalImg
+            });
+            saveProductsData(list);
+
+            document.getElementById("prodTitle").value = "";
+            document.getElementById("prodFile").value = "";
+            document.getElementById("prodUrl").value = "";
+            document.getElementById("prodPrice").value = "";
+            uploadedImageBase64 = "";
+
+            renderCatalog();
+            renderManageList();
+            alert("Ürün / hizmet başarıyla eklendi.");
+        };
+    }
+}
+
+function renderManageList() {
+    const container = document.getElementById("manageProductsList");
+    if (!container) return;
+    const list = getProductsData();
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+        container.innerHTML = "<p style='color:#64748B; font-size:13px;'>Henüz ürün yok.</p>";
+        return;
+    }
+
+    list.forEach((item, idx) => {
+        container.innerHTML += `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #F1F5F9; font-size:13px;">
+                <span><strong>[${item.brand}${item.model && item.model !== "Tümü" ? " " + item.model : ""} • ${item.category}${item.yearGroup && item.yearGroup !== "Tümü" ? " • " + item.yearGroup : ""}]</strong> ${item.title}</span>
+                <button onclick="deleteProductByIndex(${idx})" style="background:#EF4444; color:#fff; border:none; padding:4px 10px; border-radius:4px; cursor:pointer;">Sil</button>
+            </div>
+        `;
+    });
+}
+
+function deleteProductByIndex(index) {
+    const list = getProductsData();
+    list.splice(index, 1);
+    saveProductsData(list);
+    renderCatalog();
+    renderManageList();
+}
