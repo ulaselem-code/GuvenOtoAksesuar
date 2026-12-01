@@ -77,14 +77,12 @@ const carData = {
     "Voyah": ["Free"]
 };
 
-// Model bazlı özel yıl aralıkları
 const MODEL_YEAR_RANGES = {
     "Volkswagen": {
         "Amarok": ["2022 -", "2010-2022"]
     }
 };
 
-// Varsayılan kasa / yıl aralıkları
 const YEAR_RANGES = [
     "2024 -",
     "2022 -",
@@ -197,7 +195,9 @@ const defaultProducts = [
         price: "7.800 TL",
         oldPrice: "9.200 TL",
         discount: "%15",
-        img: "passat.webp"
+        img: "passat.webp",
+        description: "Passat B8 kasa ile birebir uyumlu soketli Android multimedya sistemi. Kablosuz Apple CarPlay ve Android Auto desteği sunar.",
+        features: ["Kablosuz CarPlay & Android Auto", "Direksiyon kumandası uyumu", "Geri görüş kamerası girişi"]
     },
     {
         id: 2,
@@ -328,6 +328,10 @@ let showcaseSort = "recommended";
 let favoriteIds = new Set(JSON.parse(localStorage.getItem("guven_oto_favs_v1") || "[]"));
 let uploadedImageBase64 = "";
 
+// Ürün detay durumu
+let activeDetailProductId = null;
+let activeGalleryIndex = 0;
+
 document.addEventListener("DOMContentLoaded", () => {
     try { ensureBrandsPopulated(); } catch (e) {}
     try { renderBrandCategoryCards(); } catch (e) {}
@@ -337,6 +341,209 @@ document.addEventListener("DOMContentLoaded", () => {
     try { handleFileInput(); } catch (e) {}
     try { bindModals(); } catch (e) {}
 });
+
+function getProductGallery(item) {
+    if (Array.isArray(item.gallery) && item.gallery.length > 0) {
+        return item.gallery;
+    }
+    return [item.img].filter(Boolean);
+}
+
+function openProductDetail(productId) {
+    const allProducts = getProductsData();
+    const product = allProducts.find(p => String(p.id) === String(productId));
+    if (!product) return;
+
+    activeDetailProductId = product.id;
+    activeGalleryIndex = 0;
+
+    const detailEl = document.getElementById("urunDetayAlani");
+    const catalogEl = document.getElementById("katalog-alani");
+    const categoriesEl = document.getElementById("kategoriler");
+
+    if (catalogEl) catalogEl.style.display = "none";
+    if (categoriesEl) categoriesEl.style.display = "none";
+    if (detailEl) detailEl.style.display = "block";
+
+    renderProductDetailView(product, allProducts);
+    detailEl?.scrollIntoView({ behavior: "smooth" });
+}
+
+function closeProductDetail() {
+    activeDetailProductId = null;
+    activeGalleryIndex = 0;
+
+    const detailEl = document.getElementById("urunDetayAlani");
+    const catalogEl = document.getElementById("katalog-alani");
+    const categoriesEl = document.getElementById("kategoriler");
+
+    if (detailEl) {
+        detailEl.style.display = "none";
+        detailEl.innerHTML = "";
+    }
+    if (categoriesEl) categoriesEl.style.display = "";
+    if (catalogEl) catalogEl.style.display = "";
+
+    renderCatalog();
+    catalogEl?.scrollIntoView({ behavior: "smooth" });
+}
+
+function stepDetailGallery(delta) {
+    const allProducts = getProductsData();
+    const product = allProducts.find(p => String(p.id) === String(activeDetailProductId));
+    if (!product) return;
+    const gallery = getProductGallery(product);
+    if (gallery.length <= 1) return;
+
+    activeGalleryIndex = (activeGalleryIndex + delta + gallery.length) % gallery.length;
+    renderProductDetailView(product, allProducts);
+}
+
+function selectDetailGalleryIndex(idx) {
+    const allProducts = getProductsData();
+    const product = allProducts.find(p => String(p.id) === String(activeDetailProductId));
+    if (!product) return;
+    const gallery = getProductGallery(product);
+    if (idx < 0 || idx >= gallery.length) return;
+
+    activeGalleryIndex = idx;
+    renderProductDetailView(product, allProducts);
+}
+
+function toggleDetailAccordion(targetId, triggerBtn) {
+    const body = document.getElementById(targetId);
+    if (!body) return;
+    const isOpen = body.classList.toggle("open");
+    if (triggerBtn) {
+        const sign = triggerBtn.querySelector(".pd-plus");
+        if (sign) sign.textContent = isOpen ? "−" : "+";
+    }
+}
+
+function renderProductDetailView(product, allProducts) {
+    const detailEl = document.getElementById("urunDetayAlani");
+    if (!detailEl) return;
+
+    const gallery = getProductGallery(product);
+    const currentImg = gallery[activeGalleryIndex] || gallery[0] || "";
+    const codeText = product.code || `GVN-${String(product.id).slice(-4)}`;
+    const waMsg = encodeURIComponent(`Merhaba Güven Oto, ${codeText} - "${product.title}" hakkında bilgi ve fiyat almak istiyorum.`);
+
+    const descriptionText = product.description && product.description.trim()
+        ? product.description.trim()
+        : `${product.title} ürünü için uyumluluk, montaj ve stok bilgisi Güven Oto uzman ekibi tarafından sağlanmaktadır.`;
+
+    const featuresList = Array.isArray(product.features) && product.features.length > 0
+        ? product.features
+        : [
+            `Kategori: ${product.category}`,
+            `Uyumlu Araç: ${product.brand}${product.model && product.model !== "Tümü" ? " " + product.model : ""}`,
+            `Yıl Aralığı: ${product.yearGroup && product.yearGroup !== "Tümü" ? product.yearGroup : "Model yılına göre teyit edilir"}`,
+            `Ürün Kodu: ${codeText}`
+        ];
+
+    const related = allProducts
+        .filter(p => String(p.id) !== String(product.id) && (p.brand === product.brand || p.category === product.category))
+        .slice(0, 5);
+
+    const thumbsHtml = gallery.length > 1
+        ? `
+            <div class="pd-thumbs-row">
+                ${gallery.map((gImg, idx) => `
+                    <button type="button" class="pd-thumb-btn ${idx === activeGalleryIndex ? "active" : ""}" onclick="selectDetailGalleryIndex(${idx})">
+                        <img src="${gImg}" alt="${product.title} görsel ${idx + 1}">
+                    </button>
+                `).join("")}
+            </div>
+        `
+        : "";
+
+    const arrowsHtml = gallery.length > 1
+        ? `
+            <button type="button" class="pd-nav-arrow prev" onclick="stepDetailGallery(-1)" title="Önceki Görsel">❮</button>
+            <button type="button" class="pd-nav-arrow next" onclick="stepDetailGallery(1)" title="Sonraki Görsel">❯</button>
+        `
+        : "";
+
+    const relatedHtml = related.length > 0
+        ? `
+            <div class="pd-related-section">
+                <h3 class="pd-related-title">Diğer Ürünler</h3>
+                <div class="pd-related-grid">
+                    ${related.map(rel => `
+                        <div class="pd-related-card" onclick="openProductDetail('${rel.id}')">
+                            <img src="${rel.img}" alt="${rel.title}">
+                            <p>${rel.title}</p>
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+        `
+        : "";
+
+    detailEl.innerHTML = `
+        <div class="pd-top-bar">
+            <div class="pd-breadcrumb">
+                <a href="#katalog-alani" onclick="closeProductDetail(); return false;">Katalog</a>
+                <span> &gt; </span>
+                <span>${product.title}</span>
+            </div>
+            <button type="button" class="pd-back-btn" onclick="closeProductDetail()">← Kataloga Dön</button>
+        </div>
+
+        <div class="pd-main-grid">
+            <div>
+                <div class="pd-stage-wrap">
+                    <img src="${currentImg}" alt="${product.title}">
+                    ${arrowsHtml}
+                </div>
+                ${thumbsHtml}
+            </div>
+
+            <div>
+                <div class="pd-category-label">${product.category}</div>
+                <h2 class="pd-title">${product.title}</h2>
+                <div class="pd-code">${codeText}</div>
+
+                ${product.price ? `
+                    <div class="pd-price-line">
+                        <span>${product.price}</span>
+                        ${product.oldPrice ? `<span class="old">${product.oldPrice}</span>` : ""}
+                    </div>
+                ` : ""}
+
+                <div class="pd-actions">
+                    <a href="#iletisim" class="pd-btn-light">En Yakın Bayi / Servis Bilgisi</a>
+                    <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="pd-btn-blue">WhatsApp'tan Bilgi & Fiyat Al</a>
+                </div>
+
+                <div class="pd-accordion-item">
+                    <button type="button" class="pd-accordion-trigger" onclick="toggleDetailAccordion('pdDescBody', this)">
+                        <span>Ürün Açıklaması</span>
+                        <span class="pd-plus">+</span>
+                    </button>
+                    <div class="pd-accordion-body" id="pdDescBody">
+                        <p>${descriptionText}</p>
+                    </div>
+                </div>
+
+                <div class="pd-accordion-item">
+                    <button type="button" class="pd-accordion-trigger" onclick="toggleDetailAccordion('pdFeatBody', this)">
+                        <span>Özellikler</span>
+                        <span class="pd-plus">+</span>
+                    </button>
+                    <div class="pd-accordion-body" id="pdFeatBody">
+                        <ul>
+                            ${featuresList.map(f => `<li>${f}</li>`).join("")}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        ${relatedHtml}
+    `;
+}
 
 function parsePriceNumber(priceStr) {
     if (!priceStr) return 0;
@@ -461,6 +668,16 @@ function renderBrandCategoryCards() {
 }
 
 function quickBrandFilter(brandName) {
+    if (activeDetailProductId) {
+        const detailEl = document.getElementById("urunDetayAlani");
+        const catalogEl = document.getElementById("katalog-alani");
+        const categoriesEl = document.getElementById("kategoriler");
+        activeDetailProductId = null;
+        if (detailEl) { detailEl.style.display = "none"; detailEl.innerHTML = ""; }
+        if (categoriesEl) categoriesEl.style.display = "";
+        if (catalogEl) catalogEl.style.display = "";
+    }
+
     activeVehicle = { brand: brandName, model: "", year: "" };
 
     const brandSelect = document.getElementById("brandSelect");
@@ -550,6 +767,16 @@ function enableYears() {
 }
 
 function filterVehicle() {
+    if (activeDetailProductId) {
+        const detailEl = document.getElementById("urunDetayAlani");
+        const catalogEl = document.getElementById("katalog-alani");
+        const categoriesEl = document.getElementById("kategoriler");
+        activeDetailProductId = null;
+        if (detailEl) { detailEl.style.display = "none"; detailEl.innerHTML = ""; }
+        if (categoriesEl) categoriesEl.style.display = "";
+        if (catalogEl) catalogEl.style.display = "";
+    }
+
     const brand = document.getElementById("brandSelect")?.value || "";
     const model = document.getElementById("modelSelect")?.value || "";
     const year = document.getElementById("yearSelect")?.value || "";
@@ -581,6 +808,16 @@ function filterVehicle() {
 }
 
 function quickCategoryFilter(categoryName) {
+    if (activeDetailProductId) {
+        const detailEl = document.getElementById("urunDetayAlani");
+        const catalogEl = document.getElementById("katalog-alani");
+        const categoriesEl = document.getElementById("kategoriler");
+        activeDetailProductId = null;
+        if (detailEl) { detailEl.style.display = "none"; detailEl.innerHTML = ""; }
+        if (categoriesEl) categoriesEl.style.display = "";
+        if (catalogEl) catalogEl.style.display = "";
+    }
+
     activeShowcaseBrand = "";
     document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach(cb => {
         cb.checked = (cb.value === categoryName);
@@ -598,6 +835,15 @@ function applySidebarFilters() {
 }
 
 function resetCatalogView() {
+    activeDetailProductId = null;
+    activeGalleryIndex = 0;
+    const detailEl = document.getElementById("urunDetayAlani");
+    const catalogEl = document.getElementById("katalog-alani");
+    const categoriesEl = document.getElementById("kategoriler");
+    if (detailEl) { detailEl.style.display = "none"; detailEl.innerHTML = ""; }
+    if (categoriesEl) categoriesEl.style.display = "";
+    if (catalogEl) catalogEl.style.display = "";
+
     activeVehicle = { brand: "", model: "", year: "" };
     activeShowcaseBrand = "";
     showcaseSort = "recommended";
@@ -627,6 +873,16 @@ function resetCatalogView() {
 }
 
 function searchCatalog() {
+    if (activeDetailProductId) {
+        const detailEl = document.getElementById("urunDetayAlani");
+        const catalogEl = document.getElementById("katalog-alani");
+        const categoriesEl = document.getElementById("kategoriler");
+        activeDetailProductId = null;
+        if (detailEl) { detailEl.style.display = "none"; detailEl.innerHTML = ""; }
+        if (categoriesEl) categoriesEl.style.display = "";
+        if (catalogEl) catalogEl.style.display = "";
+    }
+
     const typed = document.getElementById("searchInput")?.value.trim() || "";
     if (!typed) {
         resetCatalogView();
@@ -780,7 +1036,7 @@ function renderBrandShowcase(categoryName, allProducts, checkedYears, searchQuer
             const waMsg = encodeURIComponent(`Merhaba Güven Oto, ${codeText} - "${item.title}" (${categoryName}) hakkında bilgi ve fiyat almak istiyorum.`);
 
             return `
-                <div class="mm-card">
+                <div class="mm-card" onclick="openProductDetail('${item.id}')" style="cursor:pointer;">
                     <div class="mm-card-top">
                         ${item.discount ? `<span class="mm-discount-badge">${item.discount}</span>` : `<span></span>`}
                         <button type="button" class="mm-fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite(${item.id}, event)" title="Favorilere Ekle">
@@ -788,9 +1044,9 @@ function renderBrandShowcase(categoryName, allProducts, checkedYears, searchQuer
                         </button>
                     </div>
 
-                    <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="mm-img-wrap">
+                    <div class="mm-img-wrap">
                         <img src="${item.img}" alt="${item.title}">
-                    </a>
+                    </div>
 
                     <div class="mm-code">${codeText}</div>
                     <div class="mm-title">${item.title}</div>
@@ -800,7 +1056,7 @@ function renderBrandShowcase(categoryName, allProducts, checkedYears, searchQuer
                         ${item.oldPrice ? `<span class="mm-old-price">${item.oldPrice}</span>` : ""}
                     </div>
 
-                    <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="mm-wa-btn">
+                    <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="mm-wa-btn" onclick="event.stopPropagation()">
                         WhatsApp'tan Bilgi Al
                     </a>
                 </div>
@@ -919,16 +1175,15 @@ function renderCatalog() {
     }
 
     filtered.forEach(item => {
-        const waMsg = encodeURIComponent(`Merhaba Güven Oto, "${item.title}" (${item.category}) hakkında bilgi ve fiyat almak istiyorum.`);
         grid.innerHTML += `
-            <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="catalog-card" style="text-decoration:none;">
+            <div class="catalog-card" onclick="openProductDetail('${item.id}')" style="cursor:pointer;">
                 <div class="catalog-img-box">
                     <img src="${item.img}" alt="${item.title}">
                 </div>
-                <span style="display:inline-block; font-size:11px; font-weight:600; color:#0047AB; background:#EFF6FF; padding:2px 8px; border-radius:4px; margin-bottom:6px;">${item.category}</span>
+                <span style="display:inline-block; font-size:11px; font-weight:600; color:#0047AB; background:#EFF6FF; padding:2px 8px; border-radius:4px; margin-bottom:6px; align-self:flex-start;">${item.category}</span>
                 <p class="catalog-card-title">${item.title}</p>
                 ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : ""}
-            </a>
+            </div>
         `;
     });
 }
@@ -990,13 +1245,28 @@ function bindModals() {
             const yearGroup = document.getElementById("prodYearGroup").value;
             const urlInput = document.getElementById("prodUrl").value.trim();
             const price = document.getElementById("prodPrice").value.trim();
+            const descInput = document.getElementById("prodDesc")?.value.trim() || "";
+            const featInput = document.getElementById("prodFeatures")?.value.trim() || "";
 
             if (!title) {
                 alert("Lütfen ürün veya hizmet adını giriniz.");
                 return;
             }
 
-            const finalImg = uploadedImageBase64 || urlInput || "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80";
+            const splitUrls = urlInput
+                ? urlInput.split(",").map(s => s.trim()).filter(Boolean)
+                : [];
+
+            const gallery = [];
+            if (uploadedImageBase64) gallery.push(uploadedImageBase64);
+            splitUrls.forEach(u => gallery.push(u));
+            if (gallery.length === 0) {
+                gallery.push("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80");
+            }
+
+            const features = featInput
+                ? featInput.split("\n").map(s => s.trim()).filter(Boolean)
+                : [];
 
             const list = getProductsData();
             const prefix = category === "Yan Basamak" ? "BSK" : "GVN";
@@ -1011,7 +1281,10 @@ function bindModals() {
                 price,
                 oldPrice: "",
                 discount: "",
-                img: finalImg
+                img: gallery[0],
+                gallery,
+                description: descInput,
+                features
             });
             saveProductsData(list);
 
@@ -1019,6 +1292,8 @@ function bindModals() {
             document.getElementById("prodFile").value = "";
             document.getElementById("prodUrl").value = "";
             document.getElementById("prodPrice").value = "";
+            if (document.getElementById("prodDesc")) document.getElementById("prodDesc").value = "";
+            if (document.getElementById("prodFeatures")) document.getElementById("prodFeatures").value = "";
             uploadedImageBase64 = "";
 
             renderCatalog();
