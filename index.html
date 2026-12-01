@@ -89,6 +89,8 @@
       </div>
     </section>
 
+    <section class="product-detail-section" id="urunDetayAlani" style="display:none;"></section>
+
     <section class="categories-section" id="kategoriler">
       <h1 class="section-title">Kategoriler</h1>
 
@@ -352,11 +354,17 @@
         <label for="prodFile">Bilgisayardan Fotoğraf Yükle</label>
         <input type="file" id="prodFile" accept="image/*">
 
-        <label for="prodUrl">veya GitHub / Imgur Görsel Adı ya da Linki</label>
-        <input type="text" id="prodUrl" placeholder="Örn: passat.webp veya https://i.imgur.com/...">
+        <label for="prodUrl">veya GitHub / Imgur Görsel Adı ya da Linki (Birden fazla için virgül kullanın)</label>
+        <input type="text" id="prodUrl" placeholder="Örn: res1.webp, res2.webp veya https://i.imgur.com/...">
 
         <label for="prodPrice">Fiyat (İsteğe Bağlı)</label>
         <input type="text" id="prodPrice" placeholder="Örn: 7.500 TL">
+
+        <label for="prodDesc">Ürün Açıklaması (İsteğe Bağlı)</label>
+        <textarea id="prodDesc" rows="2" placeholder="Ürün hakkında kısa açıklama yazın..."></textarea>
+
+        <label for="prodFeatures">Özellikler (Her satıra bir özellik yazın)</label>
+        <textarea id="prodFeatures" rows="2" placeholder="Örn:&#10;Araca özel birebir kalıp&#10;Montaj aparatları dahil"></textarea>
 
         <button id="addProductBtn" class="btn-primary-full">Ürünü / Hizmeti Kataloga Ekle</button>
       </div>
