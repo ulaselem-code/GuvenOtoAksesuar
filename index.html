@@ -236,4 +236,85 @@
       <span class="close">×</span>
       <h2>YÖNETİM PANELİ GİRİŞİ</h2>
       <form id="loginForm">
-        <label for="staffSelect">Yetkili Seçin
+        <label for="staffSelect">Yetkili Seçin:</label>
+        <select id="staffSelect">
+          <option value="Dükkan Sahibi">Dükkan Sahibi</option>
+          <option value="Personel">Personel</option>
+        </select>
+
+        <label for="staffPassword">Şifre:</label>
+        <input type="password" id="staffPassword" placeholder="Şifrenizi girin (Varsayılan: 1234)" required>
+
+        <button type="submit" class="btn-primary-full">GİRİŞ YAP</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="uploadModal" class="modal">
+    <div class="modal-content modal-large">
+      <span class="close-upload">×</span>
+      <h2 id="panelTitle">GÜVEN OTO // ÜRÜN & HİZMET EKLE</h2>
+
+      <div class="panel-section">
+        <label for="prodTitle">Ürün / Hizmet Adı</label>
+        <input type="text" id="prodTitle" placeholder="Örn: VW Passat B8 R-Line Body Kit Seti veya Multimedya">
+
+        <div class="two-col">
+          <div>
+            <label for="prodBrand">Araç Markası</label>
+            <select id="prodBrand"></select>
+          </div>
+          <div>
+            <label for="prodModel">Araç Modeli</label>
+            <select id="prodModel">
+              <option value="Tümü">Tüm Modeller</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label for="prodCategory">Kategori</label>
+            <select id="prodCategory">
+              <option value="Multimedya">Multimedya</option>
+              <option value="Body Kit">Body Kit</option>
+              <option value="Araç Aksesuarları">Araç Aksesuarları</option>
+              <option value="Oto Yıkama">Oto Yıkama</option>
+              <option value="Cam Kireç Temizliği">Cam Kireç Temizliği</option>
+            </select>
+          </div>
+          <div>
+            <label for="prodYearGroup">Yıl Aralığı</label>
+            <select id="prodYearGroup">
+              <option value="Tümü">Tüm Yıllar</option>
+              <option value="2016-2026">2016 -</option>
+              <option value="2007-2015">2007-2015</option>
+              <option value="2001-2006">2001-2006</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="prodFile">Bilgisayardan Fotoğraf Yükle</label>
+        <input type="file" id="prodFile" accept="image/*">
+
+        <label for="prodUrl">veya GitHub / Imgur Görsel Adı ya da Linki</label>
+        <input type="text" id="prodUrl" placeholder="Örn: passat.webp veya https://i.imgur.com/...">
+
+        <label for="prodPrice">Fiyat (İsteğe Bağlı)</label>
+        <input type="text" id="prodPrice" placeholder="Örn: 7.500 TL">
+
+        <button id="addProductBtn" class="btn-primary-full">Ürünü / Hizmeti Kataloga Ekle</button>
+      </div>
+
+      <hr class="divider">
+
+      <div class="panel-section">
+        <h3>Kayıtlı Ürün & Hizmetler</h3>
+        <div id="manageProductsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
