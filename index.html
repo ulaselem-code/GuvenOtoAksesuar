@@ -21,6 +21,7 @@
       <ul class="nav-links">
         <li class="active"><a href="#" onclick="resetCatalogView()">Ana sayfa</a></li>
         <li><a href="#katalog-alani" onclick="quickCategoryFilter('Multimedya')">Multimedya</a></li>
+        <li><a href="#katalog-alani" onclick="quickCategoryFilter('Yan Basamak')">Yan Basamak</a></li>
         <li><a href="#katalog-alani" onclick="quickCategoryFilter('Body Kit')">Body Kit</a></li>
         <li><a href="#katalog-alani" onclick="quickCategoryFilter('Araç Aksesuarları')">Aksesuarlar</a></li>
         <li><a href="#katalog-alani" onclick="quickCategoryFilter('Oto Yıkama')">Oto Yıkama</a></li>
@@ -95,6 +96,20 @@
         <button class="carousel-arrow arrow-left" id="prevBtn">❮</button>
 
         <div class="categories-track" id="categoriesTrack">
+          <div class="category-card" onclick="quickCategoryFilter('Yan Basamak')">
+            <div class="circle-img">
+              <svg viewBox="0 0 120 90" width="96" height="72" fill="none" stroke="#334155" stroke-width="2">
+                <path d="M18 54 L30 34 Q36 28 48 28 L76 28 Q86 28 92 36 L102 52 L102 62 L18 62 Z" fill="#E2E8F0"/>
+                <path d="M34 34 L48 34 L46 44 L29 44 Z" fill="#CBD5E1"/>
+                <path d="M53 34 L69 34 L71 44 L52 44 Z" fill="#CBD5E1"/>
+                <circle cx="34" cy="63" r="8" fill="#475569"/>
+                <circle cx="84" cy="63" r="8" fill="#475569"/>
+                <rect x="38" y="61" width="42" height="6" rx="2" fill="#0F172A" stroke="#0F172A"/>
+              </svg>
+            </div>
+            <span class="category-name">Yan Basamak</span>
+          </div>
+
           <div class="category-card" onclick="quickCategoryFilter('Multimedya')">
             <div class="circle-img">
               <svg viewBox="0 0 100 100" width="84" height="84" fill="none" stroke="#334155" stroke-width="2.5">
@@ -184,6 +199,7 @@
               <span>⌃</span>
             </div>
             <div class="filter-options" id="categoryFilterList">
+              <label class="checkbox-label"><input type="checkbox" value="Yan Basamak" onchange="applySidebarFilters()"> Yan Basamak</label>
               <label class="checkbox-label"><input type="checkbox" value="Multimedya" onchange="applySidebarFilters()"> Multimedya</label>
               <label class="checkbox-label"><input type="checkbox" value="Body Kit" onchange="applySidebarFilters()"> Body Kit</label>
               <label class="checkbox-label"><input type="checkbox" value="Araç Aksesuarları" onchange="applySidebarFilters()"> Araç Aksesuarları</label>
@@ -213,8 +229,8 @@
   <section class="info-strip" id="hakkimizda">
     <div class="info-grid">
       <div class="info-card">
-        <h3>Multimedya & Body Kit</h3>
-        <p>CarPlay / Android Auto ekranlar, geri görüş kameraları, ön-arka difüzör, spoyler ve yan marşpiyel uygulamaları.</p>
+        <h3>Yan Basamak, Multimedya & Body Kit</h3>
+        <p>Araç modeline özel yan basamaklar, CarPlay / Android Auto ekranlar, ön-arka difüzör, spoyler ve yan marşpiyel uygulamaları.</p>
       </div>
       <div class="info-card">
         <h3>Oto Yıkama & Cam Kireç Temizliği</h3>
@@ -257,7 +273,7 @@
 
       <div class="panel-section">
         <label for="prodTitle">Ürün / Hizmet Adı</label>
-        <input type="text" id="prodTitle" placeholder="Örn: VW Passat B8 R-Line Body Kit Seti veya Multimedya">
+        <input type="text" id="prodTitle" placeholder="Örn: Nissan Qashqai Yan Basamak veya Passat Multimedya">
 
         <div class="two-col">
           <div>
@@ -276,6 +292,7 @@
           <div>
             <label for="prodCategory">Kategori</label>
             <select id="prodCategory">
+              <option value="Yan Basamak">Yan Basamak</option>
               <option value="Multimedya">Multimedya</option>
               <option value="Body Kit">Body Kit</option>
               <option value="Araç Aksesuarları">Araç Aksesuarları</option>
