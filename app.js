@@ -80,47 +80,88 @@ const YEAR_RANGES = ["2024 -", "2022 -", "2016-2023", "2010-2022", "2007-2015", 
 const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar", "Kaput Rüzgarlığı", "Krom Paspas"];
 
 const CATEGORY_LIST_DATA = [
-    { name: "Dodik", file: "dodik.webp" },
-    { name: "Yan Basamak", file: "yan basamak.webp" },
-    { name: "Ön Korumalar", file: "ön koruma .webp" },
-    { name: "Arka Korumalar", file: "arka koruma.webp" },
-    { name: "Tavan Çıtaları", file: "tavan ürünleri.webp" },
-    { name: "Body Kit", file: "body kit.webp" },
-    { name: "Araç Aksesuarları", file: "araç aksesuarları.webp" },
-    { name: "Oto Yıkama", file: "oto yıkama.webp" },
-    { name: "Cam Kireç Temizliği", file: "kireç.webp" },
-    { name: "9 İnç Android", file: "9 inch.webp" },
-    { name: "10 İnç Android", file: "10 inch.webp" },
-    { name: "Tesla Ekran Android", file: "tesla.webp" }
+    { name: "Dodik", filterCategory: "Dodik", file: "dodik.webp" },
+    { name: "Yan Basamak", filterCategory: "Yan Basamak", file: "yan basamak.webp" },
+    { name: "Ön Korumalar", filterCategory: "Ön Korumalar", file: "ön koruma .webp" },
+    { name: "Arka Korumalar", filterCategory: "Arka Korumalar", file: "arka koruma.webp" },
+    { name: "Tavan Çıtaları", filterCategory: "Tavan Çıtaları", file: "tavan ürünleri.webp" },
+    { name: "Body Kit", filterCategory: "Body Kit", file: "body kit.webp" },
+    { name: "Araç Aksesuarları", filterCategory: "Araç Aksesuarları", file: "araç aksesuarları.webp" },
+    { name: "Oto Yıkama", filterCategory: "Oto Yıkama", file: "oto yıkama.webp" },
+    { name: "Cam Kireç Temizliği", filterCategory: "Cam Kireç Temizliği", file: "kireç.webp" },
+    { name: "9 İnç Android", filterCategory: "9 İnç Android", file: "9 inch.webp" },
+    { name: "10 İnç Android", filterCategory: "10 İnç Android", file: "10 inch.webp" },
+    { name: "Tesla Ekran Android", filterCategory: "Tesla Ekran Android", file: "tesla.webp" }
 ];
 
 const SHOWCASE_SLIDES = CATEGORY_LIST_DATA.map(item => ({
     img: assetUrl(item.file),
-    label: item.name.toUpperCase()
+    label: item.name.toUpperCase(),
+    filterCategory: item.filterCategory
 }));
 
+const defaultProducts = [
+    // YAN BASAMAKLAR
+    { id: 1003, code: "AMK-1003", title: "VW Amarok Sideline Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-sideline-yan-basamak-siyah.webp" },
+    { id: 1004, code: "AMK-1004", title: "VW Amarok Sideline Yan Basamak Alüminyum 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-sideline-yan-basamak-aluminyum.webp" },
+    { id: 1005, code: "AMK-1005", title: "VW Amarok Sideline Yan Basamak Krom 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-sideline-yan-basamak-krom.webp" },
+    { id: 1014, code: "AMK-1014", title: "VW Amarok Nevada Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-nevada-yan-basamak-siyah.webp" },
+    { id: 1023, code: "AMK-1023", title: "VW Amarok Opa Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-opa-yan-basamak-siyah.webp" },
+    { id: 1024, code: "AMK-1024", title: "VW Amarok Opa Yan Basamak Gri 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-opa-yan-basamak-gri.webp" },
+    { id: 1025, code: "AMK-1025", title: "VW Amarok Dakar Yan Basamak Siyah V1 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-dakar-yan-basamak-siyah-v1.webp" },
+    { id: 1030, code: "AMK-1030", title: "VW Amarok Dakar Yan Basamak Siyah V2 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-dakar-yan-basamak-siyah-v2.webp" },
+    { id: 1031, code: "AMK-1031", title: "VW Amarok Dakar Yan Basamak Siyah V1 Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-dakar-yan-basamak-siyah-v1-ledli.webp" },
+    { id: 1036, code: "AMK-1036", title: "VW Amarok Dakar Yan Koruma Siyah V2 Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-dakar-yan-koruma-siyah-v2-ledli.webp" },
+    { id: 1039, code: "AMK-1039", title: "VW Amarok Faba Yan Basamak Gri 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-faba-yan-basamak-gri.webp" },
+    { id: 1040, code: "AMK-1040", title: "VW Amarok Faba Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "amarok-faba-yan-basamak-siyah.webp" },
+    { id: 2001, code: "AMK-2001", title: "VW Amarok Sideline Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-siyah-2022-ve-sonrasi-147708-19-B.webp" },
+    { id: 2002, code: "AMK-2002", title: "VW Amarok Sideline Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-aluminyum-2022-ve-sonrasi-147666-19-B.webp" },
+    { id: 2003, code: "AMK-2003", title: "VW Amarok Sideline Yan Basamak Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-krom-2022-ve-sonrasi-147624-19-B.webp" },
+    { id: 2022, code: "AMK-2022", title: "VW Amarok Dakar Yan Basamak Siyah V1 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127635-16-B.webp", gallery: ["vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127635-16-B.webp", "omsa-vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127640-16-B.webp"] },
+
+    // DODİKLER
+    { id: 1019, code: "AMK-1019", title: "VW Amarok Çamurluk Dodikleri Vidalı AdBlue 4 Parça 2017-2022 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-camurluk-dodikleri-vidali-adblue-4.webp" },
+    { id: 1020, code: "AMK-1020", title: "VW Amarok Çamurluk Dodikleri AdBlue 4 Parça 2017-2022 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-camurluk-dodikleri-adblue-4.webp" },
+    { id: 1021, code: "AMK-1021", title: "VW Amarok Bagaj Kapağı Dodik 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-bagaj-kapagi-dodik.webp" },
+    { id: 1029, code: "AMK-1029", title: "VW Amarok Yarasa Kapı Dodik Seti 6 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-yarasa-kapi-dodik-seti-6.webp" },
+    { id: 1041, code: "AMK-1041", title: "VW Amarok Kapı Dodik Seti Abs 6 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-kapi-dodik-seti-abs-6.webp" },
+    { id: 1042, code: "AMK-1042", title: "VW Amarok Çamurluk Dodik Seti (19 cm Depo Kapaklı) Vidalı Abs 4 Parça 2012-2017 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-camurluk-dodik-19cm-vidali-4.webp" },
+    { id: 1043, code: "AMK-1043", title: "VW Amarok Çamurluk Dodik Seti (19 cm Depo Kapaklı) Abs 4 Parça 2012-2017 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-camurluk-dodik-19cm-4.webp" },
+    { id: 1045, code: "AMK-1045", title: "VW Amarok Dodik Seti Ledli Mat Siyah Depo Kapağı 23 cm Vidalı 4 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "amarok-dodik-seti-ledli-mat-siyah-23cm-vidali-4.webp" },
+    { id: 2024, code: "AMK-2024", title: "VW Amarok Yarasa Kapı Dodik Seti 6 Parça 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2022 -", price: "", img: "vw-amarok-yarasa-kapi-ustu-dodik-seti-6-parca-2022-ve-sonrasi-123834-16-B.webp" },
+
+    // ÖN & ARKA KORUMALAR & TAVAN
+    { id: 1033, code: "AMK-1033", title: "VW Amarok Dakar Çelik Ön Tampon Sensörlü-Sensörsüz 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2010-2022", price: "", img: "amarok-dakar-celik-on-tampon.webp" },
+    { id: 1038, code: "AMK-1038", title: "VW Amarok Dakar Ön Tampon Çamurluk Ucu Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2010-2022", price: "", img: "amarok-dakar-on-tampon-camurluk-ucu-siyah.webp" },
+    { id: 1044, code: "AMK-1044", title: "VW Amarok Jaguar Ön Koruma 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2010-2022", price: "", img: "amarok-jaguar-on-koruma.webp" },
+    { id: 2012, code: "AMK-2012", title: "VW Amarok Texas Ön Alt Koruma Çap:76 Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2022 -", price: "", img: "vw-amarok-texas-on-alt-koruma-cap76-krom-2022-ve-sonrasi-138768-15-B.webp" },
+    { id: 1028, code: "AMK-1028", title: "VW Amarok Dakar V2 Çelik Arka Tampon Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Arka Korumalar", yearGroup: "2010-2022", price: "", img: "amarok-dakar-v2-celik-arka-tampon-ledli.webp" },
+    { id: 2013, code: "AMK-2013", title: "VW Amarok Dakar V2 Çelik Arka Tampon Ledli 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Arka Korumalar", yearGroup: "2022 -", price: "", img: encodeURI("VW Amarok Dakar V2 Çelik Arka Tampon Ledli Kör Nokta Sistemi Özel Tasarım 2022 ve Sonrası.webp") },
+    { id: 2009, code: "AMK-2009", title: "VW Amarok Solid Tavan Çıtası Yapıştırma Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Tavan Çıtaları", yearGroup: "2022 -", price: "", img: "vw-amarok-solid-tavan-citasi-yapistirma-siyah-2022-ve-sonrasi-138012-17-B.webp" },
+
+    // EKRANLAR, BODY KİT, AKSESUAR & YIKAMA
+    { id: 1, code: "GVN-901", title: "9 İnç Android Multimedya Ekran CarPlay & Android Auto", brand: "Tüm Araçlar", model: "Tümü", category: "9 İnç Android", yearGroup: "Tümü", price: "7.800 TL", img: "9 inch.webp" },
+    { id: 2, code: "GVN-1001", title: "10 İnç Android Multimedya Ekran DSP + CarPlay", brand: "Tüm Araçlar", model: "Tümü", category: "10 İnç Android", yearGroup: "Tümü", price: "9.500 TL", img: "10 inch.webp" },
+    { id: 3, code: "GVN-TSL1", title: "Tesla Ekran Android Multimedya Sistemi", brand: "Tüm Araçlar", model: "Tümü", category: "Tesla Ekran Android", yearGroup: "Tümü", price: "16.500 TL", img: "tesla.webp" },
+    { id: 4, code: "GVN-BDK1", title: "Volkswagen Passat B8 R-Line Ön Tampon Eki & Body Kit Seti", brand: "Volkswagen", model: "Passat", category: "Body Kit", yearGroup: "2016-2023", price: "9.500 TL", img: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80" },
+    { id: 5, code: "GVN-AKS1", title: "Volkswagen Passat Yarasa Ayna Kapağı & Bagaj Spoyler Aksesuar", brand: "Volkswagen", model: "Passat", category: "Araç Aksesuarları", yearGroup: "2016-2023", price: "1.450 TL", img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80" },
+    { id: 6, code: "GVN-YKM1", title: "İç & Dış Cilalı Köpük Oto Yıkama + Detaylı Jant Temizliği", brand: "Tüm Araçlar", model: "Tümü", category: "Oto Yıkama", yearGroup: "Tümü", price: "400 TL", img: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=600&q=80" },
+    { id: 7, code: "GVN-KRC1", title: "Profesyonel Cam Kireç & Su Lekesi Temizliği + Su İtici Kaplama", brand: "Tüm Araçlar", model: "Tümü", category: "Cam Kireç Temizliği", yearGroup: "Tümü", price: "900 TL", img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&q=80" }
+];
+
 let showcaseSlideIndex = 0;
+let activeCategoryFilter = "";
 let activeVehicle = { brand: "", model: "", year: "" };
-let favoriteIds = new Set(JSON.parse(localStorage.getItem("guven_oto_favs_v1") || "[]"));
 let uploadedImageBase64 = "";
 let activeDetailProductId = null;
 let activeGalleryIndex = 0;
-
-const defaultProducts = [
-    { id: 1, code: "GVN-704SDC", title: "Volkswagen Passat B8 Android Multimedya Ekran CarPlay", brand: "Volkswagen", model: "Passat", category: "Multimedya", yearGroup: "2016-2023", price: "7.800 TL", img: "passat.webp" },
-    { id: 2, code: "AMK-2022", title: "VW Amarok Dakar Yan Basamak Siyah V1 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127635-16-B.webp", gallery: ["vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127635-16-B.webp", "omsa-vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127640-16-B.webp"] },
-    { id: 3, code: "AMK-2024", title: "VW Amarok Yarasa Kapı Dodik Seti 6 Parça 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2022 -", price: "", img: "vw-amarok-yarasa-kapi-ustu-dodik-seti-6-parca-2022-ve-sonrasi-123834-16-B.webp" },
-    { id: 4, code: "AMK-2012", title: "VW Amarok Texas Ön Alt Koruma 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2022 -", price: "", img: "vw-amarok-texas-on-alt-koruma-cap76-krom-2022-ve-sonrasi-138768-15-B.webp" },
-    { id: 5, code: "AMK-2030", title: "VW Amarok Amazon Arka Koruma 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Arka Korumalar", yearGroup: "2022 -", price: "", img: "vw-amarok-amazon-arka-basamak-cap76-siyah-2022-ve-sonrasi-120370-15-B.webp" },
-    { id: 6, code: "AMK-2009", title: "VW Amarok Solid Tavan Çıtası 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Tavan Çıtaları", yearGroup: "2022 -", price: "", img: "vw-amarok-solid-tavan-citasi-yapistirma-siyah-2022-ve-sonrasi-138012-17-B.webp" }
-];
 
 document.addEventListener("DOMContentLoaded", () => {
     injectShowcaseStyles();
     ensureBrandsPopulated();
     ensureCategoriesSection();
     replaceBrandsWithShowcase();
-    initCarousel("categoriesTrack", "nextBtn", "prevBtn");
+    ensureCategoryResultsSection();
     renderCatalog();
     handleFileInput();
     bindModals();
@@ -155,11 +196,15 @@ function injectShowcaseStyles() {
             padding: 10px;
             text-align: center;
             cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
         }
         .auto-cat-card:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+        }
+        .auto-cat-card.active {
+            border-color: #0047AB;
+            background: #EFF6FF;
         }
         .auto-cat-circle {
             width: 96px;
@@ -180,6 +225,91 @@ function injectShowcaseStyles() {
             font-size: 12px;
             font-weight: 600;
             color: #1E293B;
+        }
+        .category-products-panel {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 20px 16px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        }
+        .category-products-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .category-products-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+        }
+        .category-reset-btn {
+            border: 1px solid #CBD5E1;
+            background: #F8FAFC;
+            color: #0F172A;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .category-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .cat-prod-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .cat-prod-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
+        }
+        .cat-prod-img {
+            width: 100%;
+            height: 155px;
+            object-fit: contain;
+            background: #F8FAFC;
+            border-radius: 8px;
+        }
+        .cat-prod-badge {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 11px;
+            font-weight: 600;
+            color: #0047AB;
+            background: #EFF6FF;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .cat-prod-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0F172A;
+            line-height: 1.4;
+            margin: 0;
+        }
+        .cat-prod-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0047AB;
+            margin-top: auto;
         }
         .interactive-showcase {
             padding: 36px 16px;
@@ -212,6 +342,7 @@ function injectShowcaseStyles() {
             max-height: 520px;
             object-fit: contain;
             background: #FFFFFF;
+            cursor: pointer;
         }
         .nav-arrow {
             position: absolute;
@@ -245,6 +376,7 @@ function injectShowcaseStyles() {
             font-size: 12px;
             font-weight: 700;
             white-space: nowrap;
+            cursor: pointer;
         }
         .showcase-thumbnails {
             display: flex;
@@ -282,7 +414,7 @@ function ensureCategoriesSection() {
         <h2 class="auto-cat-title">Kategoriler</h2>
         <div class="auto-cat-grid" id="autoCategoriesGrid">
             ${CATEGORY_LIST_DATA.map((c, idx) => `
-                <div class="auto-cat-card" onclick="selectShowcaseSlide(${idx})">
+                <div class="auto-cat-card" data-category="${c.filterCategory}" onclick="openCategoryProducts('${c.filterCategory}', ${idx})">
                     <div class="auto-cat-circle">
                         <img src="${assetUrl(c.file)}" alt="${c.name}">
                     </div>
@@ -299,6 +431,87 @@ function ensureCategoriesSection() {
     }
 }
 
+function ensureCategoryResultsSection() {
+    if (document.getElementById("categoryProductsPanel")) return;
+    const panel = document.createElement("section");
+    panel.className = "category-products-panel";
+    panel.id = "categoryProductsPanel";
+    panel.style.display = "none";
+    panel.innerHTML = `
+        <div class="category-products-header">
+            <h3 class="category-products-title" id="categoryProductsTitle">Ürünler</h3>
+            <button type="button" class="category-reset-btn" onclick="clearCategoryFilter()">Tümünü Göster / Kapat</button>
+        </div>
+        <div class="category-products-grid" id="categoryProductsGrid"></div>
+    `;
+
+    const showcase = document.getElementById("multimedyaVitrin");
+    const catalog = document.getElementById("katalog-alani");
+    if (showcase && showcase.parentNode) {
+        showcase.insertAdjacentElement("afterend", panel);
+    } else if (catalog && catalog.parentNode) {
+        catalog.parentNode.insertBefore(panel, catalog);
+    } else {
+        document.body.appendChild(panel);
+    }
+}
+
+function openCategoryProducts(categoryName, slideIdx = null) {
+    activeCategoryFilter = categoryName;
+    if (typeof slideIdx === "number" && SHOWCASE_SLIDES[slideIdx]) {
+        showcaseSlideIndex = slideIdx;
+        renderShowcaseSlide();
+    }
+
+    document.querySelectorAll(".auto-cat-card").forEach(card => {
+        card.classList.toggle("active", card.getAttribute("data-category") === categoryName);
+    });
+
+    ensureCategoryResultsSection();
+    const panel = document.getElementById("categoryProductsPanel");
+    const titleEl = document.getElementById("categoryProductsTitle");
+    const gridEl = document.getElementById("categoryProductsGrid");
+    const allProducts = getProductsData();
+
+    const matched = allProducts.filter(item =>
+        String(item.category || "").toLowerCase() === String(categoryName).toLowerCase()
+    );
+
+    if (titleEl) {
+        titleEl.textContent = `${categoryName} (${matched.length} Ürün)`;
+    }
+
+    if (gridEl) {
+        if (matched.length === 0) {
+            gridEl.innerHTML = `<p style="color:#475569;grid-column:1/-1;">Bu kategoriye ait ürün bulunamadı.</p>`;
+        } else {
+            gridEl.innerHTML = matched.map(item => `
+                <div class="cat-prod-card" onclick="openProductDetail('${item.id}')">
+                    <img class="cat-prod-img" src="${item.img}" alt="${item.title}">
+                    <span class="cat-prod-badge">${item.category}</span>
+                    <p class="cat-prod-title">${item.title}</p>
+                    ${item.price ? `<div class="cat-prod-price">${item.price}</div>` : ""}
+                </div>
+            `).join("");
+        }
+    }
+
+    if (panel) {
+        panel.style.display = "block";
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    renderCatalog();
+}
+
+function clearCategoryFilter() {
+    activeCategoryFilter = "";
+    document.querySelectorAll(".auto-cat-card").forEach(card => card.classList.remove("active"));
+    const panel = document.getElementById("categoryProductsPanel");
+    if (panel) panel.style.display = "none";
+    renderCatalog();
+}
+
 function replaceBrandsWithShowcase() {
     const brandsTrack = document.getElementById("brandsTrack");
     const brandsSection = brandsTrack
@@ -311,10 +524,10 @@ function replaceBrandsWithShowcase() {
     showcaseSection.innerHTML = `
         <div class="showcase-title">3D Araç Maketi & Ekran Vitrini</div>
         <div class="showcase-viewer">
-            <img id="mainDashboardView" src="${SHOWCASE_SLIDES[0].img}" alt="${SHOWCASE_SLIDES[0].label}">
+            <img id="mainDashboardView" src="${SHOWCASE_SLIDES[0].img}" alt="${SHOWCASE_SLIDES[0].label}" onclick="openCategoryProducts('${SHOWCASE_SLIDES[showcaseSlideIndex].filterCategory}', ${showcaseSlideIndex})">
             <button type="button" id="showcasePrev" class="nav-arrow prev">❮</button>
             <button type="button" id="showcaseNext" class="nav-arrow next">❯</button>
-            <div id="screenLabel" class="screen-label">${SHOWCASE_SLIDES[0].label}</div>
+            <div id="screenLabel" class="screen-label" onclick="openCategoryProducts('${SHOWCASE_SLIDES[showcaseSlideIndex].filterCategory}', ${showcaseSlideIndex})">${SHOWCASE_SLIDES[0].label}</div>
         </div>
         <div class="showcase-thumbnails">
             ${SHOWCASE_SLIDES.map((item, idx) => `<button type="button" class="thumb-dot ${idx === 0 ? "active" : ""}" data-index="${idx}" title="${item.label}"></button>`).join("")}
@@ -333,12 +546,6 @@ function replaceBrandsWithShowcase() {
     }
 
     initShowcaseSlider();
-}
-
-function selectShowcaseSlide(idx) {
-    showcaseSlideIndex = idx;
-    renderShowcaseSlide();
-    document.getElementById("multimedyaVitrin")?.scrollIntoView({ behavior: "smooth" });
 }
 
 function initShowcaseSlider() {
@@ -396,15 +603,6 @@ function updatePanelModels() {
     prodModelSelect.innerHTML = '<option value="Tümü">Tüm Modeller</option>' + (carData[brand] || []).map(m => `<option value="${m}">${m}</option>`).join("");
 }
 
-function initCarousel(trackId, nextId, prevId) {
-    const track = document.getElementById(trackId);
-    const nextBtn = document.getElementById(nextId);
-    const prevBtn = document.getElementById(prevId);
-    if (!track || !nextBtn || !prevBtn) return;
-    nextBtn.onclick = () => track.scrollBy({ left: 320, behavior: "smooth" });
-    prevBtn.onclick = () => track.scrollBy({ left: -320, behavior: "smooth" });
-}
-
 function updateModels() {
     const brand = document.getElementById("brandSelect")?.value || "";
     const modelSelect = document.getElementById("modelSelect");
@@ -446,14 +644,14 @@ function filterVehicle() {
 }
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v13";
+    const storageKey = "guven_oto_products_v14";
     let list = [];
     try { list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts]; } catch (e) { list = [...defaultProducts]; }
     return list.filter(item => !removedCategories.includes(item.category));
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v13", JSON.stringify(list.filter(item => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v14", JSON.stringify(list.filter(item => !removedCategories.includes(item.category))));
 }
 
 function renderCatalog() {
@@ -461,6 +659,7 @@ function renderCatalog() {
     if (!grid) return;
     const allProducts = getProductsData();
     const filtered = allProducts.filter(item => {
+        if (activeCategoryFilter && String(item.category || "").toLowerCase() !== String(activeCategoryFilter).toLowerCase()) return false;
         if (activeVehicle.brand && item.brand !== "Tüm Araçlar" && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) return false;
         return true;
     });
@@ -483,7 +682,9 @@ function openProductDetail(productId) {
     activeGalleryIndex = 0;
     const detailEl = document.getElementById("urunDetayAlani");
     const catalogEl = document.getElementById("katalog-alani");
+    const catPanel = document.getElementById("categoryProductsPanel");
     if (catalogEl) catalogEl.style.display = "none";
+    if (catPanel) catPanel.style.display = "none";
     if (detailEl) {
         detailEl.style.display = "block";
         const gallery = Array.isArray(product.gallery) && product.gallery.length ? product.gallery : [product.img];
@@ -504,6 +705,7 @@ function openProductDetail(productId) {
                 </div>
             </div>
         `;
+        detailEl.scrollIntoView({ behavior: "smooth" });
     }
 }
 
@@ -513,6 +715,7 @@ function closeProductDetail() {
     const catalogEl = document.getElementById("katalog-alani");
     if (detailEl) { detailEl.style.display = "none"; detailEl.innerHTML = ""; }
     if (catalogEl) catalogEl.style.display = "";
+    if (activeCategoryFilter) openCategoryProducts(activeCategoryFilter);
 }
 
 function stepDetailGallery(delta) {
