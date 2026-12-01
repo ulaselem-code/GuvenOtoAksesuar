@@ -157,6 +157,34 @@ const defaultProducts = [
     { id: 2038, code: "AMK-2038", title: "VW Amarok Omcap Kapalı Kabin Paslanmaz Çelik 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2022 -", price: "", img: "vw-amarok-omcap-kapali-kabin-paslanmaz-celik-2022-ve-sonrasi-137721-17-B.webp" },
     { id: 2039, code: "AMK-2039", title: "VW Amarok Omcap Yan Kapak Rafı Sol Taraf 1 Adet 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Pick-Up Cabin", yearGroup: "2022 -", price: "", img: "vw-amarok-omcap-yan-kapak-rafi-sol-taraf-1-adet-2022-ve-sonrasi-142124-18-B.webp" },
 
+    // YAN BASAMAKLAR (2010-2022) - Resim alanları hazır, sonra ekleyeceğin dosyalar için boş bırakıldı
+    { id: 1003, code: "AMK-1003", title: "VW Amarok Sideline Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1004, code: "AMK-1004", title: "VW Amarok Sideline Yan Basamak Alüminyum 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1005, code: "AMK-1005", title: "VW Amarok Sideline Yan Basamak Krom 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1014, code: "AMK-1014", title: "VW Amarok Nevada Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1023, code: "AMK-1023", title: "VW Amarok Opa Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1024, code: "AMK-1024", title: "VW Amarok Opa Yan Basamak Gri 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1025, code: "AMK-1025", title: "VW Amarok Dakar Yan Basamak Siyah V1 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1030, code: "AMK-1030", title: "VW Amarok Dakar Yan Basamak Siyah V2 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1031, code: "AMK-1031", title: "VW Amarok Dakar Yan Basamak Siyah V1 Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1036, code: "AMK-1036", title: "VW Amarok Dakar Yan Koruma Siyah V2 Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1039, code: "AMK-1039", title: "VW Amarok Faba Yan Basamak Gri 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1040, code: "AMK-1040", title: "VW Amarok Faba Yan Basamak Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2010-2022", price: "", img: "" },
+
+    // DODİK & KORUMA (2010-2022)
+    { id: 1019, code: "AMK-1019", title: "VW Amarok Çamurluk Dodikleri Vidalı AdBlue 4 Parça 2017-2022 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1020, code: "AMK-1020", title: "VW Amarok Çamurluk Dodikleri AdBlue 4 Parça 2017-2022 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1021, code: "AMK-1021", title: "VW Amarok Bagaj Kapağı Dodik 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1029, code: "AMK-1029", title: "VW Amarok Yarasa Kapı Dodik Seti 6 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1041, code: "AMK-1041", title: "VW Amarok Kapı Dodik Seti Abs 6 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1042, code: "AMK-1042", title: "VW Amarok Çamurluk Dodik Seti (19 cm Depo Kapaklı) Vidalı Abs 4 Parça 2012-2017 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1043, code: "AMK-1043", title: "VW Amarok Çamurluk Dodik Seti (19 cm Depo Kapaklı) Abs 4 Parça 2012-2017 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1045, code: "AMK-1045", title: "VW Amarok Dodik Seti Ledli Mat Siyah Depo Kapağı 23 cm Vidalı 4 Parça 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Dodik", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1033, code: "AMK-1033", title: "VW Amarok Dakar Çelik Ön Tampon Sensörlü-Sensörsüz 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1038, code: "AMK-1038", title: "VW Amarok Dakar Ön Tampon Çamurluk Ucu Siyah 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1044, code: "AMK-1044", title: "VW Amarok Jaguar Ön Koruma 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Ön Korumalar", yearGroup: "2010-2022", price: "", img: "" },
+    { id: 1028, code: "AMK-1028", title: "VW Amarok Dakar V2 Çelik Arka Tampon Ledli 2010-2021 Arası", brand: "Volkswagen", model: "Amarok", category: "Arka Korumalar", yearGroup: "2010-2022", price: "", img: "" },
+
     // EKRANLAR, BODY KİT, AKSESUAR & YIKAMA
     { id: 1, code: "GVN-901", title: "9 İnç Android Multimedya Ekran CarPlay & Android Auto", brand: "Tüm Araçlar", model: "Tümü", category: "9 İnç Android", yearGroup: "2016-2023", price: "7.800 TL", img: "9 inch.webp" },
     { id: 2, code: "GVN-1001", title: "10 İnç Android Multimedya Ekran DSP + CarPlay", brand: "Tüm Araçlar", model: "Tümü", category: "10 İnç Android", yearGroup: "2016-2023", price: "9.500 TL", img: "10 inch.webp" },
@@ -417,7 +445,7 @@ function openCategoryProducts(categoryName, slideIdx = null) {
         } else {
             gridEl.innerHTML = matched.map((item) => `
                 <div class="cat-prod-card" onclick="openProductDetail('${item.id}')">
-                    <img class="cat-prod-img" src="${assetUrl(item.img)}" alt="${item.title}">
+                    ${item.img ? `<img class="cat-prod-img" src="${assetUrl(item.img)}" alt="${item.title}">` : ""}
                     <span class="cat-prod-badge">${item.category}</span>
                     <p class="cat-prod-title">${item.title}</p>
                     ${item.price ? `<div class="cat-prod-price">${item.price}</div>` : ""}
@@ -605,7 +633,7 @@ function filterVehicle() {
 window.filterVehicle = filterVehicle;
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v18";
+    const storageKey = "guven_oto_products_v19";
     let list = [];
     try {
         list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
@@ -616,7 +644,7 @@ function getProductsData() {
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v18", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v19", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
 }
 
 function normalizeYearGroup(yearVal) {
@@ -693,7 +721,7 @@ function renderCatalog() {
         ? `<div style="grid-column:1/-1;background:#F8FAFC;padding:28px;border-radius:8px;text-align:center;"><p style="color:#475569;margin-bottom:12px;">Seçili kriterlere uygun ürün bulunamadı.</p><button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button></div>`
         : filtered.map((item) => `
             <div class="catalog-card" onclick="openProductDetail('${item.id}')" style="cursor:pointer;">
-                <div class="catalog-img-box"><img src="${assetUrl(item.img)}" alt="${item.title}"></div>
+                ${item.img ? `<div class="catalog-img-box"><img src="${assetUrl(item.img)}" alt="${item.title}"></div>` : ""}
                 <span style="display:inline-block;font-size:11px;font-weight:600;color:#0047AB;background:#EFF6FF;padding:2px 8px;border-radius:4px;margin-bottom:6px;align-self:flex-start;">${item.category}</span>
                 <p class="catalog-card-title">${item.title}</p>
                 ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : ""}
@@ -714,18 +742,19 @@ function openProductDetail(productId) {
     if (catPanel) catPanel.style.display = "none";
     if (detailEl) {
         detailEl.style.display = "block";
-        const gallery = Array.isArray(product.gallery) && product.gallery.length ? product.gallery : [product.img];
+        const gallery = Array.isArray(product.gallery) && product.gallery.length ? product.gallery : (product.img ? [product.img] : []);
         detailEl.innerHTML = `
             <div class="pd-top-bar">
                 <button type="button" class="pd-back-btn" onclick="closeProductDetail()">← Kataloga Dön</button>
             </div>
             <div class="pd-main-grid">
+                ${gallery.length ? `
                 <div>
                     <div class="pd-stage-wrap">
                         <img src="${assetUrl(gallery[activeGalleryIndex])}" alt="${product.title}">
                         ${gallery.length > 1 ? `<button type="button" class="pd-nav-arrow prev" onclick="stepDetailGallery(-1)">❮</button><button type="button" class="pd-nav-arrow next" onclick="stepDetailGallery(1)">❯</button>` : ""}
                     </div>
-                </div>
+                </div>` : ""}
                 <div>
                     <div class="pd-category-label">${product.category}</div>
                     <h2 class="pd-title">${product.title}</h2>
