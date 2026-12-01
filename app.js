@@ -1,939 +1,137 @@
-const staffPasswords = {
-    "Dükkan Sahibi": "1234",
-    "Personel": "1234"
+// Araç Yılları ve Kategoriye Göre Ürünler (Şimdilik Volkswagen Amarok)
+const vehicleCatalog = {
+  "Volkswagen": {
+    "Amarok": {
+      "2010-2022": {
+        "Yan Basamak": [
+          { name: "VW Amarok Sideline Yan Basamak Siyah 2010-2021 Arası", subYears: "2010-2021", image: "amarok-sideline-yan-basamak-siyah.webp" },
+          { name: "VW Amarok Sideline Yan Basamak Alüminyum 2010-2021 Arası", subYears: "2010-2021", image: "amarok-sideline-yan-basamak-aluminyum.webp" },
+          { name: "VW Amarok Sideline Yan Basamak Krom 2010-2021 Arası", subYears: "2010-2021", image: "amarok-sideline-yan-basamak-krom.webp" },
+          { name: "VW Amarok Nevada Yan Basamak Siyah 2010-2021 Arası", subYears: "2010-2021", image: "amarok-nevada-yan-basamak-siyah.webp" },
+          { name: "VW Amarok Opa Yan Basamak Siyah 2010-2021 Arası", subYears: "2010-2021", image: "amarok-opa-yan-basamak-siyah.webp" },
+          { name: "VW Amarok Opa Yan Basamak Gri 2010-2021 Arası", subYears: "2010-2021", image: "amarok-opa-yan-basamak-gri.webp" },
+          { name: "VW Amarok Dakar Yan Basamak Siyah V1 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dakar-yan-basamak-siyah-v1.webp" },
+          { name: "VW Amarok Dakar Yan Basamak Siyah V2 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dakar-yan-basamak-siyah-v2.webp" },
+          { name: "VW Amarok Dakar Yan Basamak Siyah V1 Ledli 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dakar-yan-basamak-siyah-v1-ledli.webp" },
+          { name: "VW Amarok Dakar Yan Koruma Siyah V2 Ledli 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dakar-yan-koruma-siyah-v2-ledli.webp" },
+          { name: "VW Amarok Faba Yan Basamak Gri 2010-2021 Arası", subYears: "2010-2021", image: "amarok-faba-yan-basamak-gri.webp" },
+          { name: "VW Amarok Faba Yan Basamak Siyah 2010-2021 Arası", subYears: "2010-2021", image: "amarok-faba-yan-basamak-siyah.webp" }
+        ],
+        "Dodik": [
+          { name: "VW Amarok Çamurluk Dodikleri Vidalı AdBlue 4 Parça 2017-2022 Arası", subYears: "2017-2022", image: "amarok-camurluk-dodikleri-vidali-adblue-4.webp" },
+          { name: "VW Amarok Çamurluk Dodikleri AdBlue 4 Parça 2017-2022 Arası", subYears: "2017-2022", image: "amarok-camurluk-dodikleri-adblue-4.webp" },
+          { name: "VW Amarok Bagaj Kapağı Dodik 2010-2021 Arası", subYears: "2010-2021", image: "amarok-bagaj-kapagi-dodik.webp" },
+          { name: "VW Amarok Yarasa Kapı Dodik Seti 6 Parça 2010-2021 Arası", subYears: "2010-2021", image: "amarok-yarasa-kapi-dodik-seti-6.webp" },
+          { name: "VW Amarok Kapı Dodik Seti Abs 6 Parça 2010-2021 Arası", subYears: "2010-2021", image: "amarok-kapi-dodik-seti-abs-6.webp" },
+          { name: "VW Amarok Çamurluk Dodik Seti (19 cm Depo Kapaklı) Vidalı Abs 4 Parça 2012-2017 Arası", subYears: "2012-2017", image: "amarok-camurluk-dodik-19cm-vidali-4.webp" },
+          { name: "VW Amarok Çamurluk Dodik Seti (19 cm Depo Kapaklı) Abs 4 Parça 2012-2017 Arası", subYears: "2012-2017", image: "amarok-camurluk-dodik-19cm-4.webp" },
+          { name: "VW Amarok Dodik Seti Ledli Mat Siyah Depo Kapağı 23 cm Vidalı 4 Parça 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dodik-seti-ledli-mat-siyah-23cm-vidali-4.webp" }
+        ],
+        "Pick-Up Cabin": [
+          { name: "VW Amarok Omcap Yan Kapak Rafı Sol Taraf 1 Adet 2010-2021 Arası", subYears: "2010-2021", image: "amarok-omcap-yan-kapak-rafi-sol.webp" },
+          { name: "VW Amarok Omcap Kapalı Kabin Paslanmaz Çelik 2010-2021 Arası", subYears: "2010-2021", image: "amarok-omcap-kapali-kabin-paslanmaz-celik.webp" },
+          { name: "VW Amarok Omcap Camlı Kabin Camp Paslanmaz Çelik 2010-2021 Arası", subYears: "2010-2021", image: "amarok-omcap-camli-kabin-camp-paslanmaz-celik.webp" },
+          { name: "VW Amarok Omcap Camlı Kabin Paslanmaz Çelik Sürgülü Yan Camlar 2010-2021 Arası", subYears: "2010-2021", image: "amarok-omcap-camli-kabin-surgulu-yan-camlar.webp" },
+          { name: "VW Amarok Omcap Camlı Kabin Paslanmaz Çelik 2010-2021 Arası", subYears: "2010-2021", image: "amarok-omcap-camli-kabin-paslanmaz-celik.webp" }
+        ],
+        "Rollback / Bagaj Kapama": [
+          { name: "VW Amarok Omback V2 Sürgülü Bagaj Kapama Siyah 2011-2022 Arası", subYears: "2011-2022", image: "amarok-omback-v2-surgulu-bagaj-kapama-siyah.webp" },
+          { name: "VW Amarok E-Omback Elektrikli Sürgülü Bagaj Kapama Siyah 2010-2021 Arası", subYears: "2010-2021", image: "amarok-e-omback-elektrikli-surgulu-bagaj-kapama-siyah.webp" },
+          { name: "VW Amarok Dakar Rollbar Kısa 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dakar-rollbar-kisa.webp" },
+          { name: "VW Amarok Dakar Sepetli Rollbar V2 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dakar-sepetli-rollbar-v2.webp" },
+          { name: "VW Amarok Dakar Rollbar V2 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dakar-rollbar-v2.webp" },
+          { name: "VW Amarok Dakar Çadır Rollbarı Bed Rack 2016-2021 Arası", subYears: "2016-2021", image: "amarok-dakar-cadir-rollbari-bed-rack.webp" }
+        ],
+        "Ara Atkılar": [
+          { name: "VW Amarok Dakar Kasa Üstü Ara Atkı 2 Parça 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dakar-kasa-ustu-ara-atki-2.webp" },
+          { name: "VW Amarok Orijinal Oluklu Ara Atkı Siyah 2 Parça 2010-2021 Arası", subYears: "2010-2021", image: "amarok-orijinal-oluklu-ara-atki-siyah-2.webp" },
+          { name: "VW Amarok Orijinal Oluklu Ara Atkı Gri 2 Parça 2010-2021 Arası", subYears: "2010-2021", image: "amarok-orijinal-oluklu-ara-atki-gri-2.webp" },
+          { name: "VW Amarok Siyah Ara Atkı Bold Bar 2 Parça 110-132cm 2010-2021 Arası", subYears: "2010-2021", image: "amarok-siyah-ara-atki-bold-bar-110-132cm.webp" },
+          { name: "VW Amarok Gri Ara Atkı Bold Bar 2 Parça 110-132cm 2010-2021 Arası", subYears: "2010-2021", image: "amarok-gri-ara-atki-bold-bar-110-132cm.webp" }
+        ],
+        "Kasa Havuzu & Koruma": [
+          { name: "VW Amarok Kasa Kenar Koruma 3 Parça Abs 2012-2017 Arası", subYears: "2012-2017", image: "amarok-kasa-kenar-koruma-3-abs.webp" }
+        ],
+        "Çeki Demiri": [
+          { name: "VW Amarok Dakar Çeki Demiri 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dakar-ceki-demiri.webp" }
+        ],
+        "Ön Korumalar": [
+          { name: "VW Amarok Dakar Çelik Ön Tampon Sensörlü-Sensörsüz 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dakar-celik-on-tampon.webp" },
+          { name: "VW Amarok Dakar Ön Tampon Çamurluk Ucu Siyah 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dakar-on-tampon-camurluk-ucu-siyah.webp" },
+          { name: "VW Amarok Jaguar Ön Koruma 2010-2021 Arası", subYears: "2010-2021", image: "amarok-jaguar-on-koruma.webp" }
+        ],
+        "Arka Korumalar": [
+          { name: "VW Amarok Dakar V2 Çelik Arka Tampon Ledli Sensörlü-Sensörsüz 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dakar-v2-celik-arka-tampon-ledli.webp" }
+        ],
+        "Kaput & Gövde Aksesuarları": [
+          { name: "VW Amarok Kapı Eşiği Abs 4 Parça 2010-2021 Arası", subYears: "2010-2021", image: "amarok-kapi-esigi-abs-4.webp" },
+          { name: "VW Amarok Dragon Ön Kaput Koruyucu 3 Parça 2010-2021 Arası", subYears: "2010-2021", image: "amarok-dragon-on-kaput-koruyucu-3.webp" },
+          { name: "VW Amarok Ön Kaput Scoop 2010-2021 Arası", subYears: "2010-2021", image: "amarok-on-kaput-scoop.webp" }
+        ]
+      },
+      "2022 -": {
+        "Yan Basamak": [
+          { name: "VW Amarok Sideline Yan Basamak Siyah 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-sideline-yan-basamak-siyah.webp" },
+          { name: "VW Amarok Sideline Yan Basamak Alüminyum 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-sideline-yan-basamak-aluminyum.webp" },
+          { name: "VW Amarok Sideline Yan Basamak Krom 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-sideline-yan-basamak-krom.webp" },
+          { name: "VW Amarok Dakar Yan Basamak Siyah V2 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-dakar-yan-basamak-siyah-v2.webp" },
+          { name: "VW Amarok Dakar Yan Basamak Siyah V2 Ledli 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-dakar-yan-basamak-siyah-v2-ledli.webp" },
+          { name: "VW Amarok Dakar Yan Basamak Siyah V1 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-dakar-yan-basamak-siyah-v1.webp" },
+          { name: "VW Amarok Dakar Yan Basamak Siyah V1 Ledli 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-dakar-yan-basamak-siyah-v1-ledli.webp" },
+          { name: "VW Amarok Amazon Siyah Yan Basamak Çap:76 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-amazon-siyah-yan-basamak-cap76.webp" },
+          { name: "VW Amarok Amazon Krom Yan Basamak Çap:76 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-amazon-krom-yan-basamak-cap76.webp" },
+          { name: "VW Amarok Proside Yan Basamak Siyah 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-proside-yan-basamak-siyah.webp" },
+          { name: "VW Amarok Proside Yan Basamak Alüminyum 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-proside-yan-basamak-aluminyum.webp" },
+          { name: "VW Amarok Proside Yan Basamak Krom 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-proside-yan-basamak-krom.webp" },
+          { name: "VW Amarok Blackline Yan Basamak Siyah 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-blackline-yan-basamak-siyah.webp" },
+          { name: "VW Amarok Blackline Yan Basamak Alüminyum 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-blackline-yan-basamak-aluminyum.webp" },
+          { name: "VW Amarok Blackline Yan Basamak Krom 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-blackline-yan-basamak-krom.webp" }
+        ],
+        "Dodik": [
+          { name: "VW Amarok Yarasa Kapı Dodik Seti 6 Parça 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-yarasa-kapi-dodik-seti-6.webp" },
+          { name: "VW Amarok Kapı Dodik Seti 4 Parça 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-kapi-dodik-seti-4.webp" }
+        ],
+        "Pick-Up Cabin": [
+          { name: "VW Amarok Omcap Kapalı Kabin Paslanmaz Çelik 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-omcap-kapali-kabin-paslanmaz-celik.webp" },
+          { name: "VW Amarok Omcap Yan Kapak Rafı Sol Taraf 1 Adet 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-omcap-yan-kapak-rafi-sol.webp" },
+          { name: "VW Amarok Omcap Camlı Kabin Camp Paslanmaz Çelik 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-omcap-camli-kabin-camp-paslanmaz-celik.webp" },
+          { name: "VW Amarok Omcap Camlı Kabin Paslanmaz Çelik Sürgülü Yan Camlar 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-omcap-camli-kabin-surgulu-yan-camlar.webp" },
+          { name: "VW Amarok Omcap Camlı Kabin Paslanmaz Çelik 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-omcap-camli-kabin-paslanmaz-celik.webp" }
+        ],
+        "Rollback / Bagaj Kapama": [
+          { name: "VW Amarok Omback Sürgülü Bagaj Kapama Siyah 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-omback-surgulu-bagaj-kapama-siyah.webp" }
+        ],
+        "Kasa Havuzu & Koruma": [
+          { name: "VW Amarok Kasa İç Havuzu 5 Parça Set 2023 ve Sonrası", subYears: "2023 ve Sonrası", image: "amarok-2023-kasa-ic-havuzu-5-parca-set.webp" },
+          { name: "VW Amarok Kasa İç Havuzu Taban 2023 ve Sonrası", subYears: "2023 ve Sonrası", image: "amarok-2023-kasa-ic-havuzu-taban.webp" },
+          { name: "VW Amarok Kasa Sızdırmazlık Kiti 4 Parça 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-kasa-sizdirmazlik-kiti-4.webp" },
+          { name: "VW Amarok Kasa Havuzu 5 Parça 2023 ve Sonrası", subYears: "2023 ve Sonrası", image: "amarok-2023-kasa-havuzu-5.webp" }
+        ],
+        "Bagaj Amortisörü": [
+          { name: "VW Amarok Bagaj Kapağı Amortisörü 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-bagaj-kapagi-amortisoru.webp" }
+        ],
+        "Çeki Demiri": [
+          { name: "VW Amarok Dakar Çeki Demiri 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-dakar-ceki-demiri.webp" }
+        ],
+        "Ön Korumalar": [
+          { name: "VW Amarok Texas Ön Alt Koruma Çap:76 Krom 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-texas-on-alt-koruma-cap76-krom.webp" },
+          { name: "VW Amarok Texas Ön Alt Koruma Çap:76 Siyah 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-texas-on-alt-koruma-cap76-siyah.webp" }
+        ],
+        "Arka Korumalar": [
+          { name: "VW Amarok Dakar V2 Çelik Arka Tampon Ledli Kör Nokta Sistemi Özel Tasarım 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-dakar-v2-celik-arka-tampon-ledli-kor-nokta.webp" },
+          { name: "VW Amarok Amazon Arka Koruma Çap:76 Siyah 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-amazon-arka-koruma-cap76-siyah.webp" },
+          { name: "VW Amarok Amazon Arka Koruma Çap:76 Krom 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-amazon-arka-koruma-cap76-krom.webp" }
+        ],
+        "Tavan Çıtaları": [
+          { name: "VW Amarok Solid Tavan Çıtası Yapıştırma Siyah 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-solid-tavan-citasi-yapistirma-siyah.webp" },
+          { name: "VW Amarok Solid Tavan Çıtası Yapıştırma Gri 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-solid-tavan-citasi-yapistirma-gri.webp" },
+          { name: "VW Amarok Solid Tavan Çıtası Siyah 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-solid-tavan-citasi-siyah.webp" },
+          { name: "VW Amarok Solid Tavan Çıtası Alüminyum 2022 ve Sonrası", subYears: "2022 ve Sonrası", image: "amarok-2022-solid-tavan-citasi-aluminyum.webp" }
+        ],
+        "Ara Atkılar": [
+          { name: "VW Amarok Dakar Kasa Üstü Ara Atkı 2 Parça Siyah 130-177cm 2023 ve Sonrası", subYears: "2023 ve Sonrası", image: "amarok-2023-dakar-kasa-ustu-ara-atki-siyah-130-177cm.webp" }
+        ]
+      }
+    }
+  }
 };
-
-const carData = {
-    "Abarth": ["500", "595", "695"],
-    "Alfa Romeo": ["147", "156", "159", "Giulietta", "Giulia", "MiTo", "Stelvio", "Tonale"],
-    "Aston Martin": ["DB9", "DB11", "DB12", "DBX", "Rapide", "Vantage"],
-    "Audi": ["A1", "A3", "A4", "A5", "A6", "A7", "A8", "Q2", "Q3", "Q5", "Q7", "Q8", "TT", "e-tron"],
-    "Bentley": ["Bentayga", "Continental GT", "Flying Spur"],
-    "BMW": ["1 Serisi", "2 Serisi", "3 Serisi", "4 Serisi", "5 Serisi", "6 Serisi", "7 Serisi", "X1", "X2", "X3", "X4", "X5", "X6", "X7", "Z4", "iX", "i4"],
-    "BYD": ["Atto 3", "Dolphin", "Han", "Seal", "Seal U", "Tang"],
-    "Chery": ["Alia", "Kimo", "Niche", "Omoda 5", "Tiggo 3", "Tiggo 7 Pro", "Tiggo 8 Pro"],
-    "Chevrolet": ["Aveo", "Camaro", "Captiva", "Cruze", "Epica", "Kalos", "Lacetti", "Spark", "Trax"],
-    "Chrysler": ["300C", "PT Cruiser", "Sebring", "Voyager"],
-    "Citroën": ["Ami", "Berlingo", "C-Elysée", "C1", "C2", "C3", "C3 Aircross", "C4", "C4 Cactus", "C4 X", "C5", "C5 Aircross", "Jumper", "Jumpy", "Nemo", "Saxo", "Xsara"],
-    "Cupra": ["Ateca", "Born", "Formentor", "Leon"],
-    "Dacia": ["Dokker", "Duster", "Jogger", "Lodgy", "Logan", "Sandero", "Sandero Stepway", "Solenza", "Spring"],
-    "Daewoo": ["Lanos", "Matiz", "Nubira"],
-    "Daihatsu": ["Cuore", "Materia", "Sirion", "Terios"],
-    "DFSK": ["Fengon 5", "Fengon 500", "Glory 580", "Seres 3"],
-    "Dodge": ["Caliber", "Challenger", "Charger", "Nitro", "RAM"],
-    "DS Automobiles": ["DS 3", "DS 4", "DS 5", "DS 7", "DS 9"],
-    "Ferrari": ["296 GTB", "458", "488", "F8", "Portofino", "Purosangue", "Roma", "SF90"],
-    "Fiat": ["124 Spider", "500", "500L", "500X", "Albea", "Brava", "Bravo", "Doblo", "Ducato", "Egea", "Fiorino", "Freemont", "Grande Punto", "Idea", "Linea", "Marea", "Palio", "Panda", "Pratico", "Punto", "Scudo", "Siena", "Stilo", "Tempra", "Tipo", "Uno"],
-    "Ford": ["B-Max", "C-Max", "Courier", "EcoSport", "Edge", "Escort", "Explorer", "Fiesta", "Focus", "Fusion", "Galaxy", "Ka", "Kuga", "Mondeo", "Mustang", "Puma", "Ranger", "S-Max", "Taunus", "Tourneo Connect", "Tourneo Courier", "Tourneo Custom", "Transit"],
-    "Geely": ["Echo", "Emgrand", "Familia", "FC"],
-    "Honda": ["Accord", "City", "Civic", "CR-V", "CR-Z", "HR-V", "Jazz", "Prelude", "S2000", "ZR-V"],
-    "Hyundai": ["Accent", "Accent Blue", "Accent Era", "Atos", "Bayon", "Elantra", "Getz", "Grand Starex", "H-100", "i10", "i20", "i30", "i40", "Ioniq 5", "Ioniq 6", "ix35", "Kona", "Matrix", "Santa Fe", "Sonata", "Staria", "Tucson"],
-    "Infiniti": ["FX", "G37", "Q30", "Q50", "QX70"],
-    "Isuzu": ["D-Max", "N-Serisi"],
-    "Iveco": ["Daily"],
-    "Jaecoo": ["Jaecoo 7"],
-    "Jaguar": ["E-Pace", "F-Pace", "F-Type", "I-Pace", "S-Type", "X-Type", "XE", "XF", "XJ"],
-    "Jeep": ["Avenger", "Cherokee", "Commander", "Compass", "Grand Cherokee", "Patriot", "Renegade", "Wrangler"],
-    "KGM (SsangYong)": ["Actyon", "Korando", "Kyron", "Musso Grand", "Rexton", "Tivoli", "Torres"],
-    "Kia": ["Bongo", "Carens", "Carnival", "Ceed", "Cerato", "EV6", "EV9", "Magentis", "Niro", "Picanto", "ProCeed", "Rio", "Sorento", "Soul", "Sportage", "Stonic", "Venga", "XCeed"],
-    "Lada": ["Kalina", "Niva", "Samara", "Vega", "Vesta"],
-    "Lamborghini": ["Aventador", "Huracán", "Revuelto", "Urus"],
-    "Lancia": ["Delta", "Thema", "Ypsilon"],
-    "Land Rover": ["Defender", "Discovery", "Discovery Sport", "Freelander", "Range Rover", "Range Rover Evoque", "Range Rover Sport", "Range Rover Velar"],
-    "Leapmotor": ["C10", "T03"],
-    "Lexus": ["CT", "ES", "GS", "IS", "LBX", "LS", "NX", "RX", "UX"],
-    "Maserati": ["Ghibli", "GranTurismo", "Grecale", "Levante", "Quattroporte"],
-    "Maxus": ["Deliver 9", "eDeliver 3"],
-    "Mazda": ["2", "3", "5", "6", "323", "626", "CX-3", "CX-30", "CX-5", "CX-9", "MX-5"],
-    "Mercedes-Benz": ["A Serisi", "B Serisi", "C Serisi", "CL", "CLA", "CLC", "CLK", "CLS", "E Serisi", "EQA", "EQB", "EQC", "EQE", "EQS", "G Serisi", "GL", "GLA", "GLB", "GLC", "GLE", "GLK", "GLS", "ML", "S Serisi", "SL", "SLC", "SLK", "Sprinter", "Vaneo", "Viano", "Vito", "X-Class"],
-    "MG": ["EHS", "HS", "Marvel R", "MG4", "ZS", "ZS EV"],
-    "Mini": ["Clubman", "Cooper", "Countryman", "One", "Paceman"],
-    "Mitsubishi": ["ASX", "Attrage", "Carisma", "Colt", "Eclipse Cross", "L200", "L300", "Lancer", "Outlander", "Pajero", "Space Star"],
-    "Neta": ["Neta U", "Neta X"],
-    "Nissan": ["Almera", "Juke", "Micra", "Navara", "Note", "Pathfinder", "Primera", "Pulsar", "Qashqai", "Skystar", "Sunny", "Terrano", "X-Trail"],
-    "Omoda": ["Omoda 5"],
-    "Opel": ["Adam", "Agila", "Antara", "Astra", "Cascada", "Combo", "Corsa", "Crossland", "Frontera", "Grandland", "Insignia", "Meriva", "Mokka", "Movano", "Omega", "Signum", "Tigra", "Vectra", "Vivaro", "Zafira"],
-    "Peugeot": ["106", "107", "108", "2008", "206", "207", "208", "3008", "301", "306", "307", "308", "406", "407", "408", "5008", "508", "607", "Bipper", "Boxer", "Expert", "Partner", "RCZ", "Rifter"],
-    "Porsche": ["718 Boxster", "718 Cayman", "911", "Cayenne", "Macan", "Panamera", "Taycan"],
-    "Proton": ["Gen-2", "Persona", "Saga", "Waja"],
-    "Renault": ["Austral", "Captur", "Clio", "Espace", "Express", "Fluence", "Grand Scenic", "Kadjar", "Kangoo", "Koleos", "Laguna", "Latitude", "Master", "Megane", "Modus", "R9", "R11", "R12", "R19", "R21", "Rafale", "Safrane", "Scenic", "Symbol", "Taliant", "Talisman", "Trafic", "Twingo", "Zoe"],
-    "Rolls-Royce": ["Cullinan", "Ghost", "Phantom", "Wraith"],
-    "Rover": ["25", "45", "75", "200", "400"],
-    "Saab": ["9-3", "9-5"],
-    "Seat": ["Alhambra", "Altea", "Arona", "Ateca", "Cordoba", "Exeo", "Ibiza", "Leon", "Tarraco", "Toledo"],
-    "Skoda": ["Citigo", "Enyaq", "Fabia", "Favorit", "Felicia", "Kamiq", "Karoq", "Kodiaq", "Octavia", "Rapid", "Roomster", "Scala", "Superb", "Yeti"],
-    "Skywell": ["ET5"],
-    "Smart": ["ForFour", "ForTwo"],
-    "Subaru": ["BRZ", "Forester", "Impreza", "Legacy", "Levorg", "Outback", "Solterra", "XV"],
-    "Suzuki": ["Alto", "Baleno", "Grand Vitara", "Ignis", "Jimny", "S-Cross", "Splash", "Swift", "SX4", "Vitara"],
-    "Tata": ["Indica", "Indigo", "Manza", "Safari", "Telcoline", "Vista", "Xenon"],
-    "Tesla": ["Model 3", "Model S", "Model X", "Model Y"],
-    "Tofaş": ["Doğan", "Kartal", "Murat 131", "Serçe", "Şahin"],
-    "Togg": ["T10F", "T10X"],
-    "Toyota": ["Auris", "Avensis", "C-HR", "Camry", "Carina", "Celica", "Corolla", "Corolla Cross", "Corona", "GT86", "Hiace", "Hilux", "Land Cruiser", "Proace City", "RAV4", "Supra", "Urban Cruiser", "Verso", "Yaris", "Yaris Cross"],
-    "Volkswagen": ["Amarok", "Arteon", "Beetle", "Bora", "Caddy", "Caravelle", "CC", "Crafter", "Eos", "Golf", "ID.3", "ID.4", "ID.7", "Jetta", "Lupo", "Multivan", "Passat", "Passat Alltrack", "Passat Variant", "Phaeton", "Polo", "Scirocco", "Sharan", "T-Cross", "T-Roc", "Taigo", "Tiguan", "Touareg", "Touran", "Transporter", "Up!"],
-    "Volvo": ["C30", "C40", "C70", "EX30", "EX90", "S40", "S60", "S70", "S80", "S90", "V40", "V50", "V60", "V70", "V90", "XC40", "XC60", "XC70", "XC90"],
-    "Voyah": ["Free"]
-};
-
-const YEAR_RANGES = [
-    "2024 -",
-    "2016-2023",
-    "2007-2015",
-    "2001-2006"
-];
-
-const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar", "Kaput Rüzgarlığı", "Krom Paspas"];
-
-const defaultProducts = [
-    {
-        id: 1,
-        code: "GVN-704SDC",
-        title: "Volkswagen Passat B8 Android Multimedya Ekran CarPlay",
-        brand: "Volkswagen",
-        model: "Passat",
-        category: "Multimedya",
-        yearGroup: "2016-2023",
-        price: "7.800 TL",
-        oldPrice: "9.200 TL",
-        discount: "%15",
-        img: "passat.webp"
-    },
-    {
-        id: 2,
-        code: "GVN-703SDC",
-        title: "Audi A4 / Q7 Android Multimedya Sistemi (2007-2015)",
-        brand: "Audi",
-        model: "Q7",
-        category: "Multimedya",
-        yearGroup: "2007-2015",
-        price: "32.000 TL",
-        oldPrice: "",
-        discount: "",
-        img: "passat.webp"
-    },
-    {
-        id: 3,
-        code: "GVN-478XDC",
-        title: "BMW 3 Serisi / F20 Android Multimedya Sistemi",
-        brand: "BMW",
-        model: "3 Serisi",
-        category: "Multimedya",
-        yearGroup: "2007-2015",
-        price: "19.999 TL",
-        oldPrice: "28.799 TL",
-        discount: "%31",
-        img: "passat.webp"
-    },
-    {
-        id: 101,
-        code: "BSK-205QQ",
-        title: "Nissan Qashqai Orijinal Tip Alüminyum Yan Basamak Seti",
-        brand: "Nissan",
-        model: "Qashqai",
-        category: "Yan Basamak",
-        yearGroup: "2016-2023",
-        price: "6.400 TL",
-        oldPrice: "7.500 TL",
-        discount: "%15",
-        img: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        id: 102,
-        code: "BSK-310VW",
-        title: "Volkswagen Tiguan Yan Basamak Takımı (2024 ve Sonrası)",
-        brand: "Volkswagen",
-        model: "Tiguan",
-        category: "Yan Basamak",
-        yearGroup: "2024 -",
-        price: "7.800 TL",
-        oldPrice: "",
-        discount: "",
-        img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        id: 103,
-        code: "BSK-412HY",
-        title: "Hyundai Tucson Yan Basamak Seti Mat Siyah & Alüminyum",
-        brand: "Hyundai",
-        model: "Tucson",
-        category: "Yan Basamak",
-        yearGroup: "2016-2023",
-        price: "6.850 TL",
-        oldPrice: "7.900 TL",
-        discount: "%13",
-        img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        id: 4,
-        title: "Volkswagen Passat B8 R-Line Ön Tampon Eki & Body Kit Seti",
-        brand: "Volkswagen",
-        model: "Passat",
-        category: "Body Kit",
-        yearGroup: "2016-2023",
-        price: "9.500 TL",
-        img: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        id: 5,
-        title: "Volkswagen Passat Yarasa Ayna Kapağı & Bagaj Spoyler Aksesuar",
-        brand: "Volkswagen",
-        model: "Passat",
-        category: "Araç Aksesuarları",
-        yearGroup: "2016-2023",
-        price: "1.450 TL",
-        img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        id: 6,
-        title: "Profesyonel Cam Kireç & Su Lekesi Temizliği + Su İtici Kaplama",
-        brand: "Tüm Araçlar",
-        model: "Tümü",
-        category: "Cam Kireç Temizliği",
-        yearGroup: "Tümü",
-        price: "900 TL",
-        img: "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-        id: 7,
-        title: "İç & Dış Cilalı Köpük Oto Yıkama + Detaylı Jant Temizliği",
-        brand: "Tüm Araçlar",
-        model: "Tümü",
-        category: "Oto Yıkama",
-        yearGroup: "Tümü",
-        price: "400 TL",
-        img: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=600&q=80"
-    }
-];
-
-const SHOWCASE_CATEGORIES = ["Multimedya", "Yan Basamak"];
-
-let activeVehicle = { brand: "", model: "", year: "" };
-let activeShowcaseBrand = "";
-let showcaseSort = "recommended";
-let favoriteIds = new Set(JSON.parse(localStorage.getItem("guven_oto_favs_v1") || "[]"));
-let uploadedImageBase64 = "";
-
-document.addEventListener("DOMContentLoaded", () => {
-    try { ensureBrandsPopulated(); } catch (e) {}
-    try { renderBrandCategoryCards(); } catch (e) {}
-    try { initCarousel("categoriesTrack", "nextBtn", "prevBtn"); } catch (e) {}
-    try { initCarousel("brandsTrack", "brandNextBtn", "brandPrevBtn"); } catch (e) {}
-    try { renderCatalog(); } catch (e) {}
-    try { handleFileInput(); } catch (e) {}
-    try { bindModals(); } catch (e) {}
-});
-
-function parsePriceNumber(priceStr) {
-    if (!priceStr) return 0;
-    const cleaned = String(priceStr)
-        .replace(/[^\d,.-]/g, "")
-        .replace(/\./g, "")
-        .replace(",", ".");
-    const num = parseFloat(cleaned);
-    return Number.isNaN(num) ? 0 : num;
-}
-
-function toggleFavorite(id, event) {
-    if (event) {
-        event.preventDefault();
-        event.stopPropagation();
-    }
-    if (favoriteIds.has(id)) {
-        favoriteIds.delete(id);
-    } else {
-        favoriteIds.add(id);
-    }
-    localStorage.setItem("guven_oto_favs_v1", JSON.stringify(Array.from(favoriteIds)));
-    renderCatalog();
-}
-
-function selectShowcaseBrand(brandName) {
-    activeShowcaseBrand = (activeShowcaseBrand === brandName) ? "" : brandName;
-    renderCatalog();
-}
-
-function changeShowcaseSort(sortVal) {
-    showcaseSort = sortVal;
-    renderCatalog();
-}
-
-function ensureBrandsPopulated() {
-    const brandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
-    const brandSelect = document.getElementById("brandSelect");
-    const prodBrandSelect = document.getElementById("prodBrand");
-    const datalist = document.getElementById("turkeyVehiclesList");
-
-    if (brandSelect) {
-        brandSelect.innerHTML = '<option value="">Marka Seçiniz</option>';
-        brandNames.forEach(brand => {
-            const opt = document.createElement("option");
-            opt.value = brand;
-            opt.textContent = brand;
-            brandSelect.appendChild(opt);
-        });
-    }
-
-    if (prodBrandSelect) {
-        prodBrandSelect.innerHTML = '<option value="Tüm Araçlar">Tüm Araçlar (Genel Hizmet / Aksesuar)</option>';
-        brandNames.forEach(brand => {
-            const opt = document.createElement("option");
-            opt.value = brand;
-            opt.textContent = brand;
-            prodBrandSelect.appendChild(opt);
-        });
-        prodBrandSelect.onchange = updatePanelModels;
-    }
-
-    if (datalist) {
-        datalist.innerHTML = "";
-        brandNames.forEach(brand => {
-            const bOpt = document.createElement("option");
-            bOpt.value = brand;
-            datalist.appendChild(bOpt);
-
-            carData[brand].forEach(model => {
-                const mOpt = document.createElement("option");
-                mOpt.value = `${brand} ${model}`;
-                datalist.appendChild(mOpt);
-            });
-        });
-    }
-}
-
-function updatePanelModels() {
-    const brand = document.getElementById("prodBrand")?.value || "";
-    const prodModelSelect = document.getElementById("prodModel");
-    if (!prodModelSelect) return;
-
-    prodModelSelect.innerHTML = '<option value="Tümü">Tüm Modeller</option>';
-    if (brand && carData[brand]) {
-        carData[brand].forEach(m => {
-            const opt = document.createElement("option");
-            opt.value = m;
-            opt.textContent = m;
-            prodModelSelect.appendChild(opt);
-        });
-    }
-}
-
-function renderBrandCategoryCards() {
-    const brandsTrack = document.getElementById("brandsTrack");
-    if (!brandsTrack) return;
-
-    const brandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
-    brandsTrack.innerHTML = "";
-
-    brandNames.forEach(brand => {
-        const initials = brand
-            .replace(/\(.*\)/g, "")
-            .trim()
-            .split(/\s+/)
-            .slice(0, 2)
-            .map(w => w[0])
-            .join("")
-            .toUpperCase();
-
-        const safeBrand = brand.replace(/'/g, "\\'");
-        brandsTrack.innerHTML += `
-            <div class="category-card" onclick="quickBrandFilter('${safeBrand}')" title="${brand} modellerini ve parçalarını gör">
-                <div class="circle-img" style="font-weight:800; font-size:20px; color:#0047AB; background:#EFF6FF;">
-                    ${initials}
-                </div>
-                <span class="category-name">${brand}</span>
-            </div>
-        `;
-    });
-}
-
-function quickBrandFilter(brandName) {
-    activeVehicle = { brand: brandName, model: "", year: "" };
-
-    const brandSelect = document.getElementById("brandSelect");
-    if (brandSelect) {
-        brandSelect.value = brandName;
-        updateModels();
-    }
-
-    const titleEl = document.getElementById("selectedVehicleTitle");
-    if (titleEl) titleEl.innerText = `${brandName} — Parçalar & Hizmetler`;
-
-    const resultBox = document.getElementById("filterResult");
-    const resultText = document.getElementById("resultText");
-    const waLink = document.getElementById("waLink");
-    if (resultText) {
-        resultText.innerHTML = `<strong>${brandName}</strong> için uyumlu parçalar ve yıkama/bakım hizmetleri aşağıda listelenmiştir.`;
-    }
-    if (waLink) {
-        waLink.href = `https://wa.me/905000000000?text=${encodeURIComponent("Merhaba Güven Oto, " + brandName + " için parça ve hizmet bilgisi almak istiyorum.")}`;
-    }
-    if (resultBox) resultBox.style.display = "flex";
-
-    renderCatalog();
-    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
-}
-
-function initCarousel(trackId, nextId, prevId) {
-    const track = document.getElementById(trackId);
-    const nextBtn = document.getElementById(nextId);
-    const prevBtn = document.getElementById(prevId);
-    if (!track || !nextBtn || !prevBtn) return;
-
-    nextBtn.addEventListener("click", () => track.scrollBy({ left: 320, behavior: "smooth" }));
-    prevBtn.addEventListener("click", () => track.scrollBy({ left: -320, behavior: "smooth" }));
-}
-
-function updateModels() {
-    const brandEl = document.getElementById("brandSelect");
-    const modelSelect = document.getElementById("modelSelect");
-    const yearSelect = document.getElementById("yearSelect");
-    if (!brandEl || !modelSelect) return;
-
-    const brand = brandEl.value;
-    modelSelect.innerHTML = '<option value="">Model Seçiniz</option>';
-    if (yearSelect) {
-        yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
-        yearSelect.disabled = true;
-    }
-
-    if (brand && carData[brand]) {
-        modelSelect.disabled = false;
-        carData[brand].forEach(model => {
-            const opt = document.createElement("option");
-            opt.value = model;
-            opt.textContent = model;
-            modelSelect.appendChild(opt);
-        });
-        const otherOpt = document.createElement("option");
-        otherOpt.value = "Diğer";
-        otherOpt.textContent = "Diğer / Tüm Modeller";
-        modelSelect.appendChild(otherOpt);
-    } else {
-        modelSelect.disabled = true;
-    }
-}
-
-function enableYears() {
-    const modelEl = document.getElementById("modelSelect");
-    const yearSelect = document.getElementById("yearSelect");
-    if (!modelEl || !yearSelect) return;
-
-    yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
-    if (modelEl.value) {
-        yearSelect.disabled = false;
-        YEAR_RANGES.forEach(range => {
-            const opt = document.createElement("option");
-            opt.value = range;
-            opt.textContent = range;
-            yearSelect.appendChild(opt);
-        });
-    } else {
-        yearSelect.disabled = true;
-    }
-}
-
-function filterVehicle() {
-    const brand = document.getElementById("brandSelect")?.value || "";
-    const model = document.getElementById("modelSelect")?.value || "";
-    const year = document.getElementById("yearSelect")?.value || "";
-    const resultBox = document.getElementById("filterResult");
-    const resultText = document.getElementById("resultText");
-    const waLink = document.getElementById("waLink");
-
-    if (!brand) {
-        alert("Lütfen önce araç markası seçiniz.");
-        return;
-    }
-
-    activeVehicle = { brand, model, year };
-    const titleStr = `${brand}${model && model !== "Diğer" ? " " + model : ""}${year ? " (" + year + ")" : ""} — Uyumlu Parçalar & Hizmetler`;
-    const titleEl = document.getElementById("selectedVehicleTitle");
-    if (titleEl) titleEl.innerText = titleStr;
-
-    const infoStr = `${brand}${model && model !== "Diğer" ? " " + model : ""}${year ? " (" + year + ")" : ""}`;
-    if (resultText) {
-        resultText.innerHTML = `<strong>${infoStr}</strong> için multimedya, yan basamak, body kit, aksesuar ve yıkama hizmetleri listelenmiştir.`;
-    }
-    if (waLink) {
-        waLink.href = `https://wa.me/905000000000?text=${encodeURIComponent("Merhaba Güven Oto, " + infoStr + " için parça ve hizmet bilgisi almak istiyorum.")}`;
-    }
-    if (resultBox) resultBox.style.display = "flex";
-
-    renderCatalog();
-    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
-}
-
-function quickCategoryFilter(categoryName) {
-    activeShowcaseBrand = "";
-    document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach(cb => {
-        cb.checked = (cb.value === categoryName);
-    });
-    const titleEl = document.getElementById("selectedVehicleTitle");
-    if (titleEl && !activeVehicle.brand) {
-        titleEl.innerText = categoryName;
-    }
-    renderCatalog();
-    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
-}
-
-function applySidebarFilters() {
-    renderCatalog();
-}
-
-function resetCatalogView() {
-    activeVehicle = { brand: "", model: "", year: "" };
-    activeShowcaseBrand = "";
-    showcaseSort = "recommended";
-
-    const brandSelect = document.getElementById("brandSelect");
-    const modelSelect = document.getElementById("modelSelect");
-    const yearSelect = document.getElementById("yearSelect");
-    const searchInput = document.getElementById("searchInput");
-    const filterResult = document.getElementById("filterResult");
-    const titleEl = document.getElementById("selectedVehicleTitle");
-
-    if (brandSelect) brandSelect.value = "";
-    if (modelSelect) {
-        modelSelect.innerHTML = '<option value="">Model Seçiniz</option>';
-        modelSelect.disabled = true;
-    }
-    if (yearSelect) {
-        yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
-        yearSelect.disabled = true;
-    }
-    if (searchInput) searchInput.value = "";
-    if (filterResult) filterResult.style.display = "none";
-    if (titleEl) titleEl.innerText = "Tüm Parça, Aksesuar & Yıkama Hizmetleri";
-
-    document.querySelectorAll('.sidebar-filters input[type="checkbox"]').forEach(cb => cb.checked = false);
-    renderCatalog();
-}
-
-function searchCatalog() {
-    const typed = document.getElementById("searchInput")?.value.trim() || "";
-    if (!typed) {
-        resetCatalogView();
-        return;
-    }
-
-    const lowerTyped = typed.toLowerCase();
-    let matchedBrand = "";
-    let matchedModel = "";
-
-    for (const brand of Object.keys(carData)) {
-        if (brand.toLowerCase() === lowerTyped) {
-            matchedBrand = brand;
-            break;
-        }
-        const foundModel = carData[brand].find(m =>
-            m.toLowerCase() === lowerTyped ||
-            `${brand} ${m}`.toLowerCase() === lowerTyped
-        );
-        if (foundModel) {
-            matchedBrand = brand;
-            matchedModel = foundModel;
-            break;
-        }
-    }
-
-    if (matchedBrand) {
-        activeVehicle = { brand: matchedBrand, model: matchedModel, year: "" };
-        const brandSelect = document.getElementById("brandSelect");
-        if (brandSelect) {
-            brandSelect.value = matchedBrand;
-            updateModels();
-            if (matchedModel) {
-                const modelSelect = document.getElementById("modelSelect");
-                if (modelSelect) {
-                    modelSelect.value = matchedModel;
-                    enableYears();
-                }
-            }
-        }
-        document.getElementById("searchInput").value = "";
-        const titleEl = document.getElementById("selectedVehicleTitle");
-        if (titleEl) {
-            titleEl.innerText = `${matchedBrand}${matchedModel ? " " + matchedModel : ""} — Uyumlu Parçalar & Hizmetler`;
-        }
-    }
-
-    renderCatalog();
-    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
-}
-
-function getProductsData() {
-    const raw = localStorage.getItem("guven_oto_products_v10");
-    let list = [];
-    if (!raw) {
-        list = [...defaultProducts];
-    } else {
-        try {
-            list = JSON.parse(raw);
-        } catch (e) {
-            list = [...defaultProducts];
-        }
-    }
-    const cleaned = list.filter(item => !removedCategories.includes(item.category));
-    localStorage.setItem("guven_oto_products_v10", JSON.stringify(cleaned));
-    return cleaned;
-}
-
-function saveProductsData(list) {
-    const cleaned = list.filter(item => !removedCategories.includes(item.category));
-    localStorage.setItem("guven_oto_products_v10", JSON.stringify(cleaned));
-}
-
-function normalizeYearGroup(yearVal) {
-    if (!yearVal || yearVal === "Tümü") return yearVal || "";
-    if (YEAR_RANGES.includes(yearVal)) return yearVal;
-    const y = parseInt(yearVal, 10);
-    if (!y) return yearVal;
-    if (y >= 2024) return "2024 -";
-    if (y >= 2016) return "2016-2023";
-    if (y >= 2007) return "2007-2015";
-    return "2001-2006";
-}
-
-function renderBrandShowcase(categoryName, allProducts, checkedYears, searchQuery) {
-    const grid = document.getElementById("catalogGrid");
-    const badge = document.getElementById("productCountBadge");
-    const catalogLayout = document.getElementById("catalogLayout");
-    const catalogSidebar = document.getElementById("catalogSidebar");
-
-    if (catalogLayout) catalogLayout.style.gridTemplateColumns = "1fr";
-    if (catalogSidebar) catalogSidebar.style.display = "none";
-
-    const items = allProducts.filter(item => {
-        if (item.category !== categoryName) return false;
-        const isUniversal = (item.brand === "Tüm Araçlar");
-
-        if (activeShowcaseBrand && item.brand.toLowerCase() !== activeShowcaseBrand.toLowerCase()) {
-            return false;
-        }
-        if (activeVehicle.brand && !isUniversal && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) {
-            return false;
-        }
-        if (activeVehicle.model && activeVehicle.model !== "Diğer" && !isUniversal && item.model && item.model.toLowerCase() !== "tümü" && item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) {
-            return false;
-        }
-        if (activeVehicle.year && !isUniversal) {
-            const selectedYg = normalizeYearGroup(activeVehicle.year);
-            const itemYg = normalizeYearGroup(item.yearGroup);
-            if (selectedYg && itemYg && itemYg !== "Tümü" && itemYg !== selectedYg) {
-                return false;
-            }
-        }
-        if (checkedYears.length > 0 && item.yearGroup !== "Tümü") {
-            const itemYg = normalizeYearGroup(item.yearGroup);
-            if (!checkedYears.includes(itemYg)) return false;
-        }
-        if (searchQuery) {
-            const hay = `${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase();
-            if (!hay.includes(searchQuery)) return false;
-        }
-        return true;
-    });
-
-    if (showcaseSort === "price-asc") {
-        items.sort((a, b) => parsePriceNumber(a.price) - parsePriceNumber(b.price));
-    } else if (showcaseSort === "price-desc") {
-        items.sort((a, b) => parsePriceNumber(b.price) - parsePriceNumber(a.price));
-    }
-
-    if (badge) badge.innerText = `(${items.length})`;
-
-    const brandList = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
-    const upperCategory = categoryName.toUpperCase();
-
-    const cardsHtml = items.length === 0
-        ? `
-            <div style="grid-column: 1 / -1; background:#F8FAFC; padding:28px; border-radius:8px; text-align:center;">
-                <p style="color:#475569; margin-bottom:12px;">
-                    <strong>${activeShowcaseBrand || activeVehicle.brand || categoryName}</strong> için henüz ${categoryName.toLowerCase()} ürünü eklenmedi. Sağ üstteki <strong>⚙️ Panel</strong> butonundan ürün ekleyebilirsiniz.
-                </p>
-                <button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button>
-            </div>
-        `
-        : items.map(item => {
-            const prefix = categoryName === "Yan Basamak" ? "BSK" : "GVN";
-            const codeText = item.code || `${prefix}-${String(item.id).slice(-4)}`;
-            const isFav = favoriteIds.has(item.id);
-            const waMsg = encodeURIComponent(`Merhaba Güven Oto, ${codeText} - "${item.title}" (${categoryName}) hakkında bilgi ve fiyat almak istiyorum.`);
-
-            return `
-                <div class="mm-card">
-                    <div class="mm-card-top">
-                        ${item.discount ? `<span class="mm-discount-badge">${item.discount}</span>` : `<span></span>`}
-                        <button type="button" class="mm-fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite(${item.id}, event)" title="Favorilere Ekle">
-                            ${isFav ? "♥" : "♡"}
-                        </button>
-                    </div>
-
-                    <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="mm-img-wrap">
-                        <img src="${item.img}" alt="${item.title}">
-                    </a>
-
-                    <div class="mm-code">${codeText}</div>
-                    <div class="mm-title">${item.title}</div>
-
-                    <div class="mm-price-box">
-                        <span class="mm-price ${item.oldPrice ? "sale" : ""}">${item.price || "Fiyat Sorunuz"}</span>
-                        ${item.oldPrice ? `<span class="mm-old-price">${item.oldPrice}</span>` : ""}
-                    </div>
-
-                    <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="mm-wa-btn">
-                        WhatsApp'tan Bilgi Al
-                    </a>
-                </div>
-            `;
-        }).join("");
-
-    grid.innerHTML = `
-        <div style="grid-column: 1 / -1;">
-            <div class="mm-toolbar">
-                <div class="mm-breadcrumb">ÜRÜN GRUPLARI / <span>${upperCategory}</span>${activeShowcaseBrand ? ` / <span>${activeShowcaseBrand.toUpperCase()}</span>` : ""}</div>
-                <div class="mm-sort-controls">
-                    <span class="mm-total-count">Toplam <strong>${items.length}</strong> ürün</span>
-                    <select class="mm-sort-select" onchange="changeShowcaseSort(this.value)">
-                        <option value="recommended" ${showcaseSort === "recommended" ? "selected" : ""}>Önerilen sıralama</option>
-                        <option value="price-asc" ${showcaseSort === "price-asc" ? "selected" : ""}>Fiyat: Düşükten Yükseğe</option>
-                        <option value="price-desc" ${showcaseSort === "price-desc" ? "selected" : ""}>Fiyat: Yüksekten Düşüğe</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="mm-layout">
-                <aside class="mm-sidebar">
-                    <div class="mm-sidebar-title">${upperCategory} MARKALARI</div>
-                    <ul class="mm-brand-list">
-                        <li>
-                            <button type="button" class="mm-brand-btn ${activeShowcaseBrand === "" ? "active" : ""}" onclick="selectShowcaseBrand('')">
-                                TÜM MARKALAR
-                            </button>
-                        </li>
-                        ${brandList.map(b => {
-                            const safeB = b.replace(/'/g, "\\'");
-                            const isActive = activeShowcaseBrand.toLowerCase() === b.toLowerCase();
-                            return `
-                                <li>
-                                    <button type="button" class="mm-brand-btn ${isActive ? "active" : ""}" onclick="selectShowcaseBrand('${safeB}')">
-                                        ${b.toUpperCase()}
-                                    </button>
-                                </li>
-                            `;
-                        }).join("")}
-                    </ul>
-                </aside>
-
-                <div class="mm-products-grid">
-                    ${cardsHtml}
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-function renderCatalog() {
-    const grid = document.getElementById("catalogGrid");
-    if (!grid) return;
-
-    const allProducts = getProductsData();
-    const checkedCategories = Array.from(document.querySelectorAll('#categoryFilterList input:checked')).map(c => c.value);
-    const checkedYears = Array.from(document.querySelectorAll('#yearFilterList input:checked')).map(c => c.value);
-    const searchQuery = document.getElementById("searchInput")?.value.trim().toLowerCase() || "";
-
-    if (checkedCategories.length === 1 && SHOWCASE_CATEGORIES.includes(checkedCategories[0])) {
-        renderBrandShowcase(checkedCategories[0], allProducts, checkedYears, searchQuery);
-        return;
-    }
-
-    const catalogLayout = document.getElementById("catalogLayout");
-    const catalogSidebar = document.getElementById("catalogSidebar");
-    if (catalogLayout) catalogLayout.style.gridTemplateColumns = "";
-    if (catalogSidebar) catalogSidebar.style.display = "";
-
-    const filtered = allProducts.filter(item => {
-        const isUniversal = (item.brand === "Tüm Araçlar");
-
-        if (activeVehicle.brand && !isUniversal && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) {
-            return false;
-        }
-        if (activeVehicle.model && activeVehicle.model !== "Diğer" && !isUniversal && item.model && item.model.toLowerCase() !== "tümü" && item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) {
-            return false;
-        }
-        if (activeVehicle.year && !isUniversal) {
-            const selectedYg = normalizeYearGroup(activeVehicle.year);
-            const itemYg = normalizeYearGroup(item.yearGroup);
-            if (selectedYg && itemYg && itemYg !== "Tümü" && itemYg !== selectedYg) {
-                return false;
-            }
-        }
-        if (checkedCategories.length > 0 && !checkedCategories.includes(item.category)) {
-            return false;
-        }
-        if (checkedYears.length > 0 && item.yearGroup !== "Tümü") {
-            const itemYg = normalizeYearGroup(item.yearGroup);
-            if (!checkedYears.includes(itemYg)) return false;
-        }
-        if (searchQuery) {
-            const hay = `${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase();
-            if (!hay.includes(searchQuery)) return false;
-        }
-        return true;
-    });
-
-    const badge = document.getElementById("productCountBadge");
-    if (badge) badge.innerText = `(${filtered.length})`;
-    grid.innerHTML = "";
-
-    if (filtered.length === 0) {
-        const currentLabel = activeVehicle.brand
-            ? `${activeVehicle.brand}${activeVehicle.model && activeVehicle.model !== "Diğer" ? " " + activeVehicle.model : ""}${activeVehicle.year ? " (" + activeVehicle.year + ")" : ""}`
-            : "seçili kriterlere";
-        grid.innerHTML = `
-            <div style="grid-column: 1 / -1; background:#F8FAFC; padding:28px; border-radius:8px; text-align:center;">
-                <p style="color:#475569; margin-bottom:12px;"><strong>${currentLabel}</strong> için henüz özel parça eklenmedi. Sağ üstteki <strong>⚙️ Panel</strong> butonundan bu araca ait yan basamak, multimedya, body kit veya aksesuar ekleyebilirsiniz.</p>
-                <button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürün & Hizmetleri Göster</button>
-            </div>
-        `;
-        return;
-    }
-
-    filtered.forEach(item => {
-        const waMsg = encodeURIComponent(`Merhaba Güven Oto, "${item.title}" (${item.category}) hakkında bilgi ve fiyat almak istiyorum.`);
-        grid.innerHTML += `
-            <a href="https://wa.me/905000000000?text=${waMsg}" target="_blank" class="catalog-card" style="text-decoration:none;">
-                <div class="catalog-img-box">
-                    <img src="${item.img}" alt="${item.title}">
-                </div>
-                <span style="display:inline-block; font-size:11px; font-weight:600; color:#0047AB; background:#EFF6FF; padding:2px 8px; border-radius:4px; margin-bottom:6px;">${item.category}</span>
-                <p class="catalog-card-title">${item.title}</p>
-                ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : ""}
-            </a>
-        `;
-    });
-}
-
-function handleFileInput() {
-    const fileInput = document.getElementById("prodFile");
-    if (!fileInput) return;
-    fileInput.addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) {
-            uploadedImageBase64 = "";
-            return;
-        }
-        const reader = new FileReader();
-        reader.onload = () => {
-            uploadedImageBase64 = reader.result;
-        };
-        reader.readAsDataURL(file);
-    });
-}
-
-function bindModals() {
-    const authModal = document.getElementById("authModal");
-    const uploadModal = document.getElementById("uploadModal");
-    const openBtn = document.getElementById("openModalBtn");
-    const closeAuth = document.querySelector(".close");
-    const closeUpload = document.querySelector(".close-upload");
-    const loginForm = document.getElementById("loginForm");
-    const addBtn = document.getElementById("addProductBtn");
-
-    if (openBtn && authModal) openBtn.onclick = () => authModal.style.display = "flex";
-    if (closeAuth && authModal) closeAuth.onclick = () => authModal.style.display = "none";
-    if (closeUpload && uploadModal) closeUpload.onclick = () => uploadModal.style.display = "none";
-
-    if (loginForm) {
-        loginForm.onsubmit = (e) => {
-            e.preventDefault();
-            const staff = document.getElementById("staffSelect").value;
-            const pass = document.getElementById("staffPassword").value;
-
-            if (staffPasswords[staff] === pass) {
-                if (authModal) authModal.style.display = "none";
-                const panelTitle = document.getElementById("panelTitle");
-                if (panelTitle) panelTitle.innerText = `GÜVEN OTO // ${staff.toUpperCase()}`;
-                if (uploadModal) uploadModal.style.display = "flex";
-                renderManageList();
-            } else {
-                alert("Hatalı şifre! Varsayılan şifre: 1234");
-            }
-        };
-    }
-
-    if (addBtn) {
-        addBtn.onclick = () => {
-            const title = document.getElementById("prodTitle").value.trim();
-            const brand = document.getElementById("prodBrand").value;
-            const model = document.getElementById("prodModel").value || "Tümü";
-            const category = document.getElementById("prodCategory").value;
-            const yearGroup = document.getElementById("prodYearGroup").value;
-            const urlInput = document.getElementById("prodUrl").value.trim();
-            const price = document.getElementById("prodPrice").value.trim();
-
-            if (!title) {
-                alert("Lütfen ürün veya hizmet adını giriniz.");
-                return;
-            }
-
-            const finalImg = uploadedImageBase64 || urlInput || "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80";
-
-            const list = getProductsData();
-            const prefix = category === "Yan Basamak" ? "BSK" : "GVN";
-            list.unshift({
-                id: Date.now(),
-                code: `${prefix}-${String(Date.now()).slice(-4)}`,
-                title,
-                brand,
-                model,
-                category,
-                yearGroup,
-                price,
-                oldPrice: "",
-                discount: "",
-                img: finalImg
-            });
-            saveProductsData(list);
-
-            document.getElementById("prodTitle").value = "";
-            document.getElementById("prodFile").value = "";
-            document.getElementById("prodUrl").value = "";
-            document.getElementById("prodPrice").value = "";
-            uploadedImageBase64 = "";
-
-            renderCatalog();
-            renderManageList();
-            alert("Ürün / hizmet başarıyla eklendi.");
-        };
-    }
-}
-
-function renderManageList() {
-    const container = document.getElementById("manageProductsList");
-    if (!container) return;
-    const list = getProductsData();
-    container.innerHTML = "";
-
-    if (list.length === 0) {
-        container.innerHTML = "<p style='color:#64748B; font-size:13px;'>Henüz ürün yok.</p>";
-        return;
-    }
-
-    list.forEach((item, idx) => {
-        container.innerHTML += `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #F1F5F9; font-size:13px;">
-                <span><strong>[${item.brand}${item.model && item.model !== "Tümü" ? " " + item.model : ""} • ${item.category}${item.yearGroup && item.yearGroup !== "Tümü" ? " • " + item.yearGroup : ""}]</strong> ${item.title}</span>
-                <button onclick="deleteProductByIndex(${idx})" style="background:#EF4444; color:#fff; border:none; padding:4px 10px; border-radius:4px; cursor:pointer;">Sil</button>
-            </div>
-        `;
-    });
-}
-
-function deleteProductByIndex(index) {
-    const list = getProductsData();
-    list.splice(index, 1);
-    saveProductsData(list);
-    renderCatalog();
-    renderManageList();
-}
