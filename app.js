@@ -77,7 +77,7 @@ const carData = {
     "Voyah": ["Free"]
 };
 
-const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar"];
+const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar", "Kaput Rüzgarlığı", "Krom Paspas"];
 
 const defaultProducts = [
     {
@@ -118,6 +118,45 @@ const defaultProducts = [
         oldPrice: "28.799 TL",
         discount: "%31",
         img: "passat.webp"
+    },
+    {
+        id: 101,
+        code: "BSK-205QQ",
+        title: "Nissan Qashqai Orijinal Tip Alüminyum Yan Basamak Seti",
+        brand: "Nissan",
+        model: "Qashqai",
+        category: "Yan Basamak",
+        yearGroup: "2016-2026",
+        price: "6.400 TL",
+        oldPrice: "7.500 TL",
+        discount: "%15",
+        img: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id: 102,
+        code: "BSK-310VW",
+        title: "Volkswagen Tiguan Yan Basamak Takımı (Sağ - Sol + Braket)",
+        brand: "Volkswagen",
+        model: "Tiguan",
+        category: "Yan Basamak",
+        yearGroup: "2016-2026",
+        price: "7.200 TL",
+        oldPrice: "",
+        discount: "",
+        img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id: 103,
+        code: "BSK-412HY",
+        title: "Hyundai Tucson Yan Basamak Seti Mat Siyah & Alüminyum",
+        brand: "Hyundai",
+        model: "Tucson",
+        category: "Yan Basamak",
+        yearGroup: "2016-2026",
+        price: "6.850 TL",
+        oldPrice: "7.900 TL",
+        discount: "%13",
+        img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80"
     },
     {
         id: 4,
@@ -161,9 +200,11 @@ const defaultProducts = [
     }
 ];
 
+const SHOWCASE_CATEGORIES = ["Multimedya", "Yan Basamak"];
+
 let activeVehicle = { brand: "", model: "", year: "" };
-let activeMultimediaBrand = "";
-let multimediaSort = "recommended";
+let activeShowcaseBrand = "";
+let showcaseSort = "recommended";
 let favoriteIds = new Set(JSON.parse(localStorage.getItem("guven_oto_favs_v1") || "[]"));
 let uploadedImageBase64 = "";
 
@@ -201,13 +242,13 @@ function toggleFavorite(id, event) {
     renderCatalog();
 }
 
-function selectMultimediaBrand(brandName) {
-    activeMultimediaBrand = (activeMultimediaBrand === brandName) ? "" : brandName;
+function selectShowcaseBrand(brandName) {
+    activeShowcaseBrand = (activeShowcaseBrand === brandName) ? "" : brandName;
     renderCatalog();
 }
 
-function changeMultimediaSort(sortVal) {
-    multimediaSort = sortVal;
+function changeShowcaseSort(sortVal) {
+    showcaseSort = sortVal;
     renderCatalog();
 }
 
@@ -405,7 +446,7 @@ function filterVehicle() {
 
     const infoStr = `${year ? year + " " : ""}${brand}${model && model !== "Diğer" ? " " + model : ""}`;
     if (resultText) {
-        resultText.innerHTML = `<strong>${infoStr}</strong> için multimedya, body kit, aksesuar ve yıkama hizmetleri listelenmiştir.`;
+        resultText.innerHTML = `<strong>${infoStr}</strong> için multimedya, yan basamak, body kit, aksesuar ve yıkama hizmetleri listelenmiştir.`;
     }
     if (waLink) {
         waLink.href = `https://wa.me/905000000000?text=${encodeURIComponent("Merhaba Güven Oto, " + infoStr + " için parça ve hizmet bilgisi almak istiyorum.")}`;
@@ -417,7 +458,7 @@ function filterVehicle() {
 }
 
 function quickCategoryFilter(categoryName) {
-    activeMultimediaBrand = "";
+    activeShowcaseBrand = "";
     document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach(cb => {
         cb.checked = (cb.value === categoryName);
     });
@@ -435,8 +476,8 @@ function applySidebarFilters() {
 
 function resetCatalogView() {
     activeVehicle = { brand: "", model: "", year: "" };
-    activeMultimediaBrand = "";
-    multimediaSort = "recommended";
+    activeShowcaseBrand = "";
+    showcaseSort = "recommended";
 
     const brandSelect = document.getElementById("brandSelect");
     const modelSelect = document.getElementById("modelSelect");
@@ -515,7 +556,7 @@ function searchCatalog() {
 }
 
 function getProductsData() {
-    const raw = localStorage.getItem("guven_oto_products_v8");
+    const raw = localStorage.getItem("guven_oto_products_v9");
     let list = [];
     if (!raw) {
         list = [...defaultProducts];
@@ -527,13 +568,13 @@ function getProductsData() {
         }
     }
     const cleaned = list.filter(item => !removedCategories.includes(item.category));
-    localStorage.setItem("guven_oto_products_v8", JSON.stringify(cleaned));
+    localStorage.setItem("guven_oto_products_v9", JSON.stringify(cleaned));
     return cleaned;
 }
 
 function saveProductsData(list) {
     const cleaned = list.filter(item => !removedCategories.includes(item.category));
-    localStorage.setItem("guven_oto_products_v8", JSON.stringify(cleaned));
+    localStorage.setItem("guven_oto_products_v9", JSON.stringify(cleaned));
 }
 
 function getYearGroupForYear(yearNum) {
@@ -544,7 +585,7 @@ function getYearGroupForYear(yearNum) {
     return "2001-2006";
 }
 
-function renderMultimediaShowcase(allProducts, checkedCategories, checkedYears, searchQuery) {
+function renderBrandShowcase(categoryName, allProducts, checkedYears, searchQuery) {
     const grid = document.getElementById("catalogGrid");
     const badge = document.getElementById("productCountBadge");
     const catalogLayout = document.getElementById("catalogLayout");
@@ -553,11 +594,11 @@ function renderMultimediaShowcase(allProducts, checkedCategories, checkedYears, 
     if (catalogLayout) catalogLayout.style.gridTemplateColumns = "1fr";
     if (catalogSidebar) catalogSidebar.style.display = "none";
 
-    const mmProducts = allProducts.filter(item => {
-        if (item.category !== "Multimedya") return false;
+    const items = allProducts.filter(item => {
+        if (item.category !== categoryName) return false;
         const isUniversal = (item.brand === "Tüm Araçlar");
 
-        if (activeMultimediaBrand && item.brand.toLowerCase() !== activeMultimediaBrand.toLowerCase()) {
+        if (activeShowcaseBrand && item.brand.toLowerCase() !== activeShowcaseBrand.toLowerCase()) {
             return false;
         }
         if (activeVehicle.brand && !isUniversal && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) {
@@ -582,29 +623,31 @@ function renderMultimediaShowcase(allProducts, checkedCategories, checkedYears, 
         return true;
     });
 
-    if (multimediaSort === "price-asc") {
-        mmProducts.sort((a, b) => parsePriceNumber(a.price) - parsePriceNumber(b.price));
-    } else if (multimediaSort === "price-desc") {
-        mmProducts.sort((a, b) => parsePriceNumber(b.price) - parsePriceNumber(a.price));
+    if (showcaseSort === "price-asc") {
+        items.sort((a, b) => parsePriceNumber(a.price) - parsePriceNumber(b.price));
+    } else if (showcaseSort === "price-desc") {
+        items.sort((a, b) => parsePriceNumber(b.price) - parsePriceNumber(a.price));
     }
 
-    if (badge) badge.innerText = `(${mmProducts.length})`;
+    if (badge) badge.innerText = `(${items.length})`;
 
     const brandList = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
+    const upperCategory = categoryName.toUpperCase();
 
-    const cardsHtml = mmProducts.length === 0
+    const cardsHtml = items.length === 0
         ? `
             <div style="grid-column: 1 / -1; background:#F8FAFC; padding:28px; border-radius:8px; text-align:center;">
                 <p style="color:#475569; margin-bottom:12px;">
-                    <strong>${activeMultimediaBrand || activeVehicle.brand || "Multimedya"}</strong> için henüz ürün eklenmedi. Sağ üstteki <strong>⚙️ Panel</strong> butonundan ürün ekleyebilirsiniz.
+                    <strong>${activeShowcaseBrand || activeVehicle.brand || categoryName}</strong> için henüz ${categoryName.toLowerCase()} ürünü eklenmedi. Sağ üstteki <strong>⚙️ Panel</strong> butonundan ürün ekleyebilirsiniz.
                 </p>
                 <button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button>
             </div>
         `
-        : mmProducts.map(item => {
-            const codeText = item.code || `GVN-${String(item.id).slice(-4)}`;
+        : items.map(item => {
+            const prefix = categoryName === "Yan Basamak" ? "BSK" : "GVN";
+            const codeText = item.code || `${prefix}-${String(item.id).slice(-4)}`;
             const isFav = favoriteIds.has(item.id);
-            const waMsg = encodeURIComponent(`Merhaba Güven Oto, ${codeText} - "${item.title}" hakkında bilgi ve fiyat almak istiyorum.`);
+            const waMsg = encodeURIComponent(`Merhaba Güven Oto, ${codeText} - "${item.title}" (${categoryName}) hakkında bilgi ve fiyat almak istiyorum.`);
 
             return `
                 <div class="mm-card">
@@ -637,32 +680,32 @@ function renderMultimediaShowcase(allProducts, checkedCategories, checkedYears, 
     grid.innerHTML = `
         <div style="grid-column: 1 / -1;">
             <div class="mm-toolbar">
-                <div class="mm-breadcrumb">ÜRÜN GRUPLARI / <span>MULTİMEDYA</span>${activeMultimediaBrand ? ` / <span>${activeMultimediaBrand.toUpperCase()}</span>` : ""}</div>
+                <div class="mm-breadcrumb">ÜRÜN GRUPLARI / <span>${upperCategory}</span>${activeShowcaseBrand ? ` / <span>${activeShowcaseBrand.toUpperCase()}</span>` : ""}</div>
                 <div class="mm-sort-controls">
-                    <span class="mm-total-count">Toplam <strong>${mmProducts.length}</strong> ürün</span>
-                    <select class="mm-sort-select" onchange="changeMultimediaSort(this.value)">
-                        <option value="recommended" ${multimediaSort === "recommended" ? "selected" : ""}>Önerilen sıralama</option>
-                        <option value="price-asc" ${multimediaSort === "price-asc" ? "selected" : ""}>Fiyat: Düşükten Yükseğe</option>
-                        <option value="price-desc" ${multimediaSort === "price-desc" ? "selected" : ""}>Fiyat: Yüksekten Düşüğe</option>
+                    <span class="mm-total-count">Toplam <strong>${items.length}</strong> ürün</span>
+                    <select class="mm-sort-select" onchange="changeShowcaseSort(this.value)">
+                        <option value="recommended" ${showcaseSort === "recommended" ? "selected" : ""}>Önerilen sıralama</option>
+                        <option value="price-asc" ${showcaseSort === "price-asc" ? "selected" : ""}>Fiyat: Düşükten Yükseğe</option>
+                        <option value="price-desc" ${showcaseSort === "price-desc" ? "selected" : ""}>Fiyat: Yüksekten Düşüğe</option>
                     </select>
                 </div>
             </div>
 
             <div class="mm-layout">
                 <aside class="mm-sidebar">
-                    <div class="mm-sidebar-title">MULTİMEDYA MARKALARI</div>
+                    <div class="mm-sidebar-title">${upperCategory} MARKALARI</div>
                     <ul class="mm-brand-list">
                         <li>
-                            <button type="button" class="mm-brand-btn ${activeMultimediaBrand === "" ? "active" : ""}" onclick="selectMultimediaBrand('')">
+                            <button type="button" class="mm-brand-btn ${activeShowcaseBrand === "" ? "active" : ""}" onclick="selectShowcaseBrand('')">
                                 TÜM MARKALAR
                             </button>
                         </li>
                         ${brandList.map(b => {
                             const safeB = b.replace(/'/g, "\\'");
-                            const isActive = activeMultimediaBrand.toLowerCase() === b.toLowerCase();
+                            const isActive = activeShowcaseBrand.toLowerCase() === b.toLowerCase();
                             return `
                                 <li>
-                                    <button type="button" class="mm-brand-btn ${isActive ? "active" : ""}" onclick="selectMultimediaBrand('${safeB}')">
+                                    <button type="button" class="mm-brand-btn ${isActive ? "active" : ""}" onclick="selectShowcaseBrand('${safeB}')">
                                         ${b.toUpperCase()}
                                     </button>
                                 </li>
@@ -688,8 +731,8 @@ function renderCatalog() {
     const checkedYears = Array.from(document.querySelectorAll('#yearFilterList input:checked')).map(c => c.value);
     const searchQuery = document.getElementById("searchInput")?.value.trim().toLowerCase() || "";
 
-    if (checkedCategories.length === 1 && checkedCategories[0] === "Multimedya") {
-        renderMultimediaShowcase(allProducts, checkedCategories, checkedYears, searchQuery);
+    if (checkedCategories.length === 1 && SHOWCASE_CATEGORIES.includes(checkedCategories[0])) {
+        renderBrandShowcase(checkedCategories[0], allProducts, checkedYears, searchQuery);
         return;
     }
 
@@ -736,7 +779,7 @@ function renderCatalog() {
             : "seçili kriterlere";
         grid.innerHTML = `
             <div style="grid-column: 1 / -1; background:#F8FAFC; padding:28px; border-radius:8px; text-align:center;">
-                <p style="color:#475569; margin-bottom:12px;"><strong>${currentLabel}</strong> için henüz özel parça eklenmedi. Sağ üstteki <strong>⚙️ Panel</strong> butonundan bu araca ait multimedya, body kit veya aksesuar ekleyebilirsiniz.</p>
+                <p style="color:#475569; margin-bottom:12px;"><strong>${currentLabel}</strong> için henüz özel parça eklenmedi. Sağ üstteki <strong>⚙️ Panel</strong> butonundan bu araca ait yan basamak, multimedya, body kit veya aksesuar ekleyebilirsiniz.</p>
                 <button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürün & Hizmetleri Göster</button>
             </div>
         `;
@@ -824,9 +867,10 @@ function bindModals() {
             const finalImg = uploadedImageBase64 || urlInput || "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80";
 
             const list = getProductsData();
+            const prefix = category === "Yan Basamak" ? "BSK" : "GVN";
             list.unshift({
                 id: Date.now(),
-                code: `GVN-${String(Date.now()).slice(-4)}`,
+                code: `${prefix}-${String(Date.now()).slice(-4)}`,
                 title,
                 brand,
                 model,
