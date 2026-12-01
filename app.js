@@ -3,7 +3,6 @@ const staffPasswords = {
     "Personel": "1234"
 };
 
-// Türkiye'de yaygın otomobil, SUV ve hafif ticari markaları
 const carData = {
     "Abarth": ["595", "695"],
     "Alfa Romeo": ["Giulia", "Stelvio", "Tonale"],
@@ -45,4 +44,104 @@ const carData = {
     "Omoda": ["Omoda 5"],
     "Peugeot": ["208", "308", "408", "2008", "3008", "5008", "Rifter"],
     "Porsche": ["911", "Cayenne", "Macan", "Taycan", "Panamera"],
-    "Renault": ["Clio", "Megane", "Austral", "Captur", "Taliant", "Symbol", "Kang
+    "Renault": ["Clio", "Megane", "Austral", "Captur", "Taliant", "Symbol", "Kangoo", "Express"],
+    "Seat": ["Leon", "Ibiza", "Ateca", "Arona"],
+    "Skoda": ["Octavia", "Superb", "Fabia", "Kamiq", "Karoq", "Kodiaq"],
+    "Subaru": ["XV", "Forester", "Outback"],
+    "Suzuki": ["Vitara", "Swift", "S-Cross", "Jimny"],
+    "Tesla": ["Model Y", "Model 3"],
+    "Togg": ["T10X", "T10F"],
+    "Toyota": ["Corolla", "C-HR", "Yaris", "RAV4", "Hilux", "Corolla Cross", "Proace City"],
+    "Volkswagen": ["Passat", "Golf", "Polo", "Tiguan", "T-Roc", "Taigo", "Caddy", "Caravelle", "Transporter"],
+    "Volvo": ["XC40", "XC60", "XC90", "S60", "S90", "EX30"]
+};
+
+const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar"];
+
+const defaultProducts = [
+    {
+        id: 1,
+        title: "Volkswagen Passat B8 Android Multimedya Ekran CarPlay",
+        brand: "Volkswagen",
+        model: "Passat",
+        category: "Multimedya",
+        yearGroup: "2016-2026",
+        price: "7.800 TL",
+        img: "passat.webp"
+    },
+    {
+        id: 2,
+        title: "Toyota Corolla CarPlay Android Auto Multimedya Sistemi",
+        brand: "Toyota",
+        model: "Corolla",
+        category: "Multimedya",
+        yearGroup: "2016-2026",
+        price: "7.200 TL",
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+        id: 3,
+        title: "Fiat Egea Multimedya Ekran & Geri Görüş Kamerası",
+        brand: "Fiat",
+        model: "Egea",
+        category: "Multimedya",
+        yearGroup: "2016-2026",
+        price: "6.500 TL",
+        img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80"
+    }
+];
+
+let activeVehicle = { brand: "", model: "", year: "" };
+let uploadedImageBase64 = "";
+
+document.addEventListener("DOMContentLoaded", () => {
+    try { ensureBrandsPopulated(); } catch (e) {}
+    try { renderBrandCategoryCards(); } catch (e) {}
+    try { initCarousel("categoriesTrack", "nextBtn", "prevBtn"); } catch (e) {}
+    try { initCarousel("brandsTrack", "brandNextBtn", "brandPrevBtn"); } catch (e) {}
+    try { renderCatalog(); } catch (e) {}
+    try { handleFileInput(); } catch (e) {}
+    try { bindModals(); } catch (e) {}
+});
+
+function ensureBrandsPopulated() {
+    const brandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
+    const brandSelect = document.getElementById("brandSelect");
+    const prodBrandSelect = document.getElementById("prodBrand");
+    const datalist = document.getElementById("turkeyBrandsList");
+
+    if (brandSelect) {
+        brandSelect.innerHTML = '<option value="">Marka Seçiniz</option>';
+        brandNames.forEach(brand => {
+            const opt = document.createElement("option");
+            opt.value = brand;
+            opt.textContent = brand;
+            brandSelect.appendChild(opt);
+        });
+    }
+
+    if (prodBrandSelect) {
+        prodBrandSelect.innerHTML = '<option value="Tüm Araçlar">Tüm Araçlar</option>';
+        brandNames.forEach(brand => {
+            const opt = document.createElement("option");
+            opt.value = brand;
+            opt.textContent = brand;
+            prodBrandSelect.appendChild(opt);
+        });
+    }
+
+    if (datalist) {
+        datalist.innerHTML = "";
+        brandNames.forEach(brand => {
+            const opt = document.createElement("option");
+            opt.value = brand;
+            datalist.appendChild(opt);
+        });
+    }
+}
+
+function renderBrandCategoryCards() {
+    const brandsTrack = document.getElementById("brandsTrack");
+    if (!brandsTrack) return;
+
+    const brandNames = Object.keys(car
