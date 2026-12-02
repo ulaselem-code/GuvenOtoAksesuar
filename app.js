@@ -74,7 +74,7 @@ const MODEL_YEAR_RANGES = {
         "E Serisi": ["W213 (2016-2023)", "W212 Makyajlı (2013-2016)", "W212 (2009-2012)", "W211 (2002-2009)"]
     },
     "Fiat": {
-        "Egea": ["Makyajlı (2021 -)", "2016-2020"],
+        "Egea": ["2015 – 2016", "2016 – 2020", "2021 – 2022", "2023 sonrası"],
         "Doblo": ["Yeni Kasa (2023 -)", "D4 (2015-2022)", "D3 (2010-2015)", "D1/D2 (2001-2009)"]
     },
     "Honda": {
@@ -1355,6 +1355,8 @@ function saveProductsData(list) {
 
 function normalizeYearGroup(yearVal) {
     if (!yearVal || yearVal === "Tümü" || YEAR_RANGES.includes(yearVal)) return yearVal || "";
+    const egeaRanges = ["2015 – 2016", "2016 – 2020", "2021 – 2022", "2023 sonrası"];
+    if (egeaRanges.includes(yearVal)) return yearVal;
     const m = String(yearVal).match(/(19\d{2}|20\d{2})/);
     const y = m ? parseInt(m[1], 10) : parseInt(yearVal, 10);
     if (!y) return yearVal;
