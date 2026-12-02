@@ -769,6 +769,22 @@ function injectCorporateCatalogStyles() {
         .go-find-car-btn:hover {
             background: #1E40AF;
         }
+        #katalog-alani .catalog-layout,
+        #katalog-alani > div:has(#catalogGrid) {
+            display: block !important;
+            grid-template-columns: 1fr !important;
+        }
+        #katalog-alani aside,
+        #katalog-alani .filter-sidebar,
+        #katalog-alani .filters-sidebar,
+        #categoryFilterList,
+        #yearFilterList {
+            display: none !important;
+        }
+        #catalogGrid {
+            width: 100% !important;
+            grid-column: 1 / -1 !important;
+        }
         .catalog-card {
             border-radius: 12px !important;
             border: 1px solid #E2E8F0 !important;
@@ -807,6 +823,52 @@ function injectCorporateCatalogStyles() {
         }
     `;
     document.head.appendChild(style);
+}
+
+function renderCatalog() {
+    const grid = document.getElementById("catalogGrid");
+    if (!grid) return;
+    const allProducts = getProductsData();
+
+    const searchQuery = document.getElementById("searchInput")?.value.trim().toLowerCase() || "";
+
+    const filtered = allProducts.filter((item) => {
+        const isUniversal = item.brand === "Tüm Araçlar";
+        if (activeVehicle.brand && !isUniversal && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) return false;
+        if (activeVehicle.model && activeVehicle.model !== "Diğer" && !isUniversal && item.model && item.model.toLowerCase() !== "tümü" && item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) return false;
+        if (activeVehicle.year && !isUniversal) {
+            const sYg = normalizeYearGroup(activeVehicle.year);
+            const iYg = normalizeYearGroup(item.yearGroup);
+            if (sYg && iYg && iYg !== "Tümü" && iYg !== sYg) return false;
+        }
+        if (activeCategoryFilter && !categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
+        if (searchQuery && !`${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase().includes(searchQuery)) return false;
+        return true;
+    });
+
+    const badge = document.getElementById("productCountBadge");
+    if (badge) badge.innerText = `(${filtered.length})`;
+
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    if (titleEl && !activeVehicle.brand) {
+        titleEl.innerText = activeCategoryFilter
+            ? activeCategoryFilter
+            : "En Çok İncelenen Multimedya & Aksesuar Ürünleri";
+    }
+
+    grid.innerHTML = filtered.length === 0
+        ? `<div style="grid-column:1/-1;background:#FFFFFF;padding:28px;border-radius:12px;border:1px solid #E2E8F0;text-align:center;"><p style="color:#475569;margin-bottom:12px;">Seçili kriterlere uygun ürün bulunamadı.</p><button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button></div>`
+        : filtered.map((item) => `
+            <div class="catalog-card" onclick="openProductDetail('${item.id}')" style="cursor:pointer;">
+                ${item.img ? `<div class="catalog-img-box"><img src="${assetUrl(item.img)}" alt="${item.title}"></div>` : ""}
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+                    <span style="font-size:10px;font-weight:800;color:#1D4ED8;background:#EFF6FF;padding:2px 8px;border-radius:6px;">${item.code || item.brand}</span>
+                    <span style="font-size:10px;font-weight:700;color:#475569;background:#F1F5F9;padding:2px 8px;border-radius:6px;">${item.category}</span>
+                </div>
+                <p class="catalog-card-title">${item.title}</p>
+                ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : `<span style="font-size:12px;font-weight:600;color:#64748B;margin-top:auto;">Fiyat İçin Sorunuz</span>`}
+            </div>
+        `).join("");
 }
 
 function buildCorporatePortalLayout() {
