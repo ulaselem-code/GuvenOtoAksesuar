@@ -1441,3 +1441,40 @@ function deleteProductByIndex(index) {
 }
 
 window.deleteProductByIndex = deleteProductByIndex;
+
+function injectBasicTypographyStyles() {
+    if (!document.getElementById("guvenOtoPoppinsFont")) {
+        const fontLink = document.createElement("link");
+        fontLink.id = "guvenOtoPoppinsFont";
+        fontLink.rel = "stylesheet";
+        fontLink.href = "https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap";
+        document.head.appendChild(fontLink);
+    }
+
+    if (document.getElementById("guvenOtoTypographyOverride")) return;
+    const style = document.createElement("style");
+    style.id = "guvenOtoTypographyOverride";
+    style.textContent = `
+        body, p, span, a, button, input, select, textarea, label, li, div {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+            font-weight: 700 !important;
+        }
+        h1, h2, h3, h4, h5, h6,
+        .go-corp-brand-name,
+        .go-corp-sidebar-title,
+        .go-hero-title,
+        .pd-title,
+        #selectedVehicleTitle {
+            font-family: "Poppins", "Helvetica Neue", Helvetica, sans-serif !important;
+        }
+    `;
+    document.head.appendChild(style);
+}
+    const list = getProductsData();
+    list.splice(index, 1);
+    saveProductsData(list);
+    renderCatalog();
+    renderManageList();
+}
+
+window.deleteProductByIndex = deleteProductByIndex;
