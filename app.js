@@ -871,6 +871,7 @@ function renderCatalog() {
         `).join("");
 }
 
+
 function buildCorporatePortalLayout() {
     removeDuplicateLegacyHeaders();
 
