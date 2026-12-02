@@ -411,7 +411,7 @@ const defaultProducts = [
     { id: 3178, code: "MM-3178", title: "AUDI A6 2006-2012 CARPLAY ANDROİD AUTO 4RAM KAMERA ORJİNAL", brand: "Audi", model: "A6", category: "Multimedya", yearGroup: "2007-2015", price: "", img: "" },
     { id: 3179, code: "MM-3179", title: "Audi A4 2002-2009 Android Dvd Usb Bluetooth Hd Kamera", brand: "Audi", model: "A4", category: "Multimedya", yearGroup: "2007-2015", price: "", img: "" },
     { id: 3180, code: "MM-3180", title: "Audi A4 2004-2009 Navigasyon Dvd Usb Bluetooth Hd Kamera", brand: "Audi", model: "A4", category: "Multimedya", yearGroup: "2007-2015", price: "", img: "" },
-   
+
     // TÜM MARKALAR İÇİN 1'ER ADET MULTİMEDYA ÜRÜNÜ (49 Marka)
     { id: 9001, code: "MM-ABT-9001", title: "Abarth 500 / 595 / 695 CarPlay Android Auto Multimedya + Kamera", brand: "Abarth", model: "500", category: "Multimedya", yearGroup: "Tümü", price: "", img: "" },
     { id: 9002, code: "MM-ALF-9002", title: "Alfa Romeo OEM Uyumlu CarPlay Android Auto Multimedya + Kamera", brand: "Alfa Romeo", model: "Giulietta", category: "Multimedya", yearGroup: "Tümü", price: "", img: "" },
@@ -460,7 +460,7 @@ const defaultProducts = [
     { id: 9045, code: "MM-TOG-9045", title: "Togg Uyumlu Multimedya & İç Mekan Aksesuar Paketi", brand: "Togg", model: "T10X", category: "Multimedya", yearGroup: "2022 -", price: "", img: "" },
     { id: 9046, code: "MM-TOY-9046", title: "Toyota OEM Uyumlu CarPlay Android Auto Multimedya + Kamera", brand: "Toyota", model: "Corolla", category: "Multimedya", yearGroup: "Tümü", price: "", img: "" },
     { id: 9047, code: "MM-VOL-9047", title: "Volkswagen OEM Uyumlu CarPlay Android Auto Multimedya + Kamera", brand: "Volkswagen", model: "Golf", category: "Multimedya", yearGroup: "Tümü", price: "", img: "" },
-    { id: 9048, code: "MM-VLV-9048", title: "Volvo OEM Uyumlu CarPlay Android Auto Multimedya + Kamera", brand: "Volvo", model: "XC60", category: "Multimedya", yearGroup: "Tümü", price: "", img: "" }
+    { id: 9048, code: "MM-VLV-9048", title: "Volvo OEM Uyumlu CarPlay Android Auto Multimedya + Kamera", brand: "Volvo", model: "XC60", category: "Multimedya", yearGroup: "Tümü", price: "", img: "" },
 
     // BODY KİT, AKSESUAR & YIKAMA
     { id: 4, code: "GVN-BDK1", title: "Volkswagen Passat B8 R-Line Ön Tampon Eki & Body Kit Seti", brand: "Volkswagen", model: "Passat", category: "Body Kit", yearGroup: "2016-2023", price: "", img: "body kit.webp" },
@@ -921,7 +921,6 @@ function renderCatalog() {
         `).join("");
 }
 
-
 function buildCorporatePortalLayout() {
     removeDuplicateLegacyHeaders();
 
@@ -1185,7 +1184,7 @@ window.applySidebarFilters = applySidebarFilters;
 
 function quickCategoryFilter(categoryName) {
     if (activeDetailProductId) closeProductDetail();
-    activeCategoryFilter = "";
+    activeCategoryFilter = categoryName;
     syncActiveCategoryIndicators(categoryName);
     document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach((cb) => {
         cb.checked = cb.value === categoryName;
@@ -1384,60 +1383,6 @@ function yearMatchesCheckbox(itemYearGroup, checkedYears) {
     if (itemYearGroup === "Tümü") return true;
     const normalized = normalizeYearGroup(itemYearGroup);
     return checkedYears.includes(normalized) || checkedYears.includes(itemYearGroup);
-}
-
-function renderCatalog() {
-    const grid = document.getElementById("catalogGrid");
-    if (!grid) return;
-    const allProducts = getProductsData();
-
-    const checkedCategories = Array.from(document.querySelectorAll('#categoryFilterList input:checked')).map((c) => c.value);
-    const checkedYears = Array.from(document.querySelectorAll('#yearFilterList input:checked')).map((c) => c.value);
-    const searchQuery = document.getElementById("searchInput")?.value.trim().toLowerCase() || "";
-
-    const filtered = allProducts.filter((item) => {
-        const isUniversal = item.brand === "Tüm Araçlar";
-        if (activeVehicle.brand && !isUniversal && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) return false;
-        if (activeVehicle.model && activeVehicle.model !== "Diğer" && !isUniversal && item.model && item.model.toLowerCase() !== "tümü" && item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) return false;
-        if (activeVehicle.year && !isUniversal) {
-            const sYg = normalizeYearGroup(activeVehicle.year);
-            const iYg = normalizeYearGroup(item.yearGroup);
-            if (sYg && iYg && iYg !== "Tümü" && iYg !== sYg) return false;
-        }
-        if (activeCategoryFilter && String(item.category || "").toLowerCase() !== String(activeCategoryFilter).toLowerCase()) return false;
-        if (!categoryMatchesCheckbox(item.category, checkedCategories)) return false;
-        if (!yearMatchesCheckbox(item.yearGroup, checkedYears)) return false;
-        if (searchQuery && !`${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase().includes(searchQuery)) return false;
-        return true;
-    });
-
-    const badge = document.getElementById("productCountBadge");
-    if (badge) badge.innerText = `(${filtered.length})`;
-
-    const titleEl = document.getElementById("selectedVehicleTitle");
-    if (titleEl && !activeVehicle.brand) {
-        if (checkedCategories.length === 1) {
-            titleEl.innerText = checkedCategories[0];
-        } else if (checkedCategories.length > 1) {
-            titleEl.innerText = checkedCategories.join(" • ");
-        } else {
-            titleEl.innerText = "En Çok İncelenen Multimedya & Aksesuar Ürünleri";
-        }
-    }
-
-    grid.innerHTML = filtered.length === 0
-        ? `<div style="grid-column:1/-1;background:#FFFFFF;padding:28px;border-radius:12px;border:1px solid #E2E8F0;text-align:center;"><p style="color:#475569;margin-bottom:12px;">Seçili kriterlere uygun ürün bulunamadı.</p><button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button></div>`
-        : filtered.map((item) => `
-            <div class="catalog-card" onclick="openProductDetail('${item.id}')" style="cursor:pointer;">
-                ${item.img ? `<div class="catalog-img-box"><img src="${assetUrl(item.img)}" alt="${item.title}"></div>` : ""}
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
-                    <span style="font-size:10px;font-weight:800;color:#1D4ED8;background:#EFF6FF;padding:2px 8px;border-radius:6px;">${item.code || item.brand}</span>
-                    <span style="font-size:10px;font-weight:700;color:#475569;background:#F1F5F9;padding:2px 8px;border-radius:6px;">${item.category}</span>
-                </div>
-                <p class="catalog-card-title">${item.title}</p>
-                ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : `<span style="font-size:12px;font-weight:600;color:#64748B;margin-top:auto;">Fiyat İçin Sorunuz</span>`}
-            </div>
-        `).join("");
 }
 
 function openProductDetail(productId) {
@@ -1712,5 +1657,3 @@ function injectBasicTypographyStyles() {
     `;
     document.head.appendChild(style);
 }
-
-
