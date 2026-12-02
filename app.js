@@ -1693,17 +1693,24 @@ function injectBasicTypographyStyles() {
     style.id = "guvenOtoTypographyOverride";
     style.textContent = `
         body, p, span, a, button, input, select, textarea, label, li, div {
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
-            font-weight: 700 !important;
+            font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        }
+        body {
+            font-weight: 500;
+        }
+        button, .go-find-car-btn, .go-hero-cta, .go-corp-panel-btn {
+            font-weight: 600;
         }
         h1, h2, h3, h4, h5, h6,
         .go-corp-brand-name,
         .go-corp-sidebar-title,
         .go-hero-title,
-        .pd-title,
         #selectedVehicleTitle {
-            font-family: "Poppins", "Helvetica Neue", Helvetica, sans-serif !important;
+            font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+            font-weight: 700;
         }
     `;
     document.head.appendChild(style);
 }
+
+
