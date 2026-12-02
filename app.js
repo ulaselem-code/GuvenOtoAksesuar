@@ -85,19 +85,29 @@ const MODEL_YEAR_RANGES = {
 const YEAR_RANGES = ["2024 -", "2022 -", "2016-2023", "2010-2022", "2007-2015", "2001-2006"];
 const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar", "Kaput Rüzgarlığı", "Krom Paspas"];
 
+const HEADER_NAV_ITEMS = [
+    { label: "Ana sayfa", action: "reset" },
+    { label: "Multimedya", filterValue: "Multimedya" },
+    { label: "Yan Basamak", filterValue: "Yan Basamak" },
+    { label: "Body Kit", filterValue: "Body Kit" },
+    { label: "Aksesuarlar", filterValue: "Araç Aksesuarları" },
+    { label: "Oto Yıkama", filterValue: "Oto Yıkama" },
+    { label: "Cam Kireç Temizliği", filterValue: "Cam Kireç Temizliği" }
+];
+
 const SIDE_CATEGORIES = [
     { name: "Multimedya", filterValue: "Multimedya", icon: "📺" },
+    { name: "Yan Basamak", filterValue: "Yan Basamak", icon: "🪜" },
+    { name: "Body Kit", filterValue: "Body Kit", icon: "🏎️" },
+    { name: "Aksesuarlar", filterValue: "Araç Aksesuarları", icon: "✨" },
+    { name: "Oto Yıkama", filterValue: "Oto Yıkama", icon: "🫧" },
+    { name: "Cam Kireç Temizliği", filterValue: "Cam Kireç Temizliği", icon: "💧" },
     { name: "9 İnç Android", filterValue: "9 İnç Android", icon: "📱" },
     { name: "10 İnç Android", filterValue: "10 İnç Android", icon: "🖥️" },
     { name: "Tesla Ekran", filterValue: "Tesla Ekran Android", icon: "⚡" },
-    { name: "Yan Basamak", filterValue: "Yan Basamak", icon: "🪜" },
     { name: "Dodik", filterValue: "Dodik", icon: "🛡️" },
     { name: "Ön Korumalar", filterValue: "Ön Korumalar", icon: "🚘" },
-    { name: "Arka Korumalar", filterValue: "Arka Korumalar", icon: "🔩" },
-    { name: "Body Kit", filterValue: "Body Kit", icon: "🏎️" },
-    { name: "Araç Aksesuarları", filterValue: "Araç Aksesuarları", icon: "✨" },
-    { name: "Oto Yıkama", filterValue: "Oto Yıkama", icon: "🫧" },
-    { name: "Cam Kireç Temizliği", filterValue: "Cam Kireç Temizliği", icon: "💧" }
+    { name: "Arka Korumalar", filterValue: "Arka Korumalar", icon: "🔩" }
 ];
 
 const HERO_SLIDES = [
@@ -425,6 +435,7 @@ function safeRun(fn) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    safeRun(removeDuplicateLegacyHeaders);
     safeRun(injectCorporateCatalogStyles);
     safeRun(injectBasicTypographyStyles);
     safeRun(buildCorporatePortalLayout);
@@ -434,6 +445,19 @@ document.addEventListener("DOMContentLoaded", () => {
     safeRun(handleFileInput);
     safeRun(bindModals);
 });
+
+function removeDuplicateLegacyHeaders() {
+    document.querySelectorAll("header").forEach((hdr) => {
+        if (hdr.id !== "goCorporateHeader") {
+            hdr.remove();
+        }
+    });
+    document.querySelectorAll("nav").forEach((nv) => {
+        if (!nv.closest("#goCorporateHeader")) {
+            nv.remove();
+        }
+    });
+}
 
 function injectCorporateCatalogStyles() {
     if (document.getElementById("guvenOtoCorporateStyles")) return;
@@ -485,22 +509,24 @@ function injectCorporateCatalogStyles() {
         .go-corp-nav {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
             font-size: 13px;
-            font-weight: 600;
             color: #334155;
         }
         .go-corp-nav button {
             background: none;
             border: none;
+            border-bottom: 2px solid transparent;
             color: inherit;
             font: inherit;
             cursor: pointer;
-            padding: 4px 2px;
+            padding: 6px 2px;
         }
-        .go-corp-nav button:hover {
-            color: #1D4ED8;
+        .go-corp-nav button:hover,
+        .go-corp-nav button.active {
+            color: #0F172A;
+            border-bottom-color: #0F172A;
         }
         .go-corp-search-wrap {
             display: flex;
@@ -528,7 +554,6 @@ function injectCorporateCatalogStyles() {
             color: #FFFFFF;
             padding: 8px 12px;
             font-size: 13px;
-            font-weight: 700;
             cursor: pointer;
         }
         .go-corp-panel-btn {
@@ -538,7 +563,6 @@ function injectCorporateCatalogStyles() {
             padding: 8px 12px;
             border-radius: 8px;
             font-size: 12px;
-            font-weight: 700;
             cursor: pointer;
         }
         .go-corp-panel-btn:hover {
@@ -580,7 +604,6 @@ function injectCorporateCatalogStyles() {
             border-radius: 8px;
             padding: 8px 10px;
             font-size: 13px;
-            font-weight: 600;
             color: #334155;
             cursor: pointer;
             text-align: left;
@@ -593,7 +616,6 @@ function injectCorporateCatalogStyles() {
         .go-side-cat-item.active {
             background: #EFF6FF;
             color: #1D4ED8;
-            font-weight: 700;
         }
         .go-corp-main {
             display: flex;
@@ -619,7 +641,6 @@ function injectCorporateCatalogStyles() {
             color: #93C5FD;
             border: 1px solid rgba(147, 197, 253, 0.35);
             font-size: 11px;
-            font-weight: 700;
             padding: 3px 10px;
             border-radius: 999px;
             margin-bottom: 10px;
@@ -648,7 +669,6 @@ function injectCorporateCatalogStyles() {
             border-radius: 8px;
             padding: 10px 16px;
             font-size: 13px;
-            font-weight: 700;
             cursor: pointer;
         }
         .go-hero-cta:hover {
@@ -662,7 +682,6 @@ function injectCorporateCatalogStyles() {
             width: 34px;
             height: 34px;
             cursor: pointer;
-            font-weight: 700;
         }
         .go-hero-visual {
             display: flex;
@@ -686,7 +705,6 @@ function injectCorporateCatalogStyles() {
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 10px;
             font-size: 12px;
-            font-weight: 600;
             color: #334155;
         }
         .go-trust-item {
@@ -708,7 +726,6 @@ function injectCorporateCatalogStyles() {
         }
         .go-find-car-label {
             font-size: 14px;
-            font-weight: 800;
             color: #0F172A;
             white-space: nowrap;
         }
@@ -730,7 +747,6 @@ function injectCorporateCatalogStyles() {
             border: none;
             border-radius: 8px;
             font-size: 13px;
-            font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
         }
@@ -770,6 +786,36 @@ function injectCorporateCatalogStyles() {
 }
 
 function buildCorporatePortalLayout() {
+    removeDuplicateLegacyHeaders();
+
+    if (!document.getElementById("goCorporateHeader")) {
+        const header = document.createElement("header");
+        header.className = "go-corp-header";
+        header.id = "goCorporateHeader";
+        header.innerHTML = `
+            <div class="go-corp-header-inner">
+                <a class="go-corp-brand" onclick="resetCatalogView()">
+                    <span class="go-corp-brand-name">GÜVEN OTO</span>
+                    <span class="go-corp-brand-sub">YIKAMA • MULTİMEDYA • BODY KİT</span>
+                </a>
+                <nav class="go-corp-nav" id="goHeaderNav">
+                    ${HEADER_NAV_ITEMS.map((item) => item.action === "reset"
+                        ? `<button type="button" data-nav="reset" class="active" onclick="resetCatalogView()">${item.label}</button>`
+                        : `<button type="button" data-nav="${item.filterValue}" onclick="quickCategoryFilter('${item.filterValue}')">${item.label}</button>`
+                    ).join("")}
+                </nav>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <div class="go-corp-search-wrap">
+                        <input type="text" id="goTopSearchInput" placeholder="Marka veya model yazın...">
+                        <button type="button" onclick="runTopSearch()">Ara</button>
+                    </div>
+                    <button type="button" class="go-corp-panel-btn" onclick="document.getElementById('openModalBtn')?.click()">⚙ Panel</button>
+                </div>
+            </div>
+        `;
+        document.body.prepend(header);
+    }
+
     if (document.getElementById("goCorporateShell")) return;
 
     const oldBrands = document.getElementById("brandsTrack")?.closest("section")
@@ -778,32 +824,6 @@ function buildCorporatePortalLayout() {
 
     const catalogSection = document.getElementById("katalog-alani");
     const parentTarget = catalogSection?.parentNode || document.body;
-
-    const header = document.createElement("header");
-    header.className = "go-corp-header";
-    header.id = "goCorporateHeader";
-    header.innerHTML = `
-        <div class="go-corp-header-inner">
-            <a class="go-corp-brand" onclick="resetCatalogView()">
-                <span class="go-corp-brand-name">GÜVEN OTO</span>
-                <span class="go-corp-brand-sub">MULTİMEDYA • AKSESUAR • BODY KİT</span>
-            </a>
-            <nav class="go-corp-nav">
-                <button type="button" onclick="resetCatalogView()">Ana Sayfa</button>
-                <button type="button" onclick="quickCategoryFilter('Multimedya')">Araç Multimedya</button>
-                <button type="button" onclick="quickCategoryFilter('Tesla Ekran Android')">Tesla Ekran</button>
-                <button type="button" onclick="quickCategoryFilter('Body Kit')">Body Kit</button>
-                <button type="button" onclick="quickCategoryFilter('Yan Basamak')">Yan Basamak</button>
-            </nav>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <div class="go-corp-search-wrap">
-                    <input type="text" id="goTopSearchInput" placeholder="Model, kasa veya ürün ara...">
-                    <button type="button" onclick="runTopSearch()">Ara</button>
-                </div>
-                <button type="button" class="go-corp-panel-btn" onclick="document.getElementById('openModalBtn')?.click()">⚙ Panel</button>
-            </div>
-        </div>
-    `;
 
     const shell = document.createElement("div");
     shell.className = "go-corp-container";
@@ -859,7 +879,6 @@ function buildCorporatePortalLayout() {
         </main>
     `;
 
-    document.body.prepend(header);
     if (catalogSection && catalogSection.parentNode) {
         catalogSection.parentNode.insertBefore(shell, catalogSection);
         const mainBox = shell.querySelector("#goCorporateMain");
@@ -884,6 +903,20 @@ function buildCorporatePortalLayout() {
     }
 }
 
+function syncActiveCategoryIndicators(categoryName) {
+    document.querySelectorAll(".go-side-cat-item").forEach((el) => {
+        el.classList.toggle("active", Boolean(categoryName) && el.getAttribute("data-cat") === categoryName);
+    });
+    document.querySelectorAll("#goHeaderNav button").forEach((btn) => {
+        const navVal = btn.getAttribute("data-nav");
+        if (!categoryName) {
+            btn.classList.toggle("active", navVal === "reset");
+        } else {
+            btn.classList.toggle("active", navVal === categoryName);
+        }
+    });
+}
+
 function stepHeroSlide(delta) {
     activeHeroIndex = (activeHeroIndex + delta + HERO_SLIDES.length) % HERO_SLIDES.length;
     const s = HERO_SLIDES[activeHeroIndex];
@@ -906,9 +939,6 @@ function stepHeroSlide(delta) {
 window.stepHeroSlide = stepHeroSlide;
 
 function selectSideCategory(catVal) {
-    document.querySelectorAll(".go-side-cat-item").forEach((el) => {
-        el.classList.toggle("active", el.getAttribute("data-cat") === catVal);
-    });
     quickCategoryFilter(catVal);
 }
 
@@ -994,7 +1024,7 @@ function bindSidebarFilters() {
         const target = e.target;
         if (!target || target.type !== "checkbox") return;
         activeCategoryFilter = "";
-        document.querySelectorAll(".go-side-cat-item").forEach((el) => el.classList.remove("active"));
+        syncActiveCategoryIndicators("");
         renderCatalog();
     });
 
@@ -1019,9 +1049,7 @@ window.applySidebarFilters = applySidebarFilters;
 function quickCategoryFilter(categoryName) {
     if (activeDetailProductId) closeProductDetail();
     activeCategoryFilter = "";
-    document.querySelectorAll(".go-side-cat-item").forEach((el) => {
-        el.classList.toggle("active", el.getAttribute("data-cat") === categoryName);
-    });
+    syncActiveCategoryIndicators(categoryName);
     document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach((cb) => {
         cb.checked = cb.value === categoryName;
     });
@@ -1037,7 +1065,7 @@ function resetCatalogView() {
     if (activeDetailProductId) closeProductDetail();
     activeVehicle = { brand: "", model: "", year: "" };
     activeCategoryFilter = "";
-    document.querySelectorAll(".go-side-cat-item").forEach((el) => el.classList.remove("active"));
+    syncActiveCategoryIndicators("");
 
     ["brandSelect", "goCarBrand"].forEach((id) => {
         const el = document.getElementById(id);
