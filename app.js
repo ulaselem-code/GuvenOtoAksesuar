@@ -1444,39 +1444,110 @@ function openProductDetail(productId) {
     const allProducts = getProductsData();
     const product = allProducts.find((p) => String(p.id) === String(productId));
     if (!product) return;
+
     activeDetailProductId = product.id;
     activeGalleryIndex = 0;
+
     const detailEl = document.getElementById("urunDetayAlani");
     const catalogEl = document.getElementById("katalog-alani");
     if (catalogEl) catalogEl.style.display = "none";
-    if (detailEl) {
-        detailEl.style.display = "block";
-        const gallery = Array.isArray(product.gallery) && product.gallery.length ? product.gallery : (product.img ? [product.img] : []);
-        detailEl.innerHTML = `
-            <div class="pd-top-bar">
-                <button type="button" class="pd-back-btn" onclick="closeProductDetail()">← Kataloga Dön</button>
+    if (!detailEl) return;
+
+    const gallery = Array.isArray(product.gallery) && product.gallery.length
+        ? product.gallery
+        : (product.img ? [product.img] : []);
+
+    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android/i.test(product.title || "");
+
+    const specs = isMultimedia
+        ? [
+            { label: "Bağlantı", value: "Kablosuz CarPlay & Android Auto" },
+            { label: "Ekran & Panel", value: "HD Dokunmatik IPS Ekran" },
+            { label: "Kamera Desteği", value: "Geri Görüş Kamerası Uyumlu" },
+            { label: "Entegrasyon", value: "Direksiyon Kumanda & CAN-Bus Uyumlu" },
+            { label: "Montaj Tipi", value: "Araca Özel Soket / Kalıp Uyumlu" }
+        ]
+        : [
+            { label: "Marka / Model", value: `${product.brand} • ${product.model || "Tümü"}` },
+            { label: "Yıl / Kasa", value: product.yearGroup || "Tümü" },
+            { label: "Kategori", value: product.category || "Genel" },
+            { label: "Uygulama", value: "Araca Özel Kalıp / Profesyonel Uyum" }
+        ];
+
+    detailEl.style.display = "block";
+    detailEl.innerHTML = `
+        <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:20px;box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid #F1F5F9;">
+                <button type="button" onclick="closeProductDetail()" style="background:#F1F5F9;color:#0F172A;border:1px solid #CBD5E1;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;">← Kataloga Dön</button>
+                <span style="font-size:12px;color:#64748B;">Taslak Ürün Sayfası • Kod: <strong>${product.code || product.id}</strong></span>
             </div>
-            <div class="pd-main-grid">
-                ${gallery.length ? `
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start;">
                 <div>
-                    <div class="pd-stage-wrap">
-                        <img src="${assetUrl(gallery[activeGalleryIndex])}" alt="${product.title}">
-                        ${gallery.length > 1 ? `<button type="button" class="pd-nav-arrow prev" onclick="stepDetailGallery(-1)">❮</button><button type="button" class="pd-nav-arrow next" onclick="stepDetailGallery(1)">❯</button>` : ""}
+                    <div style="position:relative;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;min-height:280px;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;">
+                        ${gallery.length
+                            ? `<img id="pdMainStageImg" src="${assetUrl(gallery[activeGalleryIndex])}" alt="${product.title}" style="max-height:260px;max-width:100%;object-fit:contain;">`
+                            : `<div style="text-align:center;color:#64748B;padding:24px;">
+                                <div style="font-size:38px;margin-bottom:8px;">📺</div>
+                                <div style="font-size:13px;">Taslak Görsel Alanı</div>
+                                <div style="font-size:11px;color:#94A3B8;margin-top:4px;">${product.brand} — ${product.category}</div>
+                               </div>`
+                        }
+                        ${gallery.length > 1 ? `
+                            <button type="button" onclick="stepDetailGallery(-1)" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:rgba(15,23,42,0.72);color:#fff;border:none;border-radius:8px;width:32px;height:32px;cursor:pointer;">❮</button>
+                            <button type="button" onclick="stepDetailGallery(1)" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(15,23,42,0.72);color:#fff;border:none;border-radius:8px;width:32px;height:32px;cursor:pointer;">❯</button>
+                        ` : ""}
                     </div>
-                </div>` : ""}
-                <div>
-                    <div class="pd-category-label">${product.brand} • ${product.category}</div>
-                    <h2 class="pd-title">${product.title}</h2>
-                    <p style="color:#475569;font-size:14px;margin-top:8px;">Ürün Kodu: <strong>${product.code || "-"}</strong> • Model: <strong>${product.model || "Tümü"}</strong> • Yıl: <strong>${product.yearGroup || "Tümü"}</strong></p>
-                    ${product.price ? `<div style="font-size:20px;font-weight:800;color:#1D4ED8;margin-top:12px;">${product.price}</div>` : ""}
+
+                    ${gallery.length > 1 ? `
+                        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                            ${gallery.map((g, idx) => `
+                                <button type="button" onclick="activeGalleryIndex=${idx};openProductDetail('${product.id}');" style="border:2px solid ${idx === activeGalleryIndex ? "#1D4ED8" : "#E2E8F0"};border-radius:8px;padding:4px;background:#fff;cursor:pointer;">
+                                    <img src="${assetUrl(g)}" alt="Görsel ${idx + 1}" style="width:54px;height:42px;object-fit:contain;display:block;">
+                                </button>
+                            `).join("")}
+                        </div>
+                    ` : ""}
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <span style="font-size:11px;color:#1D4ED8;background:#EFF6FF;padding:4px 10px;border-radius:999px;">${product.brand}</span>
+                        <span style="font-size:11px;color:#334155;background:#F1F5F9;padding:4px 10px;border-radius:999px;">${product.category}</span>
+                        <span style="font-size:11px;color:#475569;background:#F8FAFC;border:1px solid #E2E8F0;padding:4px 10px;border-radius:999px;">Yıl / Kasa: ${product.yearGroup || "Tümü"}</span>
+                    </div>
+
+                    <h2 id="pdDraftTitle" style="margin:0;font-size:22px;line-height:1.25;color:#0F172A;">${product.title}</h2>
+
+                    <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                        <div>
+                            <div style="font-size:11px;color:#64748B;">Fiyat & Stok Bilgisi</div>
+                            <div style="font-size:18px;color:#1D4ED8;margin-top:2px;">${product.price || "Fiyat İçin İletişime Geçiniz"}</div>
+                        </div>
+                        <button type="button" onclick="alert('Taslak Ürün Kodu: ${product.code || product.id}\\nAraç: ${product.brand} ${product.model || ""}')" style="background:#1D4ED8;color:#FFFFFF;border:none;border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer;">Uyumluluk / Fiyat Sor</button>
+                    </div>
+
+                    <p id="pdDraftDesc" style="margin:0;font-size:13px;line-height:1.55;color:#475569;">
+                        <strong>${product.brand}</strong> (${product.model || "Tüm Modeller"}) araçlar için hazırlanmış taslak ürün detayıdır. Ürün açıklaması, paket içeriği (çerçeve, soket, kamera, RAM/depolama bilgisi) ve güncel stok durumu bu alanda düzenlenebilir.
+                    </p>
+
+                    <div style="border-top:1px solid #F1F5F9;padding-top:12px;">
+                        <div style="font-size:13px;color:#0F172A;margin-bottom:8px;">Öne Çıkan Özellikler (Taslak)</div>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
+                            ${specs.map((s) => `
+                                <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;">
+                                    <div style="font-size:11px;color:#64748B;">${s.label}</div>
+                                    <div style="font-size:12px;color:#0F172A;margin-top:2px;">${s.value}</div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
                 </div>
             </div>
-        `;
-        detailEl.scrollIntoView({ behavior: "smooth" });
-    }
+        </div>
+    `;
+    detailEl.scrollIntoView({ behavior: "smooth" });
 }
-
-window.openProductDetail = openProductDetail;
 
 function closeProductDetail() {
     activeDetailProductId = null;
