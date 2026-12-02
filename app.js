@@ -474,45 +474,51 @@ function injectCorporateCatalogStyles() {
             border-bottom: 1px solid #E2E8F0;
             position: sticky;
             top: 0;
-            z-index: 40;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
         }
         .go-corp-header-inner {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 12px 16px;
+            padding: 10px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
+            gap: 12px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
         }
         .go-corp-brand {
             display: flex;
             flex-direction: column;
             cursor: pointer;
             text-decoration: none;
+            flex-shrink: 0;
         }
         .go-corp-brand-name {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 900;
             color: #1E3A8A;
             letter-spacing: -0.4px;
             line-height: 1.05;
+            white-space: nowrap;
         }
         .go-corp-brand-sub {
-            font-size: 10px;
+            font-size: 9px;
             font-weight: 700;
             color: #64748B;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             margin-top: 2px;
+            white-space: nowrap;
         }
         .go-corp-nav {
             display: flex;
             align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            font-size: 13px;
+            gap: 10px;
+            flex-wrap: nowrap;
+            font-size: 12px;
             color: #334155;
+            flex-shrink: 0;
         }
         .go-corp-nav button {
             background: none;
@@ -522,11 +528,18 @@ function injectCorporateCatalogStyles() {
             font: inherit;
             cursor: pointer;
             padding: 6px 2px;
+            white-space: nowrap;
         }
         .go-corp-nav button:hover,
         .go-corp-nav button.active {
             color: #0F172A;
             border-bottom-color: #0F172A;
+        }
+        .go-corp-right-tools {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
         }
         .go-corp-search-wrap {
             display: flex;
@@ -535,13 +548,13 @@ function injectCorporateCatalogStyles() {
             border-radius: 8px;
             overflow: hidden;
             background: #F8FAFC;
-            min-width: 240px;
+            width: 210px;
         }
         .go-corp-search-wrap input {
             border: none;
             background: transparent;
-            padding: 8px 12px;
-            font-size: 13px;
+            padding: 7px 10px;
+            font-size: 12px;
             color: #0F172A;
             width: 100%;
         }
@@ -552,18 +565,20 @@ function injectCorporateCatalogStyles() {
             border: none;
             background: #1D4ED8;
             color: #FFFFFF;
-            padding: 8px 12px;
-            font-size: 13px;
+            padding: 7px 11px;
+            font-size: 12px;
             cursor: pointer;
+            white-space: nowrap;
         }
         .go-corp-panel-btn {
             border: 1px solid #CBD5E1;
             background: #FFFFFF;
             color: #0F172A;
-            padding: 8px 12px;
+            padding: 7px 11px;
             border-radius: 8px;
             font-size: 12px;
             cursor: pointer;
+            white-space: nowrap;
         }
         .go-corp-panel-btn:hover {
             border-color: #1D4ED8;
@@ -584,7 +599,8 @@ function injectCorporateCatalogStyles() {
             border-radius: 12px;
             padding: 14px;
             position: sticky;
-            top: 76px;
+            top: 74px;
+            z-index: 20;
         }
         .go-corp-sidebar-title {
             font-size: 14px;
@@ -764,6 +780,14 @@ function injectCorporateCatalogStyles() {
             box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
         }
         @media (max-width: 960px) {
+            .go-corp-header-inner {
+                flex-wrap: wrap;
+                overflow-x: visible;
+            }
+            .go-corp-search-wrap {
+                width: 100%;
+                min-width: 0;
+            }
             .go-corp-container {
                 grid-template-columns: 1fr;
             }
@@ -804,7 +828,7 @@ function buildCorporatePortalLayout() {
                         : `<button type="button" data-nav="${item.filterValue}" onclick="quickCategoryFilter('${item.filterValue}')">${item.label}</button>`
                     ).join("")}
                 </nav>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="go-corp-right-tools">
                     <div class="go-corp-search-wrap">
                         <input type="text" id="goTopSearchInput" placeholder="Marka veya model yazın...">
                         <button type="button" onclick="runTopSearch()">Ara</button>
