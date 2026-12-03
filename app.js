@@ -11,7 +11,7 @@ const carData = {
     "Abarth": ["500", "595", "695"],
     "Alfa Romeo": ["147", "156", "159", "Giulietta", "Giulia", "MiTo", "Stelvio", "Tonale"],
     "Audi": ["A1", "A3", "A4", "A5", "A6", "A7", "A8", "Q2", "Q3", "Q5", "Q7", "Q8", "TT", "e-tron"],
-    "BMW": ["1 Serisi", "2 Serisi", "3 Serisi", "4 Serisi", "5 Serisi", "6 Serisi", "7 Serisi", "X1", "X2", "X3", "X4", "X5", "X6", "X7", "Z4"],
+    "BMW": ["1 Serisi", "2 Serisi", "3 Serisi", "4 Serisi", "5 Serisi", "6 Serisi", "7 Serisi", "X1", "X2", "X3", "X3-X4", "X4", "X5", "X6", "X7", "Z4"],
     "BYD": ["Atto 3", "Dolphin", "Han", "Seal", "Seal U", "Tang"],
     "Cadillac": ["Escalade", "SRX", "CTS", "XT5"],
     "Chery": ["Omoda 5", "Tiggo 3", "Tiggo 7 Pro", "Tiggo 8 Pro"],
@@ -61,36 +61,51 @@ const carData = {
 const MODEL_YEAR_RANGES = {
     "Audi": {
         "A3": [
-            "1996 – 2003",
             "2003-2012",
             "2005 – 2012",
-            "2014-2020",
-            "2020 – Günümüz"
+            "2014-2020"
         ],
         "A4": [
-            "1995 – 2001",
             "2002-2009",
             "2003-2009",
             "2009 – 2012",
             "2016-2021"
         ],
         "A6": [
-            "1997 – 2004",
             "2006-2012",
             "2012-2017",
-            "2014-2018",
-            "2018 – Günümüz"
+            "2014-2018"
         ],
         "Q5": [
-            "2009-2016",
-            "2017 – 2024",
-            "2024 – Günümüz"
+            "2009-2016"
         ],
         "Q7": [
             "2005 – 2009",
-            "2010 – 2015",
-            "2015 – 2019",
-            "2020 – Günümüz"
+            "2010 – 2015"
+        ]
+    },
+    "BMW": {
+        "1 Serisi": [
+            "E87 Kasa"
+        ],
+        "3 Serisi": [
+            "E46 (1999-2005)",
+            "E90-E91-E92-E93 (2005-2012)"
+        ],
+        "5 Serisi": [
+            "G7 (2010-2016)",
+            "F10 (2013-2017)",
+            "G30 (2017-2021)"
+        ],
+        "X3-X4": [
+            "2010-2012",
+            "2010-2016"
+        ],
+        "X5": [
+            "2014-2017"
+        ],
+        "X6": [
+            "2010-2014"
         ]
     },
     "Volkswagen": {
@@ -196,11 +211,6 @@ const MODEL_YEAR_RANGES = {
             "2015 – 2021",
             "2021 – Günümüz"
         ]
-    },
-    "BMW": {
-        "3 Serisi": ["G20 (2019 -)", "F30 / F31 (2012-2018)", "E90 / E91 / E92 (2005-2012)", "E46 (1999-2005)"],
-        "5 Serisi": ["G30 (2017-2023)", "F10 NBT (2013-2017)", "F10 CIC (2010-2012)", "E60 (2004-2010)", "E39 (1996-2003)"],
-        "X5": ["G05 (2019 -)", "F15 (2014-2018)", "E70 (2007-2013)", "E53 (2000-2006)"]
     },
     "Mercedes-Benz": {
         "C Serisi": ["W206 (2021 -)", "W205 (2015-2021)", "W204 Makyajlı (2011-2014)", "W204 (2007-2010)", "W203 (2001-2007)"],
@@ -488,6 +498,165 @@ const defaultProducts = [
             "audi/audi q7/audi-q7-2.webp",
             "audi/audi q7/audi-q7-3.webp",
             "audi/audi q7/audi-q7-4.webp"
+        ]
+    },
+    {
+        id: 3201,
+        code: "BMW-E87-01",
+        title: "BMW E87 KASA 1",
+        brand: "BMW",
+        model: "1 Serisi",
+        category: "Multimedya",
+        yearGroup: "E87 Kasa",
+        price: "",
+        img: "bmw/BMW E87 KASA 1-1.webp",
+        gallery: [
+            "bmw/BMW E87 KASA 1-1.webp",
+            "bmw/BMW E87 KASA 1-2.webp"
+        ]
+    },
+    {
+        id: 3202,
+        code: "BMW-E46-9905",
+        title: "BMW E46 1999-2005",
+        brand: "BMW",
+        model: "3 Serisi",
+        category: "Multimedya",
+        yearGroup: "E46 (1999-2005)",
+        price: "",
+        img: "bmw/BMW E46 1999-2005-1.webp",
+        gallery: [
+            "bmw/BMW E46 1999-2005-1.webp",
+            "bmw/BMW E46 1999-2005-2.webp",
+            "bmw/BMW E46 1999-2005-3.webp"
+        ]
+    },
+    {
+        id: 3203,
+        code: "BMW-E90-0512",
+        title: "BMW E90-E91-E92-E93 2005-2012",
+        brand: "BMW",
+        model: "3 Serisi",
+        category: "Multimedya",
+        yearGroup: "E90-E91-E92-E93 (2005-2012)",
+        price: "",
+        img: "bmw/BMW E90-E91-E92-E93 2005-2012-1.webp",
+        gallery: [
+            "bmw/BMW E90-E91-E92-E93 2005-2012-1.webp",
+            "bmw/BMW E90-E91-E92-E93 2005-2012-2.webp",
+            "bmw/BMW E90-E91-E92-E93 2005-2012-3.webp"
+        ]
+    },
+    {
+        id: 3204,
+        code: "BMW-G7-1016",
+        title: "BMW G7 2010-2016",
+        brand: "BMW",
+        model: "5 Serisi",
+        category: "Multimedya",
+        yearGroup: "G7 (2010-2016)",
+        price: "",
+        img: "bmw/BMW G7 2010-2016-1.webp",
+        gallery: [
+            "bmw/BMW G7 2010-2016-1.webp",
+            "bmw/BMW G7 2010-2016-2.webp",
+            "bmw/BMW G7 2010-2016-3.webp"
+        ]
+    },
+    {
+        id: 3205,
+        code: "BMW-F10-1317",
+        title: "BMW F10 2013-2017",
+        brand: "BMW",
+        model: "5 Serisi",
+        category: "Multimedya",
+        yearGroup: "F10 (2013-2017)",
+        price: "",
+        img: "bmw/BMW F10 2013-2017-1.webp",
+        gallery: [
+            "bmw/BMW F10 2013-2017-1.webp",
+            "bmw/BMW F10 2013-2017-2.webp",
+            "bmw/BMW F10 2013-2017-3.webp"
+        ]
+    },
+    {
+        id: 3206,
+        code: "BMW-G30-1721",
+        title: "BMW G30 5 SERİSİ 2017-2021",
+        brand: "BMW",
+        model: "5 Serisi",
+        category: "Multimedya",
+        yearGroup: "G30 (2017-2021)",
+        price: "",
+        img: "bmw/BMW G30 5 SERİSİ 2017-2021-1.webp",
+        gallery: [
+            "bmw/BMW G30 5 SERİSİ 2017-2021-1.webp",
+            "bmw/BMW G30 5 SERİSİ 2017-2021-2.webp",
+            "bmw/BMW G30 5 SERİSİ 2017-2021-3.webp"
+        ]
+    },
+    {
+        id: 3207,
+        code: "BMW-X34-1012",
+        title: "BMW X3-X4 2010-2012",
+        brand: "BMW",
+        model: "X3-X4",
+        category: "Multimedya",
+        yearGroup: "2010-2012",
+        price: "",
+        img: "bmw/BMW X3-X4 2010-2012-1.webp",
+        gallery: [
+            "bmw/BMW X3-X4 2010-2012-1.webp",
+            "bmw/BMW X3-X4 2010-2012-2.webp",
+            "bmw/BMW X3-X4 2010-2012-3.webp"
+        ]
+    },
+    {
+        id: 3208,
+        code: "BMW-X34-1016",
+        title: "BMW X3-X4 2010-2016",
+        brand: "BMW",
+        model: "X3-X4",
+        category: "Multimedya",
+        yearGroup: "2010-2016",
+        price: "",
+        img: "bmw/BMW X3-X4 2010-2016-1.webp",
+        gallery: [
+            "bmw/BMW X3-X4 2010-2016-1.webp",
+            "bmw/BMW X3-X4 2010-2016-2.webp"
+        ]
+    },
+    {
+        id: 3209,
+        code: "BMW-X5-1417",
+        title: "BMW X5 2014-2017",
+        brand: "BMW",
+        model: "X5",
+        category: "Multimedya",
+        yearGroup: "2014-2017",
+        price: "",
+        img: "bmw/BMW X5 2014-2017-1.webp",
+        gallery: [
+            "bmw/BMW X5 2014-2017-1.webp",
+            "bmw/BMW X5 2014-2017-2.webp",
+            "bmw/BMW X5 2014-2017-3.webp",
+            "bmw/BMW X5 2014-2017-4.webp"
+        ]
+    },
+    {
+        id: 3210,
+        code: "BMW-X6-1014",
+        title: "BMW X6 2010-2014",
+        brand: "BMW",
+        model: "X6",
+        category: "Multimedya",
+        yearGroup: "2010-2014",
+        price: "",
+        img: "bmw/BMW X6 2010-2014-1.webp",
+        gallery: [
+            "bmw/BMW X6 2010-2014-1.webp",
+            "bmw/BMW X6 2010-2014-2.webp",
+            "bmw/BMW X6 2010-2014-3.webp"
         ]
     }
 ];
@@ -1127,16 +1296,39 @@ function runTopSearch() {
 
 window.runTopSearch = runTopSearch;
 
+function getAvailableModelsForBrand(brand) {
+    if (!brand) return [];
+    const allProducts = getProductsData();
+    const matching = allProducts.filter((item) => {
+        if (!item.brand || item.brand === "Tüm Araçlar") return false;
+        if (item.brand.toLowerCase() !== brand.toLowerCase()) return false;
+        if (activeCategoryFilter && !categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
+        return Boolean(item.model && item.model.toLowerCase() !== "tümü");
+    });
+
+    const uniqueModels = [...new Set(matching.map((p) => String(p.model).trim()).filter(Boolean))];
+    const masterOrder = carData[brand] || [];
+    uniqueModels.sort((a, b) => {
+        const ia = masterOrder.indexOf(a);
+        const ib = masterOrder.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b, "tr");
+    });
+    return uniqueModels;
+}
+
 function getAvailableYearsForSelection(brand, model) {
     const allProducts = getProductsData();
     const matching = allProducts.filter((item) => {
         if (!item.yearGroup || item.yearGroup === "Tümü") return false;
+        if (!item.brand || item.brand === "Tüm Araçlar") return false;
+        if (item.brand.toLowerCase() !== brand.toLowerCase()) return false;
         if (activeCategoryFilter && !categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
-        const brandMatch = item.brand === "Tüm Araçlar" || item.brand.toLowerCase() === brand.toLowerCase();
-        if (!brandMatch) return false;
-        if (model && model !== "Diğer") {
-            const modelMatch = !item.model || item.model.toLowerCase() === "tümü" || item.model.toLowerCase() === model.toLowerCase();
-            if (!modelMatch) return false;
+        if (model) {
+            if (!item.model || item.model.toLowerCase() === "tümü") return false;
+            if (item.model.toLowerCase() !== model.toLowerCase()) return false;
         }
         return true;
     });
@@ -1164,12 +1356,17 @@ function onGoBrandChange() {
         yearSel.innerHTML = '<option value="">Yıl / Kasa Seçiniz</option>';
         yearSel.disabled = true;
     }
-    if (brand && carData[brand]) {
-        modelSel.disabled = false;
-        carData[brand].forEach((m) => {
-            modelSel.innerHTML += `<option value="${m}">${m}</option>`;
-        });
-        modelSel.innerHTML += '<option value="Diğer">Diğer / Tüm Modeller</option>';
+    if (brand) {
+        const availableModels = getAvailableModelsForBrand(brand);
+        if (availableModels.length > 0) {
+            modelSel.disabled = false;
+            availableModels.forEach((m) => {
+                modelSel.innerHTML += `<option value="${m}">${m}</option>`;
+            });
+        } else {
+            modelSel.innerHTML = '<option value="">Yüklü Model Yok</option>';
+            modelSel.disabled = true;
+        }
     } else {
         modelSel.disabled = true;
     }
@@ -1210,7 +1407,7 @@ function applyGoCarFilter() {
         return;
     }
     activeVehicle = { brand, model, year };
-    const infoStr = `${brand}${model && model !== "Diğer" ? " " + model : ""}${year ? " (" + year + ")" : ""}`;
+    const infoStr = `${brand}${model ? " " + model : ""}${year ? " (" + year + ")" : ""}`;
     const titleEl = document.getElementById("selectedVehicleTitle");
     if (titleEl) titleEl.innerText = `${infoStr} — Uyumlu Ürünler`;
     const resultText = document.getElementById("resultText");
@@ -1257,10 +1454,11 @@ function quickCategoryFilter(categoryName) {
     document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach((cb) => {
         cb.checked = cb.value === categoryName;
     });
+    ensureBrandsPopulated();
     const curBrand = document.getElementById("goCarBrand")?.value || "";
-    const curModel = document.getElementById("goCarModel")?.value || "";
-    if (curBrand && curModel) {
-        onGoModelChange();
+    if (curBrand) {
+        onGoBrandChange();
+        activeVehicle.model = "";
         activeVehicle.year = "";
     }
     const titleEl = document.getElementById("selectedVehicleTitle");
@@ -1276,6 +1474,7 @@ function resetCatalogView() {
     activeVehicle = { brand: "", model: "", year: "" };
     activeCategoryFilter = "";
     syncActiveCategoryIndicators("");
+    ensureBrandsPopulated();
 
     ["brandSelect", "goCarBrand"].forEach((id) => {
         const el = document.getElementById(id);
@@ -1327,16 +1526,35 @@ function searchCatalog() {
 window.searchCatalog = searchCatalog;
 
 function ensureBrandsPopulated() {
-    const brandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
+    const allProducts = getProductsData();
+    const filteredForBrandList = activeCategoryFilter
+        ? allProducts.filter((p) => categoryMatchesCheckbox(p.category, [activeCategoryFilter]))
+        : allProducts;
+
+    const activeBrandSet = new Set(
+        filteredForBrandList
+            .map((p) => String(p.brand || "").trim())
+            .filter((b) => b && b !== "Tüm Araçlar")
+    );
+
+    const brandNames = Object.keys(carData)
+        .filter((b) => activeBrandSet.has(b))
+        .sort((a, b) => a.localeCompare(b, "tr"));
+
+    const currentGoBrand = document.getElementById("goCarBrand")?.value || "";
     const opts = '<option value="">Marka Seçiniz</option>' + brandNames.map((b) => `<option value="${b}">${b}</option>`).join("");
     ["brandSelect", "goCarBrand"].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.innerHTML = opts;
+        if (el) {
+            el.innerHTML = opts;
+            if (currentGoBrand && brandNames.includes(currentGoBrand)) el.value = currentGoBrand;
+        }
     });
 
+    const allBrandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
     const prodBrandSelect = document.getElementById("prodBrand");
     if (prodBrandSelect) {
-        prodBrandSelect.innerHTML = '<option value="Tüm Araçlar">Tüm Araçlar</option>' + brandNames.map((b) => `<option value="${b}">${b}</option>`).join("");
+        prodBrandSelect.innerHTML = '<option value="Tüm Araçlar">Tüm Araçlar</option>' + allBrandNames.map((b) => `<option value="${b}">${b}</option>`).join("");
         prodBrandSelect.onchange = updatePanelModels;
     }
 }
@@ -1358,12 +1576,17 @@ function updateModels() {
         yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
         yearSelect.disabled = true;
     }
-    if (brand && carData[brand]) {
-        modelSelect.disabled = false;
-        carData[brand].forEach((m) => {
-            modelSelect.innerHTML += `<option value="${m}">${m}</option>`;
-        });
-        modelSelect.innerHTML += '<option value="Diğer">Diğer / Tüm Modeller</option>';
+    if (brand) {
+        const availableModels = getAvailableModelsForBrand(brand);
+        if (availableModels.length > 0) {
+            modelSelect.disabled = false;
+            availableModels.forEach((m) => {
+                modelSelect.innerHTML += `<option value="${m}">${m}</option>`;
+            });
+        } else {
+            modelSelect.innerHTML = '<option value="">Yüklü Model Yok</option>';
+            modelSelect.disabled = true;
+        }
     } else {
         modelSelect.disabled = true;
     }
@@ -1404,7 +1627,7 @@ function filterVehicle() {
         return;
     }
     activeVehicle = { brand, model, year };
-    const infoStr = `${brand}${model && model !== "Diğer" ? " " + model : ""}${year ? " (" + year + ")" : ""}`;
+    const infoStr = `${brand}${model ? " " + model : ""}${year ? " (" + year + ")" : ""}`;
     const titleEl = document.getElementById("selectedVehicleTitle");
     if (titleEl) titleEl.innerText = `${infoStr} — Uyumlu Ürünler`;
     const resultText = document.getElementById("resultText");
@@ -1418,7 +1641,7 @@ function filterVehicle() {
 window.filterVehicle = filterVehicle;
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v29";
+    const storageKey = "guven_oto_products_v30";
     let list = [];
     try {
         list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
@@ -1429,7 +1652,7 @@ function getProductsData() {
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v29", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v30", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
 }
 
 function normalizeYearGroup(yearVal) {
@@ -1489,9 +1712,17 @@ function renderCatalog() {
 
     const filtered = allProducts.filter((item) => {
         const isUniversal = item.brand === "Tüm Araçlar";
-        if (activeVehicle.brand && !isUniversal && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) return false;
-        if (activeVehicle.model && activeVehicle.model !== "Diğer" && !isUniversal && item.model && item.model.toLowerCase() !== "tümü" && item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) return false;
-        if (activeVehicle.year && !isUniversal && !yearMatchesSelected(activeVehicle.year, item.yearGroup)) return false;
+        if (activeVehicle.brand) {
+            if (isUniversal) return false;
+            if (item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) return false;
+        }
+        if (activeVehicle.model) {
+            if (isUniversal || !item.model || item.model.toLowerCase() === "tümü") return false;
+            if (item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) return false;
+        }
+        if (activeVehicle.year) {
+            if (isUniversal || !yearMatchesSelected(activeVehicle.year, item.yearGroup)) return false;
+        }
         if (activeCategoryFilter && !categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
         if (searchQuery && !`${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase().includes(searchQuery)) return false;
         return true;
@@ -1540,7 +1771,7 @@ function openProductDetail(productId) {
 
     if (activeGalleryIndex >= gallery.length) activeGalleryIndex = 0;
 
-    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android|multimedya|audi/i.test(product.title || "");
+    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android|multimedya|audi|bmw/i.test(product.title || "");
 
     const specs = isMultimedia
         ? [
@@ -1741,6 +1972,7 @@ function bindModals() {
                 gallery
             });
             saveProductsData(list);
+            ensureBrandsPopulated();
             renderCatalog();
             renderManageList();
             alert("Ürün başarıyla eklendi.");
@@ -1764,6 +1996,7 @@ function deleteProductByIndex(index) {
     const list = getProductsData();
     list.splice(index, 1);
     saveProductsData(list);
+    ensureBrandsPopulated();
     renderCatalog();
     renderManageList();
 }
