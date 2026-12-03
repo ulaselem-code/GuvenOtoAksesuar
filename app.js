@@ -2488,3 +2488,97 @@ function injectBasicTypographyStyles() {
     `;
     document.head.appendChild(style);
 }
+const VEHICLE_3D_MODELS = {
+    "audi|q7": {
+        title: "Audi Q7 — 3D Göğüs & Geniş Ekran İnceleme",
+        url: "models/audi-q7-dashboard.html"
+    }
+};
+
+function normalize3DKeyPart(val = "") {
+    return String(val || "").trim().toLowerCase();
+}
+
+function sync3DViewerState() {
+    const brandVal = normalize3DKeyPart(document.getElementById("goCarBrand")?.value);
+    const modelVal = normalize3DKeyPart(document.getElementById("goCarModel")?.value);
+    const sectionEl = document.getElementById("viewer3DSection");
+    const frameEl = document.getElementById("dashboard3DFrame");
+    const titleEl = document.getElementById("viewer3DTitle");
+
+    if (!sectionEl || !frameEl) return;
+
+    const config = VEHICLE_3D_MODELS[`${brandVal}|${modelVal}`];
+    if (config) {
+        if (titleEl) titleEl.textContent = config.title;
+        if (frameEl.getAttribute("src") !== config.url) {
+            frameEl.src = config.url;
+        }
+        sectionEl.style.display = "block";
+    } else {
+        close3DViewer();
+    }
+}
+
+function close3DViewer() {
+    const sectionEl = document.getElementById("viewer3DSection");
+    const frameEl = document.getElementById("dashboard3DFrame");
+    if (frameEl) frameEl.src = "";
+    if (sectionEl) sectionEl.style.display = "none";
+}
+
+window.close3DViewer = close3DViewer;
+
+document.addEventListener("DOMContentLoaded", () => {
+    const goBrand = document.getElementById("goCarBrand");
+    const goModel = document.getElementById("goCarModel");
+
+    goBrand?.addEventListener("change", sync3DViewerState);
+    goModel?.addEventListener("change", sync3DViewerState);
+
+    const origReset = window.resetCatalogView;
+    if (typeof origReset === "function") {
+        window.resetCatalogView = function () {
+            close3DViewer();
+            return origReset.apply(this, arguments);
+        };
+    }
+});
+(function attachProductDetail3DHook() {
+    const origOpenDetail = window.openProductDetail;
+    const origCloseDetail = window.closeProductDetail;
+
+    if (typeof origOpenDetail === "function") {
+        window.openProductDetail = function (productId) {
+            const res = origOpenDetail.apply(this, arguments);
+            const allProducts = typeof getProductsData === "function" ? getProductsData() : [];
+            const product = allProducts.find((p) => String(p.id) === String(productId));
+            const sectionEl = document.getElementById("viewer3DSection");
+            const frameEl = document.getElementById("dashboard3DFrame");
+            const titleEl = document.getElementById("viewer3DTitle");
+
+            if (product && sectionEl && frameEl) {
+                const key = `${normalize3DKeyPart(product.brand)}|${normalize3DKeyPart(product.model)}`;
+                const cfg = VEHICLE_3D_MODELS[key];
+                if (cfg) {
+                    if (titleEl) titleEl.textContent = cfg.title;
+                    if (frameEl.getAttribute("src") !== cfg.url) {
+                        frameEl.src = cfg.url;
+                    }
+                    sectionEl.style.display = "block";
+                }
+            }
+            return res;
+        };
+    }
+
+    if (typeof origCloseDetail === "function") {
+        window.closeProductDetail = function () {
+            const res = origCloseDetail.apply(this, arguments);
+            if (typeof sync3DViewerState === "function") {
+                sync3DViewerState();
+            }
+            return res;
+        };
+    }
+})();
