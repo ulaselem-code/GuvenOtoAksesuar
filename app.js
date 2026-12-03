@@ -62,15 +62,17 @@ const MODEL_YEAR_RANGES = {
     "Audi": {
         "A3": [
             "1996 – 2003",
+            "2003-2012",
             "2005 – 2012",
-            "2013 – 2020",
+            "2014-2020",
             "2020 – Günümüz"
         ],
         "A4": [
             "1995 – 2001",
-            "2001 – 2008",
+            "2002-2009",
+            "2003-2009",
             "2009 – 2012",
-            "2016 – Günümüz"
+            "2016-2021"
         ],
         "A6": [
             "1997 – 2004",
@@ -78,6 +80,11 @@ const MODEL_YEAR_RANGES = {
             "2012-2017",
             "2014-2018",
             "2018 – Günümüz"
+        ],
+        "Q5": [
+            "2009-2016",
+            "2017 – 2024",
+            "2024 – Günümüz"
         ],
         "Q7": [
             "2005 – 2009",
@@ -291,6 +298,69 @@ const defaultProducts = [
         ]
     },
     {
+        id: 3108,
+        code: "AUD-A3-0312",
+        title: "AUDI A3 2003-2012",
+        brand: "Audi",
+        model: "A3",
+        category: "Multimedya",
+        yearGroup: "2003-2012",
+        price: "",
+        img: "audi/audi a3/AUDI A3 2003-2012-1.webp",
+        gallery: [
+            "audi/audi a3/AUDI A3 2003-2012-1.webp",
+            "audi/audi a3/AUDI A3 2003-2012-2.webp",
+            "audi/audi a3/AUDI A3 2003-2012-3.webp"
+        ]
+    },
+    {
+        id: 3109,
+        code: "AUD-A3-1420",
+        title: "AUDI A3 2014-2020",
+        brand: "Audi",
+        model: "A3",
+        category: "Multimedya",
+        yearGroup: "2014-2020",
+        price: "",
+        img: "audi/audi a3/AUDI A3 2014-2020-1.webp",
+        gallery: [
+            "audi/audi a3/AUDI A3 2014-2020-1.webp",
+            "audi/audi a3/AUDI A3 2014-2020-2.webp",
+            "audi/audi a3/AUDI A3 2014-2020-3.webp"
+        ]
+    },
+    {
+        id: 3110,
+        code: "AUD-A4-0209",
+        title: "AUDI A4 2002-2009",
+        brand: "Audi",
+        model: "A4",
+        category: "Multimedya",
+        yearGroup: "2002-2009",
+        price: "",
+        img: "audi/audi a4/AUDI A4 2002-2009-1.webp",
+        gallery: [
+            "audi/audi a4/AUDI A4 2002-2009-1.webp",
+            "audi/audi a4/AUDI A4 2002-2009-2.webp",
+            "audi/audi a4/AUDI A4 2002-2009-3.webp"
+        ]
+    },
+    {
+        id: 3111,
+        code: "AUD-A4-0309",
+        title: "AUDI A4 2003-2009",
+        brand: "Audi",
+        model: "A4",
+        category: "Multimedya",
+        yearGroup: "2003-2009",
+        price: "",
+        img: "audi/audi a4/AUDI A4 2003-2009-1.webp",
+        gallery: [
+            "audi/audi a4/AUDI A4 2003-2009-1.webp",
+            "audi/audi a4/AUDI A4 2003-2009-2.webp"
+        ]
+    },
+    {
         id: 3102,
         code: "AUD-A4-0912",
         title: "A4 Multimedya Sistemi",
@@ -304,6 +374,21 @@ const defaultProducts = [
             "audi/audi a4/audi-a4-1.webp",
             "audi/audi a4/audi-a4-2.webp",
             "audi/audi a4/audi-a4-3.webp"
+        ]
+    },
+    {
+        id: 3112,
+        code: "AUD-A4-1621",
+        title: "AUDI A4 2016-2021",
+        brand: "Audi",
+        model: "A4",
+        category: "Multimedya",
+        yearGroup: "2016-2021",
+        price: "",
+        img: "audi/audi a4/AUDI A4 2016-2021-1.webp",
+        gallery: [
+            "audi/audi a4/AUDI A4 2016-2021-1.webp",
+            "audi/audi a4/AUDI A4 2016-2021-2.webp"
         ]
     },
     {
@@ -352,6 +437,23 @@ const defaultProducts = [
         gallery: [
             "audi/audi a6/AUDI A6 2014-2018-1.webp",
             "audi/audi a6/AUDI A6 2014-2018-2.webp"
+        ]
+    },
+    {
+        id: 3113,
+        code: "AUD-Q5-0916",
+        title: "AUDI Q5 2009-2016",
+        brand: "Audi",
+        model: "Q5",
+        category: "Multimedya",
+        yearGroup: "2009-2016",
+        price: "",
+        img: "audi/audi q5/AUDI Q5 2009-2016-1.webp",
+        gallery: [
+            "audi/audi q5/AUDI Q5 2009-2016-1.webp",
+            "audi/audi q5/AUDI Q5 2009-2016-2.webp",
+            "audi/audi q5/AUDI Q5 2009-2016-3.webp",
+            "audi/audi q5/AUDI Q5 2009-2016-4.webp"
         ]
     },
     {
@@ -1316,7 +1418,7 @@ function filterVehicle() {
 window.filterVehicle = filterVehicle;
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v28";
+    const storageKey = "guven_oto_products_v29";
     let list = [];
     try {
         list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
@@ -1327,7 +1429,7 @@ function getProductsData() {
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v28", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v29", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
 }
 
 function normalizeYearGroup(yearVal) {
