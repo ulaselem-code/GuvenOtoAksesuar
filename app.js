@@ -169,6 +169,23 @@ const MODEL_YEAR_RANGES = {
 const YEAR_RANGES = ["2024 -", "2022 -", "2016-2023", "2010-2022", "2007-2015", "2001-2006"];
 const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar", "Kaput Rüzgarlığı", "Krom Paspas"];
 
+const ACCESSORY_SUBCATEGORIES = [
+    "AKILLI DONANIM",
+    "ANAHTARLIK",
+    "AYDINLATMA & LED ÜRÜNLER",
+    "AYNA KAPAĞI",
+    "AYNA SİNYALİ",
+    "BODY KİT TAMPON",
+    "CAM RÜZGARLIĞI",
+    "DIŞ AKSESUAR",
+    "DİFÜZÖR",
+    "EGZOZ",
+    "ELEKTRİKLİ BAGAJ VE VAKUM KAPI",
+    "İÇ AKSESUAR",
+    "İÇ AYDINLATMA (AMBİANS)",
+    "KABLOSUZ ŞARJ"
+];
+
 const HEADER_NAV_ITEMS = [
     { label: "Ana sayfa", action: "reset" },
     { label: "Multimedya", filterValue: "Multimedya" },
@@ -235,7 +252,7 @@ const defaultProducts = [
     { id: 2014, code: "AMK-2014", title: "VW Amarok Proside Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-proside-yan-basamak-siyah-2022-ve-sonrasi-119922-15-B.webp" },
     { id: 2015, code: "AMK-2015", title: "VW Amarok Prosie Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-prosie-yan-basamak-aluminyum-2022-ve-sonrasi-119924-15-B.webp" },
     { id: 4, code: "GVN-BDK1", title: "Volkswagen Passat B8 R-Line Ön Tampon Eki & Body Kit Seti", brand: "Volkswagen", model: "Passat", category: "Body Kit", yearGroup: "B8 / B8.5 (2015 – 2023)", price: "", img: "body kit.webp" },
-    { id: 5, code: "GVN-AKS1", title: "Volkswagen Passat Yarasa Ayna Kapağı & Bagaj Spoyler Aksesuar", brand: "Volkswagen", model: "Passat", category: "Araç Aksesuarları", yearGroup: "B8 / B8.5 (2015 – 2023)", price: "", img: "araç aksesuarları.webp" },
+    { id: 5, code: "GVN-AKS1", title: "Volkswagen Passat Yarasa Ayna Kapağı & Bagaj Spoyler Aksesuar", brand: "Volkswagen", model: "Passat", category: "Araç Aksesuarları", subCategory: "AYNA KAPAĞI", yearGroup: "B8 / B8.5 (2015 – 2023)", price: "", img: "araç aksesuarları.webp" },
     { id: 6, code: "GVN-YKM1", title: "İç & Dış Cilalı Köpük Oto Yıkama + Detaylı Jant Temizliği", brand: "Tüm Araçlar", model: "Tümü", category: "Oto Yıkama", yearGroup: "Tümü", price: "", img: "oto yıkama.webp" },
     { id: 7, code: "GVN-KRC1", title: "Profesyonel Cam Kireç & Su Lekesi Temizliği + Su İtici Kaplama", brand: "Tüm Araçlar", model: "Tümü", category: "Cam Kireç Temizliği", yearGroup: "Tümü", price: "", img: "kireç.webp" },
     {
@@ -950,6 +967,7 @@ const defaultProducts = [
 
 let activeHeroIndex = 0;
 let activeCategoryFilter = "";
+let activeSubCategoryFilter = "";
 let activeVehicle = { brand: "", model: "", year: "" };
 let uploadedImageBase64 = "";
 let activeDetailProductId = null;
@@ -1135,6 +1153,9 @@ function injectCorporateCatalogStyles() {
             gap: 18px;
             align-items: start;
         }
+        .go-corp-container.has-acc-drawer {
+            grid-template-columns: 240px 245px minmax(0, 1fr);
+        }
         .go-corp-sidebar {
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
@@ -1143,6 +1164,80 @@ function injectCorporateCatalogStyles() {
             position: sticky;
             top: 74px;
             z-index: 20;
+        }
+        .go-acc-sub-box {
+            display: none;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 14px;
+            position: sticky;
+            top: 74px;
+            z-index: 21;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        }
+        .go-acc-sub-box.open {
+            display: block;
+        }
+        .go-acc-sub-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .go-acc-sub-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0F172A;
+            margin: 0;
+        }
+        .go-acc-sub-close {
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            color: #475569;
+            border-radius: 6px;
+            font-size: 11px;
+            padding: 3px 8px;
+            cursor: pointer;
+        }
+        .go-acc-sub-close:hover {
+            background: #E2E8F0;
+            color: #0F172A;
+        }
+        .go-acc-sub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-height: 360px;
+            overflow-y: auto;
+        }
+        .go-acc-sub-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 11.5px;
+            color: #334155;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.14s ease;
+        }
+        .go-acc-sub-item:hover {
+            background: #EFF6FF;
+            border-color: #93C5FD;
+            color: #1D4ED8;
+        }
+        .go-acc-sub-item.active {
+            background: #1D4ED8;
+            border-color: #1D4ED8;
+            color: #FFFFFF;
         }
         .go-corp-sidebar-title {
             font-size: 14px;
@@ -1373,6 +1468,16 @@ function injectCorporateCatalogStyles() {
             object-fit: contain;
             display: block;
         }
+        @media (max-width: 1120px) {
+            .go-corp-container,
+            .go-corp-container.has-acc-drawer {
+                grid-template-columns: 230px minmax(0, 1fr);
+            }
+            .go-acc-sub-box {
+                position: static;
+                grid-column: 1 / -1;
+            }
+        }
         @media (max-width: 960px) {
             .go-corp-header-inner {
                 flex-wrap: wrap;
@@ -1382,10 +1487,12 @@ function injectCorporateCatalogStyles() {
                 width: 100%;
                 min-width: 0;
             }
-            .go-corp-container {
+            .go-corp-container,
+            .go-corp-container.has-acc-drawer {
                 grid-template-columns: 1fr;
             }
-            .go-corp-sidebar {
+            .go-corp-sidebar,
+            .go-acc-sub-box {
                 position: static;
             }
             .go-find-car-bar {
@@ -1473,6 +1580,21 @@ function buildCorporatePortalLayout() {
             </div>
         </aside>
 
+        <aside class="go-acc-sub-box" id="goAccessorySubBox" aria-label="Aksesuar Alt Kategorileri">
+            <div class="go-acc-sub-header">
+                <h3 class="go-acc-sub-title">Aksesuar Kategorisi</h3>
+                <button type="button" class="go-acc-sub-close" onclick="clearAccessorySubFilter()">Temizle</button>
+            </div>
+            <div class="go-acc-sub-list" id="goAccessorySubList">
+                ${ACCESSORY_SUBCATEGORIES.map((sub) => `
+                    <button type="button" class="go-acc-sub-item" data-subcat="${sub}" onclick="selectAccessorySubCategory('${sub}')">
+                        <span>${sub}</span>
+                        <span>›</span>
+                    </button>
+                `).join("")}
+            </div>
+        </aside>
+
         <main class="go-corp-main" id="goCorporateMain">
             <section class="go-hero-banner" id="goHeroBanner">
                 <div>
@@ -1531,6 +1653,44 @@ function buildCorporatePortalLayout() {
     }
 }
 
+function syncAccessorySubBoxVisibility(categoryName) {
+    const shell = document.getElementById("goCorporateShell");
+    const subBox = document.getElementById("goAccessorySubBox");
+    const isAccessory = categoryName === "Araç Aksesuarları";
+    if (subBox) {
+        subBox.classList.toggle("open", isAccessory);
+    }
+    if (shell) {
+        shell.classList.toggle("has-acc-drawer", isAccessory);
+    }
+    if (!isAccessory) {
+        activeSubCategoryFilter = "";
+    }
+    document.querySelectorAll(".go-acc-sub-item").forEach((btn) => {
+        btn.classList.toggle("active", isAccessory && btn.getAttribute("data-subcat") === activeSubCategoryFilter);
+    });
+}
+
+function selectAccessorySubCategory(subCatName) {
+    if (activeDetailProductId) closeProductDetail();
+    activeCategoryFilter = "Araç Aksesuarları";
+    activeSubCategoryFilter = activeSubCategoryFilter === subCatName ? "" : subCatName;
+    syncActiveCategoryIndicators("Araç Aksesuarları");
+    syncAccessorySubBoxVisibility("Araç Aksesuarları");
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+window.selectAccessorySubCategory = selectAccessorySubCategory;
+
+function clearAccessorySubFilter() {
+    activeSubCategoryFilter = "";
+    syncAccessorySubBoxVisibility("Araç Aksesuarları");
+    renderCatalog();
+}
+
+window.clearAccessorySubFilter = clearAccessorySubFilter;
+
 function syncActiveCategoryIndicators(categoryName) {
     document.querySelectorAll(".go-side-cat-item").forEach((el) => {
         el.classList.toggle("active", Boolean(categoryName) && el.getAttribute("data-cat") === categoryName);
@@ -1543,6 +1703,7 @@ function syncActiveCategoryIndicators(categoryName) {
             btn.classList.toggle("active", navVal === categoryName);
         }
     });
+    syncAccessorySubBoxVisibility(categoryName);
 }
 
 function stepHeroSlide(delta) {
@@ -1713,6 +1874,7 @@ function bindSidebarFilters() {
         const target = e.target;
         if (!target || target.type !== "checkbox") return;
         activeCategoryFilter = "";
+        activeSubCategoryFilter = "";
         syncActiveCategoryIndicators("");
         renderCatalog();
     });
@@ -1730,6 +1892,7 @@ function bindSidebarFilters() {
 
 function applySidebarFilters() {
     activeCategoryFilter = "";
+    activeSubCategoryFilter = "";
     renderCatalog();
 }
 
@@ -1738,6 +1901,9 @@ window.applySidebarFilters = applySidebarFilters;
 function quickCategoryFilter(categoryName) {
     if (activeDetailProductId) closeProductDetail();
     activeCategoryFilter = categoryName;
+    if (categoryName !== "Araç Aksesuarları") {
+        activeSubCategoryFilter = "";
+    }
     syncActiveCategoryIndicators(categoryName);
     document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach((cb) => {
         cb.checked = cb.value === categoryName;
@@ -1751,7 +1917,9 @@ function quickCategoryFilter(categoryName) {
     const titleEl = document.getElementById("selectedVehicleTitle");
     if (titleEl && !activeVehicle.brand) titleEl.innerText = categoryName;
     renderCatalog();
-    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+    if (categoryName !== "Araç Aksesuarları") {
+        document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+    }
 }
 
 window.quickCategoryFilter = quickCategoryFilter;
@@ -1760,6 +1928,7 @@ function resetCatalogView() {
     if (activeDetailProductId) closeProductDetail();
     activeVehicle = { brand: "", model: "", year: "" };
     activeCategoryFilter = "";
+    activeSubCategoryFilter = "";
     syncActiveCategoryIndicators("");
     ensureBrandsPopulated();
 
@@ -1913,7 +2082,7 @@ function filterVehicle() {
 window.filterVehicle = filterVehicle;
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v34";
+    const storageKey = "guven_oto_products_v35";
     let list = [];
     try {
         list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
@@ -1924,7 +2093,7 @@ function getProductsData() {
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v34", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v35", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
 }
 
 function normalizeYearGroup(yearVal) {
@@ -1999,7 +2168,11 @@ function renderCatalog() {
             if (isUniversal) return false;
             if (!categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
         }
-        if (searchQuery && !`${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase().includes(searchQuery)) return false;
+        if (activeCategoryFilter === "Araç Aksesuarları" && activeSubCategoryFilter) {
+            const hay = `${item.subCategory || ""} ${item.title || ""}`.toLowerCase();
+            if (!hay.includes(activeSubCategoryFilter.toLowerCase())) return false;
+        }
+        if (searchQuery && !`${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category} ${item.subCategory || ""}`.toLowerCase().includes(searchQuery)) return false;
         return true;
     });
 
@@ -2008,9 +2181,13 @@ function renderCatalog() {
 
     const titleEl = document.getElementById("selectedVehicleTitle");
     if (titleEl && !activeVehicle.brand) {
-        titleEl.innerText = activeCategoryFilter
-            ? activeCategoryFilter
-            : "En Çok İncelenen Multimedya & Aksesuar Ürünleri";
+        if (activeCategoryFilter === "Araç Aksesuarları" && activeSubCategoryFilter) {
+            titleEl.innerText = `Araç Aksesuarları • ${activeSubCategoryFilter}`;
+        } else {
+            titleEl.innerText = activeCategoryFilter
+                ? activeCategoryFilter
+                : "En Çok İncelenen Multimedya & Aksesuar Ürünleri";
+        }
     }
 
     grid.innerHTML = filtered.length === 0
@@ -2020,7 +2197,7 @@ function renderCatalog() {
                 ${item.img ? `<div class="catalog-img-box"><img src="${assetUrl(item.img)}" alt="${item.title}" onerror="handleImgFallback(this, '${item.img}')"></div>` : ""}
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
                     <span style="font-size:10px;font-weight:800;color:#1D4ED8;background:#EFF6FF;padding:2px 8px;border-radius:6px;">${item.code || item.brand}</span>
-                    <span style="font-size:10px;font-weight:700;color:#475569;background:#F1F5F9;padding:2px 8px;border-radius:6px;">${item.category}</span>
+                    <span style="font-size:10px;font-weight:700;color:#475569;background:#F1F5F9;padding:2px 8px;border-radius:6px;">${item.subCategory || item.category}</span>
                 </div>
                 <p class="catalog-card-title">${item.title}</p>
                 ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : `<span style="font-size:12px;font-weight:600;color:#64748B;margin-top:auto;">Fiyat İçin Sorunuz</span>`}
@@ -2059,7 +2236,7 @@ function openProductDetail(productId) {
         : [
             { label: "Marka / Model", value: `${product.brand} • ${product.model || "Tümü"}` },
             { label: "Yıl / Kasa", value: product.yearGroup || "Tümü" },
-            { label: "Kategori", value: product.category || "Genel" },
+            { label: "Kategori", value: product.subCategory ? `${product.category} (${product.subCategory})` : (product.category || "Genel") },
             { label: "Uygulama", value: "Araca Özel Kalıp / Profesyonel Uyum" }
         ];
 
