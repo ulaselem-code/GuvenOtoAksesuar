@@ -2488,15 +2488,210 @@ function injectBasicTypographyStyles() {
     `;
     document.head.appendChild(style);
 }
+
 const VEHICLE_3D_MODELS = {
     "audi|q7": {
         title: "Audi Q7 — 3D Göğüs & Geniş Ekran İnceleme",
-        url: "models/audi-q7-dashboard.html"
+        defaultImg: "bu aracın 3 d göğüs resmi.jpg"
     }
 };
 
 function normalize3DKeyPart(val = "") {
     return String(val || "").trim().toLowerCase();
+}
+
+function build3DDashboardHtml(config) {
+    const imgSrc = config.defaultImg ? encodeURI(config.defaultImg) : "";
+    return `<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${config.title}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #141619;
+      color: #f8fafc;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+    .topbar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .badge, .controls {
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    button, label.btn {
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #334155;
+    }
+    label.btn input { display: none; }
+    .stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      cursor: grab;
+    }
+    .stage:active { cursor: grabbing; }
+    .card-3d {
+      position: relative;
+      width: min(92vw, 960px);
+      aspect-ratio: 16 / 10;
+      transform-style: preserve-3d;
+      transition: transform 0.06s ease-out;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      background: #1e293b;
+    }
+    .card-3d img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .empty-note {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="badge">Mouse ile sağ-sol / yukarı-aşağı sürükle • Tekerlek ile yakınlaştır</div>
+    <div class="controls">
+      <label class="btn">
+        Görsel Yükle
+        <input id="fileInput" type="file" accept="image/*" />
+      </label>
+      <button type="button" class="secondary" id="resetBtn">Açıyı Sıfırla</button>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="card-3d" id="card3d">
+      ${imgSrc ? `<img id="dashImg" src="${imgSrc}" alt="${config.title}" onerror="this.style.display='none';document.getElementById('emptyNote').style.display='flex';" />` : ""}
+      <div class="empty-note" id="emptyNote" style="display:${imgSrc ? "none" : "flex"};">
+        <strong>3D Göğüs Görseli</strong>
+        <span>İstersen yukarıdaki "Görsel Yükle" butonuyla kendi görselini seçebilirsin.</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const stage = document.getElementById("stage");
+    const card = document.getElementById("card3d");
+    const resetBtn = document.getElementById("resetBtn");
+    const fileInput = document.getElementById("fileInput");
+
+    let rotX = 0, rotY = 0, scale = 1;
+    let dragging = false, lastX = 0, lastY = 0;
+
+    function applyTransform() {
+      card.style.transform = \`scale(\${scale}) rotateX(\${rotX}deg) rotateY(\${rotY}deg)\`;
+    }
+
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, label")) return;
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      rotY = Math.max(-35, Math.min(35, rotY + dx * 0.22));
+      rotX = Math.max(-25, Math.min(25, rotX - dy * 0.18));
+      applyTransform();
+    });
+
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      scale = Math.max(0.75, Math.min(1.6, scale + (e.deltaY < 0 ? 0.08 : -0.08)));
+      applyTransform();
+    }, { passive: false });
+
+    resetBtn.addEventListener("click", () => {
+      rotX = 0; rotY = 0; scale = 1;
+      applyTransform();
+    });
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      let img = document.getElementById("dashImg");
+      if (!img) {
+        img = document.createElement("img");
+        img.id = "dashImg";
+        card.prepend(img);
+      }
+      img.style.display = "block";
+      img.src = url;
+      const note = document.getElementById("emptyNote");
+      if (note) note.style.display = "none";
+    });
+  </script>
+</body>
+</html>`;
+}
+
+function open3DConfigInFrame(config, sectionEl, frameEl, titleEl) {
+    if (titleEl) titleEl.textContent = config.title;
+    if (frameEl.dataset.loadedKey !== config.title) {
+        frameEl.removeAttribute("src");
+        frameEl.srcdoc = build3DDashboardHtml(config);
+        frameEl.dataset.loadedKey = config.title;
+    }
+    sectionEl.style.display = "block";
 }
 
 function sync3DViewerState() {
@@ -2510,11 +2705,7 @@ function sync3DViewerState() {
 
     const config = VEHICLE_3D_MODELS[`${brandVal}|${modelVal}`];
     if (config) {
-        if (titleEl) titleEl.textContent = config.title;
-        if (frameEl.getAttribute("src") !== config.url) {
-            frameEl.src = config.url;
-        }
-        sectionEl.style.display = "block";
+        open3DConfigInFrame(config, sectionEl, frameEl, titleEl);
     } else {
         close3DViewer();
     }
@@ -2523,7 +2714,11 @@ function sync3DViewerState() {
 function close3DViewer() {
     const sectionEl = document.getElementById("viewer3DSection");
     const frameEl = document.getElementById("dashboard3DFrame");
-    if (frameEl) frameEl.src = "";
+    if (frameEl) {
+        frameEl.removeAttribute("src");
+        frameEl.srcdoc = "";
+        delete frameEl.dataset.loadedKey;
+    }
     if (sectionEl) sectionEl.style.display = "none";
 }
 
@@ -2544,6 +2739,7 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 });
+
 (function attachProductDetail3DHook() {
     const origOpenDetail = window.openProductDetail;
     const origCloseDetail = window.closeProductDetail;
@@ -2561,11 +2757,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const key = `${normalize3DKeyPart(product.brand)}|${normalize3DKeyPart(product.model)}`;
                 const cfg = VEHICLE_3D_MODELS[key];
                 if (cfg) {
-                    if (titleEl) titleEl.textContent = cfg.title;
-                    if (frameEl.getAttribute("src") !== cfg.url) {
-                        frameEl.src = cfg.url;
-                    }
-                    sectionEl.style.display = "block";
+                    open3DConfigInFrame(cfg, sectionEl, frameEl, titleEl);
                 }
             }
             return res;
@@ -2582,3 +2774,4 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 })();
+
