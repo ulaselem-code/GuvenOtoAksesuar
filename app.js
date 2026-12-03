@@ -102,6 +102,12 @@ const MODEL_YEAR_RANGES = {
         "X5": ["2014-2017"],
         "X6": ["2010-2014"]
     },
+    "Chevrolet": {
+        "Aveo": ["2011-2015"],
+        "Captiva": ["2006-2011", "2009–2012", "2012-2014", "2012-2016"],
+        "Cruze": ["2009-2012", "2009–2015", "2012-2016"],
+        "Trax": ["2014-2016"]
+    },
     "Volkswagen": {
         "Amarok": ["2022 -", "2010-2022"],
         "Passat": ["B8 / B8.5 (2015 – 2023)", "B7 (2011 – 2014)", "B6 (2005 – 2010)", "B5 / B5.5 (1997 – 2005)"],
@@ -485,6 +491,114 @@ const defaultProducts = [
         price: "",
         img: "bmw/BMW X6 2010-2014-1.webp",
         gallery: ["bmw/BMW X6 2010-2014-1.webp", "bmw/BMW X6 2010-2014-2.webp", "bmw/BMW X6 2010-2014-3.webp"]
+    },
+    {
+        id: 3301,
+        code: "CHV-AVEO-1115",
+        title: "Chevrolet Aveo 2011-2015 Multimedya",
+        brand: "Chevrolet",
+        model: "Aveo",
+        category: "Multimedya",
+        yearGroup: "2011-2015",
+        price: "",
+        img: "cruze/aveo 2011-2015-1.webp",
+        gallery: ["cruze/aveo 2011-2015-1.webp", "cruze/aveo 2011-2015-2.webp", "cruze/aveo 2011-2015-3.webp", "cruze/aveo 2011-2015-4.webp"]
+    },
+    {
+        id: 3302,
+        code: "CHV-CAP-0611",
+        title: "Chevrolet Captiva 2006-2011 Multimedya",
+        brand: "Chevrolet",
+        model: "Captiva",
+        category: "Multimedya",
+        yearGroup: "2006-2011",
+        price: "",
+        img: "cruze/captiva 2006-2011-1.webp",
+        gallery: ["cruze/captiva 2006-2011-1.webp"]
+    },
+    {
+        id: 3303,
+        code: "CHV-CAP-0912",
+        title: "Chevrolet Captiva 2009–2012 Multimedya",
+        brand: "Chevrolet",
+        model: "Captiva",
+        category: "Multimedya",
+        yearGroup: "2009–2012",
+        price: "",
+        img: "cruze/captiva 2009 \u2013 2012-1.webp",
+        gallery: ["cruze/captiva 2009 \u2013 2012-1.webp", "cruze/captiva 2009 \u2013 2012-2.webp", "cruze/captiva 2009 \u2013 2012-3.webp"]
+    },
+    {
+        id: 3304,
+        code: "CHV-CAP-1214",
+        title: "Chevrolet Captiva 2012-2014 Multimedya",
+        brand: "Chevrolet",
+        model: "Captiva",
+        category: "Multimedya",
+        yearGroup: "2012-2014",
+        price: "",
+        img: "cruze/captiva 2012-2014-1.webp",
+        gallery: ["cruze/captiva 2012-2014-1.webp"]
+    },
+    {
+        id: 3305,
+        code: "CHV-CAP-1216",
+        title: "Chevrolet Captiva 2012-2016 Multimedya",
+        brand: "Chevrolet",
+        model: "Captiva",
+        category: "Multimedya",
+        yearGroup: "2012-2016",
+        price: "",
+        img: "cruze/captiva 2012-2016-1.webp",
+        gallery: ["cruze/captiva 2012-2016-1.webp", "cruze/captiva 2012-2016-2.webp", "cruze/captiva 2012-2016-3.webp"]
+    },
+    {
+        id: 3306,
+        code: "CHV-CRZ-0912",
+        title: "Chevrolet Cruze 2009-2012 Multimedya",
+        brand: "Chevrolet",
+        model: "Cruze",
+        category: "Multimedya",
+        yearGroup: "2009-2012",
+        price: "",
+        img: "cruze/cruze 2009-2012-1.webp",
+        gallery: ["cruze/cruze 2009-2012-1.webp", "cruze/cruze 2009-2012-2.webp", "cruze/cruze 2009-2012-3.webp"]
+    },
+    {
+        id: 3307,
+        code: "CHV-CRZ-0915",
+        title: "Chevrolet Cruze 2009–2015 Multimedya",
+        brand: "Chevrolet",
+        model: "Cruze",
+        category: "Multimedya",
+        yearGroup: "2009–2015",
+        price: "",
+        img: "cruze/cruze 2009 \u2013 2015-1.webp",
+        gallery: ["cruze/cruze 2009 \u2013 2015-1.webp", "cruze/cruze 2009 \u2013 2015-2.webp"]
+    },
+    {
+        id: 3308,
+        code: "CHV-CRZ-1216",
+        title: "Chevrolet Cruze 2012-2016 Multimedya",
+        brand: "Chevrolet",
+        model: "Cruze",
+        category: "Multimedya",
+        yearGroup: "2012-2016",
+        price: "",
+        img: "cruze/cruze 2012-2016-1.webp",
+        gallery: ["cruze/cruze 2012-2016-1.webp"]
+    },
+    {
+        id: 3309,
+        code: "CHV-TRX-1416",
+        title: "Chevrolet Trax 2014-2016 Multimedya",
+        brand: "Chevrolet",
+        model: "Trax",
+        category: "Multimedya",
+        yearGroup: "2014-2016",
+        price: "",
+        img: "cruze/trax 1.webp",
+        gallery: ["cruze/trax 1.webp", "cruze/trax 2.webp"]
     }
 ];
 
@@ -1453,7 +1567,7 @@ function filterVehicle() {
 window.filterVehicle = filterVehicle;
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v32";
+    const storageKey = "guven_oto_products_v33";
     let list = [];
     try {
         list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
@@ -1464,7 +1578,7 @@ function getProductsData() {
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v32", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v33", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
 }
 
 function normalizeYearGroup(yearVal) {
@@ -1586,7 +1700,7 @@ function openProductDetail(productId) {
 
     if (activeGalleryIndex >= gallery.length) activeGalleryIndex = 0;
 
-    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android|multimedya|audi|bmw/i.test(product.title || "");
+    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android|multimedya|audi|bmw|chevrolet/i.test(product.title || "");
 
     const specs = isMultimedia
         ? [
