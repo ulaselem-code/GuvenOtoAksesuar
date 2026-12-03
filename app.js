@@ -108,6 +108,32 @@ const MODEL_YEAR_RANGES = {
         "Cruze": ["2009-2012", "2009–2015", "2012-2016"],
         "Trax": ["2014-2016"]
     },
+    "Citroën": {
+        "Berlingo": ["2015-2018", "2019"],
+        "C-Elysée": ["2012-2020 (C-Elysée & 301)"],
+        "C1": ["2005-2014"],
+        "C3": ["2010-2016"],
+        "C4": ["2004-2009"],
+        "C5": ["2010-2016"],
+        "C5 Aircross": ["2019-2024"]
+    },
+    "Dacia": {
+        "Dokker": ["2012-2020"],
+        "Duster": ["2020-2025"],
+        "Logan": ["2004-2007"],
+        "Sandero": ["2015-2018", "2017-2025", "2010-2013 (Sandero-Duster)"],
+        "Sandero Stepway": ["Renault T..."]
+    },
+    "Fiat": {
+        "500": ["2007-2015"],
+        "500X": ["2014-2019"],
+        "Albea": ["2002-2012"],
+        "Doblo": ["2002-2009", "2010-2015", "2015-2022"],
+        "Ducato": ["2006-2024"],
+        "Egea": ["Tuşlu", "Standart"],
+        "Fiorino": ["2008-2024"],
+        "Linea": ["2007-2015", "Genel"]
+    },
     "Volkswagen": {
         "Amarok": ["2022 -", "2010-2022"],
         "Passat": ["B8 / B8.5 (2015 – 2023)", "B7 (2011 – 2014)", "B6 (2005 – 2010)", "B5 / B5.5 (1997 – 2005)"],
@@ -130,10 +156,6 @@ const MODEL_YEAR_RANGES = {
         "Megane": ["Megane 4 (2016 – Günümüz)", "Megane 3 (2009 – 2016)", "Megane 2 (2003 – 2009)"],
         "Clio": ["Clio 5 (2019 – Günümüz)", "Clio 4 (2012 – 2019)", "Clio 3 (2005 – 2012)"],
         "Fluence": ["2010 – 2016"]
-    },
-    "Fiat": {
-        "Egea": ["2015 – 2016", "2016 – 2020", "2021 – 2022", "2023 sonrası"],
-        "Doblo": ["Yeni Kasa (2023 -)", "D4 (2015-2022)", "D3 (2010-2015)", "D1/D2 (2001-2009)"]
     },
     "Opel": {
         "Astra": ["1991 – 1998", "1998 – 2004", "2004 – 2010", "2009 – 2015", "2015 – 2021", "2021 – Günümüz"]
@@ -599,6 +621,330 @@ const defaultProducts = [
         price: "",
         img: "cruze/trax 1.webp",
         gallery: ["cruze/trax 1.webp", "cruze/trax 2.webp"]
+    },
+    {
+        id: 3401,
+        code: "CIT-BRL-1518",
+        title: "Citroën Berlingo 2015-2018 Multimedya",
+        brand: "Citroën",
+        model: "Berlingo",
+        category: "Multimedya",
+        yearGroup: "2015-2018",
+        price: "",
+        img: "citroen/CITROEN BERLINGO 2015-2018-1.webp",
+        gallery: ["citroen/CITROEN BERLINGO 2015-2018-1.webp"]
+    },
+    {
+        id: 3402,
+        code: "CIT-BRL-2019",
+        title: "Citroën Berlingo 2019 Multimedya",
+        brand: "Citroën",
+        model: "Berlingo",
+        category: "Multimedya",
+        yearGroup: "2019",
+        price: "",
+        img: "citroen/CITROEN BERLINGO 2019-1.webp",
+        gallery: ["citroen/CITROEN BERLINGO 2019-1.webp", "citroen/CITROEN BERLINGO 2019-2.webp", "citroen/CITROEN BERLINGO 2019-3.webp"]
+    },
+    {
+        id: 3403,
+        code: "CIT-CEL-1220",
+        title: "Citroën C-Elysée & 301 Multimedya",
+        brand: "Citroën",
+        model: "C-Elysée",
+        category: "Multimedya",
+        yearGroup: "2012-2020 (C-Elysée & 301)",
+        price: "",
+        img: "citroen/Citroen C Elysee & 301-1.webp",
+        gallery: ["citroen/Citroen C Elysee & 301-1.webp", "citroen/Citroen C Elysee & 301-2.webp"]
+    },
+    {
+        id: 3404,
+        code: "CIT-C1-0514",
+        title: "Citroën C1 2005-2014 Multimedya",
+        brand: "Citroën",
+        model: "C1",
+        category: "Multimedya",
+        yearGroup: "2005-2014",
+        price: "",
+        img: "citroen/CITROEN C1 2005-2014-1.webp",
+        gallery: ["citroen/CITROEN C1 2005-2014-1.webp", "citroen/CITROEN C1 2005-2014-2.webp"]
+    },
+    {
+        id: 3405,
+        code: "CIT-C3-1016",
+        title: "Citroën C3 2010-2016 Multimedya",
+        brand: "Citroën",
+        model: "C3",
+        category: "Multimedya",
+        yearGroup: "2010-2016",
+        price: "",
+        img: "citroen/CITROEN C3 2010-2016-1.webp",
+        gallery: ["citroen/CITROEN C3 2010-2016-1.webp", "citroen/CITROEN C3 2010-2016-2.webp"]
+    },
+    {
+        id: 3406,
+        code: "CIT-C4-0409",
+        title: "Citroën C4 2004-2009 Multimedya",
+        brand: "Citroën",
+        model: "C4",
+        category: "Multimedya",
+        yearGroup: "2004-2009",
+        price: "",
+        img: "citroen/CITROEN C4 2004-2009-1.webp",
+        gallery: ["citroen/CITROEN C4 2004-2009-1.webp", "citroen/CITROEN C4 2004-2009-2.webp", "citroen/CITROEN C4 2004-2009-3.webp"]
+    },
+    {
+        id: 3407,
+        code: "CIT-C5-1016",
+        title: "Citroën C5 2010-2016 Multimedya",
+        brand: "Citroën",
+        model: "C5",
+        category: "Multimedya",
+        yearGroup: "2010-2016",
+        price: "",
+        img: "citroen/CITROEN C5 2010-16-1.webp",
+        gallery: ["citroen/CITROEN C5 2010-16-1.webp", "citroen/CITROEN C5 2010-16-2.webp"]
+    },
+    {
+        id: 3408,
+        code: "CIT-C5AC-01",
+        title: "Citroën C5 Aircross Multimedya",
+        brand: "Citroën",
+        model: "C5 Aircross",
+        category: "Multimedya",
+        yearGroup: "2019-2024",
+        price: "",
+        img: "citroen/CITROEN C5 AIRCROS-1.webp",
+        gallery: ["citroen/CITROEN C5 AIRCROS-1.webp"]
+    },
+    {
+        id: 3501,
+        code: "DAC-DOK-1220",
+        title: "Dacia Dokker 2012-2020 Multimedya",
+        brand: "Dacia",
+        model: "Dokker",
+        category: "Multimedya",
+        yearGroup: "2012-2020",
+        price: "",
+        img: "dacia/DACIA DOKKER (2012-2020)-1.webp",
+        gallery: ["dacia/DACIA DOKKER (2012-2020)-1.webp", "dacia/DACIA DOKKER (2012-2020)-2.webp", "dacia/DACIA DOKKER (2012-2020)-3.webp"]
+    },
+    {
+        id: 3502,
+        code: "DAC-DST-2025",
+        title: "Dacia Duster 2020-2025 Multimedya",
+        brand: "Dacia",
+        model: "Duster",
+        category: "Multimedya",
+        yearGroup: "2020-2025",
+        price: "",
+        img: "dacia/Dacia Duster 2020-2025-1.webp",
+        gallery: ["dacia/Dacia Duster 2020-2025-1.webp", "dacia/Dacia Duster 2020-2025-2.webp", "dacia/Dacia Duster 2020-2025-3.webp"]
+    },
+    {
+        id: 3503,
+        code: "DAC-LOG-0407",
+        title: "Dacia Logan 2004-2007 Multimedya",
+        brand: "Dacia",
+        model: "Logan",
+        category: "Multimedya",
+        yearGroup: "2004-2007",
+        price: "",
+        img: "dacia/DACIA LOGAN 2004-2007-1.webp",
+        gallery: ["dacia/DACIA LOGAN 2004-2007-1.webp"]
+    },
+    {
+        id: 3504,
+        code: "DAC-SND-1518",
+        title: "Dacia Sandero 2015-2018 Multimedya",
+        brand: "Dacia",
+        model: "Sandero",
+        category: "Multimedya",
+        yearGroup: "2015-2018",
+        price: "",
+        img: "dacia/DACIA SANDERO (2015-2018)-1.webp",
+        gallery: ["dacia/DACIA SANDERO (2015-2018)-1.webp", "dacia/DACIA SANDERO (2015-2018)-2.webp", "dacia/DACIA SANDERO (2015-2018)-3.webp"]
+    },
+    {
+        id: 3505,
+        code: "DAC-SND-1725",
+        title: "Dacia Sandero 2017-2025 Multimedya",
+        brand: "Dacia",
+        model: "Sandero",
+        category: "Multimedya",
+        yearGroup: "2017-2025",
+        price: "",
+        img: "dacia/DACIA SANDERO (2017-2025)-1.webp",
+        gallery: ["dacia/DACIA SANDERO (2017-2025)-1.webp", "dacia/DACIA SANDERO (2017-2025)-2.webp", "dacia/DACIA SANDERO (2017-2025)-3.webp"]
+    },
+    {
+        id: 3506,
+        code: "DAC-SDD-1013",
+        title: "Dacia Sandero-Duster 2010-2013 Multimedya",
+        brand: "Dacia",
+        model: "Sandero",
+        category: "Multimedya",
+        yearGroup: "2010-2013 (Sandero-Duster)",
+        price: "",
+        img: "dacia/DACIA SANDERO-DUSTER (2010-2013)-1.webp",
+        gallery: ["dacia/DACIA SANDERO-DUSTER (2010-2013)-1.webp", "dacia/DACIA SANDERO-DUSTER (2010-2013)-2.webp"]
+    },
+    {
+        id: 3507,
+        code: "DAC-SSW-RN",
+        title: "Dacia Sandero Stepway Multimedya",
+        brand: "Dacia",
+        model: "Sandero Stepway",
+        category: "Multimedya",
+        yearGroup: "Renault T...",
+        price: "",
+        img: "dacia/DACIA SANDERO-STEPWAY-RENAULT-1.webp",
+        gallery: ["dacia/DACIA SANDERO-STEPWAY-RENAULT-1.webp", "dacia/DACIA SANDERO-STEPWAY-RENAULT-2.webp"]
+    },
+    {
+        id: 3601,
+        code: "FIA-500-0715",
+        title: "Fiat 500 2007-2015 Multimedya",
+        brand: "Fiat",
+        model: "500",
+        category: "Multimedya",
+        yearGroup: "2007-2015",
+        price: "",
+        img: "fiat/FIAT 500 2007-2015-1.webp",
+        gallery: ["fiat/FIAT 500 2007-2015-1.webp", "fiat/FIAT 500 2007-2015-2.webp"]
+    },
+    {
+        id: 3602,
+        code: "FIA-500X-1419",
+        title: "Fiat 500X 2014-2019 Multimedya",
+        brand: "Fiat",
+        model: "500X",
+        category: "Multimedya",
+        yearGroup: "2014-2019",
+        price: "",
+        img: "fiat/FIAT 500X 2014-19-1.webp",
+        gallery: ["fiat/FIAT 500X 2014-19-1.webp", "fiat/FIAT 500X 2014-19-2.webp", "fiat/FIAT 500X 2014-19-3.webp"]
+    },
+    {
+        id: 3603,
+        code: "FIA-ALB-01",
+        title: "Fiat Albea Multimedya",
+        brand: "Fiat",
+        model: "Albea",
+        category: "Multimedya",
+        yearGroup: "2002-2012",
+        price: "",
+        img: "fiat/Fiat Albea-1.webp",
+        gallery: ["fiat/Fiat Albea-1.webp", "fiat/Fiat Albea-2.webp"]
+    },
+    {
+        id: 3604,
+        code: "FIA-DBL-0209",
+        title: "Fiat Doblo 2002-2009 Multimedya",
+        brand: "Fiat",
+        model: "Doblo",
+        category: "Multimedya",
+        yearGroup: "2002-2009",
+        price: "",
+        img: "fiat/FIAT DOBLO 2002-2009-1.webp",
+        gallery: ["fiat/FIAT DOBLO 2002-2009-1.webp", "fiat/FIAT DOBLO 2002-2009-2.webp"]
+    },
+    {
+        id: 3605,
+        code: "FIA-DBL-1015",
+        title: "Fiat Doblo 2010-2015 Multimedya",
+        brand: "Fiat",
+        model: "Doblo",
+        category: "Multimedya",
+        yearGroup: "2010-2015",
+        price: "",
+        img: "fiat/Fiat Doblo 2010-2015-1.webp",
+        gallery: ["fiat/Fiat Doblo 2010-2015-1.webp", "fiat/Fiat Doblo 2010-2015-2.webp", "fiat/Fiat Doblo 2010-2015-3.webp"]
+    },
+    {
+        id: 3606,
+        code: "FIA-DBL-1522",
+        title: "Fiat Doblo 2015-2022 Multimedya",
+        brand: "Fiat",
+        model: "Doblo",
+        category: "Multimedya",
+        yearGroup: "2015-2022",
+        price: "",
+        img: "fiat/Fiat Doblo 2015-2022-1.webp",
+        gallery: ["fiat/Fiat Doblo 2015-2022-1.webp", "fiat/Fiat Doblo 2015-2022-2.webp"]
+    },
+    {
+        id: 3607,
+        code: "FIA-DUC-01",
+        title: "Fiat Ducato Multimedya",
+        brand: "Fiat",
+        model: "Ducato",
+        category: "Multimedya",
+        yearGroup: "2006-2024",
+        price: "",
+        img: "fiat/Fiat Ducato-1.webp",
+        gallery: ["fiat/Fiat Ducato-1.webp", "fiat/Fiat Ducato-2.webp"]
+    },
+    {
+        id: 3608,
+        code: "FIA-EGE-TS",
+        title: "Fiat Egea Tuşlu Multimedya",
+        brand: "Fiat",
+        model: "Egea",
+        category: "Multimedya",
+        yearGroup: "Tuşlu",
+        price: "",
+        img: "fiat/Fiat Egea tuşlu-1.webp",
+        gallery: ["fiat/Fiat Egea tuşlu-1.webp", "fiat/Fiat Egea tuşlu-2.webp"]
+    },
+    {
+        id: 3609,
+        code: "FIA-EGE-ST",
+        title: "Fiat Egea Multimedya",
+        brand: "Fiat",
+        model: "Egea",
+        category: "Multimedya",
+        yearGroup: "Standart",
+        price: "",
+        img: "fiat/Fiat Egea-1.webp",
+        gallery: ["fiat/Fiat Egea-1.webp"]
+    },
+    {
+        id: 3610,
+        code: "FIA-FIO-01",
+        title: "Fiat Fiorino Multimedya",
+        brand: "Fiat",
+        model: "Fiorino",
+        category: "Multimedya",
+        yearGroup: "2008-2024",
+        price: "",
+        img: "fiat/Fiat Fiorino-1.webp",
+        gallery: ["fiat/Fiat Fiorino-1.webp", "fiat/Fiat Fiorino-2.webp"]
+    },
+    {
+        id: 3611,
+        code: "FIA-LIN-0715",
+        title: "Fiat Linea 2007-2015 Multimedya",
+        brand: "Fiat",
+        model: "Linea",
+        category: "Multimedya",
+        yearGroup: "2007-2015",
+        price: "",
+        img: "fiat/FIAT LİNEA 2007-2015-1.webp",
+        gallery: ["fiat/FIAT LİNEA 2007-2015-1.webp", "fiat/FIAT LİNEA 2007-2015-2.webp", "fiat/FIAT LİNEA 2007-2015-3.webp"]
+    },
+    {
+        id: 3612,
+        code: "FIA-LIN-GNL",
+        title: "Fiat Linea Multimedya",
+        brand: "Fiat",
+        model: "Linea",
+        category: "Multimedya",
+        yearGroup: "Genel",
+        price: "",
+        img: "fiat/Fiat Linea-1.webp",
+        gallery: ["fiat/Fiat Linea-1.webp", "fiat/Fiat Linea-2.webp"]
     }
 ];
 
@@ -1567,7 +1913,7 @@ function filterVehicle() {
 window.filterVehicle = filterVehicle;
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v33";
+    const storageKey = "guven_oto_products_v34";
     let list = [];
     try {
         list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
@@ -1578,7 +1924,7 @@ function getProductsData() {
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v33", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v34", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
 }
 
 function normalizeYearGroup(yearVal) {
@@ -1700,7 +2046,7 @@ function openProductDetail(productId) {
 
     if (activeGalleryIndex >= gallery.length) activeGalleryIndex = 0;
 
-    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android|multimedya|audi|bmw|chevrolet/i.test(product.title || "");
+    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android|multimedya|audi|bmw|chevrolet|citroen|dacia|fiat/i.test(product.title || "");
 
     const specs = isMultimedia
         ? [
