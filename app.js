@@ -59,6 +59,32 @@ const carData = {
 };
 
 const MODEL_YEAR_RANGES = {
+    "Audi": {
+        "A3": [
+            "1996 – 2003",
+            "2003 – 2012",
+            "2013 – 2020",
+            "2020 – Günümüz"
+        ],
+        "A4": [
+            "1995 – 2001",
+            "2001 – 2008",
+            "2008 – 2015",
+            "2016 – Günümüz"
+        ],
+        "A6": [
+            "1997 – 2004",
+            "2005 – 2011",
+            "2011 – 2018",
+            "2018 – Günümüz"
+        ],
+        "Q7": [
+            "2005 – 2009",
+            "2010 – 2015",
+            "2015 – 2019",
+            "2020 – Günümüz"
+        ]
+    },
     "Volkswagen": {
         "Amarok": ["2022 -", "2010-2022"],
         "Passat": [
@@ -194,9 +220,6 @@ const SIDE_CATEGORIES = [
     { name: "Aksesuarlar", filterValue: "Araç Aksesuarları", icon: "✨" },
     { name: "Oto Yıkama", filterValue: "Oto Yıkama", icon: "🫧" },
     { name: "Cam Kireç Temizliği", filterValue: "Cam Kireç Temizliği", icon: "💧" },
-    { name: "9 İnç Android", filterValue: "9 İnç Android", icon: "📱" },
-    { name: "10 İnç Android", filterValue: "10 İnç Android", icon: "🖥️" },
-    { name: "Tesla Ekran", filterValue: "Tesla Ekran Android", icon: "⚡" },
     { name: "Dodik", filterValue: "Dodik", icon: "🛡️" },
     { name: "Ön Korumalar", filterValue: "Ön Korumalar", icon: "🚘" },
     { name: "Arka Korumalar", filterValue: "Arka Korumalar", icon: "🔩" }
@@ -212,20 +235,20 @@ const HERO_SLIDES = [
         img: "9 inch.webp"
     },
     {
-        badge: "TESLA & GENİŞ EKRAN",
-        title: "TESLA EKRAN ANDROID MULTİMEDYA",
-        sub: "Yüksek Çözünürlük • Akıcı Arayüz • Direksiyon Kumanda & Kamera Desteği",
-        cta: "Tesla Ekranları İncele",
-        filterCategory: "Tesla Ekran Android",
-        img: "tesla.webp"
-    },
-    {
         badge: "4X4 & PICK-UP DÜNYASI",
         title: "YAN BASAMAK, DODİK & BODY KİT SETLERİ",
         sub: "Amarok & Binek Modeller İçin Dayanıklı Kalıp ve Profesyonel Uyum",
-        cta: "Body Kit & Basamakları Gör",
+        cta: "Yan Basamakları Gör",
         filterCategory: "Yan Basamak",
         img: "yan basamak.webp"
+    },
+    {
+        badge: "SPORTİF TASARIM",
+        title: "BODY KİT & AKSESUAR MODELLERİ",
+        sub: "Ön Tampon Eki • Difüzör • Araca Özel Uyumlu Kalıplar",
+        cta: "Body Kit Ürünlerini Gör",
+        filterCategory: "Body Kit",
+        img: "body kit.webp"
     }
 ];
 
@@ -245,15 +268,93 @@ const defaultProducts = [
     { id: 2013, code: "AMK-2013", title: "VW Amarok Proside Yan Basamak Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-proside-yan-basamak-krom-2022-ve-sonrasi-119927-15-B.webp" },
     { id: 2014, code: "AMK-2014", title: "VW Amarok Proside Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-proside-yan-basamak-siyah-2022-ve-sonrasi-119922-15-B.webp" },
     { id: 2015, code: "AMK-2015", title: "VW Amarok Prosie Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-prosie-yan-basamak-aluminyum-2022-ve-sonrasi-119924-15-B.webp" },
-    { id: 3001, code: "CRV-704SDC", title: "AUDİ Q7 Android Multimedya Sistemi (2010-2015) CRV-704SDC", brand: "Audi", model: "Q7", category: "Multimedya", yearGroup: "2010-2022", price: "", img: "" },
-    { id: 3015, code: "DU-261", title: "Fiat Egea 9\" Android DVD USB Bluetooth HD Kamera", brand: "Fiat", model: "Egea", category: "9 İnç Android", yearGroup: "2016 – 2020", price: "", img: "" },
-    { id: 9016, code: "MM-FIA-9016", title: "Fiat OEM Uyumlu CarPlay Android Auto Multimedya + Kamera", brand: "Fiat", model: "Egea", category: "Multimedya", yearGroup: "Tümü", price: "", img: "" },
-    { id: 9047, code: "MM-VOL-9047", title: "Volkswagen OEM Uyumlu CarPlay Android Auto Multimedya + Kamera", brand: "Volkswagen", model: "Golf", category: "Multimedya", yearGroup: "Tümü", price: "", img: "" },
-    { id: 9048, code: "MM-VLV-9048", title: "Volvo OEM Uyumlu CarPlay Android Auto Multimedya + Kamera", brand: "Volvo", model: "XC60", category: "Multimedya", yearGroup: "Tümü", price: "", img: "" },
     { id: 4, code: "GVN-BDK1", title: "Volkswagen Passat B8 R-Line Ön Tampon Eki & Body Kit Seti", brand: "Volkswagen", model: "Passat", category: "Body Kit", yearGroup: "B8 / B8.5 (2015 – 2023)", price: "", img: "body kit.webp" },
     { id: 5, code: "GVN-AKS1", title: "Volkswagen Passat Yarasa Ayna Kapağı & Bagaj Spoyler Aksesuar", brand: "Volkswagen", model: "Passat", category: "Araç Aksesuarları", yearGroup: "B8 / B8.5 (2015 – 2023)", price: "", img: "araç aksesuarları.webp" },
     { id: 6, code: "GVN-YKM1", title: "İç & Dış Cilalı Köpük Oto Yıkama + Detaylı Jant Temizliği", brand: "Tüm Araçlar", model: "Tümü", category: "Oto Yıkama", yearGroup: "Tümü", price: "", img: "oto yıkama.webp" },
-    { id: 7, code: "GVN-KRC1", title: "Profesyonel Cam Kireç & Su Lekesi Temizliği + Su İtici Kaplama", brand: "Tüm Araçlar", model: "Tümü", category: "Cam Kireç Temizliği", yearGroup: "Tümü", price: "", img: "kireç.webp" }
+    { id: 7, code: "GVN-KRC1", title: "Profesyonel Cam Kireç & Su Lekesi Temizliği + Su İtici Kaplama", brand: "Tüm Araçlar", model: "Tümü", category: "Cam Kireç Temizliği", yearGroup: "Tümü", price: "", img: "kireç.webp" },
+    {
+        id: 3101,
+        code: "AUD-A3-0312",
+        title: "A3 Multimedya Sistemi",
+        brand: "Audi",
+        model: "A3",
+        category: "Multimedya",
+        yearGroup: "2003 – 2012",
+        price: "",
+        img: "audi/audi a3/audi-a3-1.webp",
+        gallery: [
+            "audi/audi a3/audi-a3-1.webp",
+            "audi/audi a3/audi-a3-2.webp",
+            "audi/audi a3/audi-a3-3.webp",
+            "audi/audi a3/audi-a3-4.webp"
+        ]
+    },
+    {
+        id: 3102,
+        code: "AUD-A4-0815",
+        title: "A4 Multimedya Sistemi",
+        brand: "Audi",
+        model: "A4",
+        category: "Multimedya",
+        yearGroup: "2008 – 2015",
+        price: "",
+        img: "audi/audi a4/audi-a4-1.webp",
+        gallery: [
+            "audi/audi a4/audi-a4-1.webp",
+            "audi/audi a4/audi-a4-2.webp",
+            "audi/audi a4/audi-a4-3.webp"
+        ]
+    },
+    {
+        id: 3103,
+        code: "AUD-A6-0511",
+        title: "A6 Multimedya Sistemi",
+        brand: "Audi",
+        model: "A6",
+        category: "Multimedya",
+        yearGroup: "2005 – 2011",
+        price: "",
+        img: "audi/audi a6/audi-a6-1.webp",
+        gallery: [
+            "audi/audi a6/audi-a6-1.webp",
+            "audi/audi a6/audi-a6-2.webp",
+            "audi/audi a6/audi-a6-3.webp"
+        ]
+    },
+    {
+        id: 3104,
+        code: "AUD-Q7-0509",
+        title: "Q7 Multimedya Sistemi",
+        brand: "Audi",
+        model: "Q7",
+        category: "Multimedya",
+        yearGroup: "2005 – 2009",
+        price: "",
+        img: "audi/audi q7/audi-q7-1.webp",
+        gallery: [
+            "audi/audi q7/audi-q7-1.webp",
+            "audi/audi q7/audi-q7-2.webp",
+            "audi/audi q7/audi-q7-3.webp",
+            "audi/audi q7/audi-q7-4.webp"
+        ]
+    },
+    {
+        id: 3105,
+        code: "AUD-Q7-1015",
+        title: "Q7 Multimedya Sistemi",
+        brand: "Audi",
+        model: "Q7",
+        category: "Multimedya",
+        yearGroup: "2010 – 2015",
+        price: "",
+        img: "audi/audi q7/audi-q7-1.webp",
+        gallery: [
+            "audi/audi q7/audi-q7-1.webp",
+            "audi/audi q7/audi-q7-2.webp",
+            "audi/audi q7/audi-q7-3.webp",
+            "audi/audi q7/audi-q7-4.webp"
+        ]
+    }
 ];
 
 let activeHeroIndex = 0;
@@ -632,6 +733,42 @@ function injectCorporateCatalogStyles() {
             transform: translateY(-2px);
             box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
         }
+        .go-pd-gallery-wrap {
+            display: grid;
+            grid-template-columns: 68px minmax(0, 1fr);
+            gap: 12px;
+            align-items: start;
+        }
+        .go-pd-thumbs-col {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 310px;
+            overflow-y: auto;
+        }
+        .go-pd-thumb-btn {
+            width: 64px;
+            height: 54px;
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 3px;
+            background: #FFFFFF;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .go-pd-thumb-btn.active {
+            border-color: #1D4ED8;
+            background: #EFF6FF;
+        }
+        .go-pd-thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
         @media (max-width: 960px) {
             .go-corp-header-inner {
                 flex-wrap: wrap;
@@ -656,6 +793,16 @@ function injectCorporateCatalogStyles() {
             }
             .go-trust-strip {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 560px) {
+            .go-pd-gallery-wrap {
+                grid-template-columns: 1fr;
+            }
+            .go-pd-thumbs-col {
+                flex-direction: row;
+                max-height: none;
+                overflow-x: auto;
             }
         }
     `;
@@ -1080,7 +1227,7 @@ function filterVehicle() {
 window.filterVehicle = filterVehicle;
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v26";
+    const storageKey = "guven_oto_products_v27";
     let list = [];
     try {
         list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
@@ -1091,7 +1238,7 @@ function getProductsData() {
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v26", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v27", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
 }
 
 function normalizeYearGroup(yearVal) {
@@ -1117,14 +1264,27 @@ function normalizeYearGroup(yearVal) {
     return "2001-2006";
 }
 
+function yearMatchesSelected(selectedYear, itemYear) {
+    if (!selectedYear || !itemYear || itemYear === "Tümü") return true;
+    const selNorm = String(selectedYear).trim();
+    const itemNorm = String(itemYear).trim();
+    if (selNorm === itemNorm) return true;
+
+    const hasCustomRange = Object.values(MODEL_YEAR_RANGES).some((mObj) =>
+        Object.values(mObj).some((arr) => arr.includes(selNorm) || arr.includes(itemNorm))
+    );
+    if (hasCustomRange) {
+        return selNorm === itemNorm;
+    }
+
+    return normalizeYearGroup(selNorm) === normalizeYearGroup(itemNorm);
+}
+
 function categoryMatchesCheckbox(itemCategory, checkedCategories) {
     if (!checkedCategories || checkedCategories.length === 0) return true;
-    const cat = String(itemCategory || "").toLowerCase();
+    const cat = String(itemCategory || "").trim().toLowerCase();
     return checkedCategories.some((chk) => {
-        const c = String(chk || "").toLowerCase();
-        if (c === "multimedya") {
-            return cat === "multimedya" || cat.includes("android") || cat.includes("tesla");
-        }
+        const c = String(chk || "").trim().toLowerCase();
         return cat === c;
     });
 }
@@ -1140,11 +1300,7 @@ function renderCatalog() {
         const isUniversal = item.brand === "Tüm Araçlar";
         if (activeVehicle.brand && !isUniversal && item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) return false;
         if (activeVehicle.model && activeVehicle.model !== "Diğer" && !isUniversal && item.model && item.model.toLowerCase() !== "tümü" && item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) return false;
-        if (activeVehicle.year && !isUniversal) {
-            const sYg = normalizeYearGroup(activeVehicle.year);
-            const iYg = normalizeYearGroup(item.yearGroup);
-            if (sYg && iYg && iYg !== "Tümü" && iYg !== sYg) return false;
-        }
+        if (activeVehicle.year && !isUniversal && !yearMatchesSelected(activeVehicle.year, item.yearGroup)) return false;
         if (activeCategoryFilter && !categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
         if (searchQuery && !`${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase().includes(searchQuery)) return false;
         return true;
@@ -1181,7 +1337,6 @@ function openProductDetail(productId) {
     if (!product) return;
 
     activeDetailProductId = product.id;
-    activeGalleryIndex = 0;
 
     const detailEl = document.getElementById("urunDetayAlani");
     const catalogEl = document.getElementById("katalog-alani");
@@ -1192,7 +1347,9 @@ function openProductDetail(productId) {
         ? product.gallery
         : (product.img ? [product.img] : []);
 
-    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android/i.test(product.title || "");
+    if (activeGalleryIndex >= gallery.length) activeGalleryIndex = 0;
+
+    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android|multimedya/i.test(product.title || "");
 
     const specs = isMultimedia
         ? [
@@ -1214,14 +1371,24 @@ function openProductDetail(productId) {
         <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:20px;box-shadow:0 8px 24px rgba(15,23,42,0.05);">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid #F1F5F9;">
                 <button type="button" onclick="closeProductDetail()" style="background:#F1F5F9;color:#0F172A;border:1px solid #CBD5E1;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;">← Kataloga Dön</button>
-                <span style="font-size:12px;color:#64748B;">Taslak Ürün Sayfası • Kod: <strong>${product.code || product.id}</strong></span>
+                <span style="font-size:12px;color:#64748B;">Ana sayfa › ${product.category} › ${product.brand} › ${product.model || "Tümü"} › <strong>${product.title}</strong></span>
             </div>
 
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start;">
-                <div>
-                    <div style="position:relative;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;min-height:280px;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px;align-items:start;">
+                <div class="go-pd-gallery-wrap">
+                    ${gallery.length > 0 ? `
+                        <div class="go-pd-thumbs-col" id="pdThumbsCol">
+                            ${gallery.map((g, idx) => `
+                                <button type="button" class="go-pd-thumb-btn ${idx === activeGalleryIndex ? "active" : ""}" onclick="selectDetailGallery(${idx})" title="Görsel ${idx + 1}">
+                                    <img src="${assetUrl(g)}" alt="${product.title} - ${idx + 1}">
+                                </button>
+                            `).join("")}
+                        </div>
+                    ` : ""}
+
+                    <div style="position:relative;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;min-height:300px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;">
                         ${gallery.length
-                            ? `<img id="pdMainStageImg" src="${assetUrl(gallery[activeGalleryIndex])}" alt="${product.title}" style="max-height:260px;max-width:100%;object-fit:contain;">`
+                            ? `<img id="pdMainStageImg" src="${assetUrl(gallery[activeGalleryIndex])}" alt="${product.title}" style="max-height:275px;max-width:100%;object-fit:contain;">`
                             : `<div style="text-align:center;color:#64748B;padding:24px;">
                                 <div style="font-size:38px;margin-bottom:8px;">📺</div>
                                 <div style="font-size:13px;">Taslak Görsel Alanı</div>
@@ -1233,16 +1400,6 @@ function openProductDetail(productId) {
                             <button type="button" onclick="stepDetailGallery(1)" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(15,23,42,0.72);color:#fff;border:none;border-radius:8px;width:32px;height:32px;cursor:pointer;">❯</button>
                         ` : ""}
                     </div>
-
-                    ${gallery.length > 1 ? `
-                        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-                            ${gallery.map((g, idx) => `
-                                <button type="button" onclick="activeGalleryIndex=${idx};openProductDetail('${product.id}');" style="border:2px solid ${idx === activeGalleryIndex ? "#1D4ED8" : "#E2E8F0"};border-radius:8px;padding:4px;background:#fff;cursor:pointer;">
-                                    <img src="${assetUrl(g)}" alt="Görsel ${idx + 1}" style="width:54px;height:42px;object-fit:contain;display:block;">
-                                </button>
-                            `).join("")}
-                        </div>
-                    ` : ""}
                 </div>
 
                 <div style="display:flex;flex-direction:column;gap:14px;">
@@ -1259,15 +1416,15 @@ function openProductDetail(productId) {
                             <div style="font-size:11px;color:#64748B;">Fiyat & Stok Bilgisi</div>
                             <div style="font-size:18px;color:#1D4ED8;margin-top:2px;">${product.price || "Fiyat İçin İletişime Geçiniz"}</div>
                         </div>
-                        <button type="button" onclick="alert('Taslak Ürün Kodu: ${product.code || product.id}\\nAraç: ${product.brand} ${product.model || ""}')" style="background:#1D4ED8;color:#FFFFFF;border:none;border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer;">Uyumluluk / Fiyat Sor</button>
+                        <button type="button" onclick="alert('Ürün Kodu: ${product.code || product.id}\\nAraç: ${product.brand} ${product.model || ""} (${product.yearGroup || "Tümü"})')" style="background:#1D4ED8;color:#FFFFFF;border:none;border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer;">Uyumluluk / Fiyat Sor</button>
                     </div>
 
                     <p id="pdDraftDesc" style="margin:0;font-size:13px;line-height:1.55;color:#475569;">
-                        <strong>${product.brand}</strong> (${product.model || "Tüm Modeller"}) araçlar için hazırlanmış taslak ürün detayıdır. Ürün açıklaması, paket içeriği (çerçeve, soket, kamera, RAM/depolama bilgisi) ve güncel stok durumu bu alanda düzenlenebilir.
+                        <strong>${product.brand} ${product.model || ""}</strong> (${product.yearGroup || "Tüm Yıllar"}) için <strong>${product.category}</strong> kategorisinde listelenen ürün detayıdır. Donanım ve paket özellikleri en sonda birlikte eklenecektir.
                     </p>
 
                     <div style="border-top:1px solid #F1F5F9;padding-top:12px;">
-                        <div style="font-size:13px;color:#0F172A;margin-bottom:8px;">Öne Çıkan Özellikler (Taslak)</div>
+                        <div style="font-size:13px;color:#0F172A;margin-bottom:8px;">Öne Çıkan Özellikler</div>
                         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
                             ${specs.map((s) => `
                                 <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;">
@@ -1284,8 +1441,16 @@ function openProductDetail(productId) {
     detailEl.scrollIntoView({ behavior: "smooth" });
 }
 
+function selectDetailGallery(idx) {
+    activeGalleryIndex = idx;
+    if (activeDetailProductId) openProductDetail(activeDetailProductId);
+}
+
+window.selectDetailGallery = selectDetailGallery;
+
 function closeProductDetail() {
     activeDetailProductId = null;
+    activeGalleryIndex = 0;
     const detailEl = document.getElementById("urunDetayAlani");
     const catalogEl = document.getElementById("katalog-alani");
     if (detailEl) {
@@ -1299,7 +1464,7 @@ window.closeProductDetail = closeProductDetail;
 
 function stepDetailGallery(delta) {
     const product = getProductsData().find((p) => String(p.id) === String(activeDetailProductId));
-    if (!product || !Array.isArray(product.gallery)) return;
+    if (!product || !Array.isArray(product.gallery) || product.gallery.length === 0) return;
     activeGalleryIndex = (activeGalleryIndex + delta + product.gallery.length) % product.gallery.length;
     openProductDetail(product.id);
 }
