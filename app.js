@@ -1,11 +1,39 @@
 const staffPasswords = { "Dükkan Sahibi": "1234", "Personel": "1234" };
-const IMAGE_BASE_PATH = "";
+const IMAGE_BASE_PATH = "araba markaları/";
 
 const assetUrl = (f) => {
     if (!f) return "";
     if (/^(https?:\/\/|data:|blob:)/i.test(f)) return f;
-    return encodeURI(`${IMAGE_BASE_PATH}${f}`);
+    const clean = String(f).replace(/^\/+/, "");
+    if (clean.startsWith("araba markaları/")) {
+        return encodeURI(clean);
+    }
+    return encodeURI(`${IMAGE_BASE_PATH}${clean}`);
 };
+
+const fallbackAssetUrl = (f) => {
+    if (!f || /^(https?:\/\/|data:|blob:)/i.test(f)) return "";
+    const clean = String(f).replace(/^\/+/, "");
+    if (clean.startsWith("araba markaları/")) {
+        return encodeURI(clean.replace(/^araba markaları\//, ""));
+    }
+    return encodeURI(clean);
+};
+
+function handleImgFallback(imgEl, rawPath) {
+    if (!imgEl || !rawPath) return;
+    if (!imgEl.dataset.fallbackTried) {
+        imgEl.dataset.fallbackTried = "1";
+        const fb = fallbackAssetUrl(rawPath);
+        if (fb && imgEl.getAttribute("src") !== fb) {
+            imgEl.src = fb;
+            return;
+        }
+    }
+    imgEl.style.display = "none";
+}
+
+window.handleImgFallback = handleImgFallback;
 
 const carData = {
     "Abarth": ["500", "595", "695"],
@@ -60,157 +88,49 @@ const carData = {
 
 const MODEL_YEAR_RANGES = {
     "Audi": {
-        "A3": [
-            "2003-2012",
-            "2005 – 2012",
-            "2014-2020"
-        ],
-        "A4": [
-            "2002-2009",
-            "2003-2009",
-            "2009 – 2012",
-            "2016-2021"
-        ],
-        "A6": [
-            "2006-2012",
-            "2012-2017",
-            "2014-2018"
-        ],
-        "Q5": [
-            "2009-2016"
-        ],
-        "Q7": [
-            "2005 – 2009",
-            "2010 – 2015"
-        ]
+        "A3": ["2003-2012", "2005 – 2012", "2014-2020"],
+        "A4": ["2002-2009", "2003-2009", "2009 – 2012", "2016-2021"],
+        "A6": ["2006-2012", "2012-2017", "2014-2018"],
+        "Q5": ["2009-2016"],
+        "Q7": ["2005 – 2009", "2010 – 2015"]
     },
     "BMW": {
-        "1 Serisi": [
-            "E87 Kasa"
-        ],
-        "3 Serisi": [
-            "E46 (1999-2005)",
-            "E90-E91-E92-E93 (2005-2012)"
-        ],
-        "5 Serisi": [
-            "G7 (2010-2016)",
-            "F10 (2013-2017)",
-            "G30 (2017-2021)"
-        ],
-        "X3-X4": [
-            "2010-2012",
-            "2010-2016"
-        ],
-        "X5": [
-            "2014-2017"
-        ],
-        "X6": [
-            "2010-2014"
-        ]
+        "1 Serisi": ["E87 Kasa"],
+        "3 Serisi": ["E46 (1999-2005)", "E90-E91-E92-E93 (2005-2012)"],
+        "5 Serisi": ["G7 (2010-2016)", "F10 (2013-2017)", "G30 (2017-2021)"],
+        "X3-X4": ["2010-2012", "2010-2016"],
+        "X5": ["2014-2017"],
+        "X6": ["2010-2014"]
     },
     "Volkswagen": {
         "Amarok": ["2022 -", "2010-2022"],
-        "Passat": [
-            "B8 / B8.5 (2015 – 2023)",
-            "B7 (2011 – 2014)",
-            "B6 (2005 – 2010)",
-            "B5 / B5.5 (1997 – 2005)"
-        ],
-        "Jetta": [
-            "MK6 (2011 – 2018)",
-            "MK5 (2005 – 2010)"
-        ],
-        "Tiguan": [
-            "MK2 (2016 – 2023)",
-            "MK1 (2007 – 2016)"
-        ],
-        "Caddy": [
-            "MK5 (2021 – Günümüz)",
-            "MK4 (2015 – 2020)",
-            "MK3 (2004 – 2015)"
-        ],
-        "Polo": [
-            "6R / 6C (2009 – 2017)",
-            "9N / 9N3 (2002 – 2009)"
-        ],
-        "Golf": [
-            "Golf 8 (2020 – Günümüz)",
-            "Golf 7 / 7.5 (2013 – 2019)",
-            "Golf 6 (2009 – 2012)",
-            "Golf 5 (2004 – 2008)"
-        ]
+        "Passat": ["B8 / B8.5 (2015 – 2023)", "B7 (2011 – 2014)", "B6 (2005 – 2010)", "B5 / B5.5 (1997 – 2005)"],
+        "Jetta": ["MK6 (2011 – 2018)", "MK5 (2005 – 2010)"],
+        "Tiguan": ["MK2 (2016 – 2023)", "MK1 (2007 – 2016)"],
+        "Caddy": ["MK5 (2021 – Günümüz)", "MK4 (2015 – 2020)", "MK3 (2004 – 2015)"],
+        "Polo": ["6R / 6C (2009 – 2017)", "9N / 9N3 (2002 – 2009)"],
+        "Golf": ["Golf 8 (2020 – Günümüz)", "Golf 7 / 7.5 (2013 – 2019)", "Golf 6 (2009 – 2012)", "Golf 5 (2004 – 2008)"]
     },
     "Ford": {
-        "Tourneo Courier": [
-            "Yeni Kasa (2024 – Günümüz)",
-            "Makyajlı Kasa (2018 – 2023)",
-            "İlk Kasa (2014 – 2018)"
-        ],
-        "Courier": [
-            "Yeni Kasa (2024 – Günümüz)",
-            "Makyajlı Kasa (2018 – 2023)",
-            "İlk Kasa (2014 – 2018)"
-        ],
-        "Fiesta": [
-            "MK8 (2017 – 2023)",
-            "MK7 / 7.5 (2008 – 2017)",
-            "MK6 (2002 – 2008)"
-        ],
-        "Focus": [
-            "MK4 (2018 – Günümüz)",
-            "MK3 / 3.5 (2011 – 2018)",
-            "MK2 / 2.5 (2005 – 2011)",
-            "MK1 (1998 – 2005)"
-        ]
+        "Tourneo Courier": ["Yeni Kasa (2024 – Günümüz)", "Makyajlı Kasa (2018 – 2023)", "İlk Kasa (2014 – 2018)"],
+        "Courier": ["Yeni Kasa (2024 – Günümüz)", "Makyajlı Kasa (2018 – 2023)", "İlk Kasa (2014 – 2018)"],
+        "Fiesta": ["MK8 (2017 – 2023)", "MK7 / 7.5 (2008 – 2017)", "MK6 (2002 – 2008)"],
+        "Focus": ["MK4 (2018 – Günümüz)", "MK3 / 3.5 (2011 – 2018)", "MK2 / 2.5 (2005 – 2011)", "MK1 (1998 – 2005)"]
     },
     "Honda": {
-        "Civic": [
-            "FE1 (2022 – Günümüz)",
-            "FC5 (2016 – 2021)",
-            "FB7 (2012 – 2016)",
-            "FD6 Uzay Kasa (2006 – 2011)",
-            "ES7 (2001 – 2006)",
-            "EK (1996 – 2001)"
-        ]
+        "Civic": ["FE1 (2022 – Günümüz)", "FC5 (2016 – 2021)", "FB7 (2012 – 2016)", "FD6 Uzay Kasa (2006 – 2011)", "ES7 (2001 – 2006)", "EK (1996 – 2001)"]
     },
     "Renault": {
-        "Megane": [
-            "Megane 4 (2016 – Günümüz)",
-            "Megane 3 (2009 – 2016)",
-            "Megane 2 (2003 – 2009)"
-        ],
-        "Clio": [
-            "Clio 5 (2019 – Günümüz)",
-            "Clio 4 (2012 – 2019)",
-            "Clio 3 (2005 – 2012)"
-        ],
-        "Fluence": [
-            "2010 – 2016"
-        ]
+        "Megane": ["Megane 4 (2016 – Günümüz)", "Megane 3 (2009 – 2016)", "Megane 2 (2003 – 2009)"],
+        "Clio": ["Clio 5 (2019 – Günümüz)", "Clio 4 (2012 – 2019)", "Clio 3 (2005 – 2012)"],
+        "Fluence": ["2010 – 2016"]
     },
     "Fiat": {
-        "Egea": [
-            "2015 – 2016",
-            "2016 – 2020",
-            "2021 – 2022",
-            "2023 sonrası"
-        ],
-        "Doblo": [
-            "Yeni Kasa (2023 -)",
-            "D4 (2015-2022)",
-            "D3 (2010-2015)",
-            "D1/D2 (2001-2009)"
-        ]
+        "Egea": ["2015 – 2016", "2016 – 2020", "2021 – 2022", "2023 sonrası"],
+        "Doblo": ["Yeni Kasa (2023 -)", "D4 (2015-2022)", "D3 (2010-2015)", "D1/D2 (2001-2009)"]
     },
     "Opel": {
-        "Astra": [
-            "1991 – 1998",
-            "1998 – 2004",
-            "2004 – 2010",
-            "2009 – 2015",
-            "2015 – 2021",
-            "2021 – Günümüz"
-        ]
+        "Astra": ["1991 – 1998", "1998 – 2004", "2004 – 2010", "2009 – 2015", "2015 – 2021", "2021 – Günümüz"]
     },
     "Mercedes-Benz": {
         "C Serisi": ["W206 (2021 -)", "W205 (2015-2021)", "W204 Makyajlı (2011-2014)", "W204 (2007-2010)", "W203 (2001-2007)"],
@@ -300,12 +220,7 @@ const defaultProducts = [
         yearGroup: "2005 – 2012",
         price: "",
         img: "audi/audi a3/audi-a3-1.webp",
-        gallery: [
-            "audi/audi a3/audi-a3-1.webp",
-            "audi/audi a3/audi-a3-2.webp",
-            "audi/audi a3/audi-a3-3.webp",
-            "audi/audi a3/audi-a3-4.webp"
-        ]
+        gallery: ["audi/audi a3/audi-a3-1.webp", "audi/audi a3/audi-a3-2.webp", "audi/audi a3/audi-a3-3.webp", "audi/audi a3/audi-a3-4.webp"]
     },
     {
         id: 3108,
@@ -317,11 +232,7 @@ const defaultProducts = [
         yearGroup: "2003-2012",
         price: "",
         img: "audi/audi a3/AUDI A3 2003-2012-1.webp",
-        gallery: [
-            "audi/audi a3/AUDI A3 2003-2012-1.webp",
-            "audi/audi a3/AUDI A3 2003-2012-2.webp",
-            "audi/audi a3/AUDI A3 2003-2012-3.webp"
-        ]
+        gallery: ["audi/audi a3/AUDI A3 2003-2012-1.webp", "audi/audi a3/AUDI A3 2003-2012-2.webp", "audi/audi a3/AUDI A3 2003-2012-3.webp"]
     },
     {
         id: 3109,
@@ -333,11 +244,7 @@ const defaultProducts = [
         yearGroup: "2014-2020",
         price: "",
         img: "audi/audi a3/AUDI A3 2014-2020-1.webp",
-        gallery: [
-            "audi/audi a3/AUDI A3 2014-2020-1.webp",
-            "audi/audi a3/AUDI A3 2014-2020-2.webp",
-            "audi/audi a3/AUDI A3 2014-2020-3.webp"
-        ]
+        gallery: ["audi/audi a3/AUDI A3 2014-2020-1.webp", "audi/audi a3/AUDI A3 2014-2020-2.webp", "audi/audi a3/AUDI A3 2014-2020-3.webp"]
     },
     {
         id: 3110,
@@ -349,11 +256,7 @@ const defaultProducts = [
         yearGroup: "2002-2009",
         price: "",
         img: "audi/audi a4/AUDI A4 2002-2009-1.webp",
-        gallery: [
-            "audi/audi a4/AUDI A4 2002-2009-1.webp",
-            "audi/audi a4/AUDI A4 2002-2009-2.webp",
-            "audi/audi a4/AUDI A4 2002-2009-3.webp"
-        ]
+        gallery: ["audi/audi a4/AUDI A4 2002-2009-1.webp", "audi/audi a4/AUDI A4 2002-2009-2.webp", "audi/audi a4/AUDI A4 2002-2009-3.webp"]
     },
     {
         id: 3111,
@@ -365,10 +268,7 @@ const defaultProducts = [
         yearGroup: "2003-2009",
         price: "",
         img: "audi/audi a4/AUDI A4 2003-2009-1.webp",
-        gallery: [
-            "audi/audi a4/AUDI A4 2003-2009-1.webp",
-            "audi/audi a4/AUDI A4 2003-2009-2.webp"
-        ]
+        gallery: ["audi/audi a4/AUDI A4 2003-2009-1.webp", "audi/audi a4/AUDI A4 2003-2009-2.webp"]
     },
     {
         id: 3102,
@@ -380,11 +280,7 @@ const defaultProducts = [
         yearGroup: "2009 – 2012",
         price: "",
         img: "audi/audi a4/audi-a4-1.webp",
-        gallery: [
-            "audi/audi a4/audi-a4-1.webp",
-            "audi/audi a4/audi-a4-2.webp",
-            "audi/audi a4/audi-a4-3.webp"
-        ]
+        gallery: ["audi/audi a4/audi-a4-1.webp", "audi/audi a4/audi-a4-2.webp", "audi/audi a4/audi-a4-3.webp"]
     },
     {
         id: 3112,
@@ -396,10 +292,7 @@ const defaultProducts = [
         yearGroup: "2016-2021",
         price: "",
         img: "audi/audi a4/AUDI A4 2016-2021-1.webp",
-        gallery: [
-            "audi/audi a4/AUDI A4 2016-2021-1.webp",
-            "audi/audi a4/AUDI A4 2016-2021-2.webp"
-        ]
+        gallery: ["audi/audi a4/AUDI A4 2016-2021-1.webp", "audi/audi a4/AUDI A4 2016-2021-2.webp"]
     },
     {
         id: 3103,
@@ -411,12 +304,7 @@ const defaultProducts = [
         yearGroup: "2006-2012",
         price: "",
         img: "audi/audi a6/AUDI A6 2006-2012-1.webp",
-        gallery: [
-            "audi/audi a6/AUDI A6 2006-2012-1.webp",
-            "audi/audi a6/AUDI A6 2006-2012-2.webp",
-            "audi/audi a6/AUDI A6 2006-2012-3.webp",
-            "audi/audi a6/AUDI A6 2006-2012-4.webp"
-        ]
+        gallery: ["audi/audi a6/AUDI A6 2006-2012-1.webp", "audi/audi a6/AUDI A6 2006-2012-2.webp", "audi/audi a6/AUDI A6 2006-2012-3.webp", "audi/audi a6/AUDI A6 2006-2012-4.webp"]
     },
     {
         id: 3104,
@@ -428,11 +316,7 @@ const defaultProducts = [
         yearGroup: "2012-2017",
         price: "",
         img: "audi/audi a6/AUDI A6 2012-2017-1.webp",
-        gallery: [
-            "audi/audi a6/AUDI A6 2012-2017-1.webp",
-            "audi/audi a6/AUDI A6 2012-2017-2.webp",
-            "audi/audi a6/AUDI A6 2012-2017-3.webp"
-        ]
+        gallery: ["audi/audi a6/AUDI A6 2012-2017-1.webp", "audi/audi a6/AUDI A6 2012-2017-2.webp", "audi/audi a6/AUDI A6 2012-2017-3.webp"]
     },
     {
         id: 3105,
@@ -444,10 +328,7 @@ const defaultProducts = [
         yearGroup: "2014-2018",
         price: "",
         img: "audi/audi a6/AUDI A6 2014-2018-1.webp",
-        gallery: [
-            "audi/audi a6/AUDI A6 2014-2018-1.webp",
-            "audi/audi a6/AUDI A6 2014-2018-2.webp"
-        ]
+        gallery: ["audi/audi a6/AUDI A6 2014-2018-1.webp", "audi/audi a6/AUDI A6 2014-2018-2.webp"]
     },
     {
         id: 3113,
@@ -459,12 +340,7 @@ const defaultProducts = [
         yearGroup: "2009-2016",
         price: "",
         img: "audi/audi q5/AUDI Q5 2009-2016-1.webp",
-        gallery: [
-            "audi/audi q5/AUDI Q5 2009-2016-1.webp",
-            "audi/audi q5/AUDI Q5 2009-2016-2.webp",
-            "audi/audi q5/AUDI Q5 2009-2016-3.webp",
-            "audi/audi q5/AUDI Q5 2009-2016-4.webp"
-        ]
+        gallery: ["audi/audi q5/AUDI Q5 2009-2016-1.webp", "audi/audi q5/AUDI Q5 2009-2016-2.webp", "audi/audi q5/AUDI Q5 2009-2016-3.webp", "audi/audi q5/AUDI Q5 2009-2016-4.webp"]
     },
     {
         id: 3106,
@@ -476,12 +352,7 @@ const defaultProducts = [
         yearGroup: "2005 – 2009",
         price: "",
         img: "audi/audi q7/audi-q7-1.webp",
-        gallery: [
-            "audi/audi q7/audi-q7-1.webp",
-            "audi/audi q7/audi-q7-2.webp",
-            "audi/audi q7/audi-q7-3.webp",
-            "audi/audi q7/audi-q7-4.webp"
-        ]
+        gallery: ["audi/audi q7/audi-q7-1.webp", "audi/audi q7/audi-q7-2.webp", "audi/audi q7/audi-q7-3.webp", "audi/audi q7/audi-q7-4.webp"]
     },
     {
         id: 3107,
@@ -493,12 +364,7 @@ const defaultProducts = [
         yearGroup: "2010 – 2015",
         price: "",
         img: "audi/audi q7/audi-q7-1.webp",
-        gallery: [
-            "audi/audi q7/audi-q7-1.webp",
-            "audi/audi q7/audi-q7-2.webp",
-            "audi/audi q7/audi-q7-3.webp",
-            "audi/audi q7/audi-q7-4.webp"
-        ]
+        gallery: ["audi/audi q7/audi-q7-1.webp", "audi/audi q7/audi-q7-2.webp", "audi/audi q7/audi-q7-3.webp", "audi/audi q7/audi-q7-4.webp"]
     },
     {
         id: 3201,
@@ -510,10 +376,7 @@ const defaultProducts = [
         yearGroup: "E87 Kasa",
         price: "",
         img: "bmw/BMW E87 KASA 1-1.webp",
-        gallery: [
-            "bmw/BMW E87 KASA 1-1.webp",
-            "bmw/BMW E87 KASA 1-2.webp"
-        ]
+        gallery: ["bmw/BMW E87 KASA 1-1.webp", "bmw/BMW E87 KASA 1-2.webp"]
     },
     {
         id: 3202,
@@ -525,11 +388,7 @@ const defaultProducts = [
         yearGroup: "E46 (1999-2005)",
         price: "",
         img: "bmw/BMW E46 1999-2005-1.webp",
-        gallery: [
-            "bmw/BMW E46 1999-2005-1.webp",
-            "bmw/BMW E46 1999-2005-2.webp",
-            "bmw/BMW E46 1999-2005-3.webp"
-        ]
+        gallery: ["bmw/BMW E46 1999-2005-1.webp", "bmw/BMW E46 1999-2005-2.webp", "bmw/BMW E46 1999-2005-3.webp"]
     },
     {
         id: 3203,
@@ -541,11 +400,7 @@ const defaultProducts = [
         yearGroup: "E90-E91-E92-E93 (2005-2012)",
         price: "",
         img: "bmw/BMW E90-E91-E92-E93 2005-2012-1.webp",
-        gallery: [
-            "bmw/BMW E90-E91-E92-E93 2005-2012-1.webp",
-            "bmw/BMW E90-E91-E92-E93 2005-2012-2.webp",
-            "bmw/BMW E90-E91-E92-E93 2005-2012-3.webp"
-        ]
+        gallery: ["bmw/BMW E90-E91-E92-E93 2005-2012-1.webp", "bmw/BMW E90-E91-E92-E93 2005-2012-2.webp", "bmw/BMW E90-E91-E92-E93 2005-2012-3.webp"]
     },
     {
         id: 3204,
@@ -557,11 +412,7 @@ const defaultProducts = [
         yearGroup: "G7 (2010-2016)",
         price: "",
         img: "bmw/BMW G7 2010-2016-1.webp",
-        gallery: [
-            "bmw/BMW G7 2010-2016-1.webp",
-            "bmw/BMW G7 2010-2016-2.webp",
-            "bmw/BMW G7 2010-2016-3.webp"
-        ]
+        gallery: ["bmw/BMW G7 2010-2016-1.webp", "bmw/BMW G7 2010-2016-2.webp", "bmw/BMW G7 2010-2016-3.webp"]
     },
     {
         id: 3205,
@@ -573,11 +424,7 @@ const defaultProducts = [
         yearGroup: "F10 (2013-2017)",
         price: "",
         img: "bmw/BMW F10 2013-2017-1.webp",
-        gallery: [
-            "bmw/BMW F10 2013-2017-1.webp",
-            "bmw/BMW F10 2013-2017-2.webp",
-            "bmw/BMW F10 2013-2017-3.webp"
-        ]
+        gallery: ["bmw/BMW F10 2013-2017-1.webp", "bmw/BMW F10 2013-2017-2.webp", "bmw/BMW F10 2013-2017-3.webp"]
     },
     {
         id: 3206,
@@ -589,11 +436,7 @@ const defaultProducts = [
         yearGroup: "G30 (2017-2021)",
         price: "",
         img: "bmw/BMW G30 5 SERİSİ 2017-2021-1.webp",
-        gallery: [
-            "bmw/BMW G30 5 SERİSİ 2017-2021-1.webp",
-            "bmw/BMW G30 5 SERİSİ 2017-2021-2.webp",
-            "bmw/BMW G30 5 SERİSİ 2017-2021-3.webp"
-        ]
+        gallery: ["bmw/BMW G30 5 SERİSİ 2017-2021-1.webp", "bmw/BMW G30 5 SERİSİ 2017-2021-2.webp", "bmw/BMW G30 5 SERİSİ 2017-2021-3.webp"]
     },
     {
         id: 3207,
@@ -605,11 +448,7 @@ const defaultProducts = [
         yearGroup: "2010-2012",
         price: "",
         img: "bmw/BMW X3-X4 2010-2012-1.webp",
-        gallery: [
-            "bmw/BMW X3-X4 2010-2012-1.webp",
-            "bmw/BMW X3-X4 2010-2012-2.webp",
-            "bmw/BMW X3-X4 2010-2012-3.webp"
-        ]
+        gallery: ["bmw/BMW X3-X4 2010-2012-1.webp", "bmw/BMW X3-X4 2010-2012-2.webp", "bmw/BMW X3-X4 2010-2012-3.webp"]
     },
     {
         id: 3208,
@@ -621,10 +460,7 @@ const defaultProducts = [
         yearGroup: "2010-2016",
         price: "",
         img: "bmw/BMW X3-X4 2010-2016-1.webp",
-        gallery: [
-            "bmw/BMW X3-X4 2010-2016-1.webp",
-            "bmw/BMW X3-X4 2010-2016-2.webp"
-        ]
+        gallery: ["bmw/BMW X3-X4 2010-2016-1.webp", "bmw/BMW X3-X4 2010-2016-2.webp"]
     },
     {
         id: 3209,
@@ -636,12 +472,7 @@ const defaultProducts = [
         yearGroup: "2014-2017",
         price: "",
         img: "bmw/BMW X5 2014-2017-1.webp",
-        gallery: [
-            "bmw/BMW X5 2014-2017-1.webp",
-            "bmw/BMW X5 2014-2017-2.webp",
-            "bmw/BMW X5 2014-2017-3.webp",
-            "bmw/BMW X5 2014-2017-4.webp"
-        ]
+        gallery: ["bmw/BMW X5 2014-2017-1.webp", "bmw/BMW X5 2014-2017-2.webp", "bmw/BMW X5 2014-2017-3.webp", "bmw/BMW X5 2014-2017-4.webp"]
     },
     {
         id: 3210,
@@ -653,11 +484,7 @@ const defaultProducts = [
         yearGroup: "2010-2014",
         price: "",
         img: "bmw/BMW X6 2010-2014-1.webp",
-        gallery: [
-            "bmw/BMW X6 2010-2014-1.webp",
-            "bmw/BMW X6 2010-2014-2.webp",
-            "bmw/BMW X6 2010-2014-3.webp"
-        ]
+        gallery: ["bmw/BMW X6 2010-2014-1.webp", "bmw/BMW X6 2010-2014-2.webp", "bmw/BMW X6 2010-2014-3.webp"]
     }
 ];
 
@@ -1199,7 +1026,7 @@ function buildCorporatePortalLayout() {
                     </div>
                 </div>
                 <div class="go-hero-visual">
-                    <img id="goHeroImg" src="${assetUrl(HERO_SLIDES[0].img)}" alt="${HERO_SLIDES[0].title}" onerror="this.style.display='none'">
+                    <img id="goHeroImg" src="${assetUrl(HERO_SLIDES[0].img)}" alt="${HERO_SLIDES[0].title}" onerror="handleImgFallback(this, '${HERO_SLIDES[0].img}')">
                 </div>
             </section>
 
@@ -1271,6 +1098,7 @@ function stepHeroSlide(delta) {
     if (sub) sub.textContent = s.sub;
     if (cta) cta.textContent = `${s.cta} ›`;
     if (img) {
+        delete img.dataset.fallbackTried;
         img.style.display = "";
         img.src = assetUrl(s.img);
         img.alt = s.title;
@@ -1454,7 +1282,6 @@ function quickCategoryFilter(categoryName) {
     document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach((cb) => {
         cb.checked = cb.value === categoryName;
     });
-    ensureBrandsPopulated();
     const curBrand = document.getElementById("goCarBrand")?.value || "";
     if (curBrand) {
         onGoBrandChange();
@@ -1526,32 +1353,17 @@ function searchCatalog() {
 window.searchCatalog = searchCatalog;
 
 function ensureBrandsPopulated() {
-    const allProducts = getProductsData();
-    const filteredForBrandList = activeCategoryFilter
-        ? allProducts.filter((p) => categoryMatchesCheckbox(p.category, [activeCategoryFilter]))
-        : allProducts;
-
-    const activeBrandSet = new Set(
-        filteredForBrandList
-            .map((p) => String(p.brand || "").trim())
-            .filter((b) => b && b !== "Tüm Araçlar")
-    );
-
-    const brandNames = Object.keys(carData)
-        .filter((b) => activeBrandSet.has(b))
-        .sort((a, b) => a.localeCompare(b, "tr"));
-
-    const currentGoBrand = document.getElementById("goCarBrand")?.value || "";
-    const opts = '<option value="">Marka Seçiniz</option>' + brandNames.map((b) => `<option value="${b}">${b}</option>`).join("");
+    const allBrandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
+    const opts = '<option value="">Marka Seçiniz</option>' + allBrandNames.map((b) => `<option value="${b}">${b}</option>`).join("");
     ["brandSelect", "goCarBrand"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
+            const prev = el.value;
             el.innerHTML = opts;
-            if (currentGoBrand && brandNames.includes(currentGoBrand)) el.value = currentGoBrand;
+            if (prev && allBrandNames.includes(prev)) el.value = prev;
         }
     });
 
-    const allBrandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
     const prodBrandSelect = document.getElementById("prodBrand");
     if (prodBrandSelect) {
         prodBrandSelect.innerHTML = '<option value="Tüm Araçlar">Tüm Araçlar</option>' + allBrandNames.map((b) => `<option value="${b}">${b}</option>`).join("");
@@ -1641,7 +1453,7 @@ function filterVehicle() {
 window.filterVehicle = filterVehicle;
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v30";
+    const storageKey = "guven_oto_products_v32";
     let list = [];
     try {
         list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
@@ -1652,7 +1464,7 @@ function getProductsData() {
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v30", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v32", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
 }
 
 function normalizeYearGroup(yearVal) {
@@ -1723,7 +1535,10 @@ function renderCatalog() {
         if (activeVehicle.year) {
             if (isUniversal || !yearMatchesSelected(activeVehicle.year, item.yearGroup)) return false;
         }
-        if (activeCategoryFilter && !categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
+        if (activeCategoryFilter) {
+            if (isUniversal) return false;
+            if (!categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
+        }
         if (searchQuery && !`${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category}`.toLowerCase().includes(searchQuery)) return false;
         return true;
     });
@@ -1742,7 +1557,7 @@ function renderCatalog() {
         ? `<div style="grid-column:1/-1;background:#FFFFFF;padding:28px;border-radius:12px;border:1px solid #E2E8F0;text-align:center;"><p style="color:#475569;margin-bottom:12px;">Seçili kriterlere uygun ürün bulunamadı.</p><button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button></div>`
         : filtered.map((item) => `
             <div class="catalog-card" onclick="openProductDetail('${item.id}')" style="cursor:pointer;">
-                ${item.img ? `<div class="catalog-img-box"><img src="${assetUrl(item.img)}" alt="${item.title}"></div>` : ""}
+                ${item.img ? `<div class="catalog-img-box"><img src="${assetUrl(item.img)}" alt="${item.title}" onerror="handleImgFallback(this, '${item.img}')"></div>` : ""}
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
                     <span style="font-size:10px;font-weight:800;color:#1D4ED8;background:#EFF6FF;padding:2px 8px;border-radius:6px;">${item.code || item.brand}</span>
                     <span style="font-size:10px;font-weight:700;color:#475569;background:#F1F5F9;padding:2px 8px;border-radius:6px;">${item.category}</span>
@@ -1802,7 +1617,7 @@ function openProductDetail(productId) {
                         <div class="go-pd-thumbs-col" id="pdThumbsCol">
                             ${gallery.map((g, idx) => `
                                 <button type="button" class="go-pd-thumb-btn ${idx === activeGalleryIndex ? "active" : ""}" onclick="selectDetailGallery(${idx})" title="Görsel ${idx + 1}">
-                                    <img src="${assetUrl(g)}" alt="${product.title} - ${idx + 1}">
+                                    <img src="${assetUrl(g)}" alt="${product.title} - ${idx + 1}" onerror="handleImgFallback(this, '${g}')">
                                 </button>
                             `).join("")}
                         </div>
@@ -1810,7 +1625,7 @@ function openProductDetail(productId) {
 
                     <div style="position:relative;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;min-height:300px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;">
                         ${gallery.length
-                            ? `<img id="pdMainStageImg" src="${assetUrl(gallery[activeGalleryIndex])}" alt="${product.title}" style="max-height:275px;max-width:100%;object-fit:contain;">`
+                            ? `<img id="pdMainStageImg" src="${assetUrl(gallery[activeGalleryIndex])}" alt="${product.title}" onerror="handleImgFallback(this, '${gallery[activeGalleryIndex]}')" style="max-height:275px;max-width:100%;object-fit:contain;">`
                             : `<div style="text-align:center;color:#64748B;padding:24px;">
                                 <div style="font-size:38px;margin-bottom:8px;">📺</div>
                                 <div style="font-size:13px;">Taslak Görsel Alanı</div>
