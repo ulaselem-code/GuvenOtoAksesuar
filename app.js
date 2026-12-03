@@ -2492,7 +2492,12 @@ function injectBasicTypographyStyles() {
 const VEHICLE_3D_MODELS = {
     "audi|q7": {
         title: "Audi Q7 — 3D Göğüs & Geniş Ekran İnceleme",
-        defaultImg: "bu aracın 3 d göğüs resmi.jpg"
+        defaultImgs: [
+            "bu aracın 3 d göğüs resmi.svg",
+            "araba markaları/audi/audi q7/audi-q7-1.webp",
+            "audi/audi q7/audi-q7-1.webp",
+            "bu aracın 3 d göğüs resmi.jpg"
+        ]
     }
 };
 
@@ -2500,8 +2505,27 @@ function normalize3DKeyPart(val = "") {
     return String(val || "").trim().toLowerCase();
 }
 
+function resolve3DDefaultCandidates(config) {
+    const rawList = [];
+    if (Array.isArray(config?.defaultImgs)) rawList.push(...config.defaultImgs);
+    if (config?.defaultImg) rawList.push(config.defaultImg);
+
+    const expanded = [];
+    for (const raw of rawList) {
+        if (!raw) continue;
+        const clean = String(raw).replace(/^\/+/, "");
+        expanded.push(clean);
+        if (clean.startsWith("araba markaları/")) {
+            expanded.push(clean.replace(/^araba markaları\//, ""));
+        } else if (!clean.startsWith("araba markaları/")) {
+            expanded.push("araba markaları/" + clean);
+        }
+    }
+    return [...new Set(expanded)].map((u) => encodeURI(u));
+}
+
 function build3DDashboardHtml(config) {
-    const imgSrc = config.defaultImg ? encodeURI(config.defaultImg) : "";
+    const candidatesJson = JSON.stringify(resolve3DDefaultCandidates(config));
     return `<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -2606,17 +2630,17 @@ function build3DDashboardHtml(config) {
     <div class="controls">
       <label class="btn">
         Görsel Yükle
-        <input id="fileInput" type="file" accept="image/*" />
+        <input id="fileInput" type="file" accept="image/*,.svg" />
       </label>
       <button type="button" class="secondary" id="resetBtn">Açıyı Sıfırla</button>
     </div>
   </div>
   <div class="stage" id="stage">
     <div class="card-3d" id="card3d">
-      ${imgSrc ? `<img id="dashImg" src="${imgSrc}" alt="${config.title}" onerror="this.style.display='none';document.getElementById('emptyNote').style.display='flex';" />` : ""}
-      <div class="empty-note" id="emptyNote" style="display:${imgSrc ? "none" : "flex"};">
+      <img id="dashImg" src="" alt="${config.title}" style="display:none;" />
+      <div class="empty-note" id="emptyNote" style="display:flex;">
         <strong>3D Göğüs Görseli</strong>
-        <span>İstersen yukarıdaki "Görsel Yükle" butonuyla kendi görselini seçebilirsin.</span>
+        <span>Varsayılan görsel bulunamadı; yukarıdaki "Görsel Yükle" butonuyla seçebilir veya dosya yolunu tanımlayabilirsin.</span>
       </div>
     </div>
   </div>
@@ -2625,9 +2649,33 @@ function build3DDashboardHtml(config) {
     const card = document.getElementById("card3d");
     const resetBtn = document.getElementById("resetBtn");
     const fileInput = document.getElementById("fileInput");
+    const dashImg = document.getElementById("dashImg");
+    const emptyNote = document.getElementById("emptyNote");
+    const defaultCandidates = ${candidatesJson};
 
     let rotX = 0, rotY = 0, scale = 1;
     let dragging = false, lastX = 0, lastY = 0;
+
+    function showImageUrl(url) {
+      if (!url) return;
+      dashImg.style.display = "block";
+      dashImg.src = url;
+      if (emptyNote) emptyNote.style.display = "none";
+    }
+
+    function tryLoadDefaultCandidates(index = 0) {
+      if (index >= defaultCandidates.length) {
+        dashImg.style.display = "none";
+        if (emptyNote) emptyNote.style.display = "flex";
+        return;
+      }
+      const probe = new Image();
+      probe.onload = () => showImageUrl(defaultCandidates[index]);
+      probe.onerror = () => tryLoadDefaultCandidates(index + 1);
+      probe.src = defaultCandidates[index];
+    }
+
+    tryLoadDefaultCandidates(0);
 
     function applyTransform() {
       card.style.transform = \`scale(\${scale}) rotateX(\${rotX}deg) rotateY(\${rotY}deg)\`;
@@ -2667,17 +2715,13 @@ function build3DDashboardHtml(config) {
     fileInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const url = URL.createObjectURL(file);
-      let img = document.getElementById("dashImg");
-      if (!img) {
-        img = document.createElement("img");
-        img.id = "dashImg";
-        card.prepend(img);
-      }
-      img.style.display = "block";
-      img.src = url;
-      const note = document.getElementById("emptyNote");
-      if (note) note.style.display = "none";
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          showImageUrl(reader.result);
+        }
+      };
+      reader.readAsDataURL(file);
     });
   </script>
 </body>
