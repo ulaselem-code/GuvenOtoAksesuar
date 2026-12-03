@@ -62,20 +62,21 @@ const MODEL_YEAR_RANGES = {
     "Audi": {
         "A3": [
             "1996 – 2003",
-            "2003 – 2012",
+            "2005 – 2012",
             "2013 – 2020",
             "2020 – Günümüz"
         ],
         "A4": [
             "1995 – 2001",
             "2001 – 2008",
-            "2008 – 2015",
+            "2009 – 2012",
             "2016 – Günümüz"
         ],
         "A6": [
             "1997 – 2004",
-            "2005 – 2011",
-            "2011 – 2018",
+            "2006-2012",
+            "2012-2017",
+            "2014-2018",
             "2018 – Günümüz"
         ],
         "Q7": [
@@ -274,12 +275,12 @@ const defaultProducts = [
     { id: 7, code: "GVN-KRC1", title: "Profesyonel Cam Kireç & Su Lekesi Temizliği + Su İtici Kaplama", brand: "Tüm Araçlar", model: "Tümü", category: "Cam Kireç Temizliği", yearGroup: "Tümü", price: "", img: "kireç.webp" },
     {
         id: 3101,
-        code: "AUD-A3-0312",
+        code: "AUD-A3-0512",
         title: "A3 Multimedya Sistemi",
         brand: "Audi",
         model: "A3",
         category: "Multimedya",
-        yearGroup: "2003 – 2012",
+        yearGroup: "2005 – 2012",
         price: "",
         img: "audi/audi a3/audi-a3-1.webp",
         gallery: [
@@ -291,12 +292,12 @@ const defaultProducts = [
     },
     {
         id: 3102,
-        code: "AUD-A4-0815",
+        code: "AUD-A4-0912",
         title: "A4 Multimedya Sistemi",
         brand: "Audi",
         model: "A4",
         category: "Multimedya",
-        yearGroup: "2008 – 2015",
+        yearGroup: "2009 – 2012",
         price: "",
         img: "audi/audi a4/audi-a4-1.webp",
         gallery: [
@@ -307,22 +308,54 @@ const defaultProducts = [
     },
     {
         id: 3103,
-        code: "AUD-A6-0511",
-        title: "A6 Multimedya Sistemi",
+        code: "AUD-A6-0612",
+        title: "AUDI A6 2006-2012",
         brand: "Audi",
         model: "A6",
         category: "Multimedya",
-        yearGroup: "2005 – 2011",
+        yearGroup: "2006-2012",
         price: "",
-        img: "audi/audi a6/audi-a6-1.webp",
+        img: "audi/audi a6/AUDI A6 2006-2012-1.webp",
         gallery: [
-            "audi/audi a6/audi-a6-1.webp",
-            "audi/audi a6/audi-a6-2.webp",
-            "audi/audi a6/audi-a6-3.webp"
+            "audi/audi a6/AUDI A6 2006-2012-1.webp",
+            "audi/audi a6/AUDI A6 2006-2012-2.webp",
+            "audi/audi a6/AUDI A6 2006-2012-3.webp",
+            "audi/audi a6/AUDI A6 2006-2012-4.webp"
         ]
     },
     {
         id: 3104,
+        code: "AUD-A6-1217",
+        title: "AUDI A6 2012-2017",
+        brand: "Audi",
+        model: "A6",
+        category: "Multimedya",
+        yearGroup: "2012-2017",
+        price: "",
+        img: "audi/audi a6/AUDI A6 2012-2017-1.webp",
+        gallery: [
+            "audi/audi a6/AUDI A6 2012-2017-1.webp",
+            "audi/audi a6/AUDI A6 2012-2017-2.webp",
+            "audi/audi a6/AUDI A6 2012-2017-3.webp"
+        ]
+    },
+    {
+        id: 3105,
+        code: "AUD-A6-1418",
+        title: "AUDI A6 2014-2018",
+        brand: "Audi",
+        model: "A6",
+        category: "Multimedya",
+        yearGroup: "2014-2018",
+        price: "",
+        img: "audi/audi a6/AUDI A6 2014-2018-1.webp",
+        gallery: [
+            "audi/audi a6/AUDI A6 2014-2018-1.webp",
+            "audi/audi a6/AUDI A6 2014-2018-2.webp"
+        ]
+    },
+    {
+        id: 3106,
         code: "AUD-Q7-0509",
         title: "Q7 Multimedya Sistemi",
         brand: "Audi",
@@ -339,7 +372,7 @@ const defaultProducts = [
         ]
     },
     {
-        id: 3105,
+        id: 3107,
         code: "AUD-Q7-1015",
         title: "Q7 Multimedya Sistemi",
         brand: "Audi",
@@ -374,6 +407,7 @@ function safeRun(fn) {
 
 document.addEventListener("DOMContentLoaded", () => {
     safeRun(removeDuplicateLegacyHeaders);
+    safeRun(hideLegacyTopVehicleFinder);
     safeRun(injectCorporateCatalogStyles);
     safeRun(injectBasicTypographyStyles);
     safeRun(buildCorporatePortalLayout);
@@ -383,6 +417,18 @@ document.addEventListener("DOMContentLoaded", () => {
     safeRun(handleFileInput);
     safeRun(bindModals);
 });
+
+function hideLegacyTopVehicleFinder() {
+    const legacyBrandSel = document.getElementById("brandSelect");
+    if (!legacyBrandSel) return;
+    const legacyWrapper = legacyBrandSel.closest("section")
+        || legacyBrandSel.closest(".vehicle-finder")
+        || legacyBrandSel.closest(".car-finder")
+        || legacyBrandSel.parentElement?.parentElement;
+    if (legacyWrapper && legacyWrapper.id !== "goFindCarBar" && !legacyWrapper.closest("#goCorporateShell")) {
+        legacyWrapper.style.display = "none";
+    }
+}
 
 function removeDuplicateLegacyHeaders() {
     document.querySelectorAll("header").forEach((hdr) => {
@@ -979,6 +1025,33 @@ function runTopSearch() {
 
 window.runTopSearch = runTopSearch;
 
+function getAvailableYearsForSelection(brand, model) {
+    const allProducts = getProductsData();
+    const matching = allProducts.filter((item) => {
+        if (!item.yearGroup || item.yearGroup === "Tümü") return false;
+        if (activeCategoryFilter && !categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
+        const brandMatch = item.brand === "Tüm Araçlar" || item.brand.toLowerCase() === brand.toLowerCase();
+        if (!brandMatch) return false;
+        if (model && model !== "Diğer") {
+            const modelMatch = !item.model || item.model.toLowerCase() === "tümü" || item.model.toLowerCase() === model.toLowerCase();
+            if (!modelMatch) return false;
+        }
+        return true;
+    });
+
+    const uniqueYears = [...new Set(matching.map((p) => String(p.yearGroup).trim()).filter(Boolean))];
+    const orderedMaster = MODEL_YEAR_RANGES?.[brand]?.[model] || YEAR_RANGES;
+    uniqueYears.sort((a, b) => {
+        const ia = orderedMaster.indexOf(a);
+        const ib = orderedMaster.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b, "tr");
+    });
+    return uniqueYears;
+}
+
 function onGoBrandChange() {
     const brand = document.getElementById("goCarBrand")?.value || "";
     const modelSel = document.getElementById("goCarModel");
@@ -1009,11 +1082,16 @@ function onGoModelChange() {
     if (!yearSel) return;
     yearSel.innerHTML = '<option value="">Yıl / Kasa Seçiniz</option>';
     if (model) {
-        yearSel.disabled = false;
-        const ranges = MODEL_YEAR_RANGES?.[brand]?.[model] || YEAR_RANGES;
-        ranges.forEach((r) => {
-            yearSel.innerHTML += `<option value="${r}">${r}</option>`;
-        });
+        const availableYears = getAvailableYearsForSelection(brand, model);
+        if (availableYears.length > 0) {
+            yearSel.disabled = false;
+            availableYears.forEach((r) => {
+                yearSel.innerHTML += `<option value="${r}">${r}</option>`;
+            });
+        } else {
+            yearSel.innerHTML = '<option value="">Yüklü Yıl Yok</option>';
+            yearSel.disabled = true;
+        }
     } else {
         yearSel.disabled = true;
     }
@@ -1077,6 +1155,12 @@ function quickCategoryFilter(categoryName) {
     document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach((cb) => {
         cb.checked = cb.value === categoryName;
     });
+    const curBrand = document.getElementById("goCarBrand")?.value || "";
+    const curModel = document.getElementById("goCarModel")?.value || "";
+    if (curBrand && curModel) {
+        onGoModelChange();
+        activeVehicle.year = "";
+    }
     const titleEl = document.getElementById("selectedVehicleTitle");
     if (titleEl && !activeVehicle.brand) titleEl.innerText = categoryName;
     renderCatalog();
@@ -1192,11 +1276,16 @@ function enableYears() {
     if (!yearSelect) return;
     yearSelect.innerHTML = '<option value="">Yıl / Kasa Seçiniz</option>';
     if (modelVal) {
-        yearSelect.disabled = false;
-        const ranges = MODEL_YEAR_RANGES?.[brandVal]?.[modelVal] || YEAR_RANGES;
-        ranges.forEach((r) => {
-            yearSelect.innerHTML += `<option value="${r}">${r}</option>`;
-        });
+        const availableYears = getAvailableYearsForSelection(brandVal, modelVal);
+        if (availableYears.length > 0) {
+            yearSelect.disabled = false;
+            availableYears.forEach((r) => {
+                yearSelect.innerHTML += `<option value="${r}">${r}</option>`;
+            });
+        } else {
+            yearSelect.innerHTML = '<option value="">Yüklü Yıl Yok</option>';
+            yearSelect.disabled = true;
+        }
     } else {
         yearSelect.disabled = true;
     }
@@ -1227,7 +1316,7 @@ function filterVehicle() {
 window.filterVehicle = filterVehicle;
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v27";
+    const storageKey = "guven_oto_products_v28";
     let list = [];
     try {
         list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
@@ -1238,7 +1327,7 @@ function getProductsData() {
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v27", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v28", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
 }
 
 function normalizeYearGroup(yearVal) {
@@ -1349,7 +1438,7 @@ function openProductDetail(productId) {
 
     if (activeGalleryIndex >= gallery.length) activeGalleryIndex = 0;
 
-    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android|multimedya/i.test(product.title || "");
+    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android|multimedya|audi/i.test(product.title || "");
 
     const specs = isMultimedia
         ? [
