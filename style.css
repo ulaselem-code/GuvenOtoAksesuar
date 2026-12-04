@@ -1385,22 +1385,9 @@ footer {
 }
 
 /* ==========================================================================
-   EK: 3D MODEL (kireç), SES FOTO, CAM FİLMİ FOTOĞRAFLARI
+   EK: CAM KİREÇ, SES FOTO, CAM FİLMİ FOTOĞRAFLARI
    ========================================================================== */
-.go-kirec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
-.go-3d-card { min-width: 0; }
-.go-3d-viewer {
-  width: 100%; height: 420px; display: block; border-radius: 18px;
-  background: linear-gradient(160deg, #eef2f7, #dbe3ee);
-  border: 1px solid rgba(15,23,42,.12);
-  box-shadow: 0 20px 46px rgba(15,23,42,.16);
-  --poster-color: transparent;
-}
-.go-3d-badge {
-  position: absolute; left: 14px; bottom: 14px;
-  background: rgba(15,23,42,.78); color: #fff;
-  font: 700 12px/1 Inter, sans-serif; padding: 8px 12px; border-radius: 999px;
-}
+.go-kirec-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
 .go-ba-col { min-width: 0; }
 .go-ba-col .go-ba-slider { height: 420px; }
 
@@ -1446,29 +1433,3 @@ footer {
 }
 @media (max-width: 900px) { .go-film-cars { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 560px) { .go-film-cars { grid-template-columns: repeat(2, 1fr); } }
-
-/* ==========================================================================
-   BODY KIT — 3D ARAÇ GÖRÜNÜMÜ
-   ========================================================================== */
-.go-bk3d-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
-.go-bk3d-tab {
-  border: 1px solid #E2E8F0; background: #FFFFFF; color: #334155;
-  font: 700 13px/1 Inter, sans-serif; padding: 10px 16px; border-radius: 999px;
-  cursor: pointer; transition: all .15s ease;
-}
-.go-bk3d-tab:hover { border-color: #94A3B8; }
-.go-bk3d-tab.active { background: #0F172A; color: #fff; border-color: #0F172A; }
-.go-bk3d-stage { position: relative; }
-.go-bk3d-stage model-viewer {
-  width: 100%; height: 440px; display: block; border-radius: 18px;
-  background: linear-gradient(160deg, #eef2f7, #dbe3ee);
-  border: 1px solid rgba(15,23,42,.12);
-  box-shadow: 0 20px 46px rgba(15,23,42,.16);
-  --poster-color: transparent;
-}
-.go-bk3d-badge {
-  position: absolute; left: 14px; bottom: 14px;
-  background: rgba(220,38,38,.92); color: #fff;
-  font: 700 11px/1 Inter, sans-serif; padding: 8px 12px; border-radius: 999px; letter-spacing: .4px;
-}
-@media (max-width: 900px) { .go-bk3d-stage model-viewer { height: 320px; } }

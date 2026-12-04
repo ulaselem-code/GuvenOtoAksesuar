@@ -207,7 +207,6 @@
       100% { transform: translateX(400%); }
     }
   </style>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
 
@@ -290,19 +289,6 @@
         <p>Musluk suyunun camda bıraktığı kireç, su lekesi ve mat izleri özel ürün ve polisajla gideriyoruz; ardından su itici koruma uyguluyoruz.</p>
       </div>
       <div class="go-kirec-grid">
-        <div class="go-3d-card">
-          <model-viewer class="go-3d-viewer"
-            src="3d/audi-q7.glb"
-            alt="3D araç modeli — camları inceleyin"
-            camera-controls auto-rotate
-            auto-rotate-delay="500" rotation-per-second="18deg"
-            shadow-intensity="0.9" exposure="1.05"
-            camera-orbit="20deg 72deg 115%"
-            loading="lazy" reveal="auto">
-            <div class="go-3d-badge" slot="progress-bar">3D model yükleniyor…</div>
-          </model-viewer>
-          <p class="go-feature-note">Aracı 3D olarak döndürüp camlarını yakınlaştırarak inceleyebilirsiniz.</p>
-        </div>
         <div class="go-ba-col">
           <div class="go-ba-slider" style="--pos:50%" aria-label="Kireç temizliği öncesi sonrası karşılaştırma">
             <img class="go-ba-img" src="site-gorseller/q7-kirec-sonra.webp" alt="Q7 temiz cam — sonrası" loading="lazy">
@@ -345,30 +331,6 @@
           <img src="site-gorseller/ses-sistemi.webp" alt="Araç ses sistemi uygulaması" loading="lazy">
         </figure>
       </div>
-    </div>
-  </section>
-
-  <!-- BODY KIT 3D ARAÇ GÖRÜNÜMÜ -->
-  <section class="go-feature-section" id="bodykit-3d" aria-label="Body Kit 3D Araç Görünümü">
-    <div class="go-feature-inner">
-      <div class="go-feature-head">
-        <span class="go-feature-badge">🏎️ BODY KIT &nbsp;•&nbsp; 3D GÖRÜNÜM</span>
-        <h2>Araç Üzerinde 3D Görünüm</h2>
-        <p>Kasa tipini seçin ve aracı 360° döndürerek inceleyin. Body kit, difüzör, spoiler ve panjur parçaları araca özel kalıpla monte edilir.</p>
-      </div>
-      <div class="go-bk3d-tabs" id="bk3dTabs">
-        <button type="button" class="go-bk3d-tab active" data-car="3d/cars/arac-sedan.glb">🚗 Sedan</button>
-        <button type="button" class="go-bk3d-tab" data-car="3d/cars/arac-suv.glb">🚙 SUV</button>
-        <button type="button" class="go-bk3d-tab" data-car="3d/cars/arac-pickup.glb">🛻 Pickup</button>
-        <button type="button" class="go-bk3d-tab" data-car="3d/cars/arac-spor.glb">🏎️ Spor</button>
-        <button type="button" class="go-bk3d-tab" data-car="3d/cars/arac-hatchback.glb">🚘 Hatchback</button>
-        <button type="button" class="go-bk3d-tab" data-car="3d/cars/arac-van.glb">🚐 Van</button>
-      </div>
-      <div class="go-bk3d-stage">
-        <model-viewer id="bk3dViewer" src="3d/cars/arac-sedan.glb" alt="Araç 3D modeli" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" touch-action="pan-y" camera-orbit="35deg 72deg 105%" min-field-of-view="20deg" max-field-of-view="55deg"></model-viewer>
-        <span class="go-bk3d-badge">TEMSİLİ 3D ARAÇ MODELİ</span>
-      </div>
-      <p class="go-feature-note">Not: 3D model temsilidir; sipariş edilen body kit parçası aracınıza özel üretilip monte edilir. Gerçek uygulama için bize ulaşın.</p>
     </div>
   </section>
 
@@ -982,6 +944,8 @@
   <script src="products-extra.js"></script>
   <script src="products-omsa.js"></script>
   <script src="products-ck.js"></script>
+  <script src="ck-gallery.js"></script>
+  <script src="ck-install-map.js"></script>
   <script src="multimedia-main-image.js"></script>
   <script src="app.js"></script>
 </body>
