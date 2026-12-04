@@ -128,7 +128,7 @@ function attachSmartImageLoader(imgEl, prod) {
       imgEl.src = list[idx];
     } else {
       imgEl.onerror = null;
-      imgEl.alt = prod.title || "Görsel";
+      imgEl.alt = (prod.title || "Görsel") + " (Görsel yüklenemedi)";
     }
   };
 }
