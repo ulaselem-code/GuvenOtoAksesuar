@@ -1,839 +1,2490 @@
-const DEFAULT_CAR_DATA = {
-  "Volkswagen": ["Passat B8", "B7", "Jetta", "Polo 6", "Tiguan", "Touareg", "Caddy", "Golf 6"],
-  "Ford": ["Connect", "Courier", "Fiesta", "Focus", "Focus 2 Dijital", "Kuga", "Mondeo", "Ranger", "S-Max", "Transit", "Transit Custom Tourneo"],
-  "Renault": ["Clio 4", "Clio 5", "Kadjar", "Megane 2", "Megane 3", "Megane 4", "Fluence"],
-  "BMW": ["3 Serisi F30", "3 Serisi G20", "4 Serisi F32", "4 Serisi F36"],
-  "Audi": ["A3", "A4", "A5", "A6", "Q3"],
-  "Mercedes-Benz": ["A Serisi W176", "C Serisi W205", "E Serisi W213"],
-  "Hyundai": ["Accent Blue", "Elantra", "i10", "i20", "i30", "ix35", "ix45", "Santa Fe", "Tucson"],
-  "Toyota": ["Avensis", "Corolla", "Hilux", "Land Cruiser VX100", "Prado", "RAV4"],
-  "Honda": ["Civic", "CR-V", "Jazz", "Accord", "City"],
-  "Peugeot": ["107", "206", "207", "208", "301", "307", "308", "407", "508", "Bipper", "Rifter"],
-  "Opel": ["Astra H", "Astra J", "Corsa F", "Insignia", "Vectra C"],
-  "Fiat": ["Egea", "Doblo", "Fiorino"],
-  "Skoda": ["Fabia", "Octavia", "Superb", "Kodiaq"],
-  "Seat": ["Leon", "Ibiza", "Altea", "Toledo"],
-  "Kia": ["Ceed", "Cerato", "K4", "Picanto", "Sorento", "Sportage"],
-  "Nissan": ["Juke", "Micra", "Navara", "Qashqai", "X-Trail"],
-  "Mazda": ["2", "3", "6"],
-  "Mitsubishi": ["ASX", "L200", "Lancer", "Outlander"],
-  "Suzuki": ["Grand Vitara", "Baleno", "S-Cross", "Swift", "SX4"],
-  "Jeep": ["Cherokee", "Renegade"],
-  "Dacia": ["Duster"],
-  "Land Rover": ["Discovery", "Evoque"]
+const staffPasswords = { "Dükkan Sahibi": "1234", "Personel": "1234" };
+const IMAGE_BASE_PATH = "araba markaları/";
+
+const assetUrl = (f) => {
+    if (!f) return "";
+    if (/^(https?:\/\/|data:|blob:)/i.test(f)) return f;
+    const clean = String(f).replace(/^\/+/, "");
+    if (clean.startsWith("araba markaları/")) {
+        return encodeURI(clean);
+    }
+    return encodeURI(`${IMAGE_BASE_PATH}${clean}`);
 };
 
-const carData = window.CAR_DATA || DEFAULT_CAR_DATA;
+const fallbackAssetUrl = (f) => {
+    if (!f || /^(https?:\/\/|data:|blob:)/i.test(f)) return "";
+    const clean = String(f).replace(/^\/+/, "");
+    if (clean.startsWith("araba markaları/")) {
+        return encodeURI(clean.replace(/^araba markaları\//, ""));
+    }
+    return encodeURI(clean);
+};
 
-const CATEGORIES = [
-  { name: "Multimedya", icon: "📺" },
-  { name: "Yan Basamak", icon: "🪜" },
-  { name: "Body Kit", icon: "🏎️" },
-  { name: "Araç Aksesuarları", label: "Aksesuarlar", icon: "✨" },
-  { name: "Oto Yıkama", icon: "🫧" },
-  { name: "Cam Kireç Temizliği", icon: "💧" },
-  { name: "Dodik", icon: "🛡️" },
-  { name: "Ön Korumalar", icon: "🚗" },
-  { name: "Arka Korumalar", icon: "🔧" }
+function handleImgFallback(imgEl, rawPath) {
+    if (!imgEl || !rawPath) return;
+    if (!imgEl.dataset.fallbackTried) {
+        imgEl.dataset.fallbackTried = "1";
+        const fb = fallbackAssetUrl(rawPath);
+        if (fb && imgEl.getAttribute("src") !== fb) {
+            imgEl.src = fb;
+            return;
+        }
+    }
+    imgEl.style.display = "none";
+}
+
+window.handleImgFallback = handleImgFallback;
+
+const carData = {
+    "Abarth": ["500", "595", "695"],
+    "Alfa Romeo": ["147", "156", "159", "Giulietta", "Giulia", "MiTo", "Stelvio", "Tonale"],
+    "Audi": ["A1", "A3", "A4", "A5", "A6", "A7", "A8", "Q2", "Q3", "Q5", "Q7", "Q8", "TT", "e-tron"],
+    "BMW": ["1 Serisi", "2 Serisi", "3 Serisi", "4 Serisi", "5 Serisi", "6 Serisi", "7 Serisi", "X1", "X2", "X3", "X3-X4", "X4", "X5", "X6", "X7", "Z4"],
+    "BYD": ["Atto 3", "Dolphin", "Han", "Seal", "Seal U", "Tang"],
+    "Cadillac": ["Escalade", "SRX", "CTS", "XT5"],
+    "Chery": ["Omoda 5", "Tiggo 3", "Tiggo 7 Pro", "Tiggo 8 Pro"],
+    "Chevrolet": ["Aveo", "Camaro", "Captiva", "Cruze", "Epica", "Kalos", "Lacetti", "Spark", "Trax"],
+    "Chrysler": ["300C", "PT Cruiser", "Sebring", "Voyager"],
+    "Citroën": ["Berlingo", "C-Elysée", "C1", "C2", "C3", "C3 Aircross", "C4", "C4 Cactus", "C4 X", "C5", "C5 Aircross", "Jumper", "Jumpy", "Nemo", "SpaceTourer"],
+    "Cupra": ["Ateca", "Born", "Formentor", "Leon"],
+    "Dacia": ["Dokker", "Duster", "Jogger", "Lodgy", "Logan", "Sandero", "Sandero Stepway", "Spring"],
+    "Daihatsu": ["Cuore", "Materia", "Sirion", "Terios"],
+    "Dodge": ["Caliber", "Challenger", "Charger", "Nitro", "RAM"],
+    "DS Automobiles": ["DS 3", "DS 4", "DS 5", "DS 7", "DS 9"],
+    "Fiat": ["500", "500L", "500X", "Albea", "Brava", "Bravo", "Doblo", "Ducato", "Egea", "Fiorino", "Freemont", "Linea", "Marea", "Palio", "Panda", "Punto", "Scudo", "Tipo", "Ulysse"],
+    "Ford": ["B-Max", "C-Max", "Courier", "EcoSport", "Edge", "Fiesta", "Focus", "Fusion", "Galaxy", "Kuga", "Mondeo", "Mustang", "Puma", "Ranger", "S-Max", "Tourneo Connect", "Tourneo Courier", "Tourneo Custom", "Transit"],
+    "Honda": ["Accord", "City", "Civic", "CR-V", "HR-V", "Jazz", "ZR-V"],
+    "Hyundai": ["Accent", "Accent Blue", "Accent Era", "Bayon", "Elantra", "Getz", "Grand Starex", "H-100", "i10", "i20", "i30", "i40", "ix35", "Kona", "Santa Fe", "Sonata", "Staria", "Tucson"],
+    "Isuzu": ["D-Max", "N-Serisi"],
+    "Iveco": ["Daily"],
+    "Jaguar": ["E-Pace", "F-Pace", "F-Type", "XE", "XF", "XJ"],
+    "Jeep": ["Avenger", "Cherokee", "Commander", "Compass", "Grand Cherokee", "Renegade", "Wrangler"],
+    "KGM (SsangYong)": ["Actyon", "Actyon Sports", "Korando", "Kyron", "Musso Grand", "Rexton", "Tivoli", "Torres"],
+    "Kia": ["Bongo", "Carens", "Carnival", "Ceed", "Cerato", "Niro", "Picanto", "Rio", "Sorento", "Sportage", "Stonic", "XCeed"],
+    "Land Rover": ["Defender", "Discovery", "Discovery 3", "Discovery 4", "Discovery Sport", "Freelander", "Freelander 2", "Range Rover", "Range Rover Evoque", "Range Rover Sport", "Range Rover Velar"],
+    "Lexus": ["CT", "ES", "GS", "IS", "NX", "RX", "UX"],
+    "Maserati": ["Ghibli", "Grecale", "Levante", "Quattroporte"],
+    "Mazda": ["2", "3", "6", "CX-3", "CX-30", "CX-5", "MX-5"],
+    "Mercedes-Benz": ["A Serisi", "B Serisi", "C Serisi", "CLA", "CLC", "CLK", "CLS", "E Serisi", "G Serisi", "GL", "GLA", "GLB", "GLC", "GLE", "GLK", "GLS", "ML", "S Serisi", "SLK", "Sprinter", "V Serisi", "Vaneo", "Viano", "Vito", "X-Class"],
+    "MG": ["EHS", "HS", "MG4", "ZS"],
+    "Mini": ["Clubman", "Cooper", "Cooper S", "Countryman", "One"],
+    "Mitsubishi": ["ASX", "Attrage", "Colt", "Eclipse Cross", "L200", "Lancer", "Outlander", "Pajero"],
+    "Nissan": ["Juke", "Micra", "Navara", "Note", "Qashqai", "Skystar", "X-Trail"],
+    "Opel": ["Astra", "Combo", "Corsa", "Crossland", "Grandland", "Insignia", "Meriva", "Mokka", "Movano", "Vectra", "Vivaro", "Zafira"],
+    "Peugeot": ["107", "108", "2008", "206", "207", "208", "3008", "301", "307", "308", "407", "408", "5008", "508", "Bipper", "Boxer", "Expert", "Partner", "Rifter"],
+    "Porsche": ["718 Boxster", "911", "Cayenne", "Macan", "Panamera", "Taycan"],
+    "Renault": ["Austral", "Captur", "Clio", "Express", "Fluence", "Kadjar", "Kangoo", "Koleos", "Laguna", "Latitude", "Master", "Megane", "Scenic", "Symbol", "Taliant", "Talisman", "Trafic"],
+    "Seat": ["Alhambra", "Altea", "Arona", "Ateca", "Cordoba", "Ibiza", "Leon", "Tarraco", "Toledo"],
+    "Skoda": ["Fabia", "Kamiq", "Karoq", "Kodiaq", "Octavia", "Rapid", "Scala", "Superb", "Yeti"],
+    "Smart": ["ForFour", "ForTwo"],
+    "Subaru": ["Forester", "Impreza", "Legacy", "Outback", "XV"],
+    "Suzuki": ["Grand Vitara", "Ignis", "Jimny", "S-Cross", "Swift", "Vitara"],
+    "Tesla": ["Model 3", "Model S", "Model X", "Model Y"],
+    "Togg": ["T10F", "T10X"],
+    "Toyota": ["Auris", "Avensis", "C-HR", "Camry", "Corolla", "Corolla Cross", "Hilux", "Land Cruiser", "Proace City", "RAV4", "Yaris", "Yaris Cross"],
+    "Volkswagen": ["Amarok", "Arteon", "Beetle", "Bora", "Caddy", "Caravelle", "CC", "Crafter", "Golf", "Jetta", "Passat", "Polo", "Scirocco", "T-Cross", "T-Roc", "Taigo", "Tiguan", "Touareg", "Touran", "Transporter"],
+    "Volvo": ["S40", "S60", "S80", "S90", "V40", "V60", "V90", "XC40", "XC60", "XC70", "XC90"]
+};
+
+const MODEL_YEAR_RANGES = {
+    "Audi": {
+        "A3": ["2003-2012", "2005 – 2012", "2014-2020"],
+        "A4": ["2002-2009", "2003-2009", "2009 – 2012", "2016-2021"],
+        "A6": ["2006-2012", "2012-2017", "2014-2018"],
+        "Q5": ["2009-2016"],
+        "Q7": ["2005 – 2009", "2010 – 2015"]
+    },
+    "BMW": {
+        "1 Serisi": ["E87 Kasa"],
+        "3 Serisi": ["E46 (1999-2005)", "E90-E91-E92-E93 (2005-2012)"],
+        "5 Serisi": ["G7 (2010-2016)", "F10 (2013-2017)", "G30 (2017-2021)"],
+        "X3-X4": ["2010-2012", "2010-2016"],
+        "X5": ["2014-2017"],
+        "X6": ["2010-2014"]
+    },
+    "Chevrolet": {
+        "Aveo": ["2011-2015"],
+        "Captiva": ["2006-2011", "2009–2012", "2012-2014", "2012-2016"],
+        "Cruze": ["2009-2012", "2009–2015", "2012-2016"],
+        "Trax": ["2014-2016"]
+    },
+    "Citroën": {
+        "Berlingo": ["2015-2018", "2019"],
+        "C-Elysée": ["2012-2020 (C-Elysée & 301)"],
+        "C1": ["2005-2014"],
+        "C3": ["2010-2016"],
+        "C4": ["2004-2009"],
+        "C5": ["2010-2016"],
+        "C5 Aircross": ["2019-2024"]
+    },
+    "Dacia": {
+        "Dokker": ["2012-2020"],
+        "Duster": ["2020-2025"],
+        "Logan": ["2004-2007"],
+        "Sandero": ["2015-2018", "2017-2025", "2010-2013 (Sandero-Duster)"],
+        "Sandero Stepway": ["Renault T..."]
+    },
+    "Fiat": {
+        "500": ["2007-2015"],
+        "500X": ["2014-2019"],
+        "Albea": ["2002-2012"],
+        "Doblo": ["2002-2009", "2010-2015", "2015-2022"],
+        "Ducato": ["2006-2024"],
+        "Egea": ["Tuşlu", "Standart"],
+        "Fiorino": ["2008-2024"],
+        "Linea": ["2007-2015", "Genel"]
+    },
+    "Volkswagen": {
+        "Amarok": ["2022 -", "2010-2022"],
+        "Passat": ["B8 / B8.5 (2015 – 2023)", "B7 (2011 – 2014)", "B6 (2005 – 2010)", "B5 / B5.5 (1997 – 2005)"],
+        "Jetta": ["MK6 (2011 – 2018)", "MK5 (2005 – 2010)"],
+        "Tiguan": ["MK2 (2016 – 2023)", "MK1 (2007 – 2016)"],
+        "Caddy": ["MK5 (2021 – Günümüz)", "MK4 (2015 – 2020)", "MK3 (2004 – 2015)"],
+        "Polo": ["6R / 6C (2009 – 2017)", "9N / 9N3 (2002 – 2009)"],
+        "Golf": ["Golf 8 (2020 – Günümüz)", "Golf 7 / 7.5 (2013 – 2019)", "Golf 6 (2009 – 2012)", "Golf 5 (2004 – 2008)"]
+    },
+    "Ford": {
+        "Tourneo Courier": ["Yeni Kasa (2024 – Günümüz)", "Makyajlı Kasa (2018 – 2023)", "İlk Kasa (2014 – 2018)"],
+        "Courier": ["Yeni Kasa (2024 – Günümüz)", "Makyajlı Kasa (2018 – 2023)", "İlk Kasa (2014 – 2018)"],
+        "Fiesta": ["MK8 (2017 – 2023)", "MK7 / 7.5 (2008 – 2017)", "MK6 (2002 – 2008)"],
+        "Focus": ["MK4 (2018 – Günümüz)", "MK3 / 3.5 (2011 – 2018)", "MK2 / 2.5 (2005 – 2011)", "MK1 (1998 – 2005)"]
+    },
+    "Honda": {
+        "Civic": ["FE1 (2022 – Günümüz)", "FC5 (2016 – 2021)", "FB7 (2012 – 2016)", "FD6 Uzay Kasa (2006 – 2011)", "ES7 (2001 – 2006)", "EK (1996 – 2001)"]
+    },
+    "Renault": {
+        "Megane": ["Megane 4 (2016 – Günümüz)", "Megane 3 (2009 – 2016)", "Megane 2 (2003 – 2009)"],
+        "Clio": ["Clio 5 (2019 – Günümüz)", "Clio 4 (2012 – 2019)", "Clio 3 (2005 – 2012)"],
+        "Fluence": ["2010 – 2016"]
+    },
+    "Opel": {
+        "Astra": ["1991 – 1998", "1998 – 2004", "2004 – 2010", "2009 – 2015", "2015 – 2021", "2021 – Günümüz"]
+    },
+    "Mercedes-Benz": {
+        "C Serisi": ["W206 (2021 -)", "W205 (2015-2021)", "W204 Makyajlı (2011-2014)", "W204 (2007-2010)", "W203 (2001-2007)"],
+        "E Serisi": ["W213 (2016-2023)", "W212 Makyajlı (2013-2016)", "W212 (2009-2012)", "W211 (2002-2009)"]
+    }
+};
+
+const YEAR_RANGES = ["2024 -", "2022 -", "2016-2023", "2010-2022", "2007-2015", "2001-2006"];
+const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar", "Kaput Rüzgarlığı", "Krom Paspas"];
+
+const ACCESSORY_SUBCATEGORIES = [
+    "AKILLI DONANIM",
+    "ANAHTARLIK",
+    "AYDINLATMA & LED ÜRÜNLER",
+    "AYNA KAPAĞI",
+    "AYNA SİNYALİ",
+    "BODY KİT TAMPON",
+    "CAM RÜZGARLIĞI",
+    "DIŞ AKSESUAR",
+    "DİFÜZÖR",
+    "EGZOZ",
+    "ELEKTRİKLİ BAGAJ VE VAKUM KAPI",
+    "İÇ AKSESUAR",
+    "İÇ AYDINLATMA (AMBİANS)",
+    "KABLOSUZ ŞARJ"
 ];
 
-let activeCategory = "Tümü";
-let activeMmModel = "";
-let activeMmUnit = "";
-let isStaffLoggedIn = false;
-let uploadedFileBase64 = "";
-let activeDetailProd = null;
-let activeDetailGallery = [];
-let activeDetailIndex = 0;
+const HEADER_NAV_ITEMS = [
+    { label: "Ana sayfa", action: "reset" },
+    { label: "Multimedya", filterValue: "Multimedya" },
+    { label: "Yan Basamak", filterValue: "Yan Basamak" },
+    { label: "Body Kit", filterValue: "Body Kit" },
+    { label: "Aksesuarlar", filterValue: "Araç Aksesuarları" },
+    { label: "Oto Yıkama", filterValue: "Oto Yıkama" },
+    { label: "Cam Kireç Temizliği", filterValue: "Cam Kireç Temizliği" }
+];
 
-function safeEncodePath(rawPath) {
-  if (!rawPath || typeof rawPath !== "string") return "";
-  const clean = rawPath.trim().replace(/\\/g, "/").replace(/^\/+/, "");
-  if (!clean) return "";
-  if (
-    clean.startsWith("http://") ||
-    clean.startsWith("https://") ||
-    clean.startsWith("data:") ||
-    clean.startsWith("blob:")
-  ) {
-    return clean;
-  }
-  return encodeURI(clean)
-    .replace(/&/g, "%26")
-    .replace(/\+/g, "%2B")
-    .replace(/#/g, "%23");
-}
+const SIDE_CATEGORIES = [
+    { name: "Multimedya", filterValue: "Multimedya", icon: "📺" },
+    { name: "Yan Basamak", filterValue: "Yan Basamak", icon: "🪜" },
+    { name: "Body Kit", filterValue: "Body Kit", icon: "🏎️" },
+    { name: "Aksesuarlar", filterValue: "Araç Aksesuarları", icon: "✨" },
+    { name: "Oto Yıkama", filterValue: "Oto Yıkama", icon: "🫧" },
+    { name: "Cam Kireç Temizliği", filterValue: "Cam Kireç Temizliği", icon: "💧" },
+    { name: "Dodik", filterValue: "Dodik", icon: "🛡️" },
+    { name: "Ön Korumalar", filterValue: "Ön Korumalar", icon: "🚘" },
+    { name: "Arka Korumalar", filterValue: "Arka Korumalar", icon: "🔩" }
+];
 
-function getCandidateImages(prod) {
-  const rawList = [];
-
-  if (typeof prod.img === "string" && prod.img.trim()) rawList.push(prod.img.trim());
-  if (typeof prod.image === "string" && prod.image.trim()) rawList.push(prod.image.trim());
-  if (Array.isArray(prod.gallery)) {
-    prod.gallery.forEach(item => {
-      if (typeof item === "string" && item.trim()) rawList.push(item.trim());
-    });
-  }
-  if (Array.isArray(prod.images)) {
-    prod.images.forEach(item => {
-      if (typeof item === "string" && item.trim()) rawList.push(item.trim());
-    });
-  }
-
-  const urls = [];
-  rawList.forEach(p => {
-    const clean = p.replace(/\\/g, "/").replace(/^\/+/, "");
-    if (!clean) return;
-
-    if (
-      clean.startsWith("http://") ||
-      clean.startsWith("https://") ||
-      clean.startsWith("data:") ||
-      clean.startsWith("blob:")
-    ) {
-      urls.push(clean);
-      return;
+const HERO_SLIDES = [
+    {
+        badge: "GÜVEN OTO • ÖZEL SERİ",
+        title: "ARAÇ MULTİMEDYA & AKSESUAR SİSTEMLERİ",
+        sub: "CarPlay • Android Auto • 4GB/8GB RAM • Geri Görüş Kamerası • Araca Özel Kalıp",
+        cta: "Multimedya Ürünlerini Gör",
+        filterCategory: "Multimedya",
+        img: "9 inch.webp"
+    },
+    {
+        badge: "4X4 & PICK-UP DÜNYASI",
+        title: "YAN BASAMAK, DODİK & BODY KİT SETLERİ",
+        sub: "Amarok & Binek Modeller İçin Dayanıklı Kalıp ve Profesyonel Uyum",
+        cta: "Yan Basamakları Gör",
+        filterCategory: "Yan Basamak",
+        img: "yan basamak.webp"
+    },
+    {
+        badge: "SPORTİF TASARIM",
+        title: "BODY KİT & AKSESUAR MODELLERİ",
+        sub: "Ön Tampon Eki • Difüzör • Araca Özel Uyumlu Kalıplar",
+        cta: "Body Kit Ürünlerini Gör",
+        filterCategory: "Body Kit",
+        img: "body kit.webp"
     }
+];
 
-    const candidates = [
-      clean,
-      `araba markaları/${clean}`,
-      `audi/${clean}`
-    ];
-
-    if (clean.toLowerCase().startsWith("audi/")) {
-      const file = clean.slice(5).split("/").pop() || "";
-      const low = file.toLowerCase();
-      if (low.includes("a3")) candidates.push(`audi/audi a3/${file}`);
-      if (low.includes("a4")) candidates.push(`audi/audi a4/${file}`);
-      if (low.includes("a6")) candidates.push(`audi/audi a6/${file}`);
-      if (low.includes("q5")) candidates.push(`audi/audi q5/${file}`);
-      if (low.includes("q7")) candidates.push(`audi/audi q7/${file}`);
+const defaultProducts = [
+    { id: 2001, code: "AMK-2001", title: "VW Amarok Sideline Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-siyah-2022-ve-sonrasi-147708-19-B.webp" },
+    { id: 2002, code: "AMK-2002", title: "VW Amarok Sideline Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-aluminyum-2022-ve-sonrasi-147666-19-B.webp" },
+    { id: 2003, code: "AMK-2003", title: "VW Amarok Sideline Yan Basamak Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-krom-2022-ve-sonrasi-147624-19-B.webp" },
+    { id: 2004, code: "AMK-2004", title: "VW Amarok Amazon Siyah Yan Basamak Çap:76 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-amazon-siyah-yan-basamak-cap76-2022-ve-sonrasi-120360-15-B.webp" },
+    { id: 2005, code: "AMK-2005", title: "VW Amarok Amazon Krom Yan Basamak Çap:76 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-amazon-krom-yan-basamak-cap76-2022-ve-sonrasi-120364-15-B.webp" },
+    { id: 2006, code: "AMK-2006", title: "VW Amarok Blackline Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-blackline-yan-basamak-aluminyum-2022-ve-sonrasi-119902-15-B.webp" },
+    { id: 2007, code: "AMK-2007", title: "VW Amarok Blackline Yan Basamak Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-blackline-yan-basamak-krom-2022-ve-sonrasi-119899-15-B.webp" },
+    { id: 2008, code: "AMK-2008", title: "VW Amarok Blackline Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-blackline-yan-basamak-siyah-2022-ve-sonrasi-119905-15-B.webp" },
+    { id: 2009, code: "AMK-2009", title: "VW Amarok Dakar Yan Basamak Siyah V1 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127635-16-B.webp" },
+    { id: 2010, code: "AMK-2010", title: "VW Amarok Dakar Yan Basamak Siyah V1 Ledli 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-dakar-yan-basamak-siyah-v1-ledli-2022-ve-sonrasi-127533-16-B.webp" },
+    { id: 2011, code: "AMK-2011", title: "VW Amarok Dakar Yan Basamak Siyah V2 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-dakar-yan-basamak-siyah-v2-2022-ve-sonrasi-127417-16-B.webp" },
+    { id: 2012, code: "AMK-2012", title: "VW Amarok Dakar Yan Basamak Siyah V2 Ledli 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-dakar-yan-basamak-siyah-v2-ledli-2022-ve-sonrasi-127288-16-B.webp" },
+    { id: 2013, code: "AMK-2013", title: "VW Amarok Proside Yan Basamak Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-proside-yan-basamak-krom-2022-ve-sonrasi-119927-15-B.webp" },
+    { id: 2014, code: "AMK-2014", title: "VW Amarok Proside Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-proside-yan-basamak-siyah-2022-ve-sonrasi-119922-15-B.webp" },
+    { id: 2015, code: "AMK-2015", title: "VW Amarok Prosie Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-prosie-yan-basamak-aluminyum-2022-ve-sonrasi-119924-15-B.webp" },
+    { id: 4, code: "GVN-BDK1", title: "Volkswagen Passat B8 R-Line Ön Tampon Eki & Body Kit Seti", brand: "Volkswagen", model: "Passat", category: "Body Kit", yearGroup: "B8 / B8.5 (2015 – 2023)", price: "", img: "body kit.webp" },
+    { id: 5, code: "GVN-AKS1", title: "Volkswagen Passat Yarasa Ayna Kapağı & Bagaj Spoyler Aksesuar", brand: "Volkswagen", model: "Passat", category: "Araç Aksesuarları", subCategory: "AYNA KAPAĞI", yearGroup: "B8 / B8.5 (2015 – 2023)", price: "", img: "araç aksesuarları.webp" },
+    { id: 6, code: "GVN-YKM1", title: "İç & Dış Cilalı Köpük Oto Yıkama + Detaylı Jant Temizliği", brand: "Tüm Araçlar", model: "Tümü", category: "Oto Yıkama", yearGroup: "Tümü", price: "", img: "oto yıkama.webp" },
+    { id: 7, code: "GVN-KRC1", title: "Profesyonel Cam Kireç & Su Lekesi Temizliği + Su İtici Kaplama", brand: "Tüm Araçlar", model: "Tümü", category: "Cam Kireç Temizliği", yearGroup: "Tümü", price: "", img: "kireç.webp" },
+    {
+        id: 3101,
+        code: "AUD-A3-0512",
+        title: "A3 Multimedya Sistemi",
+        brand: "Audi",
+        model: "A3",
+        category: "Multimedya",
+        yearGroup: "2005 – 2012",
+        price: "",
+        img: "audi/audi a3/audi-a3-1.webp",
+        gallery: ["audi/audi a3/audi-a3-1.webp", "audi/audi a3/audi-a3-2.webp", "audi/audi a3/audi-a3-3.webp", "audi/audi a3/audi-a3-4.webp"]
+    },
+    {
+        id: 3108,
+        code: "AUD-A3-0312",
+        title: "AUDI A3 2003-2012",
+        brand: "Audi",
+        model: "A3",
+        category: "Multimedya",
+        yearGroup: "2003-2012",
+        price: "",
+        img: "audi/audi a3/AUDI A3 2003-2012-1.webp",
+        gallery: ["audi/audi a3/AUDI A3 2003-2012-1.webp", "audi/audi a3/AUDI A3 2003-2012-2.webp", "audi/audi a3/AUDI A3 2003-2012-3.webp"]
+    },
+    {
+        id: 3109,
+        code: "AUD-A3-1420",
+        title: "AUDI A3 2014-2020",
+        brand: "Audi",
+        model: "A3",
+        category: "Multimedya",
+        yearGroup: "2014-2020",
+        price: "",
+        img: "audi/audi a3/AUDI A3 2014-2020-1.webp",
+        gallery: ["audi/audi a3/AUDI A3 2014-2020-1.webp", "audi/audi a3/AUDI A3 2014-2020-2.webp", "audi/audi a3/AUDI A3 2014-2020-3.webp"]
+    },
+    {
+        id: 3110,
+        code: "AUD-A4-0209",
+        title: "AUDI A4 2002-2009",
+        brand: "Audi",
+        model: "A4",
+        category: "Multimedya",
+        yearGroup: "2002-2009",
+        price: "",
+        img: "audi/audi a4/AUDI A4 2002-2009-1.webp",
+        gallery: ["audi/audi a4/AUDI A4 2002-2009-1.webp", "audi/audi a4/AUDI A4 2002-2009-2.webp", "audi/audi a4/AUDI A4 2002-2009-3.webp"]
+    },
+    {
+        id: 3111,
+        code: "AUD-A4-0309",
+        title: "AUDI A4 2003-2009",
+        brand: "Audi",
+        model: "A4",
+        category: "Multimedya",
+        yearGroup: "2003-2009",
+        price: "",
+        img: "audi/audi a4/AUDI A4 2003-2009-1.webp",
+        gallery: ["audi/audi a4/AUDI A4 2003-2009-1.webp", "audi/audi a4/AUDI A4 2003-2009-2.webp"]
+    },
+    {
+        id: 3102,
+        code: "AUD-A4-0912",
+        title: "A4 Multimedya Sistemi",
+        brand: "Audi",
+        model: "A4",
+        category: "Multimedya",
+        yearGroup: "2009 – 2012",
+        price: "",
+        img: "audi/audi a4/audi-a4-1.webp",
+        gallery: ["audi/audi a4/audi-a4-1.webp", "audi/audi a4/audi-a4-2.webp", "audi/audi a4/audi-a4-3.webp"]
+    },
+    {
+        id: 3112,
+        code: "AUD-A4-1621",
+        title: "AUDI A4 2016-2021",
+        brand: "Audi",
+        model: "A4",
+        category: "Multimedya",
+        yearGroup: "2016-2021",
+        price: "",
+        img: "audi/audi a4/AUDI A4 2016-2021-1.webp",
+        gallery: ["audi/audi a4/AUDI A4 2016-2021-1.webp", "audi/audi a4/AUDI A4 2016-2021-2.webp"]
+    },
+    {
+        id: 3103,
+        code: "AUD-A6-0612",
+        title: "AUDI A6 2006-2012",
+        brand: "Audi",
+        model: "A6",
+        category: "Multimedya",
+        yearGroup: "2006-2012",
+        price: "",
+        img: "audi/audi a6/AUDI A6 2006-2012-1.webp",
+        gallery: ["audi/audi a6/AUDI A6 2006-2012-1.webp", "audi/audi a6/AUDI A6 2006-2012-2.webp", "audi/audi a6/AUDI A6 2006-2012-3.webp", "audi/audi a6/AUDI A6 2006-2012-4.webp"]
+    },
+    {
+        id: 3104,
+        code: "AUD-A6-1217",
+        title: "AUDI A6 2012-2017",
+        brand: "Audi",
+        model: "A6",
+        category: "Multimedya",
+        yearGroup: "2012-2017",
+        price: "",
+        img: "audi/audi a6/AUDI A6 2012-2017-1.webp",
+        gallery: ["audi/audi a6/AUDI A6 2012-2017-1.webp", "audi/audi a6/AUDI A6 2012-2017-2.webp", "audi/audi a6/AUDI A6 2012-2017-3.webp"]
+    },
+    {
+        id: 3105,
+        code: "AUD-A6-1418",
+        title: "AUDI A6 2014-2018",
+        brand: "Audi",
+        model: "A6",
+        category: "Multimedya",
+        yearGroup: "2014-2018",
+        price: "",
+        img: "audi/audi a6/AUDI A6 2014-2018-1.webp",
+        gallery: ["audi/audi a6/AUDI A6 2014-2018-1.webp", "audi/audi a6/AUDI A6 2014-2018-2.webp"]
+    },
+    {
+        id: 3113,
+        code: "AUD-Q5-0916",
+        title: "AUDI Q5 2009-2016",
+        brand: "Audi",
+        model: "Q5",
+        category: "Multimedya",
+        yearGroup: "2009-2016",
+        price: "",
+        img: "audi/audi q5/AUDI Q5 2009-2016-1.webp",
+        gallery: ["audi/audi q5/AUDI Q5 2009-2016-1.webp", "audi/audi q5/AUDI Q5 2009-2016-2.webp", "audi/audi q5/AUDI Q5 2009-2016-3.webp", "audi/audi q5/AUDI Q5 2009-2016-4.webp"]
+    },
+    {
+        id: 3106,
+        code: "AUD-Q7-0509",
+        title: "Q7 Multimedya Sistemi",
+        brand: "Audi",
+        model: "Q7",
+        category: "Multimedya",
+        yearGroup: "2005 – 2009",
+        price: "",
+        img: "audi/audi q7/audi-q7-1.webp",
+        gallery: ["audi/audi q7/audi-q7-1.webp", "audi/audi q7/audi-q7-2.webp", "audi/audi q7/audi-q7-3.webp", "audi/audi q7/audi-q7-4.webp"]
+    },
+    {
+        id: 3107,
+        code: "AUD-Q7-1015",
+        title: "Q7 Multimedya Sistemi",
+        brand: "Audi",
+        model: "Q7",
+        category: "Multimedya",
+        yearGroup: "2010 – 2015",
+        price: "",
+        img: "audi/audi q7/audi-q7-1.webp",
+        gallery: ["audi/audi q7/audi-q7-1.webp", "audi/audi q7/audi-q7-2.webp", "audi/audi q7/audi-q7-3.webp", "audi/audi q7/audi-q7-4.webp"]
+    },
+    {
+        id: 3201,
+        code: "BMW-E87-01",
+        title: "BMW E87 KASA 1",
+        brand: "BMW",
+        model: "1 Serisi",
+        category: "Multimedya",
+        yearGroup: "E87 Kasa",
+        price: "",
+        img: "bmw/BMW E87 KASA 1-1.webp",
+        gallery: ["bmw/BMW E87 KASA 1-1.webp", "bmw/BMW E87 KASA 1-2.webp"]
+    },
+    {
+        id: 3202,
+        code: "BMW-E46-9905",
+        title: "BMW E46 1999-2005",
+        brand: "BMW",
+        model: "3 Serisi",
+        category: "Multimedya",
+        yearGroup: "E46 (1999-2005)",
+        price: "",
+        img: "bmw/BMW E46 1999-2005-1.webp",
+        gallery: ["bmw/BMW E46 1999-2005-1.webp", "bmw/BMW E46 1999-2005-2.webp", "bmw/BMW E46 1999-2005-3.webp"]
+    },
+    {
+        id: 3203,
+        code: "BMW-E90-0512",
+        title: "BMW E90-E91-E92-E93 2005-2012",
+        brand: "BMW",
+        model: "3 Serisi",
+        category: "Multimedya",
+        yearGroup: "E90-E91-E92-E93 (2005-2012)",
+        price: "",
+        img: "bmw/BMW E90-E91-E92-E93 2005-2012-1.webp",
+        gallery: ["bmw/BMW E90-E91-E92-E93 2005-2012-1.webp", "bmw/BMW E90-E91-E92-E93 2005-2012-2.webp", "bmw/BMW E90-E91-E92-E93 2005-2012-3.webp"]
+    },
+    {
+        id: 3204,
+        code: "BMW-G7-1016",
+        title: "BMW G7 2010-2016",
+        brand: "BMW",
+        model: "5 Serisi",
+        category: "Multimedya",
+        yearGroup: "G7 (2010-2016)",
+        price: "",
+        img: "bmw/BMW G7 2010-2016-1.webp",
+        gallery: ["bmw/BMW G7 2010-2016-1.webp", "bmw/BMW G7 2010-2016-2.webp", "bmw/BMW G7 2010-2016-3.webp"]
+    },
+    {
+        id: 3205,
+        code: "BMW-F10-1317",
+        title: "BMW F10 2013-2017",
+        brand: "BMW",
+        model: "5 Serisi",
+        category: "Multimedya",
+        yearGroup: "F10 (2013-2017)",
+        price: "",
+        img: "bmw/BMW F10 2013-2017-1.webp",
+        gallery: ["bmw/BMW F10 2013-2017-1.webp", "bmw/BMW F10 2013-2017-2.webp", "bmw/BMW F10 2013-2017-3.webp"]
+    },
+    {
+        id: 3206,
+        code: "BMW-G30-1721",
+        title: "BMW G30 5 SERİSİ 2017-2021",
+        brand: "BMW",
+        model: "5 Serisi",
+        category: "Multimedya",
+        yearGroup: "G30 (2017-2021)",
+        price: "",
+        img: "bmw/BMW G30 5 SERİSİ 2017-2021-1.webp",
+        gallery: ["bmw/BMW G30 5 SERİSİ 2017-2021-1.webp", "bmw/BMW G30 5 SERİSİ 2017-2021-2.webp", "bmw/BMW G30 5 SERİSİ 2017-2021-3.webp"]
+    },
+    {
+        id: 3207,
+        code: "BMW-X34-1012",
+        title: "BMW X3-X4 2010-2012",
+        brand: "BMW",
+        model: "X3-X4",
+        category: "Multimedya",
+        yearGroup: "2010-2012",
+        price: "",
+        img: "bmw/BMW X3-X4 2010-2012-1.webp",
+        gallery: ["bmw/BMW X3-X4 2010-2012-1.webp", "bmw/BMW X3-X4 2010-2012-2.webp", "bmw/BMW X3-X4 2010-2012-3.webp"]
+    },
+    {
+        id: 3208,
+        code: "BMW-X34-1016",
+        title: "BMW X3-X4 2010-2016",
+        brand: "BMW",
+        model: "X3-X4",
+        category: "Multimedya",
+        yearGroup: "2010-2016",
+        price: "",
+        img: "bmw/BMW X3-X4 2010-2016-1.webp",
+        gallery: ["bmw/BMW X3-X4 2010-2016-1.webp", "bmw/BMW X3-X4 2010-2016-2.webp"]
+    },
+    {
+        id: 3209,
+        code: "BMW-X5-1417",
+        title: "BMW X5 2014-2017",
+        brand: "BMW",
+        model: "X5",
+        category: "Multimedya",
+        yearGroup: "2014-2017",
+        price: "",
+        img: "bmw/BMW X5 2014-2017-1.webp",
+        gallery: ["bmw/BMW X5 2014-2017-1.webp", "bmw/BMW X5 2014-2017-2.webp", "bmw/BMW X5 2014-2017-3.webp", "bmw/BMW X5 2014-2017-4.webp"]
+    },
+    {
+        id: 3210,
+        code: "BMW-X6-1014",
+        title: "BMW X6 2010-2014",
+        brand: "BMW",
+        model: "X6",
+        category: "Multimedya",
+        yearGroup: "2010-2014",
+        price: "",
+        img: "bmw/BMW X6 2010-2014-1.webp",
+        gallery: ["bmw/BMW X6 2010-2014-1.webp", "bmw/BMW X6 2010-2014-2.webp", "bmw/BMW X6 2010-2014-3.webp"]
+    },
+    {
+        id: 3301,
+        code: "CHV-AVEO-1115",
+        title: "Chevrolet Aveo 2011-2015 Multimedya",
+        brand: "Chevrolet",
+        model: "Aveo",
+        category: "Multimedya",
+        yearGroup: "2011-2015",
+        price: "",
+        img: "cruze/aveo 2011-2015-1.webp",
+        gallery: ["cruze/aveo 2011-2015-1.webp", "cruze/aveo 2011-2015-2.webp", "cruze/aveo 2011-2015-3.webp", "cruze/aveo 2011-2015-4.webp"]
+    },
+    {
+        id: 3302,
+        code: "CHV-CAP-0611",
+        title: "Chevrolet Captiva 2006-2011 Multimedya",
+        brand: "Chevrolet",
+        model: "Captiva",
+        category: "Multimedya",
+        yearGroup: "2006-2011",
+        price: "",
+        img: "cruze/captiva 2006-2011-1.webp",
+        gallery: ["cruze/captiva 2006-2011-1.webp"]
+    },
+    {
+        id: 3303,
+        code: "CHV-CAP-0912",
+        title: "Chevrolet Captiva 2009–2012 Multimedya",
+        brand: "Chevrolet",
+        model: "Captiva",
+        category: "Multimedya",
+        yearGroup: "2009–2012",
+        price: "",
+        img: "cruze/captiva 2009 \u2013 2012-1.webp",
+        gallery: ["cruze/captiva 2009 \u2013 2012-1.webp", "cruze/captiva 2009 \u2013 2012-2.webp", "cruze/captiva 2009 \u2013 2012-3.webp"]
+    },
+    {
+        id: 3304,
+        code: "CHV-CAP-1214",
+        title: "Chevrolet Captiva 2012-2014 Multimedya",
+        brand: "Chevrolet",
+        model: "Captiva",
+        category: "Multimedya",
+        yearGroup: "2012-2014",
+        price: "",
+        img: "cruze/captiva 2012-2014-1.webp",
+        gallery: ["cruze/captiva 2012-2014-1.webp"]
+    },
+    {
+        id: 3305,
+        code: "CHV-CAP-1216",
+        title: "Chevrolet Captiva 2012-2016 Multimedya",
+        brand: "Chevrolet",
+        model: "Captiva",
+        category: "Multimedya",
+        yearGroup: "2012-2016",
+        price: "",
+        img: "cruze/captiva 2012-2016-1.webp",
+        gallery: ["cruze/captiva 2012-2016-1.webp", "cruze/captiva 2012-2016-2.webp", "cruze/captiva 2012-2016-3.webp"]
+    },
+    {
+        id: 3306,
+        code: "CHV-CRZ-0912",
+        title: "Chevrolet Cruze 2009-2012 Multimedya",
+        brand: "Chevrolet",
+        model: "Cruze",
+        category: "Multimedya",
+        yearGroup: "2009-2012",
+        price: "",
+        img: "cruze/cruze 2009-2012-1.webp",
+        gallery: ["cruze/cruze 2009-2012-1.webp", "cruze/cruze 2009-2012-2.webp", "cruze/cruze 2009-2012-3.webp"]
+    },
+    {
+        id: 3307,
+        code: "CHV-CRZ-0915",
+        title: "Chevrolet Cruze 2009–2015 Multimedya",
+        brand: "Chevrolet",
+        model: "Cruze",
+        category: "Multimedya",
+        yearGroup: "2009–2015",
+        price: "",
+        img: "cruze/cruze 2009 \u2013 2015-1.webp",
+        gallery: ["cruze/cruze 2009 \u2013 2015-1.webp", "cruze/cruze 2009 \u2013 2015-2.webp"]
+    },
+    {
+        id: 3308,
+        code: "CHV-CRZ-1216",
+        title: "Chevrolet Cruze 2012-2016 Multimedya",
+        brand: "Chevrolet",
+        model: "Cruze",
+        category: "Multimedya",
+        yearGroup: "2012-2016",
+        price: "",
+        img: "cruze/cruze 2012-2016-1.webp",
+        gallery: ["cruze/cruze 2012-2016-1.webp"]
+    },
+    {
+        id: 3309,
+        code: "CHV-TRX-1416",
+        title: "Chevrolet Trax 2014-2016 Multimedya",
+        brand: "Chevrolet",
+        model: "Trax",
+        category: "Multimedya",
+        yearGroup: "2014-2016",
+        price: "",
+        img: "cruze/trax 1.webp",
+        gallery: ["cruze/trax 1.webp", "cruze/trax 2.webp"]
+    },
+    {
+        id: 3401,
+        code: "CIT-BRL-1518",
+        title: "Citroën Berlingo 2015-2018 Multimedya",
+        brand: "Citroën",
+        model: "Berlingo",
+        category: "Multimedya",
+        yearGroup: "2015-2018",
+        price: "",
+        img: "citroen/CITROEN BERLINGO 2015-2018-1.webp",
+        gallery: ["citroen/CITROEN BERLINGO 2015-2018-1.webp"]
+    },
+    {
+        id: 3402,
+        code: "CIT-BRL-2019",
+        title: "Citroën Berlingo 2019 Multimedya",
+        brand: "Citroën",
+        model: "Berlingo",
+        category: "Multimedya",
+        yearGroup: "2019",
+        price: "",
+        img: "citroen/CITROEN BERLINGO 2019-1.webp",
+        gallery: ["citroen/CITROEN BERLINGO 2019-1.webp", "citroen/CITROEN BERLINGO 2019-2.webp", "citroen/CITROEN BERLINGO 2019-3.webp"]
+    },
+    {
+        id: 3403,
+        code: "CIT-CEL-1220",
+        title: "Citroën C-Elysée & 301 Multimedya",
+        brand: "Citroën",
+        model: "C-Elysée",
+        category: "Multimedya",
+        yearGroup: "2012-2020 (C-Elysée & 301)",
+        price: "",
+        img: "citroen/Citroen C Elysee & 301-1.webp",
+        gallery: ["citroen/Citroen C Elysee & 301-1.webp", "citroen/Citroen C Elysee & 301-2.webp"]
+    },
+    {
+        id: 3404,
+        code: "CIT-C1-0514",
+        title: "Citroën C1 2005-2014 Multimedya",
+        brand: "Citroën",
+        model: "C1",
+        category: "Multimedya",
+        yearGroup: "2005-2014",
+        price: "",
+        img: "citroen/CITROEN C1 2005-2014-1.webp",
+        gallery: ["citroen/CITROEN C1 2005-2014-1.webp", "citroen/CITROEN C1 2005-2014-2.webp"]
+    },
+    {
+        id: 3405,
+        code: "CIT-C3-1016",
+        title: "Citroën C3 2010-2016 Multimedya",
+        brand: "Citroën",
+        model: "C3",
+        category: "Multimedya",
+        yearGroup: "2010-2016",
+        price: "",
+        img: "citroen/CITROEN C3 2010-2016-1.webp",
+        gallery: ["citroen/CITROEN C3 2010-2016-1.webp", "citroen/CITROEN C3 2010-2016-2.webp"]
+    },
+    {
+        id: 3406,
+        code: "CIT-C4-0409",
+        title: "Citroën C4 2004-2009 Multimedya",
+        brand: "Citroën",
+        model: "C4",
+        category: "Multimedya",
+        yearGroup: "2004-2009",
+        price: "",
+        img: "citroen/CITROEN C4 2004-2009-1.webp",
+        gallery: ["citroen/CITROEN C4 2004-2009-1.webp", "citroen/CITROEN C4 2004-2009-2.webp", "citroen/CITROEN C4 2004-2009-3.webp"]
+    },
+    {
+        id: 3407,
+        code: "CIT-C5-1016",
+        title: "Citroën C5 2010-2016 Multimedya",
+        brand: "Citroën",
+        model: "C5",
+        category: "Multimedya",
+        yearGroup: "2010-2016",
+        price: "",
+        img: "citroen/CITROEN C5 2010-16-1.webp",
+        gallery: ["citroen/CITROEN C5 2010-16-1.webp", "citroen/CITROEN C5 2010-16-2.webp"]
+    },
+    {
+        id: 3408,
+        code: "CIT-C5AC-01",
+        title: "Citroën C5 Aircross Multimedya",
+        brand: "Citroën",
+        model: "C5 Aircross",
+        category: "Multimedya",
+        yearGroup: "2019-2024",
+        price: "",
+        img: "citroen/CITROEN C5 AIRCROS-1.webp",
+        gallery: ["citroen/CITROEN C5 AIRCROS-1.webp"]
+    },
+    {
+        id: 3501,
+        code: "DAC-DOK-1220",
+        title: "Dacia Dokker 2012-2020 Multimedya",
+        brand: "Dacia",
+        model: "Dokker",
+        category: "Multimedya",
+        yearGroup: "2012-2020",
+        price: "",
+        img: "dacia/DACIA DOKKER (2012-2020)-1.webp",
+        gallery: ["dacia/DACIA DOKKER (2012-2020)-1.webp", "dacia/DACIA DOKKER (2012-2020)-2.webp", "dacia/DACIA DOKKER (2012-2020)-3.webp"]
+    },
+    {
+        id: 3502,
+        code: "DAC-DST-2025",
+        title: "Dacia Duster 2020-2025 Multimedya",
+        brand: "Dacia",
+        model: "Duster",
+        category: "Multimedya",
+        yearGroup: "2020-2025",
+        price: "",
+        img: "dacia/Dacia Duster 2020-2025-1.webp",
+        gallery: ["dacia/Dacia Duster 2020-2025-1.webp", "dacia/Dacia Duster 2020-2025-2.webp", "dacia/Dacia Duster 2020-2025-3.webp"]
+    },
+    {
+        id: 3503,
+        code: "DAC-LOG-0407",
+        title: "Dacia Logan 2004-2007 Multimedya",
+        brand: "Dacia",
+        model: "Logan",
+        category: "Multimedya",
+        yearGroup: "2004-2007",
+        price: "",
+        img: "dacia/DACIA LOGAN 2004-2007-1.webp",
+        gallery: ["dacia/DACIA LOGAN 2004-2007-1.webp"]
+    },
+    {
+        id: 3504,
+        code: "DAC-SND-1518",
+        title: "Dacia Sandero 2015-2018 Multimedya",
+        brand: "Dacia",
+        model: "Sandero",
+        category: "Multimedya",
+        yearGroup: "2015-2018",
+        price: "",
+        img: "dacia/DACIA SANDERO (2015-2018)-1.webp",
+        gallery: ["dacia/DACIA SANDERO (2015-2018)-1.webp", "dacia/DACIA SANDERO (2015-2018)-2.webp", "dacia/DACIA SANDERO (2015-2018)-3.webp"]
+    },
+    {
+        id: 3505,
+        code: "DAC-SND-1725",
+        title: "Dacia Sandero 2017-2025 Multimedya",
+        brand: "Dacia",
+        model: "Sandero",
+        category: "Multimedya",
+        yearGroup: "2017-2025",
+        price: "",
+        img: "dacia/DACIA SANDERO (2017-2025)-1.webp",
+        gallery: ["dacia/DACIA SANDERO (2017-2025)-1.webp", "dacia/DACIA SANDERO (2017-2025)-2.webp", "dacia/DACIA SANDERO (2017-2025)-3.webp"]
+    },
+    {
+        id: 3506,
+        code: "DAC-SDD-1013",
+        title: "Dacia Sandero-Duster 2010-2013 Multimedya",
+        brand: "Dacia",
+        model: "Sandero",
+        category: "Multimedya",
+        yearGroup: "2010-2013 (Sandero-Duster)",
+        price: "",
+        img: "dacia/DACIA SANDERO-DUSTER (2010-2013)-1.webp",
+        gallery: ["dacia/DACIA SANDERO-DUSTER (2010-2013)-1.webp", "dacia/DACIA SANDERO-DUSTER (2010-2013)-2.webp"]
+    },
+    {
+        id: 3507,
+        code: "DAC-SSW-RN",
+        title: "Dacia Sandero Stepway Multimedya",
+        brand: "Dacia",
+        model: "Sandero Stepway",
+        category: "Multimedya",
+        yearGroup: "Renault T...",
+        price: "",
+        img: "dacia/DACIA SANDERO-STEPWAY-RENAULT-1.webp",
+        gallery: ["dacia/DACIA SANDERO-STEPWAY-RENAULT-1.webp", "dacia/DACIA SANDERO-STEPWAY-RENAULT-2.webp"]
+    },
+    {
+        id: 3601,
+        code: "FIA-500-0715",
+        title: "Fiat 500 2007-2015 Multimedya",
+        brand: "Fiat",
+        model: "500",
+        category: "Multimedya",
+        yearGroup: "2007-2015",
+        price: "",
+        img: "fiat/FIAT 500 2007-2015-1.webp",
+        gallery: ["fiat/FIAT 500 2007-2015-1.webp", "fiat/FIAT 500 2007-2015-2.webp"]
+    },
+    {
+        id: 3602,
+        code: "FIA-500X-1419",
+        title: "Fiat 500X 2014-2019 Multimedya",
+        brand: "Fiat",
+        model: "500X",
+        category: "Multimedya",
+        yearGroup: "2014-2019",
+        price: "",
+        img: "fiat/FIAT 500X 2014-19-1.webp",
+        gallery: ["fiat/FIAT 500X 2014-19-1.webp", "fiat/FIAT 500X 2014-19-2.webp", "fiat/FIAT 500X 2014-19-3.webp"]
+    },
+    {
+        id: 3603,
+        code: "FIA-ALB-01",
+        title: "Fiat Albea Multimedya",
+        brand: "Fiat",
+        model: "Albea",
+        category: "Multimedya",
+        yearGroup: "2002-2012",
+        price: "",
+        img: "fiat/Fiat Albea-1.webp",
+        gallery: ["fiat/Fiat Albea-1.webp", "fiat/Fiat Albea-2.webp"]
+    },
+    {
+        id: 3604,
+        code: "FIA-DBL-0209",
+        title: "Fiat Doblo 2002-2009 Multimedya",
+        brand: "Fiat",
+        model: "Doblo",
+        category: "Multimedya",
+        yearGroup: "2002-2009",
+        price: "",
+        img: "fiat/FIAT DOBLO 2002-2009-1.webp",
+        gallery: ["fiat/FIAT DOBLO 2002-2009-1.webp", "fiat/FIAT DOBLO 2002-2009-2.webp"]
+    },
+    {
+        id: 3605,
+        code: "FIA-DBL-1015",
+        title: "Fiat Doblo 2010-2015 Multimedya",
+        brand: "Fiat",
+        model: "Doblo",
+        category: "Multimedya",
+        yearGroup: "2010-2015",
+        price: "",
+        img: "fiat/Fiat Doblo 2010-2015-1.webp",
+        gallery: ["fiat/Fiat Doblo 2010-2015-1.webp", "fiat/Fiat Doblo 2010-2015-2.webp", "fiat/Fiat Doblo 2010-2015-3.webp"]
+    },
+    {
+        id: 3606,
+        code: "FIA-DBL-1522",
+        title: "Fiat Doblo 2015-2022 Multimedya",
+        brand: "Fiat",
+        model: "Doblo",
+        category: "Multimedya",
+        yearGroup: "2015-2022",
+        price: "",
+        img: "fiat/Fiat Doblo 2015-2022-1.webp",
+        gallery: ["fiat/Fiat Doblo 2015-2022-1.webp", "fiat/Fiat Doblo 2015-2022-2.webp"]
+    },
+    {
+        id: 3607,
+        code: "FIA-DUC-01",
+        title: "Fiat Ducato Multimedya",
+        brand: "Fiat",
+        model: "Ducato",
+        category: "Multimedya",
+        yearGroup: "2006-2024",
+        price: "",
+        img: "fiat/Fiat Ducato-1.webp",
+        gallery: ["fiat/Fiat Ducato-1.webp", "fiat/Fiat Ducato-2.webp"]
+    },
+    {
+        id: 3608,
+        code: "FIA-EGE-TS",
+        title: "Fiat Egea Tuşlu Multimedya",
+        brand: "Fiat",
+        model: "Egea",
+        category: "Multimedya",
+        yearGroup: "Tuşlu",
+        price: "",
+        img: "fiat/Fiat Egea tuşlu-1.webp",
+        gallery: ["fiat/Fiat Egea tuşlu-1.webp", "fiat/Fiat Egea tuşlu-2.webp"]
+    },
+    {
+        id: 3609,
+        code: "FIA-EGE-ST",
+        title: "Fiat Egea Multimedya",
+        brand: "Fiat",
+        model: "Egea",
+        category: "Multimedya",
+        yearGroup: "Standart",
+        price: "",
+        img: "fiat/Fiat Egea-1.webp",
+        gallery: ["fiat/Fiat Egea-1.webp"]
+    },
+    {
+        id: 3610,
+        code: "FIA-FIO-01",
+        title: "Fiat Fiorino Multimedya",
+        brand: "Fiat",
+        model: "Fiorino",
+        category: "Multimedya",
+        yearGroup: "2008-2024",
+        price: "",
+        img: "fiat/Fiat Fiorino-1.webp",
+        gallery: ["fiat/Fiat Fiorino-1.webp", "fiat/Fiat Fiorino-2.webp"]
+    },
+    {
+        id: 3611,
+        code: "FIA-LIN-0715",
+        title: "Fiat Linea 2007-2015 Multimedya",
+        brand: "Fiat",
+        model: "Linea",
+        category: "Multimedya",
+        yearGroup: "2007-2015",
+        price: "",
+        img: "fiat/FIAT LİNEA 2007-2015-1.webp",
+        gallery: ["fiat/FIAT LİNEA 2007-2015-1.webp", "fiat/FIAT LİNEA 2007-2015-2.webp", "fiat/FIAT LİNEA 2007-2015-3.webp"]
+    },
+    {
+        id: 3612,
+        code: "FIA-LIN-GNL",
+        title: "Fiat Linea Multimedya",
+        brand: "Fiat",
+        model: "Linea",
+        category: "Multimedya",
+        yearGroup: "Genel",
+        price: "",
+        img: "fiat/Fiat Linea-1.webp",
+        gallery: ["fiat/Fiat Linea-1.webp", "fiat/Fiat Linea-2.webp"]
     }
+];
 
-    candidates.forEach(c => {
-      const enc = safeEncodePath(c);
-      if (enc) urls.push(enc);
-    });
-  });
+let activeHeroIndex = 0;
+let activeCategoryFilter = "";
+let activeSubCategoryFilter = "";
+let activeVehicle = { brand: "", model: "", year: "" };
+let uploadedImageBase64 = "";
+let activeDetailProductId = null;
+let activeGalleryIndex = 0;
 
-  return [...new Set(urls)];
-}
-
-function attachSmartImageLoader(imgEl, prod, onAllFailed) {
-  const list = getCandidateImages(prod);
-  if (!imgEl || list.length === 0) {
-    if (typeof onAllFailed === "function") onAllFailed();
-    return;
-  }
-
-  let idx = 0;
-  imgEl.style.display = "";
-  imgEl.alt = "";
-  imgEl.src = list[idx];
-
-  imgEl.onerror = function () {
-    idx += 1;
-    if (idx < list.length) {
-      imgEl.src = list[idx];
-    } else {
-      imgEl.onerror = null;
-      imgEl.alt = "";
-      if (typeof onAllFailed === "function") onAllFailed();
+function safeRun(fn) {
+    try {
+        fn();
+    } catch (e) {
+        console.error(e);
     }
-  };
-}
-
-function getProducts() {
-  const extra = Array.isArray(window.EXTRA_PRODUCTS) ? window.EXTRA_PRODUCTS : [];
-  let custom = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem("guvenOtoProducts") || "[]");
-    if (Array.isArray(saved)) custom = saved;
-  } catch (_) {}
-  return [...custom, ...extra];
-}
-
-function saveCustomProducts(list) {
-  localStorage.setItem("guvenOtoProducts", JSON.stringify(list));
-}
-
-function getAvailableCatalogTree() {
-  const tree = {};
-  const products = getProducts().filter(p => p.brand && p.brand !== "Tüm Araçlar");
-
-  products.forEach(p => {
-    const brand = p.brand.trim();
-    const model = (p.model && p.model !== "Tümü") ? p.model.trim() : "";
-    const year = (p.yearGroup && p.yearGroup !== "Tümü") ? p.yearGroup.trim() : "";
-
-    if (!tree[brand]) tree[brand] = { models: {}, hasGeneral: false };
-    if (!model) {
-      tree[brand].hasGeneral = true;
-      return;
-    }
-    if (!tree[brand].models[model]) tree[brand].models[model] = new Set();
-    if (year) tree[brand].models[model].add(year);
-  });
-
-  return tree;
-}
-
-function ensureBrandsPopulated() {
-  const tree = getAvailableCatalogTree();
-  const availableBrands = Object.keys(tree).sort((a, b) => a.localeCompare(b, "tr"));
-  const goBrand = document.getElementById("goCarBrand");
-  const prodBrand = document.getElementById("prodBrand");
-
-  if (goBrand) {
-    const prev = goBrand.value;
-    goBrand.innerHTML = `<option value="">1. Marka Seçiniz (${availableBrands.length})</option>`;
-    availableBrands.forEach(b => {
-      const opt = document.createElement("option");
-      opt.value = b;
-      opt.textContent = b;
-      goBrand.appendChild(opt);
-    });
-    if (prev && availableBrands.includes(prev)) goBrand.value = prev;
-  }
-
-  if (prodBrand && prodBrand.options.length === 0) {
-    const allBrands = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
-    prodBrand.innerHTML = `<option value="Tüm Araçlar">Tüm Araçlar</option>`;
-    allBrands.forEach(b => {
-      const opt = document.createElement("option");
-      opt.value = b;
-      opt.textContent = b;
-      prodBrand.appendChild(opt);
-    });
-    onProdBrandChange();
-  }
-}
-
-window.onProdBrandChange = function () {
-  const brand = document.getElementById("prodBrand")?.value || "";
-  const modelSel = document.getElementById("prodModel");
-  if (!modelSel) return;
-  modelSel.innerHTML = `<option value="Tümü">Tüm Modeller</option>`;
-  const models = carData[brand] || [];
-  models.forEach(m => {
-    const opt = document.createElement("option");
-    opt.value = m;
-    opt.textContent = m;
-    modelSel.appendChild(opt);
-  });
-};
-
-window.onGoBrandChange = function () {
-  const brand = document.getElementById("goCarBrand")?.value || "";
-  const modelSel = document.getElementById("goCarModel");
-  const yearSel = document.getElementById("goCarYear");
-  if (!modelSel || !yearSel) return;
-
-  modelSel.innerHTML = `<option value="">2. Model Seçiniz</option>`;
-  yearSel.innerHTML = `<option value="">3. Yıl / Kasa Seçiniz</option>`;
-  yearSel.disabled = true;
-
-  closePassat360Viewer();
-
-  const tree = getAvailableCatalogTree();
-  if (!brand || !tree[brand]) {
-    modelSel.disabled = true;
-    applyGoCarFilter();
-    return;
-  }
-
-  const availableModels = Object.keys(tree[brand].models).sort((a, b) => a.localeCompare(b, "tr"));
-  if (availableModels.length === 0) {
-    modelSel.innerHTML = `<option value="">Tüm Modeller</option>`;
-    modelSel.disabled = true;
-    applyGoCarFilter();
-    return;
-  }
-
-  availableModels.forEach(m => {
-    const opt = document.createElement("option");
-    opt.value = m;
-    opt.textContent = m;
-    modelSel.appendChild(opt);
-  });
-  modelSel.disabled = false;
-  applyGoCarFilter();
-};
-
-window.onGoModelChange = function () {
-  const brand = document.getElementById("goCarBrand")?.value || "";
-  const model = document.getElementById("goCarModel")?.value || "";
-  const yearSel = document.getElementById("goCarYear");
-  if (!yearSel) return;
-
-  yearSel.innerHTML = `<option value="">3. Yıl / Kasa (Tümü)</option>`;
-  closePassat360Viewer();
-
-  const tree = getAvailableCatalogTree();
-  const yearsSet = tree[brand]?.models?.[model];
-
-  if (!yearsSet || yearsSet.size === 0) {
-    yearSel.disabled = true;
-    applyGoCarFilter();
-    return;
-  }
-
-  Array.from(yearsSet).sort().forEach(y => {
-    const opt = document.createElement("option");
-    opt.value = y;
-    opt.textContent = y;
-    yearSel.appendChild(opt);
-  });
-  yearSel.disabled = false;
-  applyGoCarFilter();
-};
-
-window.applyGoCarFilter = function () {
-  renderCatalog();
-};
-
-function initCar360(root) {
-  if (!root || root.dataset.car360Initialized === "1") return;
-  root.dataset.car360Initialized = "1";
-
-  const view = root.querySelector(".car360__view");
-  const spriteUrl = safeEncodePath(root.dataset.sprite);
-  const posterUrl = safeEncodePath(root.dataset.poster);
-  const totalFrames = parseInt(root.dataset.frames || "48", 10);
-  const cols = parseInt(root.dataset.cols || "8", 10);
-  const rows = parseInt(root.dataset.rows || "6", 10);
-
-  let currentFrame = Math.floor(totalFrames / 2);
-  let isDragging = false;
-  let startX = 0;
-  let startFrame = currentFrame;
-  let isReady = false;
-
-  if (posterUrl && view) {
-    view.style.backgroundImage = `url("${posterUrl}")`;
-  }
-
-  function renderFrame(index) {
-    if (!view) return;
-    const normalized = ((index % totalFrames) + totalFrames) % totalFrames;
-    currentFrame = normalized;
-    const col = normalized % cols;
-    const row = Math.floor(normalized / cols);
-    const posX = cols > 1 ? (col / (cols - 1)) * 100 : 0;
-    const posY = rows > 1 ? (row / (rows - 1)) * 100 : 0;
-    view.style.backgroundPosition = `${posX}% ${posY}%`;
-  }
-
-  const spriteImg = new Image();
-  spriteImg.onload = function () {
-    isReady = true;
-    root.classList.add("is-ready");
-    if (view) {
-      view.style.backgroundImage = `url("${spriteUrl}")`;
-      view.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
-    }
-    renderFrame(currentFrame);
-  };
-  spriteImg.onerror = function () {
-    root.classList.add("is-ready");
-  };
-  spriteImg.src = spriteUrl;
-
-  function onPointerDown(e) {
-    if (!isReady) return;
-    isDragging = true;
-    startX = e.clientX;
-    startFrame = currentFrame;
-    root.classList.add("is-dragging", "is-touched");
-    if (root.setPointerCapture && e.pointerId !== undefined) {
-      root.setPointerCapture(e.pointerId);
-    }
-  }
-
-  function onPointerMove(e) {
-    if (!isDragging) return;
-    const deltaX = e.clientX - startX;
-    const pixelsPerFrame = Math.max(8, root.clientWidth / (totalFrames * 0.85));
-    const frameDelta = Math.round(deltaX / pixelsPerFrame);
-    renderFrame(startFrame - frameDelta);
-  }
-
-  function onPointerUp(e) {
-    if (!isDragging) return;
-    isDragging = false;
-    root.classList.remove("is-dragging");
-    if (root.releasePointerCapture && e.pointerId !== undefined) {
-      try { root.releasePointerCapture(e.pointerId); } catch (_) {}
-    }
-  }
-
-  root.addEventListener("pointerdown", onPointerDown);
-  window.addEventListener("pointermove", onPointerMove);
-  window.addEventListener("pointerup", onPointerUp);
-  window.addEventListener("pointercancel", onPointerUp);
-}
-
-window.openPassat360Viewer = function () {
-  const showcase = document.getElementById("passat360Showcase");
-  if (!showcase) return;
-  showcase.style.display = "block";
-  const root = showcase.querySelector(".car360");
-  if (root) initCar360(root);
-};
-
-window.closePassat360Viewer = function () {
-  const showcase = document.getElementById("passat360Showcase");
-  if (showcase) showcase.style.display = "none";
-};
-
-window.close3DViewer = function () {
-  const sec = document.getElementById("viewer3DSection");
-  const frame = document.getElementById("dashboard3DFrame");
-  if (frame) frame.src = "";
-  if (sec) sec.style.display = "none";
-};
-
-function syncMultimedia360State() {
-  const isPassatB8Android =
-    activeCategory === "Multimedya" &&
-    activeMmModel === "Passat B8" &&
-    activeMmUnit === "Passat Android Teyip";
-
-  if (isPassatB8Android) {
-    openPassat360Viewer();
-  } else {
-    closePassat360Viewer();
-  }
-}
-
-function renderMultimediaSelector() {
-  const panel = document.getElementById("multimediaSelectorPanel");
-  const modelBtnsWrap = document.getElementById("mmModelButtons");
-  const unitRow = document.getElementById("mmUnitRow");
-  const unitBtnsWrap = document.getElementById("mmUnitButtons");
-  if (!panel || !modelBtnsWrap || !unitRow || !unitBtnsWrap) return;
-
-  if (activeCategory !== "Multimedya") {
-    panel.style.display = "none";
-    unitRow.style.display = "none";
-    activeMmModel = "";
-    activeMmUnit = "";
-    closePassat360Viewer();
-    return;
-  }
-
-  panel.style.display = "block";
-  const models = ["Passat B8", "Golf 6", "Clio 4", "Focus", "Corolla"];
-
-  modelBtnsWrap.innerHTML = "";
-  models.forEach(m => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "mm-choice-btn" + (activeMmModel === m ? " active" : "");
-    btn.textContent = m;
-    btn.onclick = () => {
-      activeMmModel = m;
-      activeMmUnit = "";
-      closePassat360Viewer();
-      renderMultimediaSelector();
-      renderCatalog();
-    };
-    modelBtnsWrap.appendChild(btn);
-  });
-
-  if (!activeMmModel) {
-    unitRow.style.display = "none";
-    closePassat360Viewer();
-    return;
-  }
-
-  unitRow.style.display = "flex";
-  const units = activeMmModel === "Passat B8"
-    ? ["Passat Android Teyip", "CarPlay Çerçeve Seti"]
-    : [`${activeMmModel} Android Multimedya`, `${activeMmModel} CarPlay Ekran`];
-
-  unitBtnsWrap.innerHTML = "";
-  units.forEach(u => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "mm-choice-btn" + (activeMmUnit === u ? " active" : "");
-    btn.textContent = u;
-    btn.onclick = () => {
-      activeMmUnit = u;
-      renderMultimediaSelector();
-      renderCatalog();
-      syncMultimedia360State();
-    };
-    unitBtnsWrap.appendChild(btn);
-  });
-
-  syncMultimedia360State();
-}
-
-window.openMultimediaPassatB8Flow = function () {
-  activeCategory = "Multimedya";
-  activeMmModel = "Passat B8";
-  activeMmUnit = "Passat Android Teyip";
-  renderSidebarCategories();
-  renderMultimediaSelector();
-  renderCatalog();
-  syncMultimedia360State();
-  document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
-};
-
-function renderSidebarCategories() {
-  const wrap = document.getElementById("goSideCategoryList");
-  if (!wrap) return;
-  wrap.innerHTML = "";
-
-  CATEGORIES.forEach(cat => {
-    const isActive = activeCategory === cat.name;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "go-side-cat-item" + (isActive ? " active" : "");
-    btn.innerHTML = `<span><span style="margin-right:8px;">${cat.icon}</span>${cat.label || cat.name}</span><span>&rsaquo;</span>`;
-    btn.onclick = () => {
-      activeCategory = cat.name;
-      if (cat.name !== "Multimedya") {
-        activeMmModel = "";
-        activeMmUnit = "";
-        closePassat360Viewer();
-      }
-      renderSidebarCategories();
-      renderMultimediaSelector();
-      renderCatalog();
-    };
-    wrap.appendChild(btn);
-  });
-
-  const resetBtn = document.createElement("button");
-  resetBtn.type = "button";
-  resetBtn.className = "go-side-cat-item";
-  resetBtn.style.marginTop = "8px";
-  resetBtn.style.color = "#475569";
-  resetBtn.innerHTML = `<span>&#8635; Tüm Ürünleri Göster</span><span></span>`;
-  resetBtn.onclick = () => window.resetCatalogView();
-  wrap.appendChild(resetBtn);
-}
-
-function renderCatalog() {
-  const grid = document.getElementById("catalogGrid");
-  const countBadge = document.getElementById("productCountBadge");
-  const titleEl = document.getElementById("selectedVehicleTitle");
-  if (!grid) return;
-
-  const brand = document.getElementById("goCarBrand")?.value || "";
-  const model = document.getElementById("goCarModel")?.value || "";
-  const year = document.getElementById("goCarYear")?.value || "";
-  const search = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
-
-  let list = getProducts();
-
-  if (activeCategory !== "Tümü") {
-    list = list.filter(p => (p.category || "") === activeCategory);
-  }
-
-  if (activeCategory === "Multimedya" && activeMmModel) {
-    list = list.filter(p =>
-      (p.model || "").toLowerCase().includes(activeMmModel.toLowerCase()) ||
-      (p.title || "").toLowerCase().includes(activeMmModel.toLowerCase())
-    );
-  }
-
-  if (brand) {
-    list = list.filter(p => p.brand === brand || p.brand === "Tüm Araçlar");
-  }
-  if (model) {
-    list = list.filter(p => p.model === model || p.model === "Tümü");
-  }
-  if (year) {
-    list = list.filter(p => p.yearGroup === year || p.yearGroup === "Tümü");
-  }
-  if (search) {
-    list = list.filter(p =>
-      [p.title, p.brand, p.model, p.category, p.yearGroup, p.desc]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase()
-        .includes(search)
-    );
-  }
-
-  if (titleEl) {
-    const parts = [];
-    if (brand) parts.push(brand);
-    if (model) parts.push(model);
-    if (activeCategory !== "Tümü") parts.push(activeCategory);
-    if (activeMmModel) parts.push(activeMmModel);
-    if (activeMmUnit) parts.push(activeMmUnit);
-    titleEl.textContent = parts.length ? parts.join(" • ") : "Tüm Parça, Aksesuar & Yıkama Hizmetleri";
-  }
-
-  if (countBadge) {
-    countBadge.textContent = `(${list.length})`;
-  }
-
-  grid.innerHTML = "";
-  if (list.length === 0) {
-    grid.innerHTML = `<div class="product-detail-card" style="grid-column:1/-1;">Bu filtreye uygun kayıt bulunamadı.</div>`;
-    return;
-  }
-
-  list.forEach(prod => {
-    const card = document.createElement("div");
-    card.className = "catalog-card";
-    card.innerHTML = `
-      <div class="catalog-card-img-wrap">
-        <img loading="lazy">
-      </div>
-      <h3 class="catalog-card-title">${prod.title || "Ürün"}</h3>
-      <div class="catalog-card-meta">${[prod.brand, prod.model, prod.category].filter(Boolean).join(" • ")}</div>
-    `;
-    attachSmartImageLoader(card.querySelector("img"), prod);
-    card.onclick = () => openProductDetail(prod);
-    grid.appendChild(card);
-  });
-}
-
-function selectDetailPhoto(index) {
-  if (!activeDetailGallery.length || !activeDetailProd) return;
-  activeDetailIndex = Math.max(0, Math.min(index, activeDetailGallery.length - 1));
-  const mainImg = document.getElementById("detailMainImg");
-  const thumbs = document.querySelectorAll("#detailThumbsList .detail-thumb-item");
-
-  thumbs.forEach((t, i) => {
-    t.classList.toggle("active", i === activeDetailIndex);
-  });
-
-  if (mainImg) {
-    const src = activeDetailGallery[activeDetailIndex];
-    attachSmartImageLoader(
-      mainImg,
-      { ...activeDetailProd, img: src, gallery: [src], images: [src] },
-      () => {
-        const nextValid = activeDetailGallery.findIndex((_, i) => i !== activeDetailIndex);
-        if (nextValid !== -1) {
-          selectDetailPhoto(nextValid);
-        } else {
-          mainImg.style.display = "none";
-        }
-      }
-    );
-  }
-}
-
-function openProductDetail(prod) {
-  const detailArea = document.getElementById("urunDetayAlani");
-  if (!detailArea) return;
-
-  activeDetailProd = prod;
-  const rawGallery = Array.isArray(prod.gallery) && prod.gallery.length
-    ? prod.gallery
-    : (Array.isArray(prod.images) && prod.images.length
-      ? prod.images
-      : (prod.img ? [prod.img] : []));
-
-  activeDetailGallery = [...new Set(rawGallery.filter(Boolean))];
-  activeDetailIndex = 0;
-
-  const sku = prod.sku || ("IMP-" + (prod.id || "001").toString().replace(/[^a-zA-Z0-9-]/g, "-"));
-  const features = Array.isArray(prod.features) && prod.features.length
-    ? prod.features
-    : [
-        "Araca özel kalıp ve soket uyumu",
-        "Yüksek dayanımlı malzeme",
-        "Profesyonel montaj ve uygulama desteği"
-      ];
-
-  const wpText = encodeURIComponent(`Merhaba, ${prod.title || "ürün"} (${sku}) hakkında fiyat ve randevu bilgisi almak istiyorum.`);
-
-  detailArea.style.display = "block";
-  detailArea.innerHTML = `
-    <div class="product-detail-card">
-      <div class="product-detail-top">
-        <span class="detail-sku">Ürün Kodu: ${sku}</span>
-        <button type="button" class="detail-close-btn" onclick="closeProductDetail()">&times; Detayı Kapat</button>
-      </div>
-      <div class="detail-layout">
-        <div class="detail-gallery-box">
-          <div id="detailThumbsList" class="detail-thumbs-col"></div>
-          <div class="detail-main-stage">
-            <img id="detailMainImg" class="detail-main-img">
-          </div>
-        </div>
-        <div class="detail-info-box">
-          ${prod.category ? `<span class="detail-cat-pill">${prod.category}</span>` : ""}
-          <h2 class="detail-title">${prod.title || ""}</h2>
-          ${prod.desc ? `<p class="detail-desc">${prod.desc}</p>` : ""} <ul class="detail-features"> ${features.map(f => `<li>${f}</li>`).join("")}
-          </ul>
-          ${prod.price ? `<div class="detail-price">${prod.price}</div>` : ""}
-          <a class="detail-wa-btn" href="https://wa.me/905000000000?text=${wpText}" target="_blank" rel="noopener">
-            WhatsApp'tan Fiyat &amp; Randevu Al
-          </a>
-        </div>
-      </div>
-    </div>
-  `;
-
-  const thumbsWrap = document.getElementById("detailThumbsList");
-  if (thumbsWrap && activeDetailGallery.length) {
-    activeDetailGallery.forEach((src, i) => {
-      const thumbBtn = document.createElement("button");
-      thumbBtn.type = "button";
-      thumbBtn.className = "detail-thumb-item" + (i === 0 ? " active" : "");
-      const thumbImg = document.createElement("img");
-      attachSmartImageLoader(
-        thumbImg,
-        { ...prod, img: src, gallery: [src], images: [src] },
-        () => {
-          thumbBtn.remove();
-          activeDetailGallery = activeDetailGallery.filter((_, idx) => idx !== i);
-          if (activeDetailGallery.length && activeDetailIndex >= activeDetailGallery.length) {
-            selectDetailPhoto(0);
-          }
-        }
-      );
-      thumbBtn.appendChild(thumbImg);
-      thumbBtn.onclick = () => selectDetailPhoto(i);
-      thumbsWrap.appendChild(thumbBtn);
-    });
-  }
-
-  selectDetailPhoto(0);
-  detailArea.scrollIntoView({ behavior: "smooth" });
-}
-
-window.closeProductDetail = function () {
-  const detailArea = document.getElementById("urunDetayAlani");
-  if (detailArea) {
-    detailArea.style.display = "none";
-    detailArea.innerHTML = "";
-  }
-  activeDetailProd = null;
-  activeDetailGallery = [];
-  activeDetailIndex = 0;
-};
-
-window.resetCatalogView = function () {
-  activeCategory = "Tümü";
-  activeMmModel = "";
-  activeMmUnit = "";
-
-  const b = document.getElementById("goCarBrand");
-  const m = document.getElementById("goCarModel");
-  const y = document.getElementById("goCarYear");
-  const s = document.getElementById("searchInput");
-
-  if (b) b.value = "";
-  if (m) { m.innerHTML = `<option value="">2. Model Seçiniz</option>`; m.disabled = true; }
-  if (y) { y.innerHTML = `<option value="">3. Yıl / Kasa Seçiniz</option>`; y.disabled = true; }
-  if (s) s.value = "";
-
-  closePassat360Viewer();
-  close3DViewer();
-  closeProductDetail();
-  renderSidebarCategories();
-  renderMultimediaSelector();
-  renderCatalog();
-};
-
-function renderManageList() {
-  const box = document.getElementById("manageProductsList");
-  if (!box) return;
-  let custom = [];
-  try { custom = JSON.parse(localStorage.getItem("guvenOtoProducts") || "[]"); } catch (_) {}
-
-  if (!custom.length) {
-    box.innerHTML = `<p style="font-size:13px;color:#64748b;">Panelden eklenmiş özel ürün bulunmuyor.</p>`;
-    return;
-  }
-
-  box.innerHTML = "";
-  custom.forEach((item, idx) => {
-    const row = document.createElement("div");
-    row.className = "manage-item-row";
-    row.innerHTML = `
-      <span><strong>${item.title}</strong> (${item.brand || ""} ${item.model || ""})</span>
-      <button type="button" class="manage-del-btn">Sil</button>
-    `;
-    row.querySelector("button").onclick = () => {
-      custom.splice(idx, 1);
-      saveCustomProducts(custom);
-      renderManageList();
-      ensureBrandsPopulated();
-      renderSidebarCategories();
-      renderCatalog();
-    };
-    box.appendChild(row);
-  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  ensureBrandsPopulated();
-  renderSidebarCategories();
-  renderMultimediaSelector();
-  renderCatalog();
+    safeRun(removeDuplicateLegacyHeaders);
+    safeRun(hideLegacyTopVehicleFinder);
+    safeRun(injectCorporateCatalogStyles);
+    safeRun(injectBasicTypographyStyles);
+    safeRun(buildCorporatePortalLayout);
+    safeRun(ensureBrandsPopulated);
+    safeRun(bindSidebarFilters);
+    safeRun(renderCatalog);
+    safeRun(handleFileInput);
+    safeRun(bindModals);
+});
 
-  const authModal = document.getElementById("authModal");
-  const uploadModal = document.getElementById("uploadModal");
-  const openModalBtn = document.getElementById("openModalBtn");
-  const closeAuth = document.querySelector("#authModal .close");
-  const closeUpload = document.querySelector("#uploadModal .close-upload");
-  const loginForm = document.getElementById("loginForm");
-  const searchInput = document.getElementById("searchInput");
-  const prodFile = document.getElementById("prodFile");
-  const addProductBtn = document.getElementById("addProductBtn");
+function hideLegacyTopVehicleFinder() {
+    const legacyBrandSel = document.getElementById("brandSelect");
+    if (!legacyBrandSel) return;
+    const legacyWrapper = legacyBrandSel.closest("section")
+        || legacyBrandSel.closest(".vehicle-finder")
+        || legacyBrandSel.closest(".car-finder")
+        || legacyBrandSel.parentElement?.parentElement;
+    if (legacyWrapper && legacyWrapper.id !== "goFindCarBar" && !legacyWrapper.closest("#goCorporateShell")) {
+        legacyWrapper.style.display = "none";
+    }
+}
 
-  if (openModalBtn) {
-    openModalBtn.onclick = () => {
-      if (isStaffLoggedIn) {
-        renderManageList();
-        if (uploadModal) uploadModal.style.display = "flex";
-      } else if (authModal) {
-        authModal.style.display = "flex";
-      }
+function removeDuplicateLegacyHeaders() {
+    document.querySelectorAll("header").forEach((hdr) => {
+        if (hdr.id !== "goCorporateHeader") {
+            hdr.remove();
+        }
+    });
+    document.querySelectorAll("nav").forEach((nv) => {
+        if (!nv.closest("#goCorporateHeader")) {
+            nv.remove();
+        }
+    });
+}
+
+function injectCorporateCatalogStyles() {
+    if (document.getElementById("guvenOtoCorporateStyles")) return;
+    const style = document.createElement("style");
+    style.id = "guvenOtoCorporateStyles";
+    style.textContent = `
+        body {
+            background: #F4F6F9 !important;
+            color: #0F172A;
+            margin: 0;
+        }
+        .go-corp-header {
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+        .go-corp-header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+        }
+        .go-corp-brand {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .go-corp-brand-name {
+            font-size: 20px;
+            font-weight: 900;
+            color: #1E3A8A;
+            letter-spacing: -0.4px;
+            line-height: 1.05;
+            white-space: nowrap;
+        }
+        .go-corp-brand-sub {
+            font-size: 9px;
+            font-weight: 700;
+            color: #64748B;
+            letter-spacing: 0.4px;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+        .go-corp-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: nowrap;
+            font-size: 12px;
+            color: #334155;
+            flex-shrink: 0;
+        }
+        .go-corp-nav button {
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            padding: 6px 2px;
+            white-space: nowrap;
+        }
+        .go-corp-nav button:hover,
+        .go-corp-nav button.active {
+            color: #0F172A;
+            border-bottom-color: #0F172A;
+        }
+        .go-corp-right-tools {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .go-corp-search-wrap {
+            display: flex;
+            align-items: center;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #F8FAFC;
+            width: 210px;
+        }
+        .go-corp-search-wrap input {
+            border: none;
+            background: transparent;
+            padding: 7px 10px;
+            font-size: 12px;
+            color: #0F172A;
+            width: 100%;
+        }
+        .go-corp-search-wrap input:focus {
+            outline: none;
+        }
+        .go-corp-search-wrap button {
+            border: none;
+            background: #1D4ED8;
+            color: #FFFFFF;
+            padding: 7px 11px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .go-corp-panel-btn {
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #0F172A;
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .go-corp-panel-btn:hover {
+            border-color: #1D4ED8;
+            color: #1D4ED8;
+        }
+        .go-corp-container {
+            max-width: 1280px;
+            margin: 18px auto 28px;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: 240px minmax(0, 1fr);
+            gap: 18px;
+            align-items: start;
+        }
+        .go-corp-container.has-acc-drawer {
+            grid-template-columns: 240px 245px minmax(0, 1fr);
+        }
+        .go-corp-sidebar {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 14px;
+            position: sticky;
+            top: 74px;
+            z-index: 20;
+        }
+        .go-acc-sub-box {
+            display: none;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 14px;
+            position: sticky;
+            top: 74px;
+            z-index: 21;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        }
+        .go-acc-sub-box.open {
+            display: block;
+        }
+        .go-acc-sub-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .go-acc-sub-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0F172A;
+            margin: 0;
+        }
+        .go-acc-sub-close {
+            background: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            color: #475569;
+            border-radius: 6px;
+            font-size: 11px;
+            padding: 3px 8px;
+            cursor: pointer;
+        }
+        .go-acc-sub-close:hover {
+            background: #E2E8F0;
+            color: #0F172A;
+        }
+        .go-acc-sub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-height: 360px;
+            overflow-y: auto;
+        }
+        .go-acc-sub-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 11.5px;
+            color: #334155;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.14s ease;
+        }
+        .go-acc-sub-item:hover {
+            background: #EFF6FF;
+            border-color: #93C5FD;
+            color: #1D4ED8;
+        }
+        .go-acc-sub-item.active {
+            background: #1D4ED8;
+            border-color: #1D4ED8;
+            color: #FFFFFF;
+        }
+        .go-corp-sidebar-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #0F172A;
+            margin: 0 0 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .go-side-cat-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 13px;
+            color: #334155;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.14s ease, color 0.14s ease;
+        }
+        .go-side-cat-item:hover {
+            background: #F1F5F9;
+            color: #1D4ED8;
+        }
+        .go-side-cat-item.active {
+            background: #EFF6FF;
+            color: #1D4ED8;
+        }
+        .go-corp-main {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .go-hero-banner {
+            position: relative;
+            background: linear-gradient(120deg, #090D16 0%, #111827 58%, #1E293B 100%);
+            color: #FFFFFF;
+            border-radius: 14px;
+            padding: 26px 28px;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 18px;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+        }
+        .go-hero-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.22);
+            color: #93C5FD;
+            border: 1px solid rgba(147, 197, 253, 0.35);
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .go-hero-title {
+            font-size: 24px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin: 0 0 8px;
+        }
+        .go-hero-sub {
+            font-size: 13px;
+            color: #CBD5E1;
+            margin: 0 0 16px;
+        }
+        .go-hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .go-hero-cta {
+            background: #DC2626;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .go-hero-cta:hover {
+            background: #B91C1C;
+        }
+        .go-hero-arrow {
+            background: rgba(255, 255, 255, 0.12);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 8px;
+            width: 34px;
+            height: 34px;
+            cursor: pointer;
+        }
+        .go-hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .go-hero-visual img {
+            max-height: 170px;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 8px;
+        }
+        .go-trust-strip {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            font-size: 12px;
+            color: #334155;
+        }
+        .go-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            text-align: center;
+        }
+        .go-find-car-bar {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: grid;
+            grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto;
+            gap: 10px;
+            align-items: center;
+        }
+        .go-find-car-label {
+            font-size: 14px;
+            color: #0F172A;
+            white-space: nowrap;
+        }
+        .go-find-car-bar select {
+            height: 38px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 0 10px;
+            font-size: 13px;
+            background: #F8FAFC;
+            color: #0F172A;
+            width: 100%;
+        }
+        .go-find-car-btn {
+            height: 38px;
+            padding: 0 18px;
+            background: #1D4ED8;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .go-find-car-btn:hover {
+            background: #1E40AF;
+        }
+        #katalog-alani .catalog-layout,
+        #katalog-alani > div:has(#catalogGrid) {
+            display: block !important;
+            grid-template-columns: 1fr !important;
+        }
+        #katalog-alani aside,
+        #katalog-alani .filter-sidebar,
+        #katalog-alani .filters-sidebar,
+        #categoryFilterList,
+        #yearFilterList {
+            display: none !important;
+        }
+        #catalogGrid {
+            width: 100% !important;
+            grid-column: 1 / -1 !important;
+        }
+        .catalog-card {
+            border-radius: 12px !important;
+            border: 1px solid #E2E8F0 !important;
+            background: #FFFFFF !important;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .catalog-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
+        }
+        .go-pd-gallery-wrap {
+            display: grid;
+            grid-template-columns: 68px minmax(0, 1fr);
+            gap: 12px;
+            align-items: start;
+        }
+        .go-pd-thumbs-col {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 310px;
+            overflow-y: auto;
+        }
+        .go-pd-thumb-btn {
+            width: 64px;
+            height: 54px;
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 3px;
+            background: #FFFFFF;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .go-pd-thumb-btn.active {
+            border-color: #1D4ED8;
+            background: #EFF6FF;
+        }
+        .go-pd-thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        @media (max-width: 1120px) {
+            .go-corp-container,
+            .go-corp-container.has-acc-drawer {
+                grid-template-columns: 230px minmax(0, 1fr);
+            }
+            .go-acc-sub-box {
+                position: static;
+                grid-column: 1 / -1;
+            }
+        }
+        @media (max-width: 960px) {
+            .go-corp-header-inner {
+                flex-wrap: wrap;
+                overflow-x: visible;
+            }
+            .go-corp-search-wrap {
+                width: 100%;
+                min-width: 0;
+            }
+            .go-corp-container,
+            .go-corp-container.has-acc-drawer {
+                grid-template-columns: 1fr;
+            }
+            .go-corp-sidebar,
+            .go-acc-sub-box {
+                position: static;
+            }
+            .go-find-car-bar {
+                grid-template-columns: 1fr;
+            }
+            .go-hero-banner {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .go-trust-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 560px) {
+            .go-pd-gallery-wrap {
+                grid-template-columns: 1fr;
+            }
+            .go-pd-thumbs-col {
+                flex-direction: row;
+                max-height: none;
+                overflow-x: auto;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+function buildCorporatePortalLayout() {
+    removeDuplicateLegacyHeaders();
+
+    if (!document.getElementById("goCorporateHeader")) {
+        const header = document.createElement("header");
+        header.className = "go-corp-header";
+        header.id = "goCorporateHeader";
+        header.innerHTML = `
+            <div class="go-corp-header-inner">
+                <a class="go-corp-brand" onclick="resetCatalogView()">
+                    <span class="go-corp-brand-name">GÜVEN OTO</span>
+                    <span class="go-corp-brand-sub">YIKAMA • MULTİMEDYA • BODY KİT</span>
+                </a>
+                <nav class="go-corp-nav" id="goHeaderNav">
+                    ${HEADER_NAV_ITEMS.map((item) => item.action === "reset"
+                        ? `<button type="button" data-nav="reset" class="active" onclick="resetCatalogView()">${item.label}</button>`
+                        : `<button type="button" data-nav="${item.filterValue}" onclick="quickCategoryFilter('${item.filterValue}')">${item.label}</button>`
+                    ).join("")}
+                </nav>
+                <div class="go-corp-right-tools">
+                    <div class="go-corp-search-wrap">
+                        <input type="text" id="goTopSearchInput" placeholder="Marka veya model yazın...">
+                        <button type="button" onclick="runTopSearch()">Ara</button>
+                    </div>
+                    <button type="button" class="go-corp-panel-btn" onclick="document.getElementById('openModalBtn')?.click()">⚙ Panel</button>
+                </div>
+            </div>
+        `;
+        document.body.prepend(header);
+    }
+
+    if (document.getElementById("goCorporateShell")) return;
+
+    const oldBrands = document.getElementById("brandsTrack")?.closest("section")
+        || document.getElementById("brandsTrack")?.parentElement?.parentElement;
+    if (oldBrands) oldBrands.remove();
+
+    const catalogSection = document.getElementById("katalog-alani");
+    const parentTarget = catalogSection?.parentNode || document.body;
+
+    const shell = document.createElement("div");
+    shell.className = "go-corp-container";
+    shell.id = "goCorporateShell";
+    shell.innerHTML = `
+        <aside class="go-corp-sidebar">
+            <h2 class="go-corp-sidebar-title">Kategoriler</h2>
+            <div id="goSideCategoryList">
+                ${SIDE_CATEGORIES.map((c) => `
+                    <button type="button" class="go-side-cat-item" data-cat="${c.filterValue}" onclick="selectSideCategory('${c.filterValue}')">
+                        <span>${c.icon} ${c.name}</span>
+                        <span>›</span>
+                    </button>
+                `).join("")}
+                <button type="button" class="go-side-cat-item" style="color:#64748B;margin-top:6px;border-top:1px solid #F1F5F9;border-radius:0;padding-top:10px;" onclick="resetCatalogView()">
+                    <span>↺ Tüm Ürünleri Göster</span>
+                    <span></span>
+                </button>
+            </div>
+        </aside>
+
+        <aside class="go-acc-sub-box" id="goAccessorySubBox" aria-label="Aksesuar Alt Kategorileri">
+            <div class="go-acc-sub-header">
+                <h3 class="go-acc-sub-title">Aksesuar Kategorisi</h3>
+                <button type="button" class="go-acc-sub-close" onclick="clearAccessorySubFilter()">Temizle</button>
+            </div>
+            <div class="go-acc-sub-list" id="goAccessorySubList">
+                ${ACCESSORY_SUBCATEGORIES.map((sub) => `
+                    <button type="button" class="go-acc-sub-item" data-subcat="${sub}" onclick="selectAccessorySubCategory('${sub}')">
+                        <span>${sub}</span>
+                        <span>›</span>
+                    </button>
+                `).join("")}
+            </div>
+        </aside>
+
+        <main class="go-corp-main" id="goCorporateMain">
+            <section class="go-hero-banner" id="goHeroBanner">
+                <div>
+                    <span class="go-hero-badge" id="goHeroBadge">${HERO_SLIDES[0].badge}</span>
+                    <h1 class="go-hero-title" id="goHeroTitle">${HERO_SLIDES[0].title}</h1>
+                    <p class="go-hero-sub" id="goHeroSub">${HERO_SLIDES[0].sub}</p>
+                    <div class="go-hero-actions">
+                        <button type="button" class="go-hero-cta" id="goHeroCta" onclick="quickCategoryFilter(HERO_SLIDES[activeHeroIndex].filterCategory)">${HERO_SLIDES[0].cta} ›</button>
+                        <button type="button" class="go-hero-arrow" onclick="stepHeroSlide(-1)">❮</button>
+                        <button type="button" class="go-hero-arrow" onclick="stepHeroSlide(1)">❯</button>
+                    </div>
+                </div>
+                <div class="go-hero-visual">
+                    <img id="goHeroImg" src="${assetUrl(HERO_SLIDES[0].img)}" alt="${HERO_SLIDES[0].title}" onerror="handleImgFallback(this, '${HERO_SLIDES[0].img}')">
+                </div>
+            </section>
+
+            <section class="go-trust-strip">
+                <div class="go-trust-item">📦 Hızlı Kargo & Stok</div>
+                <div class="go-trust-item">🚗 Araca Özel Kalıp</div>
+                <div class="go-trust-item">🛠️ Uzman Montaj Desteği</div>
+                <div class="go-trust-item">🔒 Güvenli Katalog</div>
+            </section>
+
+            <section class="go-find-car-bar" id="goFindCarBar">
+                <span class="go-find-car-label">Aracımı Bul</span>
+                <select id="goCarBrand" onchange="onGoBrandChange()"><option value="">Marka Seçiniz</option></select>
+                <select id="goCarModel" onchange="onGoModelChange()" disabled><option value="">Model Seçiniz</option></select>
+                <select id="goCarYear" disabled><option value="">Yıl / Kasa Seçiniz</option></select>
+                <button type="button" class="go-find-car-btn" onclick="applyGoCarFilter()">Filtrele</button>
+            </section>
+        </main>
+    `;
+
+    if (catalogSection && catalogSection.parentNode) {
+        catalogSection.parentNode.insertBefore(shell, catalogSection);
+        const mainBox = shell.querySelector("#goCorporateMain");
+        if (mainBox) mainBox.appendChild(catalogSection);
+    } else {
+        parentTarget.appendChild(shell);
+    }
+
+    const topSearch = document.getElementById("goTopSearchInput");
+    if (topSearch) {
+        topSearch.addEventListener("input", () => {
+            const sInput = document.getElementById("searchInput");
+            if (sInput) sInput.value = topSearch.value;
+            renderCatalog();
+        });
+        topSearch.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                runTopSearch();
+            }
+        });
+    }
+}
+
+function syncAccessorySubBoxVisibility(categoryName) {
+    const shell = document.getElementById("goCorporateShell");
+    const subBox = document.getElementById("goAccessorySubBox");
+    const isAccessory = categoryName === "Araç Aksesuarları";
+    if (subBox) {
+        subBox.classList.toggle("open", isAccessory);
+    }
+    if (shell) {
+        shell.classList.toggle("has-acc-drawer", isAccessory);
+    }
+    if (!isAccessory) {
+        activeSubCategoryFilter = "";
+    }
+    document.querySelectorAll(".go-acc-sub-item").forEach((btn) => {
+        btn.classList.toggle("active", isAccessory && btn.getAttribute("data-subcat") === activeSubCategoryFilter);
+    });
+}
+
+function selectAccessorySubCategory(subCatName) {
+    if (activeDetailProductId) closeProductDetail();
+    activeCategoryFilter = "Araç Aksesuarları";
+    activeSubCategoryFilter = activeSubCategoryFilter === subCatName ? "" : subCatName;
+    syncActiveCategoryIndicators("Araç Aksesuarları");
+    syncAccessorySubBoxVisibility("Araç Aksesuarları");
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+window.selectAccessorySubCategory = selectAccessorySubCategory;
+
+function clearAccessorySubFilter() {
+    activeSubCategoryFilter = "";
+    syncAccessorySubBoxVisibility("Araç Aksesuarları");
+    renderCatalog();
+}
+
+window.clearAccessorySubFilter = clearAccessorySubFilter;
+
+function syncActiveCategoryIndicators(categoryName) {
+    document.querySelectorAll(".go-side-cat-item").forEach((el) => {
+        el.classList.toggle("active", Boolean(categoryName) && el.getAttribute("data-cat") === categoryName);
+    });
+    document.querySelectorAll("#goHeaderNav button").forEach((btn) => {
+        const navVal = btn.getAttribute("data-nav");
+        if (!categoryName) {
+            btn.classList.toggle("active", navVal === "reset");
+        } else {
+            btn.classList.toggle("active", navVal === categoryName);
+        }
+    });
+    syncAccessorySubBoxVisibility(categoryName);
+}
+
+function stepHeroSlide(delta) {
+    activeHeroIndex = (activeHeroIndex + delta + HERO_SLIDES.length) % HERO_SLIDES.length;
+    const s = HERO_SLIDES[activeHeroIndex];
+    const badge = document.getElementById("goHeroBadge");
+    const title = document.getElementById("goHeroTitle");
+    const sub = document.getElementById("goHeroSub");
+    const cta = document.getElementById("goHeroCta");
+    const img = document.getElementById("goHeroImg");
+    if (badge) badge.textContent = s.badge;
+    if (title) title.textContent = s.title;
+    if (sub) sub.textContent = s.sub;
+    if (cta) cta.textContent = `${s.cta} ›`;
+    if (img) {
+        delete img.dataset.fallbackTried;
+        img.style.display = "";
+        img.src = assetUrl(s.img);
+        img.alt = s.title;
+    }
+}
+
+window.stepHeroSlide = stepHeroSlide;
+
+function selectSideCategory(catVal) {
+    quickCategoryFilter(catVal);
+}
+
+window.selectSideCategory = selectSideCategory;
+
+function runTopSearch() {
+    if (activeDetailProductId) closeProductDetail();
+    const topInput = document.getElementById("goTopSearchInput");
+    const sInput = document.getElementById("searchInput");
+    if (topInput && sInput) sInput.value = topInput.value.trim();
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+window.runTopSearch = runTopSearch;
+
+function getAvailableModelsForBrand(brand) {
+    if (!brand) return [];
+    const allProducts = getProductsData();
+    const matching = allProducts.filter((item) => {
+        if (!item.brand || item.brand === "Tüm Araçlar") return false;
+        if (item.brand.toLowerCase() !== brand.toLowerCase()) return false;
+        if (activeCategoryFilter && !categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
+        return Boolean(item.model && item.model.toLowerCase() !== "tümü");
+    });
+
+    const uniqueModels = [...new Set(matching.map((p) => String(p.model).trim()).filter(Boolean))];
+    const masterOrder = carData[brand] || [];
+    uniqueModels.sort((a, b) => {
+        const ia = masterOrder.indexOf(a);
+        const ib = masterOrder.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b, "tr");
+    });
+    return uniqueModels;
+}
+
+function getAvailableYearsForSelection(brand, model) {
+    const allProducts = getProductsData();
+    const matching = allProducts.filter((item) => {
+        if (!item.yearGroup || item.yearGroup === "Tümü") return false;
+        if (!item.brand || item.brand === "Tüm Araçlar") return false;
+        if (item.brand.toLowerCase() !== brand.toLowerCase()) return false;
+        if (activeCategoryFilter && !categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
+        if (model) {
+            if (!item.model || item.model.toLowerCase() === "tümü") return false;
+            if (item.model.toLowerCase() !== model.toLowerCase()) return false;
+        }
+        return true;
+    });
+
+    const uniqueYears = [...new Set(matching.map((p) => String(p.yearGroup).trim()).filter(Boolean))];
+    const orderedMaster = MODEL_YEAR_RANGES?.[brand]?.[model] || YEAR_RANGES;
+    uniqueYears.sort((a, b) => {
+        const ia = orderedMaster.indexOf(a);
+        const ib = orderedMaster.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return a.localeCompare(b, "tr");
+    });
+    return uniqueYears;
+}
+
+function onGoBrandChange() {
+    const brand = document.getElementById("goCarBrand")?.value || "";
+    const modelSel = document.getElementById("goCarModel");
+    const yearSel = document.getElementById("goCarYear");
+    if (!modelSel) return;
+    modelSel.innerHTML = '<option value="">Model Seçiniz</option>';
+    if (yearSel) {
+        yearSel.innerHTML = '<option value="">Yıl / Kasa Seçiniz</option>';
+        yearSel.disabled = true;
+    }
+    if (brand) {
+        const availableModels = getAvailableModelsForBrand(brand);
+        if (availableModels.length > 0) {
+            modelSel.disabled = false;
+            availableModels.forEach((m) => {
+                modelSel.innerHTML += `<option value="${m}">${m}</option>`;
+            });
+        } else {
+            modelSel.innerHTML = '<option value="">Yüklü Model Yok</option>';
+            modelSel.disabled = true;
+        }
+    } else {
+        modelSel.disabled = true;
+    }
+}
+
+window.onGoBrandChange = onGoBrandChange;
+
+function onGoModelChange() {
+    const brand = document.getElementById("goCarBrand")?.value || "";
+    const model = document.getElementById("goCarModel")?.value || "";
+    const yearSel = document.getElementById("goCarYear");
+    if (!yearSel) return;
+    yearSel.innerHTML = '<option value="">Yıl / Kasa Seçiniz</option>';
+    if (model) {
+        const availableYears = getAvailableYearsForSelection(brand, model);
+        if (availableYears.length > 0) {
+            yearSel.disabled = false;
+            availableYears.forEach((r) => {
+                yearSel.innerHTML += `<option value="${r}">${r}</option>`;
+            });
+        } else {
+            yearSel.innerHTML = '<option value="">Yüklü Yıl Yok</option>';
+            yearSel.disabled = true;
+        }
+    } else {
+        yearSel.disabled = true;
+    }
+}
+
+window.onGoModelChange = onGoModelChange;
+
+function applyGoCarFilter() {
+    const brand = document.getElementById("goCarBrand")?.value || "";
+    const model = document.getElementById("goCarModel")?.value || "";
+    const year = document.getElementById("goCarYear")?.value || "";
+    if (!brand) {
+        alert("Lütfen önce araç markası seçiniz.");
+        return;
+    }
+    activeVehicle = { brand, model, year };
+    const infoStr = `${brand}${model ? " " + model : ""}${year ? " (" + year + ")" : ""}`;
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    if (titleEl) titleEl.innerText = `${infoStr} — Uyumlu Ürünler`;
+    const resultText = document.getElementById("resultText");
+    if (resultText) resultText.innerHTML = `<strong>${infoStr}</strong> için ürünler listelenmiştir.`;
+    const resultBox = document.getElementById("filterResult");
+    if (resultBox) resultBox.style.display = "flex";
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+window.applyGoCarFilter = applyGoCarFilter;
+
+function bindSidebarFilters() {
+    document.addEventListener("change", (e) => {
+        const target = e.target;
+        if (!target || target.type !== "checkbox") return;
+        activeCategoryFilter = "";
+        activeSubCategoryFilter = "";
+        syncActiveCategoryIndicators("");
+        renderCatalog();
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) {
+        searchInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                searchCatalog();
+            }
+        });
+    }
+}
+
+function applySidebarFilters() {
+    activeCategoryFilter = "";
+    activeSubCategoryFilter = "";
+    renderCatalog();
+}
+
+window.applySidebarFilters = applySidebarFilters;
+
+function quickCategoryFilter(categoryName) {
+    if (activeDetailProductId) closeProductDetail();
+    activeCategoryFilter = categoryName;
+    if (categoryName !== "Araç Aksesuarları") {
+        activeSubCategoryFilter = "";
+    }
+    syncActiveCategoryIndicators(categoryName);
+    document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach((cb) => {
+        cb.checked = cb.value === categoryName;
+    });
+    const curBrand = document.getElementById("goCarBrand")?.value || "";
+    if (curBrand) {
+        onGoBrandChange();
+        activeVehicle.model = "";
+        activeVehicle.year = "";
+    }
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    if (titleEl && !activeVehicle.brand) titleEl.innerText = categoryName;
+    renderCatalog();
+    if (categoryName !== "Araç Aksesuarları") {
+        document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+    }
+}
+
+window.quickCategoryFilter = quickCategoryFilter;
+
+function resetCatalogView() {
+    if (activeDetailProductId) closeProductDetail();
+    activeVehicle = { brand: "", model: "", year: "" };
+    activeCategoryFilter = "";
+    activeSubCategoryFilter = "";
+    syncActiveCategoryIndicators("");
+    ensureBrandsPopulated();
+
+    ["brandSelect", "goCarBrand"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+    });
+    ["modelSelect", "goCarModel"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.innerHTML = '<option value="">Model Seçiniz</option>';
+            el.disabled = true;
+        }
+    });
+    ["yearSelect", "goCarYear"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.innerHTML = '<option value="">Yıl / Kasa Seçiniz</option>';
+            el.disabled = true;
+        }
+    });
+    ["searchInput", "goTopSearchInput"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+    });
+    if (document.getElementById("filterResult")) document.getElementById("filterResult").style.display = "none";
+    if (document.getElementById("selectedVehicleTitle")) {
+        document.getElementById("selectedVehicleTitle").innerText = "En Çok İncelenen Multimedya & Aksesuar Ürünleri";
+    }
+    document.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.checked = false;
+    });
+    renderCatalog();
+}
+
+window.resetCatalogView = resetCatalogView;
+
+function searchCatalog() {
+    if (activeDetailProductId) closeProductDetail();
+    const typed = document.getElementById("searchInput")?.value.trim() || "";
+    const topInput = document.getElementById("goTopSearchInput");
+    if (topInput) topInput.value = typed;
+    if (!typed) {
+        resetCatalogView();
+        return;
+    }
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+window.searchCatalog = searchCatalog;
+
+function ensureBrandsPopulated() {
+    const allBrandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
+    const opts = '<option value="">Marka Seçiniz</option>' + allBrandNames.map((b) => `<option value="${b}">${b}</option>`).join("");
+    ["brandSelect", "goCarBrand"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+            const prev = el.value;
+            el.innerHTML = opts;
+            if (prev && allBrandNames.includes(prev)) el.value = prev;
+        }
+    });
+
+    const prodBrandSelect = document.getElementById("prodBrand");
+    if (prodBrandSelect) {
+        prodBrandSelect.innerHTML = '<option value="Tüm Araçlar">Tüm Araçlar</option>' + allBrandNames.map((b) => `<option value="${b}">${b}</option>`).join("");
+        prodBrandSelect.onchange = updatePanelModels;
+    }
+}
+
+function updatePanelModels() {
+    const brand = document.getElementById("prodBrand")?.value || "";
+    const prodModelSelect = document.getElementById("prodModel");
+    if (!prodModelSelect) return;
+    prodModelSelect.innerHTML = '<option value="Tümü">Tüm Modeller</option>' + (carData[brand] || []).map((m) => `<option value="${m}">${m}</option>`).join("");
+}
+
+function updateModels() {
+    const brand = document.getElementById("brandSelect")?.value || "";
+    const modelSelect = document.getElementById("modelSelect");
+    const yearSelect = document.getElementById("yearSelect");
+    if (!modelSelect) return;
+    modelSelect.innerHTML = '<option value="">Model Seçiniz</option>';
+    if (yearSelect) {
+        yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
+        yearSelect.disabled = true;
+    }
+    if (brand) {
+        const availableModels = getAvailableModelsForBrand(brand);
+        if (availableModels.length > 0) {
+            modelSelect.disabled = false;
+            availableModels.forEach((m) => {
+                modelSelect.innerHTML += `<option value="${m}">${m}</option>`;
+            });
+        } else {
+            modelSelect.innerHTML = '<option value="">Yüklü Model Yok</option>';
+            modelSelect.disabled = true;
+        }
+    } else {
+        modelSelect.disabled = true;
+    }
+}
+
+window.updateModels = updateModels;
+
+function enableYears() {
+    const brandVal = document.getElementById("brandSelect")?.value || "";
+    const modelVal = document.getElementById("modelSelect")?.value || "";
+    const yearSelect = document.getElementById("yearSelect");
+    if (!yearSelect) return;
+    yearSelect.innerHTML = '<option value="">Yıl / Kasa Seçiniz</option>';
+    if (modelVal) {
+        const availableYears = getAvailableYearsForSelection(brandVal, modelVal);
+        if (availableYears.length > 0) {
+            yearSelect.disabled = false;
+            availableYears.forEach((r) => {
+                yearSelect.innerHTML += `<option value="${r}">${r}</option>`;
+            });
+        } else {
+            yearSelect.innerHTML = '<option value="">Yüklü Yıl Yok</option>';
+            yearSelect.disabled = true;
+        }
+    } else {
+        yearSelect.disabled = true;
+    }
+}
+
+window.enableYears = enableYears;
+
+function filterVehicle() {
+    const brand = document.getElementById("brandSelect")?.value || "";
+    const model = document.getElementById("modelSelect")?.value || "";
+    const year = document.getElementById("yearSelect")?.value || "";
+    if (!brand) {
+        alert("Lütfen önce araç markası seçiniz.");
+        return;
+    }
+    activeVehicle = { brand, model, year };
+    const infoStr = `${brand}${model ? " " + model : ""}${year ? " (" + year + ")" : ""}`;
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    if (titleEl) titleEl.innerText = `${infoStr} — Uyumlu Ürünler`;
+    const resultText = document.getElementById("resultText");
+    if (resultText) resultText.innerHTML = `<strong>${infoStr}</strong> için ürünler listelenmiştir.`;
+    const resultBox = document.getElementById("filterResult");
+    if (resultBox) resultBox.style.display = "flex";
+    renderCatalog();
+    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
+}
+
+window.filterVehicle = filterVehicle;
+
+function getProductsData() {
+    const storageKey = "guven_oto_products_v35";
+    let list = [];
+    try {
+        list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
+    } catch (e) {
+        list = [...defaultProducts];
+    }
+    return list.filter((item) => !removedCategories.includes(item.category));
+}
+
+function saveProductsData(list) {
+    localStorage.setItem("guven_oto_products_v35", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
+}
+
+function normalizeYearGroup(yearVal) {
+    if (!yearVal || yearVal === "Tümü" || YEAR_RANGES.includes(yearVal)) return yearVal || "";
+
+    for (const brandKey of Object.keys(MODEL_YEAR_RANGES)) {
+        const modelsObj = MODEL_YEAR_RANGES[brandKey];
+        for (const modelKey of Object.keys(modelsObj)) {
+            if (modelsObj[modelKey].includes(yearVal)) {
+                return yearVal;
+            }
+        }
+    }
+
+    const m = String(yearVal).match(/(19\d{2}|20\d{2})/);
+    const y = m ? parseInt(m[1], 10) : parseInt(yearVal, 10);
+    if (!y) return yearVal;
+    if (y >= 2024) return "2024 -";
+    if (y >= 2022) return "2022 -";
+    if (y >= 2016) return "2016-2023";
+    if (y >= 2010) return "2010-2022";
+    if (y >= 2007) return "2007-2015";
+    return "2001-2006";
+}
+
+function yearMatchesSelected(selectedYear, itemYear) {
+    if (!selectedYear || !itemYear || itemYear === "Tümü") return true;
+    const selNorm = String(selectedYear).trim();
+    const itemNorm = String(itemYear).trim();
+    if (selNorm === itemNorm) return true;
+
+    const hasCustomRange = Object.values(MODEL_YEAR_RANGES).some((mObj) =>
+        Object.values(mObj).some((arr) => arr.includes(selNorm) || arr.includes(itemNorm))
+    );
+    if (hasCustomRange) {
+        return selNorm === itemNorm;
+    }
+
+    return normalizeYearGroup(selNorm) === normalizeYearGroup(itemNorm);
+}
+
+function categoryMatchesCheckbox(itemCategory, checkedCategories) {
+    if (!checkedCategories || checkedCategories.length === 0) return true;
+    const cat = String(itemCategory || "").trim().toLowerCase();
+    return checkedCategories.some((chk) => {
+        const c = String(chk || "").trim().toLowerCase();
+        return cat === c;
+    });
+}
+
+function renderCatalog() {
+    const grid = document.getElementById("catalogGrid");
+    if (!grid) return;
+    const allProducts = getProductsData();
+
+    const searchQuery = document.getElementById("searchInput")?.value.trim().toLowerCase() || "";
+
+    const filtered = allProducts.filter((item) => {
+        const isUniversal = item.brand === "Tüm Araçlar";
+        if (activeVehicle.brand) {
+            if (isUniversal) return false;
+            if (item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) return false;
+        }
+        if (activeVehicle.model) {
+            if (isUniversal || !item.model || item.model.toLowerCase() === "tümü") return false;
+            if (item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) return false;
+        }
+        if (activeVehicle.year) {
+            if (isUniversal || !yearMatchesSelected(activeVehicle.year, item.yearGroup)) return false;
+        }
+        if (activeCategoryFilter) {
+            if (isUniversal) return false;
+            if (!categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
+        }
+        if (activeCategoryFilter === "Araç Aksesuarları" && activeSubCategoryFilter) {
+            const hay = `${item.subCategory || ""} ${item.title || ""}`.toLowerCase();
+            if (!hay.includes(activeSubCategoryFilter.toLowerCase())) return false;
+        }
+        if (searchQuery && !`${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category} ${item.subCategory || ""}`.toLowerCase().includes(searchQuery)) return false;
+        return true;
+    });
+
+    const badge = document.getElementById("productCountBadge");
+    if (badge) badge.innerText = `(${filtered.length})`;
+
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    if (titleEl && !activeVehicle.brand) {
+        if (activeCategoryFilter === "Araç Aksesuarları" && activeSubCategoryFilter) {
+            titleEl.innerText = `Araç Aksesuarları • ${activeSubCategoryFilter}`;
+        } else {
+            titleEl.innerText = activeCategoryFilter
+                ? activeCategoryFilter
+                : "En Çok İncelenen Multimedya & Aksesuar Ürünleri";
+        }
+    }
+
+    grid.innerHTML = filtered.length === 0
+        ? `<div style="grid-column:1/-1;background:#FFFFFF;padding:28px;border-radius:12px;border:1px solid #E2E8F0;text-align:center;"><p style="color:#475569;margin-bottom:12px;">Seçili kriterlere uygun ürün bulunamadı.</p><button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button></div>`
+        : filtered.map((item) => `
+            <div class="catalog-card" onclick="openProductDetail('${item.id}')" style="cursor:pointer;">
+                ${item.img ? `<div class="catalog-img-box"><img src="${assetUrl(item.img)}" alt="${item.title}" onerror="handleImgFallback(this, '${item.img}')"></div>` : ""}
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+                    <span style="font-size:10px;font-weight:800;color:#1D4ED8;background:#EFF6FF;padding:2px 8px;border-radius:6px;">${item.code || item.brand}</span>
+                    <span style="font-size:10px;font-weight:700;color:#475569;background:#F1F5F9;padding:2px 8px;border-radius:6px;">${item.subCategory || item.category}</span>
+                </div>
+                <p class="catalog-card-title">${item.title}</p>
+                ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : `<span style="font-size:12px;font-weight:600;color:#64748B;margin-top:auto;">Fiyat İçin Sorunuz</span>`}
+            </div>
+        `).join("");
+}
+
+function openProductDetail(productId) {
+    const allProducts = getProductsData();
+    const product = allProducts.find((p) => String(p.id) === String(productId));
+    if (!product) return;
+
+    activeDetailProductId = product.id;
+
+    const detailEl = document.getElementById("urunDetayAlani");
+    const catalogEl = document.getElementById("katalog-alani");
+    if (catalogEl) catalogEl.style.display = "none";
+    if (!detailEl) return;
+
+    const gallery = Array.isArray(product.gallery) && product.gallery.length
+        ? product.gallery
+        : (product.img ? [product.img] : []);
+
+    if (activeGalleryIndex >= gallery.length) activeGalleryIndex = 0;
+
+    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android|multimedya|audi|bmw|chevrolet|citroen|dacia|fiat/i.test(product.title || "");
+
+    const specs = isMultimedia
+        ? [
+            { label: "Bağlantı", value: "Kablosuz CarPlay & Android Auto" },
+            { label: "Ekran & Panel", value: "HD Dokunmatik IPS Ekran" },
+            { label: "Kamera Desteği", value: "Geri Görüş Kamerası Uyumlu" },
+            { label: "Entegrasyon", value: "Direksiyon Kumanda & CAN-Bus Uyumlu" },
+            { label: "Montaj Tipi", value: "Araca Özel Soket / Kalıp Uyumlu" }
+        ]
+        : [
+            { label: "Marka / Model", value: `${product.brand} • ${product.model || "Tümü"}` },
+            { label: "Yıl / Kasa", value: product.yearGroup || "Tümü" },
+            { label: "Kategori", value: product.subCategory ? `${product.category} (${product.subCategory})` : (product.category || "Genel") },
+            { label: "Uygulama", value: "Araca Özel Kalıp / Profesyonel Uyum" }
+        ];
+
+    detailEl.style.display = "block";
+    detailEl.innerHTML = `
+        <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:20px;box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid #F1F5F9;">
+                <button type="button" onclick="closeProductDetail()" style="background:#F1F5F9;color:#0F172A;border:1px solid #CBD5E1;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;">← Kataloga Dön</button>
+                <span style="font-size:12px;color:#64748B;">Ana sayfa › ${product.category} › ${product.brand} › ${product.model || "Tümü"} › <strong>${product.title}</strong></span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px;align-items:start;">
+                <div class="go-pd-gallery-wrap">
+                    ${gallery.length > 0 ? `
+                        <div class="go-pd-thumbs-col" id="pdThumbsCol">
+                            ${gallery.map((g, idx) => `
+                                <button type="button" class="go-pd-thumb-btn ${idx === activeGalleryIndex ? "active" : ""}" onclick="selectDetailGallery(${idx})" title="Görsel ${idx + 1}">
+                                    <img src="${assetUrl(g)}" alt="${product.title} - ${idx + 1}" onerror="handleImgFallback(this, '${g}')">
+                                </button>
+                            `).join("")}
+                        </div>
+                    ` : ""}
+
+                    <div style="position:relative;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;min-height:300px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;">
+                        ${gallery.length
+                            ? `<img id="pdMainStageImg" src="${assetUrl(gallery[activeGalleryIndex])}" alt="${product.title}" onerror="handleImgFallback(this, '${gallery[activeGalleryIndex]}')" style="max-height:275px;max-width:100%;object-fit:contain;">`
+                            : `<div style="text-align:center;color:#64748B;padding:24px;">
+                                <div style="font-size:38px;margin-bottom:8px;">📺</div>
+                                <div style="font-size:13px;">Taslak Görsel Alanı</div>
+                                <div style="font-size:11px;color:#94A3B8;margin-top:4px;">${product.brand} — ${product.category}</div>
+                               </div>`
+                        }
+                        ${gallery.length > 1 ? `
+                            <button type="button" onclick="stepDetailGallery(-1)" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:rgba(15,23,42,0.72);color:#fff;border:none;border-radius:8px;width:32px;height:32px;cursor:pointer;">❮</button>
+                            <button type="button" onclick="stepDetailGallery(1)" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(15,23,42,0.72);color:#fff;border:none;border-radius:8px;width:32px;height:32px;cursor:pointer;">❯</button>
+                        ` : ""}
+                    </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <span style="font-size:11px;color:#1D4ED8;background:#EFF6FF;padding:4px 10px;border-radius:999px;">${product.brand}</span>
+                        <span style="font-size:11px;color:#334155;background:#F1F5F9;padding:4px 10px;border-radius:999px;">${product.category}</span>
+                        <span style="font-size:11px;color:#475569;background:#F8FAFC;border:1px solid #E2E8F0;padding:4px 10px;border-radius:999px;">Yıl / Kasa: ${product.yearGroup || "Tümü"}</span>
+                    </div>
+
+                    <h2 id="pdDraftTitle" style="margin:0;font-size:22px;line-height:1.25;color:#0F172A;">${product.title}</h2>
+
+                    <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                        <div>
+                            <div style="font-size:11px;color:#64748B;">Fiyat & Stok Bilgisi</div>
+                            <div style="font-size:18px;color:#1D4ED8;margin-top:2px;">${product.price || "Fiyat İçin İletişime Geçiniz"}</div>
+                        </div>
+                        <button type="button" onclick="alert('Ürün Kodu: ${product.code || product.id}\\nAraç: ${product.brand} ${product.model || ""} (${product.yearGroup || "Tümü"})')" style="background:#1D4ED8;color:#FFFFFF;border:none;border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer;">Uyumluluk / Fiyat Sor</button>
+                    </div>
+
+                    <p id="pdDraftDesc" style="margin:0;font-size:13px;line-height:1.55;color:#475569;">
+                        <strong>${product.brand} ${product.model || ""}</strong> (${product.yearGroup || "Tüm Yıllar"}) için <strong>${product.category}</strong> kategorisinde listelenen ürün detayıdır. Donanım ve paket özellikleri en sonda birlikte eklenecektir.
+                    </p>
+
+                    <div style="border-top:1px solid #F1F5F9;padding-top:12px;">
+                        <div style="font-size:13px;color:#0F172A;margin-bottom:8px;">Öne Çıkan Özellikler</div>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
+                            ${specs.map((s) => `
+                                <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;">
+                                    <div style="font-size:11px;color:#64748B;">${s.label}</div>
+                                    <div style="font-size:12px;color:#0F172A;margin-top:2px;">${s.value}</div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    detailEl.scrollIntoView({ behavior: "smooth" });
+}
+
+function selectDetailGallery(idx) {
+    activeGalleryIndex = idx;
+    if (activeDetailProductId) openProductDetail(activeDetailProductId);
+}
+
+window.selectDetailGallery = selectDetailGallery;
+
+function closeProductDetail() {
+    activeDetailProductId = null;
+    activeGalleryIndex = 0;
+    const detailEl = document.getElementById("urunDetayAlani");
+    const catalogEl = document.getElementById("katalog-alani");
+    if (detailEl) {
+        detailEl.style.display = "none";
+        detailEl.innerHTML = "";
+    }
+    if (catalogEl) catalogEl.style.display = "";
+}
+
+window.closeProductDetail = closeProductDetail;
+
+function stepDetailGallery(delta) {
+    const product = getProductsData().find((p) => String(p.id) === String(activeDetailProductId));
+    if (!product || !Array.isArray(product.gallery) || product.gallery.length === 0) return;
+    activeGalleryIndex = (activeGalleryIndex + delta + product.gallery.length) % product.gallery.length;
+    openProductDetail(product.id);
+}
+
+window.stepDetailGallery = stepDetailGallery;
+
+function handleFileInput() {
+    const fileInput = document.getElementById("prodFile");
+    if (!fileInput) return;
+    fileInput.onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) {
+            uploadedImageBase64 = "";
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+            uploadedImageBase64 = reader.result;
+        };
+        reader.readAsDataURL(file);
     };
-  }
+}
 
-  if (closeAuth && authModal) {
-    closeAuth.onclick = () => { authModal.style.display = "none"; };
-  }
-  if (closeUpload && uploadModal) {
-    closeUpload.onclick = () => { uploadModal.style.display = "none"; };
-  }
-  window.addEventListener("click", e => {
-    if (e.target === authModal) authModal.style.display = "none";
-    if (e.target === uploadModal) uploadModal.style.display = "none";
-  });
+function bindModals() {
+    const authModal = document.getElementById("authModal");
+    const uploadModal = document.getElementById("uploadModal");
+    const openBtn = document.getElementById("openModalBtn");
+    const closeAuth = document.querySelector(".close");
+    const closeUpload = document.querySelector(".close-upload");
+    const loginForm = document.getElementById("loginForm");
+    const addBtn = document.getElementById("addProductBtn");
 
-  if (loginForm) {
-    loginForm.onsubmit = e => {
-      e.preventDefault();
-      const pass = document.getElementById("staffPassword")?.value || "";
-      if (pass === "1234" || pass.trim().length >= 4) {
-        isStaffLoggedIn = true;
-        authModal.style.display = "none";
-        document.getElementById("staffPassword").value = "";
-        renderManageList();
-        if (uploadModal) uploadModal.style.display = "flex";
-      } else {
-        alert("Hatalı şifre.");
-      }
-    };
-  }
+    if (openBtn && authModal) openBtn.onclick = () => (authModal.style.display = "flex");
+    if (closeAuth && authModal) closeAuth.onclick = () => (authModal.style.display = "none");
+    if (closeUpload && uploadModal) closeUpload.onclick = () => (uploadModal.style.display = "none");
 
-  if (prodFile) {
-    prodFile.onchange = e => {
-      const file = e.target.files?.[0];
-      if (!file) { uploadedFileBase64 = ""; return; }
-      const reader = new FileReader();
-      reader.onload = ev => { uploadedFileBase64 = ev.target?.result || ""; };
-      reader.readAsDataURL(file);
-    };
-  }
+    if (loginForm) {
+        loginForm.onsubmit = (e) => {
+            e.preventDefault();
+            const staff = document.getElementById("staffSelect").value;
+            const pass = document.getElementById("staffPassword").value;
+            if (staffPasswords[staff] === pass) {
+                if (authModal) authModal.style.display = "none";
+                if (uploadModal) uploadModal.style.display = "flex";
+                renderManageList();
+            } else {
+                alert("Hatalı şifre! Varsayılan şifre: 1234");
+            }
+        };
+    }
 
-  if (addProductBtn) {
-    addProductBtn.onclick = () => {
-      const title = (document.getElementById("prodTitle")?.value || "").trim();
-      if (!title) { alert("
+    if (addBtn) {
+        addBtn.onclick = () => {
+            const title = document.getElementById("prodTitle").value.trim();
+            const brand = document.getElementById("prodBrand").value;
+            const model = document.getElementById("prodModel").value || "Tümü";
+            const category = document.getElementById("prodCategory").value;
+            const yearGroup = document.getElementById("prodYearGroup").value;
+            const urlInput = document.getElementById("prodUrl").value.trim();
+            const price = document.getElementById("prodPrice").value.trim();
+            if (!title) {
+                alert("Lütfen ürün veya hizmet adını giriniz.");
+                return;
+            }
+
+            const gallery = [];
+            if (uploadedImageBase64) gallery.push(uploadedImageBase64);
+            if (urlInput) {
+                urlInput.split(",").map((s) => s.trim()).filter(Boolean).forEach((u) => gallery.push(u));
+            }
+
+            const list = getProductsData();
+            list.unshift({
+                id: Date.now(),
+                code: `GVN-${String(Date.now()).slice(-4)}`,
+                title,
+                brand,
+                model,
+                category,
+                yearGroup,
+                price,
+                img: gallery[0] || "",
+                gallery
+            });
+            saveProductsData(list);
+            ensureBrandsPopulated();
+            renderCatalog();
+            renderManageList();
+            alert("Ürün başarıyla eklendi.");
+        };
+    }
+}
+
+function renderManageList() {
+    const container = document.getElementById("manageProductsList");
+    if (!container) return;
+    const list = getProductsData();
+    container.innerHTML = list.map((item, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:13px;">
+            <span><strong>[${item.brand} • ${item.category}]</strong> ${item.title}</span>
+            <button onclick="deleteProductByIndex(${idx})" style="background:#EF4444;color:#fff;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;">Sil</button>
+        </div>
+    `).join("");
+}
+
+function deleteProductByIndex(index) {
+    const list = getProductsData();
+    list.splice(index, 1);
+    saveProductsData(list);
+    ensureBrandsPopulated();
+    renderCatalog();
+    renderManageList();
+}
+
+window.deleteProductByIndex = deleteProductByIndex;
+
+function injectBasicTypographyStyles() {
+    if (!document.getElementById("guvenOtoPoppinsFont")) {
+        const fontLink = document.createElement("link");
+        fontLink.id = "guvenOtoPoppinsFont";
+        fontLink.rel = "stylesheet";
+        fontLink.href = "https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap";
+        document.head.appendChild(fontLink);
+    }
+
+    if (document.getElementById("guvenOtoTypographyOverride")) return;
+    const style = document.createElement("style");
+    style.id = "guvenOtoTypographyOverride";
+    style.textContent = `
+        body, p, span, a, button, input, select, textarea, label, li, div {
+            font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        }
+        body {
+            font-weight: 500;
+        }
+        button, .go-find-car-btn, .go-hero-cta, .go-corp-panel-btn {
+            font-weight: 600;
+        }
+        h1, h2, h3, h4, h5, h6,
+        .go-corp-brand-name,
+        .go-corp-sidebar-title,
+        .go-hero-title,
+        #selectedVehicleTitle {
+            font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+            font-weight: 700;
+        }
+    `;
+    document.head.appendChild(style);
+}
