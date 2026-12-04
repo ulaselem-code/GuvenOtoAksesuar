@@ -665,9 +665,7 @@ function openProductDetail(prod) {
         <div class="detail-info-box">
           ${prod.category ? `<span class="detail-cat-pill">${prod.category}</span>` : ""}
           <h2 class="detail-title">${prod.title || ""}</h2>
-          ${prod.desc ? `<p class="detail-desc">${prod.desc}</p>` : ""}
-          <ul class="detail-features">
-            ${features.map(f => `<li>${f}</li>`).join("")}
+          ${prod.desc ? `<p class="detail-desc">${prod.desc}</p>` : ""} <ul class="detail-features"> ${features.map(f => `<li>${f}</li>`).join("")}
           </ul>
           ${prod.price ? `<div class="detail-price">${prod.price}</div>` : ""}
           <a class="detail-wa-btn" href="https://wa.me/905000000000?text=${wpText}" target="_blank" rel="noopener">
@@ -838,63 +836,4 @@ document.addEventListener("DOMContentLoaded", () => {
   if (addProductBtn) {
     addProductBtn.onclick = () => {
       const title = (document.getElementById("prodTitle")?.value || "").trim();
-      if (!title) { alert("Lütfen ürün / hizmet adı girin."); return; }
-
-      const brand = document.getElementById("prodBrand")?.value || "Tüm Araçlar";
-      const model = document.getElementById("prodModel")?.value || "Tümü";
-      const category = document.getElementById("prodCategory")?.value || "Multimedya";
-      const yearGroup = (document.getElementById("prodYearGroup")?.value || "Tümü").trim() || "Tümü";
-      const rawUrl = (document.getElementById("prodUrl")?.value || "").trim();
-      const price = (document.getElementById("prodPrice")?.value || "").trim();
-      const desc = (document.getElementById("prodDesc")?.value || "").trim();
-      const features = (document.getElementById("prodFeatures")?.value || "")
-        .split("\n")
-        .map(s => s.trim())
-        .filter(Boolean);
-
-      const images = [];
-      if (uploadedFileBase64) images.push(uploadedFileBase64);
-      if (rawUrl) {
-        rawUrl.split(",").map(s => s.trim()).filter(Boolean).forEach(u => images.push(u));
-      }
-
-      const newItem = {
-        id: "custom_" + Date.now(),
-        title,
-        brand,
-        model,
-        category,
-        yearGroup,
-        img: images[0] || "",
-        gallery: images,
-        images,
-        price,
-        desc,
-        features
-      };
-
-      let custom = [];
-      try { custom = JSON.parse(localStorage.getItem("guvenOtoProducts") || "[]"); } catch (_) {}
-      custom.unshift(newItem);
-      saveCustomProducts(custom);
-
-      document.getElementById("prodTitle").value = "";
-      document.getElementById("prodUrl").value = "";
-      document.getElementById("prodPrice").value = "";
-      document.getElementById("prodDesc").value = "";
-      document.getElementById("prodFeatures").value = "";
-      if (prodFile) prodFile.value = "";
-      uploadedFileBase64 = "";
-
-      renderManageList();
-      ensureBrandsPopulated();
-      renderSidebarCategories();
-      renderCatalog();
-      alert("Ürün kataloga eklendi.");
-    };
-  }
-
-  if (searchInput) {
-    searchInput.oninput = () => renderCatalog();
-  }
-});
+      if (!title) { alert("
