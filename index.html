@@ -6,94 +6,173 @@
   <title>Güven Oto Yıkama, Multimedya & Body Kit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* ==========================================================================
+       PASSAT B8 360° SPRITE GÖRÜNTÜLEYİCİ STİLLERİ
+       ========================================================================== */
+    .passat360-showcase {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      margin: 0 0 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .passat360-showcase__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .passat360-showcase__title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .passat360-showcase__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .car360 {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #0b0b0d;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      outline: none;
+    }
+
+    .car360.is-dragging {
+      cursor: grabbing;
+    }
+
+    .car360:focus-visible {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+    }
+
+    .car360__view {
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      will-change: background-position;
+    }
+
+    .car360__hint {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(11, 13, 18, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font: 500 13px/1.2 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: 0.3px;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .car360__hint span {
+      margin-right: 6px;
+      opacity: 0.85;
+    }
+
+    .car360.is-touched .car360__hint {
+      opacity: 0;
+    }
+
+    .car360__loader {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 30%;
+      background: #3b82f6;
+      animation: car360load 1.2s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    .car360.is-ready .car360__loader {
+      display: none;
+    }
+
+    @keyframes car360load {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(400%); }
+    }
+  </style>
 </head>
 <body>
 
-  <header class="navbar-wrapper">
-    <nav class="navbar">
-      <a href="#" class="logo" onclick="resetCatalogView()">
-        <span class="logo-main">GÜVEN OTO</span>
-        <span class="logo-sub">YIKAMA • MULTİMEDYA • BODY KİT</span>
-      </a>
+  <!-- Gizli Arama & Yönetim Paneli Tetikleyicileri (app.js tarafından kurumsal başlığa bağlanır) -->
+  <input type="hidden" id="searchInput" value="">
+  <button type="button" id="openModalBtn" style="display:none;" aria-hidden="true">Panel</button>
 
-      <ul class="nav-links">
-        <li class="active"><a href="#" onclick="resetCatalogView()">Ana sayfa</a></li>
-        <li><a href="#katalog-alani" onclick="quickCategoryFilter('Multimedya')">Multimedya</a></li>
-        <li><a href="#katalog-alani" onclick="quickCategoryFilter('Yan Basamak')">Yan Basamak</a></li>
-        <li><a href="#katalog-alani" onclick="quickCategoryFilter('Body Kit')">Body Kit</a></li>
-        <li><a href="#katalog-alani" onclick="quickCategoryFilter('Araç Aksesuarları')">Aksesuarlar</a></li>
-        <li><a href="#katalog-alani" onclick="quickCategoryFilter('Oto Yıkama')">Oto Yıkama</a></li>
-        <li><a href="#katalog-alani" onclick="quickCategoryFilter('Cam Kireç Temizliği')">Cam Kireç Temizliği</a></li>
-      </ul>
+  <!-- ANA KATALOG VE ÜRÜN DETAY ALANI (app.js otomatik olarak kurumsal yerleşime taşır) -->
+  <section class="catalog-section" id="katalog-alani">
 
-      <div class="header-right">
-        <div class="search-box">
-          <input type="text" id="searchInput" list="turkeyVehiclesList" placeholder="Marka veya model yazın (Örn: Passat)">
-          <datalist id="turkeyVehiclesList"></datalist>
-          <button class="search-btn" onclick="searchCatalog()" title="Ara">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </button>
+    <!-- ÜRÜN DETAY ALANI -->
+    <section class="product-detail-section" id="urunDetayAlani" style="display:none; margin-bottom:18px;"></section>
+
+    <!-- PASSAT B8 360° MULTİMEDYA İNTERAKTİF GÖRÜNÜM ALANI (Sadece Passat B8 Multimedya/Android Teyp seçildiğinde açılır) -->
+    <section class="passat360-showcase" id="passat360Showcase" style="display:none;" aria-label="Passat B8 360° Multimedya İnceleme">
+      <div class="passat360-showcase__header">
+        <h2 class="passat360-showcase__title">Volkswagen Passat B8 — 360° Multimedya &amp; Kokpit İnceleme</h2>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="passat360-showcase__badge">360° İnteraktif Görünüm</span>
+          <button type="button" class="clear-all-btn" onclick="closePassat360Viewer()">360° Görünümü Kapat</button>
         </div>
-
-        <div class="lang-badge">
-          <svg width="22" height="15" viewBox="0 0 1200 800">
-            <rect width="1200" height="800" fill="#E30A17"/>
-            <circle cx="425" cy="400" r="200" fill="#ffffff"/>
-            <circle cx="475" cy="400" r="160" fill="#E30A17"/>
-            <polygon fill="#ffffff" points="583.334,400 764.235,458.779 652.431,304.894 652.431,495.106 764.235,341.221"/>
-          </svg>
-          <span>Türkçe</span>
-        </div>
-
-        <button class="admin-trigger-btn" id="openModalBtn" title="Ürün & Hizmet Ekleme Paneli">⚙️ Panel</button>
-      </div>
-    </nav>
-  </header>
-
-  <main class="container">
-    <section class="vehicle-finder">
-      <h2 class="finder-title">Aracımı Bul</h2>
-      <div class="finder-grid">
-        <div class="form-group">
-          <label for="brandSelect">Marka</label>
-          <select id="brandSelect" onchange="updateModels()">
-            <option value="">Marka Seçiniz</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="modelSelect">Model</label>
-          <select id="modelSelect" disabled onchange="enableYears()">
-            <option value="">Model Seçiniz</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="yearSelect">Yıl</label>
-          <select id="yearSelect" disabled>
-            <option value="">Yıl Seçiniz</option>
-          </select>
-        </div>
-
-        <button class="filter-btn" onclick="filterVehicle()">Filtrele</button>
       </div>
 
-      <div class="filter-result" id="filterResult">
-        <span id="resultText"></span>
-        <a href="https://wa.me/905000000000" target="_blank" id="waLink" class="whatsapp-btn">WhatsApp'tan Bilgi Al</a>
+      <div class="car360"
+           data-sprite="360/passat-b8/sprite.jpg"
+           data-poster="360/passat-b8/poster.jpg"
+           data-frames="48"
+           data-cols="8"
+           data-rows="6"
+           tabindex="0"
+           aria-label="Passat B8 multimedya 360° görünüm">
+        <div class="car360__view"></div>
+        <div class="car360__hint"><span>↔</span> Sürükleyerek inceleyin</div>
+        <div class="car360__loader"></div>
       </div>
     </section>
 
-    <section class="product-detail-section" id="urunDetayAlani" style="display:none;"></section>
-    <section class="product-detail-section" id="viewer3DSection" style="display:none; margin-bottom:16px;">
+    <!-- AUDI Q7 / DİĞER MODELLER 3D GÖRÜNTÜLEYİCİ ALANI -->
+    <section class="product-detail-section" id="viewer3DSection" style="display:none; margin-bottom:18px;">
       <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.05);">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-          <h2 id="viewer3DTitle" style="margin:0;font-size:18px;color:#0F172A;">Audi Q7 — 3D Göğüs & Geniş Ekran İnceleme</h2>
+          <h2 id="viewer3DTitle" style="margin:0;font-size:18px;color:#0F172A;">Audi Q7 — 3D Göğüs &amp; Geniş Ekran İnceleme</h2>
           <button type="button" class="clear-all-btn" onclick="close3DViewer()">3D Görünümü Kapat</button>
         </div>
         <div style="width:100%;height:650px;border-radius:12px;overflow:hidden;border:1px solid #CBD5E1;background:#181818;">
@@ -107,175 +186,30 @@
         </div>
       </div>
     </section>
-    <section class="categories-section" id="kategoriler">
-      <h1 class="section-title">Kategoriler</h1>
 
-      <div class="carousel-wrapper">
-        <button class="carousel-arrow arrow-left" id="prevBtn">❮</button>
-
-        <div class="categories-track" id="categoriesTrack">
-          <div class="category-card" onclick="quickCategoryFilter('Yan Basamak')">
-            <div class="circle-img">
-              <svg viewBox="0 0 120 90" width="96" height="72" fill="none" stroke="#334155" stroke-width="2">
-                <path d="M18 54 L30 34 Q36 28 48 28 L76 28 Q86 28 92 36 L102 52 L102 62 L18 62 Z" fill="#E2E8F0"/>
-                <path d="M34 34 L48 34 L46 44 L29 44 Z" fill="#CBD5E1"/>
-                <path d="M53 34 L69 34 L71 44 L52 44 Z" fill="#CBD5E1"/>
-                <circle cx="34" cy="63" r="8" fill="#475569"/>
-                <circle cx="84" cy="63" r="8" fill="#475569"/>
-                <rect x="38" y="61" width="42" height="6" rx="2" fill="#0F172A" stroke="#0F172A"/>
-              </svg>
-            </div>
-            <span class="category-name">Yan Basamak</span>
-          </div>
-
-          <div class="category-card" onclick="quickCategoryFilter('Dodik')">
-            <div class="circle-img">
-              <svg viewBox="0 0 100 100" width="84" height="84" fill="none" stroke="#334155" stroke-width="2.5">
-                <path d="M22 66 A28 28 0 0 1 78 66" stroke="#0047AB" stroke-width="6" stroke-linecap="round"/>
-                <circle cx="50" cy="66" r="14" fill="#E2E8F0"/>
-              </svg>
-            </div>
-            <span class="category-name">Dodik</span>
-          </div>
-
-          <div class="category-card" onclick="quickCategoryFilter('Multimedya')">
-            <div class="circle-img">
-              <svg viewBox="0 0 100 100" width="84" height="84" fill="none" stroke="#334155" stroke-width="2.5">
-                <rect x="20" y="24" width="60" height="44" rx="6" fill="#E2E8F0"/>
-                <rect x="26" y="30" width="48" height="30" rx="3" fill="#0047AB" opacity="0.2"/>
-                <line x1="38" y1="74" x2="62" y2="74" stroke="#0047AB" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <span class="category-name">Multimedya</span>
-          </div>
-
-          <div class="category-card" onclick="quickCategoryFilter('Body Kit')">
-            <div class="circle-img">
-              <svg viewBox="0 0 100 100" width="84" height="84" fill="none" stroke="#334155" stroke-width="2.5">
-                <path d="M12 60 L24 40 L68 40 L86 56 L88 66 L12 66 Z" fill="#E2E8F0"/>
-                <path d="M10 66 L26 66 M74 66 L90 66" stroke="#0047AB" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="28" cy="67" r="8" fill="#475569"/>
-                <circle cx="72" cy="67" r="8" fill="#475569"/>
-              </svg>
-            </div>
-            <span class="category-name">Body Kit</span>
-          </div>
-
-          <div class="category-card" onclick="quickCategoryFilter('Araç Aksesuarları')">
-            <div class="circle-img">
-              <svg viewBox="0 0 100 100" width="84" height="84" fill="none" stroke="#334155" stroke-width="2.5">
-                <rect x="24" y="42" width="52" height="24" rx="4" fill="#E2E8F0"/>
-                <path d="M30 42 L36 30 L64 30 L70 42" stroke="#0047AB" stroke-width="3"/>
-                <circle cx="34" cy="68" r="7" fill="#475569"/>
-                <circle cx="66" cy="68" r="7" fill="#475569"/>
-              </svg>
-            </div>
-            <span class="category-name">Araç Aksesuarları</span>
-          </div>
-
-          <div class="category-card" onclick="quickCategoryFilter('Oto Yıkama')">
-            <div class="circle-img">
-              <svg viewBox="0 0 100 100" width="84" height="84" fill="none" stroke="#334155" stroke-width="2.5">
-                <path d="M18 62 L24 42 Q28 34 40 34 L60 34 Q72 34 76 42 L82 62 Z" fill="#E2E8F0"/>
-                <rect x="14" y="60" width="72" height="14" rx="4" fill="#CBD5E1"/>
-                <path d="M35 16 Q35 24 30 26 M50 12 Q50 22 45 25 M65 16 Q65 24 60 26" stroke="#0047AB" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <span class="category-name">Oto Yıkama</span>
-          </div>
-
-          <div class="category-card" onclick="quickCategoryFilter('Cam Kireç Temizliği')">
-            <div class="circle-img">
-              <svg viewBox="0 0 100 100" width="84" height="84" fill="none" stroke="#334155" stroke-width="2.5">
-                <polygon points="24,66 34,32 66,32 76,66" fill="#E2E8F0"/>
-                <line x1="38" y1="42" x2="54" y2="58" stroke="#0047AB" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="62" cy="44" r="3" fill="#0047AB"/>
-                <circle cx="58" cy="54" r="2.5" fill="#0047AB"/>
-              </svg>
-            </div>
-            <span class="category-name">Cam Kireç Temizliği</span>
-          </div>
-        </div>
-
-        <button class="carousel-arrow arrow-right" id="nextBtn">❯</button>
-      </div>
-
-      <h2 class="section-title" style="margin-top:32px;">Araç Markaları</h2>
-      <div class="carousel-wrapper">
-        <button class="carousel-arrow arrow-left" id="brandPrevBtn">❮</button>
-        <div class="categories-track" id="brandsTrack"></div>
-        <button class="carousel-arrow arrow-right" id="brandNextBtn">❯</button>
-      </div>
-    </section>
-
-    <section class="catalog-section" id="katalog-alani">
-      <div class="catalog-header">
-        <h2 class="selected-vehicle-heading" id="selectedVehicleTitle">Tüm Parça, Aksesuar & Yıkama Hizmetleri</h2>
+    <!-- KATALOG BAŞLIK VE ÜRÜN KARTLARI -->
+    <div class="catalog-header">
+      <h2 class="selected-vehicle-heading" id="selectedVehicleTitle">Tüm Parça, Aksesuar &amp; Yıkama Hizmetleri</h2>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span id="productCountBadge" style="font-size:13px;font-weight:700;color:#64748B;">(0)</span>
         <button class="clear-all-btn" onclick="resetCatalogView()">Tümünü Göster / Temizle</button>
       </div>
+    </div>
 
-      <div class="catalog-layout" id="catalogLayout">
-        <aside class="sidebar-filters" id="catalogSidebar">
-          <div class="sidebar-top">
-            <span id="productCountBadge">(0)</span>
-            <button class="collapse-all-btn" onclick="resetCatalogView()" title="Sıfırla">‹</button>
-          </div>
+    <div class="catalog-layout" id="catalogLayout">
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+  </section>
 
-          <div class="filter-group">
-            <div class="filter-group-title">
-              <span>Kategori</span>
-              <span>⌃</span>
-            </div>
-            <div class="filter-options" id="categoryFilterList">
-              <label class="checkbox-label"><input type="checkbox" value="Yan Basamak" onchange="applySidebarFilters()"> Yan Basamak</label>
-              <label class="checkbox-label"><input type="checkbox" value="Dodik" onchange="applySidebarFilters()"> Dodik</label>
-              <label class="checkbox-label"><input type="checkbox" value="Pick-Up Cabin" onchange="applySidebarFilters()"> Pick-Up Cabin</label>
-              <label class="checkbox-label"><input type="checkbox" value="Rollback / Bagaj Kapama" onchange="applySidebarFilters()"> Rollback / Bagaj Kapama</label>
-              <label class="checkbox-label"><input type="checkbox" value="Ara Atkılar" onchange="applySidebarFilters()"> Ara Atkılar</label>
-              <label class="checkbox-label"><input type="checkbox" value="Kasa Havuzu & Koruma" onchange="applySidebarFilters()"> Kasa Havuzu & Koruma</label>
-              <label class="checkbox-label"><input type="checkbox" value="Bagaj Amortisörü" onchange="applySidebarFilters()"> Bagaj Amortisörü</label>
-              <label class="checkbox-label"><input type="checkbox" value="Çeki Demiri" onchange="applySidebarFilters()"> Çeki Demiri</label>
-              <label class="checkbox-label"><input type="checkbox" value="Ön Korumalar" onchange="applySidebarFilters()"> Ön Korumalar</label>
-              <label class="checkbox-label"><input type="checkbox" value="Arka Korumalar" onchange="applySidebarFilters()"> Arka Korumalar</label>
-              <label class="checkbox-label"><input type="checkbox" value="Tavan Çıtaları" onchange="applySidebarFilters()"> Tavan Çıtaları</label>
-              <label class="checkbox-label"><input type="checkbox" value="Kaput & Gövde Aksesuarları" onchange="applySidebarFilters()"> Kaput & Gövde Aksesuarları</label>
-              <label class="checkbox-label"><input type="checkbox" value="Multimedya" onchange="applySidebarFilters()"> Multimedya</label>
-              <label class="checkbox-label"><input type="checkbox" value="Body Kit" onchange="applySidebarFilters()"> Body Kit</label>
-              <label class="checkbox-label"><input type="checkbox" value="Araç Aksesuarları" onchange="applySidebarFilters()"> Araç Aksesuarları</label>
-              <label class="checkbox-label"><input type="checkbox" value="Oto Yıkama" onchange="applySidebarFilters()"> Oto Yıkama</label>
-              <label class="checkbox-label"><input type="checkbox" value="Cam Kireç Temizliği" onchange="applySidebarFilters()"> Cam Kireç Temizliği</label>
-            </div>
-          </div>
-
-          <div class="filter-group">
-            <div class="filter-group-title">
-              <span>Yıl</span>
-              <span>⌃</span>
-            </div>
-            <div class="filter-options" id="yearFilterList">
-              <label class="checkbox-label"><input type="checkbox" value="2024 -" onchange="applySidebarFilters()"> 2024 -</label>
-              <label class="checkbox-label"><input type="checkbox" value="2022 -" onchange="applySidebarFilters()"> 2022 -</label>
-              <label class="checkbox-label"><input type="checkbox" value="2016-2023" onchange="applySidebarFilters()"> 2016-2023</label>
-              <label class="checkbox-label"><input type="checkbox" value="2010-2022" onchange="applySidebarFilters()"> 2010-2022</label>
-              <label class="checkbox-label"><input type="checkbox" value="2007-2015" onchange="applySidebarFilters()"> 2007-2015</label>
-              <label class="checkbox-label"><input type="checkbox" value="2001-2006" onchange="applySidebarFilters()"> 2001-2006</label>
-            </div>
-          </div>
-        </aside>
-
-        <div class="catalog-grid" id="catalogGrid"></div>
-      </div>
-    </section>
-  </main>
-
+  <!-- ALT BİLGİ ŞERİDİ -->
   <section class="info-strip" id="hakkimizda">
     <div class="info-grid">
       <div class="info-card">
-        <h3>Yan Basamak, Multimedya & Body Kit</h3>
+        <h3>Yan Basamak, Multimedya &amp; Body Kit</h3>
         <p>Araç modeline özel yan basamaklar, CarPlay / Android Auto ekranlar, ön-arka difüzör, spoyler ve yan marşpiyel uygulamaları.</p>
       </div>
       <div class="info-card">
-        <h3>Oto Yıkama & Cam Kireç Temizliği</h3>
+        <h3>Oto Yıkama &amp; Cam Kireç Temizliği</h3>
         <p>Cilalı köpük yıkama, detaylı iç kuaför, cam kireç ve su lekesi giderme, su itici cam koruma uygulamaları.</p>
       </div>
       <div class="info-card" id="iletisim">
@@ -286,9 +220,10 @@
   </section>
 
   <footer>
-    © 2026 Güven Oto Yıkama, Multimedya & Body Kit. Tüm hakları saklıdır.
+    © 2026 Güven Oto Yıkama, Multimedya &amp; Body Kit. Tüm hakları saklıdır.
   </footer>
 
+  <!-- YÖNETİM PANELİ GİRİŞ MODALI -->
   <div id="authModal" class="modal">
     <div class="modal-content">
       <span class="close">×</span>
@@ -308,14 +243,15 @@
     </div>
   </div>
 
+  <!-- ÜRÜN & HİZMET EKLEME MODALI -->
   <div id="uploadModal" class="modal">
     <div class="modal-content modal-large">
       <span class="close-upload">×</span>
-      <h2 id="panelTitle">GÜVEN OTO // ÜRÜN & HİZMET EKLE</h2>
+      <h2 id="panelTitle">GÜVEN OTO // ÜRÜN &amp; HİZMET EKLE</h2>
 
       <div class="panel-section">
         <label for="prodTitle">Ürün / Hizmet Adı</label>
-        <input type="text" id="prodTitle" placeholder="Örn: Nissan Qashqai Yan Basamak veya Passat Multimedya">
+        <input type="text" id="prodTitle" placeholder="Örn: Volkswagen Passat B8 Android Multimedya">
 
         <div class="two-col">
           <div>
@@ -334,53 +270,37 @@
           <div>
             <label for="prodCategory">Kategori</label>
             <select id="prodCategory">
-              <option value="Yan Basamak">Yan Basamak</option>
-              <option value="Dodik">Dodik</option>
-              <option value="Pick-Up Cabin">Pick-Up Cabin</option>
-              <option value="Rollback / Bagaj Kapama">Rollback / Bagaj Kapama</option>
-              <option value="Ara Atkılar">Ara Atkılar</option>
-              <option value="Kasa Havuzu & Koruma">Kasa Havuzu & Koruma</option>
-              <option value="Bagaj Amortisörü">Bagaj Amortisörü</option>
-              <option value="Çeki Demiri">Çeki Demiri</option>
-              <option value="Ön Korumalar">Ön Korumalar</option>
-              <option value="Arka Korumalar">Arka Korumalar</option>
-              <option value="Tavan Çıtaları">Tavan Çıtaları</option>
-              <option value="Kaput & Gövde Aksesuarları">Kaput & Gövde Aksesuarları</option>
               <option value="Multimedya">Multimedya</option>
+              <option value="Yan Basamak">Yan Basamak</option>
               <option value="Body Kit">Body Kit</option>
               <option value="Araç Aksesuarları">Araç Aksesuarları</option>
+              <option value="Dodik">Dodik</option>
+              <option value="Ön Korumalar">Ön Korumalar</option>
+              <option value="Arka Korumalar">Arka Korumalar</option>
               <option value="Oto Yıkama">Oto Yıkama</option>
               <option value="Cam Kireç Temizliği">Cam Kireç Temizliği</option>
             </select>
           </div>
           <div>
-            <label for="prodYearGroup">Yıl Aralığı</label>
-            <select id="prodYearGroup">
-              <option value="Tümü">Tüm Yıllar</option>
-              <option value="2024 -">2024 -</option>
-              <option value="2022 -">2022 -</option>
-              <option value="2016-2023">2016-2023</option>
-              <option value="2010-2022">2010-2022</option>
-              <option value="2007-2015">2007-2015</option>
-              <option value="2001-2006">2001-2006</option>
-            </select>
+            <label for="prodYearGroup">Yıl / Kasa Aralığı</label>
+            <input type="text" id="prodYearGroup" placeholder="Örn: B8 / B8.5 (2015 – 2023) veya Tümü" value="Tümü">
           </div>
         </div>
 
         <label for="prodFile">Bilgisayardan Fotoğraf Yükle</label>
         <input type="file" id="prodFile" accept="image/*">
 
-        <label for="prodUrl">veya GitHub / Imgur Görsel Adı ya da Linki (Birden fazla için virgül kullanın)</label>
-        <input type="text" id="prodUrl" placeholder="Örn: res1.webp, res2.webp veya https://i.imgur.com/...">
+        <label for="prodUrl">veya Görsel Adı / Linki (Birden fazla için virgül kullanın)</label>
+        <input type="text" id="prodUrl" placeholder="Örn: passat-b8-1.webp, passat-b8-2.webp">
 
         <label for="prodPrice">Fiyat (İsteğe Bağlı)</label>
-        <input type="text" id="prodPrice" placeholder="Örn: 7.500 TL">
+        <input type="text" id="prodPrice" placeholder="Örn: 11.500 TL">
 
         <label for="prodDesc">Ürün Açıklaması (İsteğe Bağlı)</label>
         <textarea id="prodDesc" rows="2" placeholder="Ürün hakkında kısa açıklama yazın..."></textarea>
 
         <label for="prodFeatures">Özellikler (Her satıra bir özellik yazın)</label>
-        <textarea id="prodFeatures" rows="2" placeholder="Örn:&#10;Araca özel birebir kalıp&#10;Montaj aparatları dahil"></textarea>
+        <textarea id="prodFeatures" rows="2" placeholder="Örn:&#10;Araca özel birebir kalıp&#10;Kablosuz CarPlay ve Android Auto"></textarea>
 
         <button id="addProductBtn" class="btn-primary-full">Ürünü / Hizmeti Kataloga Ekle</button>
       </div>
@@ -388,11 +308,205 @@
       <hr class="divider">
 
       <div class="panel-section">
-        <h3>Kayıtlı Ürün & Hizmetler</h3>
+        <h3>Kayıtlı Ürün &amp; Hizmetler</h3>
         <div id="manageProductsList"></div>
       </div>
     </div>
   </div>
+
+  <!-- ==========================================================================
+       PASSAT B8 360° SPRITE GÖRÜNTÜLEYİCİ MOTORU
+       ========================================================================== -->
+  <script>
+    (function () {
+      function initCar360(root) {
+        if (!root || root.dataset.car360Initialized === '1') return;
+        root.dataset.car360Initialized = '1';
+
+        const view = root.querySelector('.car360__view');
+        const spriteUrl = root.dataset.sprite;
+        const posterUrl = root.dataset.poster;
+        const totalFrames = parseInt(root.dataset.frames || '48', 10);
+        const cols = parseInt(root.dataset.cols || '8', 10);
+        const rows = parseInt(root.dataset.rows || '6', 10);
+
+        let currentFrame = Math.floor(totalFrames / 2);
+        let isDragging = false;
+        let startX = 0;
+        let startFrame = currentFrame;
+        let isReady = false;
+
+        if (posterUrl) {
+          view.style.backgroundImage = `url("${posterUrl}")`;
+        }
+
+        function renderFrame(index) {
+          const normalized = ((index % totalFrames) + totalFrames) % totalFrames;
+          currentFrame = normalized;
+
+          const col = normalized % cols;
+          const row = Math.floor(normalized / cols);
+
+          const posX = cols > 1 ? (col / (cols - 1)) * 100 : 0;
+          const posY = rows > 1 ? (row / (rows - 1)) * 100 : 0;
+
+          view.style.backgroundPosition = `${posX}% ${posY}%`;
+        }
+
+        const spriteImg = new Image();
+        spriteImg.onload = function () {
+          isReady = true;
+          root.classList.add('is-ready');
+          view.style.backgroundImage = `url("${spriteUrl}")`;
+          view.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
+          renderFrame(currentFrame);
+
+          let step = 0;
+          const sweepOffsets = [-2, -3, -2, 0, 2, 3, 2, 0];
+          const baseFrame = currentFrame;
+          const introTimer = setInterval(function () {
+            if (isDragging || root.classList.contains('is-touched') || step >= sweepOffsets.length) {
+              clearInterval(introTimer);
+              return;
+            }
+            renderFrame(baseFrame + sweepOffsets[step]);
+            step++;
+          }, 75);
+        };
+        spriteImg.onerror = function () {
+          root.classList.add('is-ready');
+        };
+        spriteImg.src = spriteUrl;
+
+        function onPointerDown(e) {
+          if (!isReady) return;
+          isDragging = true;
+          startX = e.clientX;
+          startFrame = currentFrame;
+          root.classList.add('is-dragging', 'is-touched');
+          if (root.setPointerCapture && e.pointerId !== undefined) {
+            root.setPointerCapture(e.pointerId);
+          }
+        }
+
+        function onPointerMove(e) {
+          if (!isDragging) return;
+          const deltaX = e.clientX - startX;
+          const pixelsPerFrame = Math.max(8, root.clientWidth / (totalFrames * 0.85));
+          const frameDelta = Math.round(deltaX / pixelsPerFrame);
+          renderFrame(startFrame - frameDelta);
+        }
+
+        function onPointerUp(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          root.classList.remove('is-dragging');
+          if (root.releasePointerCapture && e.pointerId !== undefined) {
+            try { root.releasePointerCapture(e.pointerId); } catch (_) {}
+          }
+        }
+
+        root.addEventListener('pointerdown', onPointerDown);
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+
+        root.addEventListener('keydown', function (e) {
+          if (!isReady) return;
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            root.classList.add('is-touched');
+            renderFrame(currentFrame - 1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            root.classList.add('is-touched');
+            renderFrame(currentFrame + 1);
+          }
+        });
+      }
+
+      window.initAllCar360 = function () {
+        document.querySelectorAll('.car360').forEach(initCar360);
+      };
+
+      window.openPassat360Viewer = function () {
+        const showcase = document.getElementById('passat360Showcase');
+        if (!showcase) return;
+        showcase.style.display = 'block';
+        window.initAllCar360();
+      };
+
+      window.closePassat360Viewer = function () {
+        const showcase = document.getElementById('passat360Showcase');
+        if (showcase) showcase.style.display = 'none';
+      };
+
+      window.isPassatB8MultimediaTitle = function (text) {
+        const normalized = (text || '').toLocaleLowerCase('tr-TR');
+        const hasPassat = normalized.includes('passat');
+        const hasMultimediaOrB8 =
+          normalized.includes('b8') ||
+          normalized.includes('multimedya') ||
+          normalized.includes('multimedia') ||
+          normalized.includes('android') ||
+          normalized.includes('teyp') ||
+          normalized.includes('ekran') ||
+          normalized.includes('carplay');
+        return hasPassat && hasMultimediaOrB8;
+      };
+
+      function syncPassat360VisibilityFromDetail() {
+        const detailEl = document.getElementById('urunDetayAlani');
+        const showcase = document.getElementById('passat360Showcase');
+        if (!detailEl || !showcase) return;
+
+        const isVisible = detailEl.style.display !== 'none' && detailEl.innerHTML.trim() !== '';
+        if (!isVisible) {
+          showcase.style.display = 'none';
+          return;
+        }
+
+        const headingEl = detailEl.querySelector('h1, h2, h3, .detail-title, .product-title');
+        const checkText = headingEl ? headingEl.textContent : detailEl.textContent.slice(0, 260);
+
+        if (window.isPassatB8MultimediaTitle(checkText)) {
+          window.openPassat360Viewer();
+        } else {
+          window.closePassat360Viewer();
+        }
+      }
+
+      function setupPassat360ProductObserver() {
+        const detailEl = document.getElementById('urunDetayAlani');
+        if (!detailEl) return;
+
+        const observer = new MutationObserver(syncPassat360VisibilityFromDetail);
+        observer.observe(detailEl, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['style', 'class']
+        });
+
+        document.addEventListener('click', function (e) {
+          const card = e.target.closest('.product-card, .catalog-card, .urun-kart');
+          if (card) {
+            if (window.isPassatB8MultimediaTitle(card.textContent)) {
+              setTimeout(window.openPassat360Viewer, 0);
+            } else {
+              window.closePassat360Viewer();
+            }
+          }
+        }, true);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupPassat360ProductObserver);
+      } else {
+        setupPassat360ProductObserver();
+      }
+    })();
+  </script>
 
   <script src="app.js"></script>
 </body>
