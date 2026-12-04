@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Güven Oto Yıkama, Multimedya & Body Kit</title>
+  <title>Güven Oto Yıkama, Multimedya &amp; Body Kit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -64,13 +64,10 @@
     <span>Haftanın 7 Günü 08:30 - 20:00</span>
   </div>
 
-  <!-- ANA KATALOG VE ÜRÜN DETAY ALANI -->
   <section class="catalog-section" id="katalog-alani">
 
-    <!-- ÜRÜN DETAY ALANI -->
     <section class="product-detail-section" id="urunDetayAlani" style="display:none; margin-bottom:18px;"></section>
 
-    <!-- 360° İNTERAKTİF GÖRÜNÜM ALANI (Sadece Multimedya > Passat B8 > Passat Android Teyip altında açılır) -->
     <section class="passat360-showcase" id="passat360Showcase" style="display:none;" aria-label="360° Multimedya İnceleme">
       <div class="passat360-showcase__header">
         <h2 class="passat360-showcase__title">Volkswagen Passat B8 — 360° Multimedya &amp; Kokpit İnceleme</h2>
@@ -94,7 +91,6 @@
       </div>
     </section>
 
-    <!-- DİĞER MODELLER 3D GÖRÜNTÜLEYİCİ ALANI -->
     <section class="product-detail-section" id="viewer3DSection" style="display:none; margin-bottom:18px;">
       <div class="viewer3d-card">
         <div class="viewer3d-header">
@@ -112,7 +108,6 @@
       </div>
     </section>
 
-    <!-- KATALOG BAŞLIK VE ÜRÜN KARTLARI -->
     <div class="catalog-header">
       <h2 class="selected-vehicle-heading" id="selectedVehicleTitle">Tüm Parça, Aksesuar &amp; Yıkama Hizmetleri</h2>
       <div class="catalog-header-right">
@@ -128,7 +123,6 @@
       </aside>
 
       <div class="catalog-main-col">
-        <!-- Multimedya seçildiğinde açılan model & teyip seçim paneli -->
         <div id="multimediaSelectorPanel" class="mm-selector-panel" style="display:none;">
           <div class="mm-step-row">
             <span class="mm-step-label">Model Seçin:</span>
@@ -145,7 +139,6 @@
     </div>
   </section>
 
-  <!-- ALT BİLGİ ŞERİDİ -->
   <section class="info-strip" id="hakkimizda">
     <div class="info-grid">
       <div class="info-card">
@@ -167,10 +160,9 @@
     © 2026 Güven Oto Yıkama, Multimedya &amp; Body Kit. Tüm hakları saklıdır.
   </footer>
 
-  <!-- YÖNETİM PANELİ GİRİŞ MODALI -->
   <div id="authModal" class="modal" style="display:none;">
     <div class="modal-content">
-      <span class="close">×</span>
+      <span class="close">&times;</span>
       <h2>YÖNETİM PANELİ GİRİŞİ</h2>
       <form id="loginForm">
         <label for="staffSelect">Yetkili Seçin:</label>
@@ -187,11 +179,77 @@
     </div>
   </div>
 
-  <!-- ÜRÜN & HİZMET EKLEME MODALI -->
   <div id="uploadModal" class="modal" style="display:none;">
     <div class="modal-content modal-large">
-      <span class="close-upload">×</span>
+      <span class="close-upload">&times;</span>
       <h2 id="panelTitle">GÜVEN OTO // ÜRÜN &amp; HİZMET EKLE</h2>
 
       <div class="panel-section">
-        <label for="prodTitle">Ürün / Hizmet Ad
+        <label for="prodTitle">Ürün / Hizmet Adı</label>
+        <input type="text" id="prodTitle" placeholder="Örn: Volkswagen Passat B8 Android Multimedya">
+
+        <div class="two-col">
+          <div>
+            <label for="prodBrand">Araç Markası</label>
+            <select id="prodBrand" onchange="onProdBrandChange()"></select>
+          </div>
+          <div>
+            <label for="prodModel">Araç Modeli</label>
+            <select id="prodModel">
+              <option value="Tümü">Tüm Modeller</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label for="prodCategory">Kategori</label>
+            <select id="prodCategory">
+              <option value="Multimedya">Multimedya</option>
+              <option value="Yan Basamak">Yan Basamak</option>
+              <option value="Body Kit">Body Kit</option>
+              <option value="Araç Aksesuarları">Araç Aksesuarları</option>
+              <option value="Dodik">Dodik</option>
+              <option value="Ön Korumalar">Ön Korumalar</option>
+              <option value="Arka Korumalar">Arka Korumalar</option>
+              <option value="Oto Yıkama">Oto Yıkama</option>
+              <option value="Cam Kireç Temizliği">Cam Kireç Temizliği</option>
+            </select>
+          </div>
+          <div>
+            <label for="prodYearGroup">Yıl / Kasa Aralığı</label>
+            <input type="text" id="prodYearGroup" placeholder="Örn: B8 / B8.5 (2015 - 2023) veya Tümü" value="Tümü">
+          </div>
+        </div>
+
+        <label for="prodFile">Bilgisayardan Fotoğraf Yükle</label>
+        <input type="file" id="prodFile" accept="image/*">
+
+        <label for="prodUrl">veya Görsel Adı / Linki (Birden fazla için virgül kullanın)</label>
+        <input type="text" id="prodUrl" placeholder="Örn: passat-b8-1.webp, passat-b8-2.webp">
+
+        <label for="prodPrice">Fiyat (İsteğe Bağlı)</label>
+        <input type="text" id="prodPrice" placeholder="Örn: 11.500 TL">
+
+        <label for="prodDesc">Ürün Açıklaması (İsteğe Bağlı)</label>
+        <textarea id="prodDesc" rows="2" placeholder="Ürün hakkında kısa açıklama yazın..."></textarea>
+
+        <label for="prodFeatures">Özellikler (Her satıra bir özellik yazın)</label>
+        <textarea id="prodFeatures" rows="2" placeholder="Örn:&#10;Araca özel birebir kalıp&#10;Kablosuz CarPlay ve Android Auto"></textarea>
+
+        <button type="button" id="addProductBtn" class="btn-primary-full">Ürünü / Hizmeti Kataloga Ekle</button>
+      </div>
+
+      <hr class="divider">
+
+      <div class="panel-section">
+        <h3>Kayıtlı Ürün &amp; Hizmetler</h3>
+        <div id="manageProductsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="products-extra.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
