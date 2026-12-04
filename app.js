@@ -245,6 +245,47 @@ const ACCESSORY_SUBCATEGORIES = [
     "KABLOSUZ ŞARJ"
 ];
 
+const CATEGORY_INFO = {
+    "Yan Basamak": {
+        desc: "yan basamak takımı — araca özel kalıp; araca binmeyi kolaylaştırır, gövdeyi ve kapıları korur.",
+        features: ["Araca özel birebir uyum", "Alüminyum / çelik / paslanmaz seçenekleri", "Tüm bağlantı elemanları dahil"]
+    },
+    "Ön Korumalar": {
+        desc: "ön koruma barı — darbelere karşı koruma ve şık görünüm.",
+        features: ["Araca özel kalıp", "Darbeye karşı koruma", "Kolay montaj"]
+    },
+    "Arka Korumalar": {
+        desc: "arka koruma / basamak koruması — dayanıklı malzeme, birebir uyum.",
+        features: ["Araca özel kalıp", "Dayanıklı malzeme", "Kolay montaj"]
+    },
+    "Dodik": {
+        desc: "çamurluk ve gövde koruması — çizilme ve darbelere karşı yüksek dayanım.",
+        features: ["Araca özel kalıp", "Çizilmeye karşı koruma", "Yapıştırma / vida montaj"]
+    },
+    "Body Kit": {
+        desc: "aero / tampon parçası — boyaya hazır yüzey, sportif görünüm.",
+        features: ["Araca özel kalıp", "Boyaya hazır yüzey", "Profesyonel montaj önerilir"]
+    },
+    "Araç Aksesuarları": {
+        desc: "araca özel uyumlu aksesuar — kaliteli malzeme.",
+        features: ["Araca özel uyum", "Kaliteli malzeme", "Kolay montaj"]
+    }
+};
+
+function productDescription(p) {
+    if (p.desc) return p.desc;
+    const info = CATEGORY_INFO[p.category] || CATEGORY_INFO["Araç Aksesuarları"];
+    const veh = (p.brand && p.brand !== "Tüm Araçlar")
+        ? `${p.brand}${p.model && p.model !== "Tümü" ? " " + p.model : ""} için uyumlu`
+        : "Araca özel uyumlu";
+    return `${veh} ${info.desc}`;
+}
+
+function productFeatures(p) {
+    if (Array.isArray(p.features) && p.features.length > 0) return p.features;
+    return (CATEGORY_INFO[p.category] || CATEGORY_INFO["Araç Aksesuarları"]).features;
+}
+
 const HEADER_NAV_ITEMS = [
     { label: "Ana sayfa", action: "reset" },
     { label: "Multimedya", filterValue: "Multimedya" },
@@ -1054,6 +1095,9 @@ let activeHeroIndex = 0;
 let activeCategoryFilter = "";
 let activeSubCategoryFilter = "";
 let activeVehicle = { brand: "", model: "", year: "" };
+const CATALOG_STEP = 60;
+let catalogRenderLimit = CATALOG_STEP;
+let lastCatalogSignature = "";
 let uploadedImageBase64 = "";
 let activeDetailProductId = null;
 let activeGalleryIndex = 0;
@@ -1062,8 +1106,12 @@ function getExtraProducts() {
     return Array.isArray(window.EXTRA_PRODUCTS) ? window.EXTRA_PRODUCTS : [];
 }
 
+function getOmsaProducts() {
+    return Array.isArray(window.OMSA_PRODUCTS) ? window.OMSA_PRODUCTS : [];
+}
+
 function getProducts() {
-    const extras = getExtraProducts();
+    const extras = [...getExtraProducts(), ...getOmsaProducts()];
     try {
         const saved = JSON.parse(localStorage.getItem("guvenOtoProducts") || "[]");
         const base = Array.isArray(saved) && saved.length > 0 ? [...saved, ...defaultProducts] : [...defaultProducts];
@@ -2072,6 +2120,16 @@ window.stepHeroSlide = function (dir) {
 };
 
 function ensureBrandsPopulated() {
+    // Ice aktarilan urunlerdeki marka/model'leri arac filtresine otomatik ekle
+    try {
+        getProducts().forEach((p) => {
+            if (!p.brand || p.brand === "Tüm Araçlar") return;
+            if (!Array.isArray(carData[p.brand])) carData[p.brand] = [];
+            if (p.model && p.model !== "Tümü" && !carData[p.brand].includes(p.model)) {
+                carData[p.brand].push(p.model);
+            }
+        });
+    } catch (_) {}
     const brands = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
     const goBrand = document.getElementById("goCarBrand");
     const prodBrand = document.getElementById("prodBrand");
@@ -2232,6 +2290,28 @@ function bindSidebarFilters() {
     updateActiveNavStates();
 }
 
+function parseYearRange(s) {
+    if (!s) return null;
+    const t = String(s);
+    const nums = (t.match(/(?:19|20)\d{2}/g) || []).map(Number);
+    if (nums.length === 0) return null;
+    let start = Math.min(...nums);
+    let end = Math.max(...nums);
+    if (nums.length === 1) {
+        const open = /(sonras|günümüz|gunumuz|güncel|guncel|\+)\s*$/i.test(t.trim()) || /-\s*$/.test(t.trim());
+        end = open ? 3000 : nums[0];
+    }
+    return [start, end];
+}
+
+function yearGroupsMatch(a, b) {
+    if (a === b) return true;
+    const ra = parseYearRange(a);
+    const rb = parseYearRange(b);
+    if (ra && rb) return ra[0] <= rb[1] && rb[0] <= ra[1];
+    return false;
+}
+
 function renderCatalog() {
     const grid = document.getElementById("catalogGrid");
     const titleEl = document.getElementById("selectedVehicleTitle");
@@ -2242,6 +2322,12 @@ function renderCatalog() {
         .trim()
         .toLocaleLowerCase("tr-TR");
 
+    const sig = `${searchVal}|${activeCategoryFilter}|${activeSubCategoryFilter}|${activeVehicle.brand}|${activeVehicle.model}|${activeVehicle.year}`;
+    if (sig !== lastCatalogSignature) {
+        lastCatalogSignature = sig;
+        catalogRenderLimit = CATALOG_STEP;
+    }
+
     const allProducts = getProducts();
     const filtered = allProducts.filter((p) => {
         if (activeCategoryFilter && p.category !== activeCategoryFilter) return false;
@@ -2249,11 +2335,12 @@ function renderCatalog() {
 
         if (activeVehicle.brand && p.brand !== "Tüm Araçlar" && p.brand !== activeVehicle.brand) return false;
         if (activeVehicle.model && p.model !== "Tümü" && p.model !== activeVehicle.model) return false;
-        if (activeVehicle.year && p.yearGroup && p.yearGroup !== "Tümü" && p.yearGroup !== activeVehicle.year) return false;
+        if (activeVehicle.year && p.yearGroup && p.yearGroup !== "Tümü" && !yearGroupsMatch(p.yearGroup, activeVehicle.year)) return false;
 
         if (searchVal) {
             const haystack = `${p.title} ${p.brand} ${p.model} ${p.category} ${p.yearGroup || ""} ${p.code || ""}`.toLocaleLowerCase("tr-TR");
-            if (!haystack.includes(searchVal)) return false;
+            const tokens = searchVal.split(/\s+/).filter(Boolean);
+            if (!tokens.every((t) => haystack.includes(t))) return false;
         }
         return true;
     });
@@ -2279,7 +2366,9 @@ function renderCatalog() {
         return;
     }
 
-    grid.innerHTML = filtered.map((p) => {
+    const visible = filtered.slice(0, catalogRenderLimit);
+
+    grid.innerHTML = visible.map((p) => {
         const car360 = getCar360Config(p);
         const has360 = !!car360;
         return `
@@ -2302,7 +2391,22 @@ function renderCatalog() {
             </article>
         `;
     }).join("");
+
+    if (filtered.length > visible.length) {
+        const more = document.createElement("div");
+        more.style.cssText = "grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 10px;";
+        more.innerHTML = `
+            <div style="font-size:12px;color:#64748B;">${visible.length} / ${filtered.length} ürün gösteriliyor</div>
+            <button type="button" onclick="showMoreCatalog()" style="background:#0F172A;color:#FFFFFF;border:none;border-radius:10px;padding:13px 26px;font-size:14px;font-weight:700;cursor:pointer;">Daha Fazla Göster</button>
+        `;
+        grid.appendChild(more);
+    }
 }
+
+window.showMoreCatalog = function () {
+    catalogRenderLimit += CATALOG_STEP;
+    renderCatalog();
+};
 
 window.openProductDetail = function (id) {
     const product = getProducts().find((item) => Number(item.id) === Number(id));
@@ -2340,13 +2444,11 @@ window.openProductDetail = function (id) {
                     <span class="catalog-card-badge">${product.category}</span>
                     <h2 class="detail-title" style="margin:6px 0 10px;font-size:20px;font-weight:800;color:#0F172A;">${product.title}</h2>
                     <p style="font-size:13px;color:#475569;margin:0 0 12px;line-height:1.55;">
-                        ${product.desc || `${product.brand} ${product.model !== "Tümü" ? product.model : ""} araçlar için özel uyumlu ${product.category.toLowerCase()} uygulaması.`}
+                        ${productDescription(product)}
                     </p>
-                    ${Array.isArray(product.features) && product.features.length > 0 ? `
-                        <ul style="margin:0 0 16px;padding-left:18px;font-size:13px;color:#334155;line-height:1.6;">
-                            ${product.features.map((f) => `<li>${f}</li>`).join("")}
-                        </ul>
-                    ` : ""}
+                    <ul style="margin:0 0 16px;padding-left:18px;font-size:13px;color:#334155;line-height:1.6;">
+                        ${productFeatures(product).map((f) => `<li>${f}</li>`).join("")}
+                    </ul>
                     ${product.price ? `<div style="font-size:20px;font-weight:900;color:#0F172A;margin-bottom:14px;">${product.price}</div>` : ""}
                     <div style="display:flex;gap:10px;flex-wrap:wrap;">
                         <a href="https://wa.me/905000000000?text=${waText}" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;background:#16A34A;color:#FFFFFF;text-decoration:none;padding:11px 18px;border-radius:8px;font-size:13px;font-weight:700;">
