@@ -2717,7 +2717,7 @@ function bindModals() {
                 .filter(Boolean);
 
             const gallery = uploadedImageBase64 ? [uploadedImageBase64, ...rawUrls] : rawUrls;
-            const mainImg = gallery[0] || "9 inch.webp";
+            const mainImg = gallery[0] || "araç aksesuarları.webp";
 
             const newItem = {
                 id: Date.now(),
