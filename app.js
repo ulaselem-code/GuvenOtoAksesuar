@@ -26,16 +26,15 @@ const DEFAULT_CAR_DATA = {
 const carData = window.CAR_DATA || DEFAULT_CAR_DATA;
 
 const CATEGORIES = [
-  "Tümü",
-  "Multimedya",
-  "Body Kit",
-  "Araç Aksesuarları",
-  "Yan Basamak",
-  "Dodik",
-  "Ön Korumalar",
-  "Arka Korumalar",
-  "Oto Yıkama",
-  "Cam Kireç Temizliği"
+  { name: "Multimedya", icon: "📺" },
+  { name: "Yan Basamak", icon: "🪜" },
+  { name: "Body Kit", icon: "🏎️" },
+  { name: "Araç Aksesuarları", label: "Aksesuarlar", icon: "✨" },
+  { name: "Oto Yıkama", icon: "🫧" },
+  { name: "Cam Kireç Temizliği", icon: "💧" },
+  { name: "Dodik", icon: "🛡️" },
+  { name: "Ön Korumalar", icon: "🚗" },
+  { name: "Arka Korumalar", icon: "🔧" }
 ];
 
 let activeCategory = "Tümü";
@@ -43,20 +42,26 @@ let activeMmModel = "";
 let activeMmUnit = "";
 let isStaffLoggedIn = false;
 let uploadedFileBase64 = "";
+let activeDetailProd = null;
+let activeDetailGallery = [];
+let activeDetailIndex = 0;
 
-function normalizeUrlPath(rawPath) {
+function safeEncodePath(rawPath) {
   if (!rawPath || typeof rawPath !== "string") return "";
-  const trimmed = rawPath.trim().replace(/\\/g, "/").replace(/^\/+/, "");
-  if (!trimmed) return "";
+  const clean = rawPath.trim().replace(/\\/g, "/").replace(/^\/+/, "");
+  if (!clean) return "";
   if (
-    trimmed.startsWith("http://") ||
-    trimmed.startsWith("https://") ||
-    trimmed.startsWith("data:") ||
-    trimmed.startsWith("blob:")
+    clean.startsWith("http://") ||
+    clean.startsWith("https://") ||
+    clean.startsWith("data:") ||
+    clean.startsWith("blob:")
   ) {
-    return trimmed;
+    return clean;
   }
-  return encodeURI(trimmed);
+  return encodeURI(clean)
+    .replace(/&/g, "%26")
+    .replace(/\+/g, "%2B")
+    .replace(/#/g, "%23");
 }
 
 function getCandidateImages(prod) {
@@ -79,6 +84,7 @@ function getCandidateImages(prod) {
   rawList.forEach(p => {
     const clean = p.replace(/\\/g, "/").replace(/^\/+/, "");
     if (!clean) return;
+
     if (
       clean.startsWith("http://") ||
       clean.startsWith("https://") ||
@@ -106,7 +112,7 @@ function getCandidateImages(prod) {
     }
 
     candidates.forEach(c => {
-      const enc = normalizeUrlPath(c);
+      const enc = safeEncodePath(c);
       if (enc) urls.push(enc);
     });
   });
@@ -114,12 +120,16 @@ function getCandidateImages(prod) {
   return [...new Set(urls)];
 }
 
-function attachSmartImageLoader(imgEl, prod) {
+function attachSmartImageLoader(imgEl, prod, onAllFailed) {
   const list = getCandidateImages(prod);
-  if (!imgEl || list.length === 0) return;
+  if (!imgEl || list.length === 0) {
+    if (typeof onAllFailed === "function") onAllFailed();
+    return;
+  }
 
   let idx = 0;
   imgEl.style.display = "";
+  imgEl.alt = "";
   imgEl.src = list[idx];
 
   imgEl.onerror = function () {
@@ -128,7 +138,8 @@ function attachSmartImageLoader(imgEl, prod) {
       imgEl.src = list[idx];
     } else {
       imgEl.onerror = null;
-      imgEl.alt = (prod.title || "Görsel") + " (Görsel yüklenemedi)";
+      imgEl.alt = "";
+      if (typeof onAllFailed === "function") onAllFailed();
     }
   };
 }
@@ -287,8 +298,8 @@ function initCar360(root) {
   root.dataset.car360Initialized = "1";
 
   const view = root.querySelector(".car360__view");
-  const spriteUrl = normalizeUrlPath(root.dataset.sprite);
-  const posterUrl = normalizeUrlPath(root.dataset.poster);
+  const spriteUrl = safeEncodePath(root.dataset.sprite);
+  const posterUrl = safeEncodePath(root.dataset.poster);
   const totalFrames = parseInt(root.dataset.frames || "48", 10);
   const cols = parseInt(root.dataset.cols || "8", 10);
   const rows = parseInt(root.dataset.rows || "6", 10);
@@ -299,11 +310,12 @@ function initCar360(root) {
   let startFrame = currentFrame;
   let isReady = false;
 
-  if (posterUrl) {
+  if (posterUrl && view) {
     view.style.backgroundImage = `url("${posterUrl}")`;
   }
 
   function renderFrame(index) {
+    if (!view) return;
     const normalized = ((index % totalFrames) + totalFrames) % totalFrames;
     currentFrame = normalized;
     const col = normalized % cols;
@@ -317,8 +329,10 @@ function initCar360(root) {
   spriteImg.onload = function () {
     isReady = true;
     root.classList.add("is-ready");
-    view.style.backgroundImage = `url("${spriteUrl}")`;
-    view.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
+    if (view) {
+      view.style.backgroundImage = `url("${spriteUrl}")`;
+      view.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
+    }
     renderFrame(currentFrame);
   };
   spriteImg.onerror = function () {
@@ -471,21 +485,17 @@ window.openMultimediaPassatB8Flow = function () {
 function renderSidebarCategories() {
   const wrap = document.getElementById("goSideCategoryList");
   if (!wrap) return;
-  const products = getProducts();
   wrap.innerHTML = "";
 
   CATEGORIES.forEach(cat => {
-    const count = cat === "Tümü"
-      ? products.length
-      : products.filter(p => (p.category || "") === cat).length;
-
+    const isActive = activeCategory === cat.name;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "go-side-cat-item" + (activeCategory === cat ? " active" : "");
-    btn.innerHTML = `<span>${cat}</span><span>(${count})</span>`;
+    btn.className = "go-side-cat-item" + (isActive ? " active" : "");
+    btn.innerHTML = `<span><span style="margin-right:8px;">${cat.icon}</span>${cat.label || cat.name}</span><span>&rsaquo;</span>`;
     btn.onclick = () => {
-      activeCategory = cat;
-      if (cat !== "Multimedya") {
+      activeCategory = cat.name;
+      if (cat.name !== "Multimedya") {
         activeMmModel = "";
         activeMmUnit = "";
         closePassat360Viewer();
@@ -496,6 +506,15 @@ function renderSidebarCategories() {
     };
     wrap.appendChild(btn);
   });
+
+  const resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "go-side-cat-item";
+  resetBtn.style.marginTop = "8px";
+  resetBtn.style.color = "#475569";
+  resetBtn.innerHTML = `<span>&#8635; Tüm Ürünleri Göster</span><span></span>`;
+  resetBtn.onclick = () => window.resetCatalogView();
+  wrap.appendChild(resetBtn);
 }
 
 function renderCatalog() {
@@ -548,7 +567,7 @@ function renderCatalog() {
     if (activeCategory !== "Tümü") parts.push(activeCategory);
     if (activeMmModel) parts.push(activeMmModel);
     if (activeMmUnit) parts.push(activeMmUnit);
-    titleEl.textContent = parts.length ? parts.join(" / ") : "Tüm Parça, Aksesuar & Yıkama Hizmetleri";
+    titleEl.textContent = parts.length ? parts.join(" • ") : "Tüm Parça, Aksesuar & Yıkama Hizmetleri";
   }
 
   if (countBadge) {
@@ -566,7 +585,7 @@ function renderCatalog() {
     card.className = "catalog-card";
     card.innerHTML = `
       <div class="catalog-card-img-wrap">
-        <img alt="${prod.title || ""}" loading="lazy">
+        <img loading="lazy">
       </div>
       <h3 class="catalog-card-title">${prod.title || "Ürün"}</h3>
       <div class="catalog-card-meta">${[prod.brand, prod.model, prod.category].filter(Boolean).join(" • ")}</div>
@@ -577,44 +596,113 @@ function renderCatalog() {
   });
 }
 
+function selectDetailPhoto(index) {
+  if (!activeDetailGallery.length || !activeDetailProd) return;
+  activeDetailIndex = Math.max(0, Math.min(index, activeDetailGallery.length - 1));
+  const mainImg = document.getElementById("detailMainImg");
+  const thumbs = document.querySelectorAll("#detailThumbsList .detail-thumb-item");
+
+  thumbs.forEach((t, i) => {
+    t.classList.toggle("active", i === activeDetailIndex);
+  });
+
+  if (mainImg) {
+    const src = activeDetailGallery[activeDetailIndex];
+    attachSmartImageLoader(
+      mainImg,
+      { ...activeDetailProd, img: src, gallery: [src], images: [src] },
+      () => {
+        const nextValid = activeDetailGallery.findIndex((_, i) => i !== activeDetailIndex);
+        if (nextValid !== -1) {
+          selectDetailPhoto(nextValid);
+        } else {
+          mainImg.style.display = "none";
+        }
+      }
+    );
+  }
+}
+
 function openProductDetail(prod) {
   const detailArea = document.getElementById("urunDetayAlani");
   if (!detailArea) return;
 
-  const gallery = Array.isArray(prod.gallery) && prod.gallery.length
+  activeDetailProd = prod;
+  const rawGallery = Array.isArray(prod.gallery) && prod.gallery.length
     ? prod.gallery
-    : (prod.img ? [prod.img] : []);
+    : (Array.isArray(prod.images) && prod.images.length
+      ? prod.images
+      : (prod.img ? [prod.img] : []));
 
-  const featuresHtml = Array.isArray(prod.features) && prod.features.length
-    ? `<ul>${prod.features.map(f => `<li>${f}</li>`).join("")}</ul>`
-    : "";
+  activeDetailGallery = [...new Set(rawGallery.filter(Boolean))];
+  activeDetailIndex = 0;
+
+  const sku = prod.sku || ("IMP-" + (prod.id || "001").toString().replace(/[^a-zA-Z0-9-]/g, "-"));
+  const features = Array.isArray(prod.features) && prod.features.length
+    ? prod.features
+    : [
+        "Araca özel kalıp ve soket uyumu",
+        "Yüksek dayanımlı malzeme",
+        "Profesyonel montaj ve uygulama desteği"
+      ];
+
+  const wpText = encodeURIComponent(`Merhaba, ${prod.title || "ürün"} (${sku}) hakkında fiyat ve randevu bilgisi almak istiyorum.`);
 
   detailArea.style.display = "block";
   detailArea.innerHTML = `
     <div class="product-detail-card">
       <div class="product-detail-top">
-        <h2 style="margin:0;font-size:20px;">${prod.title || ""}</h2>
-        <button type="button" class="clear-all-btn" onclick="closeProductDetail()">Kapat</button>
+        <span class="detail-sku">Ürün Kodu: ${sku}</span>
+        <button type="button" class="detail-close-btn" onclick="closeProductDetail()">&times; Detayı Kapat</button>
       </div>
-      <p style="color:#64748b;font-size:13px;">${[prod.brand, prod.model, prod.yearGroup, prod.category].filter(Boolean).join(" • ")}</p>
-      <div id="detailGalleryWrap" style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;"></div>
-      ${prod.price ? `<p style="font-weight:800;font-size:16px;color:#1d4ed8;">${prod.price}</p>` : ""}
-      ${prod.desc ? `<p style="font-size:14px;line-height:1.5;">${prod.desc}</p>` : ""}
-      ${featuresHtml}
+      <div class="detail-layout">
+        <div class="detail-gallery-box">
+          <div id="detailThumbsList" class="detail-thumbs-col"></div>
+          <div class="detail-main-stage">
+            <img id="detailMainImg" class="detail-main-img">
+          </div>
+        </div>
+        <div class="detail-info-box">
+          ${prod.category ? `<span class="detail-cat-pill">${prod.category}</span>` : ""}
+          <h2 class="detail-title">${prod.title || ""}</h2>
+          ${prod.desc ? `<p class="detail-desc">${prod.desc}</p>` : ""}
+          <ul class="detail-features">
+            ${features.map(f => `<li>${f}</li>`).join("")}
+          </ul>
+          ${prod.price ? `<div class="detail-price">${prod.price}</div>` : ""}
+          <a class="detail-wa-btn" href="https://wa.me/905000000000?text=${wpText}" target="_blank" rel="noopener">
+            WhatsApp'tan Fiyat &amp; Randevu Al
+          </a>
+        </div>
+      </div>
     </div>
   `;
 
-  const galWrap = detailArea.querySelector("#detailGalleryWrap");
-  if (galWrap && gallery.length) {
-    gallery.forEach(src => {
-      const im = document.createElement("img");
-      im.alt = prod.title || "";
-      im.style.cssText = "max-width:240px;width:100%;border-radius:10px;object-fit:cover;";
-      attachSmartImageLoader(im, { ...prod, img: src, gallery: [src], images: [src] });
-      galWrap.appendChild(im);
+  const thumbsWrap = document.getElementById("detailThumbsList");
+  if (thumbsWrap && activeDetailGallery.length) {
+    activeDetailGallery.forEach((src, i) => {
+      const thumbBtn = document.createElement("button");
+      thumbBtn.type = "button";
+      thumbBtn.className = "detail-thumb-item" + (i === 0 ? " active" : "");
+      const thumbImg = document.createElement("img");
+      attachSmartImageLoader(
+        thumbImg,
+        { ...prod, img: src, gallery: [src], images: [src] },
+        () => {
+          thumbBtn.remove();
+          activeDetailGallery = activeDetailGallery.filter((_, idx) => idx !== i);
+          if (activeDetailGallery.length && activeDetailIndex >= activeDetailGallery.length) {
+            selectDetailPhoto(0);
+          }
+        }
+      );
+      thumbBtn.appendChild(thumbImg);
+      thumbBtn.onclick = () => selectDetailPhoto(i);
+      thumbsWrap.appendChild(thumbBtn);
     });
   }
 
+  selectDetailPhoto(0);
   detailArea.scrollIntoView({ behavior: "smooth" });
 }
 
@@ -624,6 +712,9 @@ window.closeProductDetail = function () {
     detailArea.style.display = "none";
     detailArea.innerHTML = "";
   }
+  activeDetailProd = null;
+  activeDetailGallery = [];
+  activeDetailIndex = 0;
 };
 
 window.resetCatalogView = function () {
