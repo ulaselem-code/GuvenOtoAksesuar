@@ -44,52 +44,62 @@ let activeMmUnit = "";
 let isStaffLoggedIn = false;
 let uploadedFileBase64 = "";
 
-function slugifyPath(str) {
-  return String(str || "")
-    .toLowerCase()
-    .replace(/ğ/g, "g")
-    .replace(/ü/g, "u")
-    .replace(/ş/g, "s")
-    .replace(/ı/g, "i")
-    .replace(/ö/g, "o")
-    .replace(/ç/g, "c")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+function normalizeUrlPath(rawPath) {
+  if (!rawPath || typeof rawPath !== "string") return "";
+  const trimmed = rawPath.trim().replace(/^\/+/, "");
+  if (
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("data:") ||
+    trimmed.startsWith("blob:")
+  ) {
+    return trimmed;
+  }
+  return encodeURI(trimmed);
 }
 
 function getCandidateImages(prod) {
-  const candidates = [];
+  const rawList = [];
 
-  if (Array.isArray(prod.images)) {
-    prod.images.forEach(item => {
-      if (typeof item === "string" && item.trim()) {
-        candidates.push(item.trim());
-      }
+  if (typeof prod.img === "string" && prod.img.trim()) {
+    rawList.push(prod.img.trim());
+  }
+  if (Array.isArray(prod.gallery)) {
+    prod.gallery.forEach(item => {
+      if (typeof item === "string" && item.trim()) rawList.push(item.trim());
     });
   }
-
+  if (Array.isArray(prod.images)) {
+    prod.images.forEach(item => {
+      if (typeof item === "string" && item.trim()) rawList.push(item.trim());
+    });
+  }
   if (typeof prod.image === "string" && prod.image.trim()) {
-    candidates.push(prod.image.trim());
+    rawList.push(prod.image.trim());
   }
 
-  const brandSlug = slugifyPath(prod.brand);
-  const modelSlug = slugifyPath(prod.model);
-  const titleSlug = slugifyPath(prod.title);
-  const catSlug = slugifyPath(prod.category);
+  const prefixes = ["", "images/", "img/", "resimler/", "gorseller/", "urunler/", "assets/"];
+  const finalUrls = [];
 
-  const bases = [brandSlug, modelSlug, `${brandSlug}-${modelSlug}`, titleSlug, catSlug].filter(Boolean);
-  const folders = ["", "images/", "img/", "assets/", "gorseller/", "urunler/"];
-  const exts = [".jpg", ".jpeg", ".png", ".webp"];
+  rawList.forEach(p => {
+    const clean = p.replace(/^\/+/, "");
+    if (
+      clean.startsWith("http://") ||
+      clean.startsWith("https://") ||
+      clean.startsWith("data:") ||
+      clean.startsWith("blob:")
+    ) {
+      finalUrls.push(clean);
+      return;
+    }
 
-  bases.forEach(base => {
-    folders.forEach(folder => {
-      exts.forEach(ext => {
-        candidates.push(`${folder}${base}${ext}`);
-      });
+    prefixes.forEach(prefix => {
+      const candidate = prefix ? `${prefix}${clean}` : clean;
+      finalUrls.push(normalizeUrlPath(candidate));
     });
   });
 
-  return [...new Set(candidates)];
+  return [...new Set(finalUrls)].filter(Boolean);
 }
 
 function attachSmartImageLoader(imgEl, prod) {
@@ -97,6 +107,7 @@ function attachSmartImageLoader(imgEl, prod) {
   if (!imgEl || list.length === 0) return;
 
   let idx = 0;
+  imgEl.style.display = "";
   imgEl.src = list[idx];
 
   imgEl.onerror = function () {
@@ -105,7 +116,7 @@ function attachSmartImageLoader(imgEl, prod) {
       imgEl.src = list[idx];
     } else {
       imgEl.onerror = null;
-      imgEl.style.display = "none";
+      imgEl.alt = (prod.title || "Görsel bulunamadı") + " (Görsel yüklenemedi)";
     }
   };
 }
@@ -264,8 +275,8 @@ function initCar360(root) {
   root.dataset.car360Initialized = "1";
 
   const view = root.querySelector(".car360__view");
-  const spriteUrl = root.dataset.sprite;
-  const posterUrl = root.dataset.poster;
+  const spriteUrl = normalizeUrlPath(root.dataset.sprite);
+  const posterUrl = normalizeUrlPath(root.dataset.poster);
   const totalFrames = parseInt(root.dataset.frames || "48", 10);
   const cols = parseInt(root.dataset.cols || "8", 10);
   const rows = parseInt(root.dataset.rows || "6", 10);
@@ -558,6 +569,10 @@ function openProductDetail(prod) {
   const detailArea = document.getElementById("urunDetayAlani");
   if (!detailArea) return;
 
+  const gallery = Array.isArray(prod.gallery) && prod.gallery.length
+    ? prod.gallery
+    : (prod.img ? [prod.img] : []);
+
   const featuresHtml = Array.isArray(prod.features) && prod.features.length
     ? `<ul>${prod.features.map(f => `<li>${f}</li>`).join("")}</ul>`
     : "";
@@ -570,13 +585,24 @@ function openProductDetail(prod) {
         <button type="button" class="clear-all-btn" onclick="closeProductDetail()">Kapat</button>
       </div>
       <p style="color:#64748b;font-size:13px;">${[prod.brand, prod.model, prod.yearGroup, prod.category].filter(Boolean).join(" • ")}</p>
-      <img id="detailProdImg" alt="${prod.title || ""}" style="max-width:420px;width:100%;border-radius:10px;margin:10px 0;">
+      <div id="detailGalleryWrap" style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;"></div>
       ${prod.price ? `<p style="font-weight:800;font-size:16px;color:#1d4ed8;">${prod.price}</p>` : ""}
       ${prod.desc ? `<p style="font-size:14px;line-height:1.5;">${prod.desc}</p>` : ""}
       ${featuresHtml}
     </div>
   `;
-  attachSmartImageLoader(detailArea.querySelector("#detailProdImg"), prod);
+
+  const galWrap = detailArea.querySelector("#detailGalleryWrap");
+  if (galWrap && gallery.length) {
+    gallery.forEach(src => {
+      const im = document.createElement("img");
+      im.alt = prod.title || "";
+      im.style.cssText = "max-width:240px;width:100%;border-radius:10px;object-fit:cover;";
+      attachSmartImageLoader(im, { ...prod, img: src, gallery: [src], images: [src] });
+      galWrap.appendChild(im);
+    });
+  }
+
   detailArea.scrollIntoView({ behavior: "smooth" });
 }
 
@@ -736,6 +762,8 @@ document.addEventListener("DOMContentLoaded", () => {
         model,
         category,
         yearGroup,
+        img: images[0] || "",
+        gallery: images,
         images,
         price,
         desc,
