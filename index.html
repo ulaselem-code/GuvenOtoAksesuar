@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="style.css">
   <style>
     /* ==========================================================================
-       PASSAT B8 360° SPRITE GÖRÜNTÜLEYİCİ STİLLERİ
+       360° SPRITE GÖRÜNTÜLEYİCİ STİLLERİ
        ========================================================================== */
     .passat360-showcase {
       background: #ffffff;
@@ -144,8 +144,8 @@
     <!-- ÜRÜN DETAY ALANI -->
     <section class="product-detail-section" id="urunDetayAlani" style="display:none; margin-bottom:18px;"></section>
 
-    <!-- PASSAT B8 360° MULTİMEDYA İNTERAKTİF GÖRÜNÜM ALANI (Sadece Passat B8 Multimedya/Android Teyp seçildiğinde açılır) -->
-    <section class="passat360-showcase" id="passat360Showcase" style="display:none;" aria-label="Passat B8 360° Multimedya İnceleme">
+    <!-- 360° İNTERAKTİF GÖRÜNÜM ALANI -->
+    <section class="passat360-showcase" id="passat360Showcase" style="display:none;" aria-label="360° Multimedya İnceleme">
       <div class="passat360-showcase__header">
         <h2 class="passat360-showcase__title">Volkswagen Passat B8 — 360° Multimedya &amp; Kokpit İnceleme</h2>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -168,11 +168,11 @@
       </div>
     </section>
 
-    <!-- AUDI Q7 / DİĞER MODELLER 3D GÖRÜNTÜLEYİCİ ALANI -->
+    <!-- DİĞER MODELLER 3D GÖRÜNTÜLEYİCİ ALANI -->
     <section class="product-detail-section" id="viewer3DSection" style="display:none; margin-bottom:18px;">
       <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.05);">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-          <h2 id="viewer3DTitle" style="margin:0;font-size:18px;color:#0F172A;">Audi Q7 — 3D Göğüs &amp; Geniş Ekran İnceleme</h2>
+          <h2 id="viewer3DTitle" style="margin:0;font-size:18px;color:#0F172A;">3D Göğüs &amp; Geniş Ekran İnceleme</h2>
           <button type="button" class="clear-all-btn" onclick="close3DViewer()">3D Görünümü Kapat</button>
         </div>
         <div style="width:100%;height:650px;border-radius:12px;overflow:hidden;border:1px solid #CBD5E1;background:#181818;">
@@ -315,7 +315,7 @@
   </div>
 
   <!-- ==========================================================================
-       PASSAT B8 360° SPRITE GÖRÜNTÜLEYİCİ MOTORU
+       360° SPRITE GÖRÜNTÜLEYİCİ MOTORU
        ========================================================================== -->
   <script>
     (function () {
@@ -429,11 +429,55 @@
         document.querySelectorAll('.car360').forEach(initCar360);
       };
 
-      window.openPassat360Viewer = function () {
+      window.openCar360Viewer = function (config) {
         const showcase = document.getElementById('passat360Showcase');
-        if (!showcase) return;
+        const root = showcase ? showcase.querySelector('.car360') : null;
+        const titleEl = showcase ? showcase.querySelector('.passat360-showcase__title') : null;
+        if (!showcase || !root) return;
+
+        const target = config || {
+          title: 'Volkswagen Passat B8 — 360° Multimedya & Kokpit İnceleme',
+          sprite: '360/passat-b8/sprite.jpg',
+          poster: '360/passat-b8/poster.jpg',
+          ariaLabel: 'Passat B8 multimedya 360° görünüm'
+        };
+
+        if (titleEl && target.title) {
+          titleEl.textContent = target.title;
+        }
+
+        const changedSource =
+          root.dataset.sprite !== target.sprite ||
+          root.dataset.poster !== target.poster;
+
+        root.dataset.sprite = target.sprite;
+        root.dataset.poster = target.poster;
+        if (target.ariaLabel) {
+          root.setAttribute('aria-label', target.ariaLabel);
+        }
+
+        if (changedSource) {
+          root.dataset.car360Initialized = '0';
+          root.classList.remove('is-ready', 'is-touched', 'is-dragging');
+          const view = root.querySelector('.car360__view');
+          if (view) {
+            view.style.backgroundSize = 'cover';
+            view.style.backgroundPosition = 'center';
+            view.style.backgroundImage = target.poster ? `url("${target.poster}")` : '';
+          }
+        }
+
         showcase.style.display = 'block';
         window.initAllCar360();
+      };
+
+      window.openPassat360Viewer = function () {
+        window.openCar360Viewer({
+          title: 'Volkswagen Passat B8 — 360° Multimedya & Kokpit İnceleme',
+          sprite: '360/passat-b8/sprite.jpg',
+          poster: '360/passat-b8/poster.jpg',
+          ariaLabel: 'Passat B8 multimedya 360° görünüm'
+        });
       };
 
       window.closePassat360Viewer = function () {
@@ -442,17 +486,13 @@
       };
 
       window.isPassatB8MultimediaTitle = function (text) {
+        if (typeof window.getCar360Config === 'function') {
+          return Boolean(window.getCar360Config(text));
+        }
         const normalized = (text || '').toLocaleLowerCase('tr-TR');
         const hasPassat = normalized.includes('passat');
-        const hasMultimediaOrB8 =
-          normalized.includes('b8') ||
-          normalized.includes('multimedya') ||
-          normalized.includes('multimedia') ||
-          normalized.includes('android') ||
-          normalized.includes('teyp') ||
-          normalized.includes('ekran') ||
-          normalized.includes('carplay');
-        return hasPassat && hasMultimediaOrB8;
+        const hasQ7 = normalized.includes('q7') && (normalized.includes('2010') || normalized.includes('2015'));
+        return hasPassat || hasQ7;
       };
 
       function syncPassat360VisibilityFromDetail() {
@@ -469,8 +509,12 @@
         const headingEl = detailEl.querySelector('h1, h2, h3, .detail-title, .product-title');
         const checkText = headingEl ? headingEl.textContent : detailEl.textContent.slice(0, 260);
 
-        if (window.isPassatB8MultimediaTitle(checkText)) {
-          window.openPassat360Viewer();
+        const cfg = typeof window.getCar360Config === 'function'
+          ? window.getCar360Config(checkText)
+          : null;
+
+        if (cfg) {
+          window.openCar360Viewer(cfg);
         } else {
           window.closePassat360Viewer();
         }
@@ -491,8 +535,11 @@
         document.addEventListener('click', function (e) {
           const card = e.target.closest('.product-card, .catalog-card, .urun-kart');
           if (card) {
-            if (window.isPassatB8MultimediaTitle(card.textContent)) {
-              setTimeout(window.openPassat360Viewer, 0);
+            const cfg = typeof window.getCar360Config === 'function'
+              ? window.getCar360Config(card.textContent)
+              : null;
+            if (cfg) {
+              setTimeout(function () { window.openCar360Viewer(cfg); }, 0);
             } else {
               window.closePassat360Viewer();
             }
