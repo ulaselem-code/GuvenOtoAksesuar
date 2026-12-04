@@ -32,7 +32,7 @@
   <section class="go-hero-banner">
     <div class="go-hero-content">
       <h1 class="go-hero-title">Araç Modelinize Özel Multimedya, Body Kit &amp; Detay</h1>
-      <p class="go-hero-desc">Marka ve model seçerek uyumlu ürünleri inceleyin; Passat B8 Android Teyip seçiminde 360° kokpit görünümünü açın.</p>
+      <p class="go-hero-desc">Marka ve model seçerek uyumlu ürünleri inceleyin; Passat B8 multimedya seçiminde 360° kokpit görünümünü açın.</p>
 
       <div class="go-car-finder" id="aracimiBulSection">
         <select id="goCarBrand" onchange="onGoBrandChange()">
@@ -51,7 +51,7 @@
     <div class="go-hero-visual">
       <div class="go-stat-card">
         <strong>360°</strong>
-        <span>Passat B8 Android Teyip Görünümü</span>
+        <span>Passat B8 Multimedya Görünümü</span>
       </div>
     </div>
   </section>
@@ -65,48 +65,7 @@
   </div>
 
   <section class="catalog-section" id="katalog-alani">
-
     <section class="product-detail-section" id="urunDetayAlani" style="display:none; margin-bottom:18px;"></section>
-
-    <section class="passat360-showcase" id="passat360Showcase" style="display:none;" aria-label="360° Multimedya İnceleme">
-      <div class="passat360-showcase__header">
-        <h2 class="passat360-showcase__title">Volkswagen Passat B8 — 360° Multimedya &amp; Kokpit İnceleme</h2>
-        <div class="passat360-showcase__actions">
-          <span class="passat360-showcase__badge">360° İnteraktif Görünüm</span>
-          <button type="button" class="clear-all-btn" onclick="closePassat360Viewer()">360° Görünümü Kapat</button>
-        </div>
-      </div>
-
-      <div class="car360"
-           data-sprite="360/passat-b8/sprite.jpg"
-           data-poster="360/passat-b8/poster.jpg"
-           data-frames="48"
-           data-cols="8"
-           data-rows="6"
-           tabindex="0"
-           aria-label="Passat B8 multimedya 360° görünüm">
-        <div class="car360__view"></div>
-        <div class="car360__hint"><span>↔</span> Sürükleyerek inceleyin</div>
-        <div class="car360__loader"></div>
-      </div>
-    </section>
-
-    <section class="product-detail-section" id="viewer3DSection" style="display:none; margin-bottom:18px;">
-      <div class="viewer3d-card">
-        <div class="viewer3d-header">
-          <h2 id="viewer3DTitle">3D Göğüs &amp; Geniş Ekran İnceleme</h2>
-          <button type="button" class="clear-all-btn" onclick="close3DViewer()">3D Görünümü Kapat</button>
-        </div>
-        <div class="viewer3d-frame-wrap">
-          <iframe
-            id="dashboard3DFrame"
-            src=""
-            allow="fullscreen"
-            loading="lazy"
-          ></iframe>
-        </div>
-      </div>
-    </section>
 
     <div class="catalog-header">
       <h2 class="selected-vehicle-heading" id="selectedVehicleTitle">Tüm Parça, Aksesuar &amp; Yıkama Hizmetleri</h2>
@@ -133,6 +92,31 @@
             <div id="mmUnitButtons" class="mm-btn-group"></div>
           </div>
         </div>
+
+        <!-- Passat B8 Multimedya seçildiğinde görünür -->
+        <section class="passat360-showcase" id="passat360Showcase" style="display:none;" aria-label="360° Multimedya İnceleme">
+          <div class="passat360-showcase__header">
+            <h3 class="passat360-showcase__title">Volkswagen Passat B8 — 360° Multimedya &amp; Kokpit İnceleme</h3>
+            <div class="passat360-showcase__actions">
+              <span class="passat360-showcase__badge">360° İnteraktif Görünüm</span>
+              <button type="button" class="clear-all-btn" onclick="closePassat360Viewer()">360° Görünümü Kapat</button>
+            </div>
+          </div>
+
+          <div class="car360"
+               id="passatB8Car360"
+               data-sprite="360/passat-b8/sprite.jpg"
+               data-poster="360/passat-b8/poster.jpg"
+               data-frames="48"
+               data-cols="8"
+               data-rows="6"
+               tabindex="0"
+               aria-label="Passat B8 multimedya 360° görünüm">
+            <div class="car360__view"></div>
+            <div class="car360__hint"><span>↔</span> Sürükleyerek inceleyin</div>
+            <div class="car360__loader"></div>
+          </div>
+        </section>
 
         <div class="catalog-grid" id="catalogGrid"></div>
       </div>
