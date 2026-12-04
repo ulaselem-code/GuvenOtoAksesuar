@@ -25,39 +25,6 @@ const DEFAULT_CAR_DATA = {
 
 const carData = window.CAR_DATA || DEFAULT_CAR_DATA;
 
-function makeThumb(label, bg1, bg2) {
-  const shortLabel = String(label || "URUN").slice(0, 26);
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='${encodeURIComponent(bg1)}'/><stop offset='100%25' stop-color='${encodeURIComponent(bg2)}'/></linearGradient></defs><rect width='640' height='360' fill='url(%23g)'/><rect x='24' y='24' width='592' height='312' rx='18' fill='none' stroke='rgba(255,255,255,0.22)' stroke-width='2'/><text x='320' y='168' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='22' font-weight='800'>${encodeURIComponent(shortLabel)}</text><text x='320' y='204' text-anchor='middle' fill='rgba(255,255,255,0.78)' font-family='Inter,Arial,sans-serif' font-size='14'>GUVEN OTO KATALOG</text></svg>`;
-  return `data:image/svg+xml;utf8,${svg}`;
-}
-
-const STARTER_PRODUCTS = [
-  {
-    id: "starter_passat_android",
-    title: "Volkswagen Passat B8 Android Multimedya",
-    brand: "Volkswagen",
-    model: "Passat B8",
-    category: "Multimedya",
-    yearGroup: "2015 - 2023",
-    images: [makeThumb("PASSAT B8 ANDROID TEYIP", "#0f172a", "#1d4ed8")],
-    price: "12.500 TL",
-    desc: "Passat B8 kasa ile birebir uyumlu çerçeve ve soket seti, kablosuz CarPlay ve Android Auto destekli multimedya ünitesi.",
-    features: ["Kablosuz CarPlay & Android Auto", "Orijinal direksiyon ve park sensörü uyumu", "Hızlı IPS dokunmatik ekran"]
-  },
-  {
-    id: "starter_passat_carplay",
-    title: "Volkswagen Passat B8 CarPlay Çerçeve Seti",
-    brand: "Volkswagen",
-    model: "Passat B8",
-    category: "Multimedya",
-    yearGroup: "2015 - 2023",
-    images: [makeThumb("PASSAT B8 CARPLAY SET", "#1e293b", "#2563eb")],
-    price: "10.800 TL",
-    desc: "Passat B8 kokpit hatlarına uyumlu multimedya ve özel kalıp çerçeve kiti.",
-    features: ["Birebir kokpit uyumu", "Geri görüş kamera girişi", "Bluetooth & GPS navigasyon"]
-  }
-];
-
 const CATEGORIES = [
   "Tümü",
   "Multimedya",
@@ -77,6 +44,72 @@ let activeMmUnit = "";
 let isStaffLoggedIn = false;
 let uploadedFileBase64 = "";
 
+function slugifyPath(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/ğ/g, "g")
+    .replace(/ü/g, "u")
+    .replace(/ş/g, "s")
+    .replace(/ı/g, "i")
+    .replace(/ö/g, "o")
+    .replace(/ç/g, "c")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function getCandidateImages(prod) {
+  const candidates = [];
+
+  if (Array.isArray(prod.images)) {
+    prod.images.forEach(item => {
+      if (typeof item === "string" && item.trim()) {
+        candidates.push(item.trim());
+      }
+    });
+  }
+
+  if (typeof prod.image === "string" && prod.image.trim()) {
+    candidates.push(prod.image.trim());
+  }
+
+  const brandSlug = slugifyPath(prod.brand);
+  const modelSlug = slugifyPath(prod.model);
+  const titleSlug = slugifyPath(prod.title);
+  const catSlug = slugifyPath(prod.category);
+
+  const bases = [brandSlug, modelSlug, `${brandSlug}-${modelSlug}`, titleSlug, catSlug].filter(Boolean);
+  const folders = ["", "images/", "img/", "assets/", "gorseller/", "urunler/"];
+  const exts = [".jpg", ".jpeg", ".png", ".webp"];
+
+  bases.forEach(base => {
+    folders.forEach(folder => {
+      exts.forEach(ext => {
+        candidates.push(`${folder}${base}${ext}`);
+      });
+    });
+  });
+
+  return [...new Set(candidates)];
+}
+
+function attachSmartImageLoader(imgEl, prod) {
+  const list = getCandidateImages(prod);
+  if (!imgEl || list.length === 0) return;
+
+  let idx = 0;
+  imgEl.src = list[idx];
+
+  imgEl.onerror = function () {
+    idx += 1;
+    if (idx < list.length) {
+      imgEl.src = list[idx];
+    } else {
+      imgEl.onerror = null;
+      imgEl.style.display = "none";
+    }
+  };
+}
+
 function getProducts() {
   const extra = Array.isArray(window.EXTRA_PRODUCTS) ? window.EXTRA_PRODUCTS : [];
   let custom = [];
@@ -84,7 +117,7 @@ function getProducts() {
     const saved = JSON.parse(localStorage.getItem("guvenOtoProducts") || "[]");
     if (Array.isArray(saved)) custom = saved;
   } catch (_) {}
-  return [...custom, ...extra, ...STARTER_PRODUCTS];
+  return [...custom, ...extra];
 }
 
 function saveCustomProducts(list) {
@@ -226,7 +259,6 @@ window.applyGoCarFilter = function () {
   renderCatalog();
 };
 
-/* 360° Sprite Görüntüleyici */
 function initCar360(root) {
   if (!root || root.dataset.car360Initialized === "1") return;
   root.dataset.car360Initialized = "1";
@@ -443,16 +475,6 @@ function renderSidebarCategories() {
   });
 }
 
-function getProductImage(prod) {
-  if (Array.isArray(prod.images) && prod.images.length > 0 && prod.images[0]) {
-    return prod.images[0];
-  }
-  if (typeof prod.image === "string" && prod.image.trim()) {
-    return prod.image.trim();
-  }
-  return makeThumb(prod.title || prod.model || prod.category || "URUN", "#1e293b", "#334155");
-}
-
 function renderCatalog() {
   const grid = document.getElementById("catalogGrid");
   const countBadge = document.getElementById("productCountBadge");
@@ -519,21 +541,14 @@ function renderCatalog() {
   list.forEach(prod => {
     const card = document.createElement("div");
     card.className = "catalog-card";
-    const imgSrc = getProductImage(prod);
     card.innerHTML = `
       <div class="catalog-card-img-wrap">
-        <img src="${imgSrc}" alt="${prod.title || ""}" loading="lazy">
+        <img alt="${prod.title || ""}" loading="lazy">
       </div>
       <h3 class="catalog-card-title">${prod.title || "Ürün"}</h3>
       <div class="catalog-card-meta">${[prod.brand, prod.model, prod.category].filter(Boolean).join(" • ")}</div>
     `;
-    const imgEl = card.querySelector("img");
-    if (imgEl) {
-      imgEl.onerror = () => {
-        imgEl.onerror = null;
-        imgEl.src = makeThumb(prod.title || "URUN", "#1e293b", "#475569");
-      };
-    }
+    attachSmartImageLoader(card.querySelector("img"), prod);
     card.onclick = () => openProductDetail(prod);
     grid.appendChild(card);
   });
@@ -555,12 +570,13 @@ function openProductDetail(prod) {
         <button type="button" class="clear-all-btn" onclick="closeProductDetail()">Kapat</button>
       </div>
       <p style="color:#64748b;font-size:13px;">${[prod.brand, prod.model, prod.yearGroup, prod.category].filter(Boolean).join(" • ")}</p>
-      <img src="${getProductImage(prod)}" alt="${prod.title || ""}" style="max-width:420px;width:100%;border-radius:10px;margin:10px 0;">
+      <img id="detailProdImg" alt="${prod.title || ""}" style="max-width:420px;width:100%;border-radius:10px;margin:10px 0;">
       ${prod.price ? `<p style="font-weight:800;font-size:16px;color:#1d4ed8;">${prod.price}</p>` : ""}
       ${prod.desc ? `<p style="font-size:14px;line-height:1.5;">${prod.desc}</p>` : ""}
       ${featuresHtml}
     </div>
   `;
+  attachSmartImageLoader(detailArea.querySelector("#detailProdImg"), prod);
   detailArea.scrollIntoView({ behavior: "smooth" });
 }
 
