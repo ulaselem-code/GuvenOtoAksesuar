@@ -89,13 +89,8 @@ const CAR360_VIEWS = {
 window.CAR360_VIEWS = CAR360_VIEWS;
 window.CAR360_PRESETS = CAR360_VIEWS;
 
+/* 360° kokpit görüntüleyici geçici olarak devre dışı (kaldırıldı). */
 function getCar360Config(product) {
-    if (!product) return null;
-    if (product.view360 && CAR360_VIEWS[product.view360]) return CAR360_VIEWS[product.view360];
-    if (typeof window.isPassatB8MultimediaTitle === "function"
-        && window.isPassatB8MultimediaTitle(`${product.title} ${product.brand} ${product.model} ${product.yearGroup || ""}`)) {
-        return CAR360_VIEWS["passat-b8"];
-    }
     return null;
 }
 window.getCar360Config = getCar360Config;

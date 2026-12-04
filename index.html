@@ -207,6 +207,7 @@
       100% { transform: translateX(400%); }
     }
   </style>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
 
@@ -219,51 +220,6 @@
 
     <!-- ÜRÜN DETAY ALANI -->
     <section class="product-detail-section" id="urunDetayAlani" style="display:none; margin-bottom:18px;"></section>
-
-    <!-- 360° MULTİMEDYA İNTERAKTİF GÖRÜNÜM ALANI (Araç seçildiğinde ilgili modelin sprite'ı açılır) -->
-    <section class="passat360-showcase" id="car360Showcase" style="display:none;" aria-label="360° Multimedya İnceleme">
-      <div class="passat360-showcase__header">
-        <h2 class="passat360-showcase__title" id="car360Title">360° Multimedya &amp; Kokpit İnceleme</h2>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="passat360-showcase__badge">360° İnteraktif Görünüm</span>
-          <button type="button" class="clear-all-btn" onclick="closeCar360Viewer()">360° Görünümü Kapat</button>
-        </div>
-      </div>
-
-      <div class="car360" id="car360Root" tabindex="0" role="img" aria-label="360 derece kokpit görünümü">
-        <div class="car360__view"></div>
-        <div class="car360__modes" id="car360Modes" role="tablist" aria-label="Görünüm modu">
-          <button type="button" data-mode="spin" role="tab" aria-selected="true">360° Döndür</button>
-          <button type="button" data-mode="hd" role="tab" aria-selected="false">HD Derinlik</button>
-        </div>
-        <div class="car360__hint"><span>↔</span> Sürükleyin • Tekerlekle yakınlaştırın</div>
-        <div class="car360__zoom" aria-label="Yakınlaştırma">
-          <button type="button" data-zoom="in" title="Yakınlaştır" aria-label="Yakınlaştır">+</button>
-          <button type="button" data-zoom="out" title="Uzaklaştır" aria-label="Uzaklaştır">−</button>
-          <button type="button" data-zoom="reset" title="Sıfırla" aria-label="Sıfırla">⤢</button>
-        </div>
-        <div class="car360__loader"></div>
-      </div>
-    </section>
-
-    <!-- AUDI Q7 / DİĞER MODELLER 3D GÖRÜNTÜLEYİCİ ALANI -->
-    <section class="product-detail-section" id="viewer3DSection" style="display:none; margin-bottom:18px;">
-      <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.05);">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-          <h2 id="viewer3DTitle" style="margin:0;font-size:18px;color:#0F172A;">Audi Q7 — 3D Göğüs &amp; Geniş Ekran İnceleme</h2>
-          <button type="button" class="clear-all-btn" onclick="close3DViewer()">3D Görünümü Kapat</button>
-        </div>
-        <div style="width:100%;height:650px;border-radius:12px;overflow:hidden;border:1px solid #CBD5E1;background:#181818;">
-          <iframe
-            id="dashboard3DFrame"
-            src=""
-            style="width:100%;height:100%;border:0;"
-            allow="fullscreen"
-            loading="lazy"
-          ></iframe>
-        </div>
-      </div>
-    </section>
 
     <!-- KATALOG BAŞLIK VE ÜRÜN KARTLARI -->
     <div class="catalog-header">
@@ -303,6 +259,20 @@
       </div>
       <p class="go-feature-note">Not: Yönetmelik gereği ön yan camlarda en az %70 ışık geçirgenliği (%30 ton) zorunludur. %05–%20 tonlar genellikle arka yan ve arka camlarda tercih edilir.</p>
 
+      <h3 class="go-feature-subtitle">Araç Üzerinde Ton Farkları</h3>
+      <div class="go-film-cars">
+        <figure style="--a:.86"><img src="site-gorseller/cam-filmi.webp" alt="Cam filmi %05" loading="lazy"><span class="go-film-car-tint"></span><figcaption>%05</figcaption></figure>
+        <figure style="--a:.74"><img src="site-gorseller/cam-filmi.webp" alt="Cam filmi %15" loading="lazy"><span class="go-film-car-tint"></span><figcaption>%15</figcaption></figure>
+        <figure style="--a:.62"><img src="site-gorseller/cam-filmi.webp" alt="Cam filmi %20" loading="lazy"><span class="go-film-car-tint"></span><figcaption>%20</figcaption></figure>
+        <figure style="--a:.46"><img src="site-gorseller/cam-filmi.webp" alt="Cam filmi %35" loading="lazy"><span class="go-film-car-tint"></span><figcaption>%35</figcaption></figure>
+        <figure style="--a:.30"><img src="site-gorseller/cam-filmi.webp" alt="Cam filmi %50" loading="lazy"><span class="go-film-car-tint"></span><figcaption>%50</figcaption></figure>
+      </div>
+
+      <div class="go-film-photos">
+        <figure><img src="site-gorseller/cam-filmi.webp" alt="Cam filmi uygulanmış araç" loading="lazy"><figcaption>Cam Filmi Uygulaması</figcaption></figure>
+        <figure><img src="site-gorseller/cam-filmi-uygulama.webp" alt="Cam filmi montajı" loading="lazy"><figcaption>Profesyonel Montaj</figcaption></figure>
+      </div>
+
       <div class="go-feature-actions">
         <a class="go-feature-cta" href="tel:05000000000">📞 Fiyat &amp; Randevu</a>
         <a class="go-feature-cta ghost" href="#hakkimizda">Çalışma Saatlerimiz</a>
@@ -318,45 +288,68 @@
         <h2>Cam Kireç &amp; Su Lekesi Temizliği</h2>
         <p>Musluk suyunun camda bıraktığı kireç, su lekesi ve mat izleri özel ürün ve polisajla gideriyoruz; ardından su itici koruma uyguluyoruz.</p>
       </div>
-      <div class="go-ba-slider" style="--pos:50%" aria-label="Kireç temizliği öncesi sonrası karşılaştırma">
-        <img class="go-ba-img" src="Cam%20temizli%C4%9Fi.webp" alt="Temiz cam sonrası" loading="lazy">
-        <div class="go-ba-layer">
-          <img class="go-ba-img" src="Cam%20temizli%C4%9Fi.webp" alt="Kireçli cam öncesi" loading="lazy">
-          <span class="go-ba-spots"></span>
+      <div class="go-kirec-grid">
+        <div class="go-3d-card">
+          <model-viewer class="go-3d-viewer"
+            src="3d/audi-q7.glb"
+            alt="3D araç modeli — camları inceleyin"
+            camera-controls auto-rotate
+            auto-rotate-delay="500" rotation-per-second="18deg"
+            shadow-intensity="0.9" exposure="1.05"
+            camera-orbit="20deg 72deg 115%"
+            loading="lazy" reveal="auto">
+            <div class="go-3d-badge" slot="progress-bar">3D model yükleniyor…</div>
+          </model-viewer>
+          <p class="go-feature-note">Aracı 3D olarak döndürüp camlarını yakınlaştırarak inceleyebilirsiniz.</p>
         </div>
-        <span class="go-ba-tag go-ba-tag-left">ÖNCESİ • Kireç &amp; Su Lekesi</span>
-        <span class="go-ba-tag go-ba-tag-right">SONRASI • Temiz &amp; Su İtici</span>
-        <div class="go-ba-divider"></div>
-        <div class="go-ba-handle">⇄</div>
-        <input class="go-ba-range" type="range" min="0" max="100" value="50" aria-label="Öncesi sonrası karşılaştırma kaydırıcısı"
-               oninput="this.closest('.go-ba-slider').style.setProperty('--pos', this.value + '%')">
+        <div class="go-ba-col">
+          <div class="go-ba-slider" style="--pos:50%" aria-label="Kireç temizliği öncesi sonrası karşılaştırma">
+            <img class="go-ba-img" src="Cam%20temizli%C4%9Fi.webp" alt="Temiz cam sonrası" loading="lazy">
+            <div class="go-ba-layer">
+              <img class="go-ba-img" src="Cam%20temizli%C4%9Fi.webp" alt="Kireçli cam öncesi" loading="lazy">
+              <span class="go-ba-spots"></span>
+            </div>
+            <span class="go-ba-tag go-ba-tag-left">ÖNCESİ • Kireç &amp; Su Lekesi</span>
+            <span class="go-ba-tag go-ba-tag-right">SONRASI • Temiz &amp; Su İtici</span>
+            <div class="go-ba-divider"></div>
+            <div class="go-ba-handle">⇄</div>
+            <input class="go-ba-range" type="range" min="0" max="100" value="50" aria-label="Öncesi sonrası karşılaştırma kaydırıcısı"
+                   oninput="this.closest('.go-ba-slider').style.setProperty('--pos', this.value + '%')">
+          </div>
+          <p class="go-feature-note">Karşılaştırmak için ortadaki tutamacı sağa-sola kaydırın.</p>
+        </div>
       </div>
-      <p class="go-feature-note">Karşılaştırmak için ortadaki tutamacı sağa-sola kaydırın.</p>
     </div>
   </section>
 
   <!-- SES SİSTEMLERİ HİZMET ALANI -->
   <section class="go-feature-section" id="ses-sistemleri" aria-label="Ses Sistemleri">
     <div class="go-feature-inner">
-      <div class="go-feature-head">
-        <span class="go-feature-badge">🔊 SES SİSTEMLERİ</span>
-        <h2>Araç Ses Sistemleri &amp; Ses Yalıtımı</h2>
-        <p>Net ve güçlü ses için profesyonel ses sistemi kurulumu. Aracınıza uygun amfi, subwoofer ve hoparlör seçimiyle montaj.</p>
-      </div>
-      <div class="go-service-grid">
-        <div class="go-service-item"><span class="go-service-ico">🔈</span><h3>Komponent &amp; Koaksiyel Hoparlör</h3><p>Kapı ve arka hoparlör yenileme, temiz orta-yüksek sesler.</p></div>
-        <div class="go-service-item"><span class="go-service-ico">🎚️</span><h3>Amfi &amp; DSP</h3><p>Güçlü amfi ve DSP ile profesyonel ses ayarı ve denge.</p></div>
-        <div class="go-service-item"><span class="go-service-ico">🔊</span><h3>Subwoofer &amp; Bass</h3><p>Derin ve tok bas için araç içi/özde subwoofer uygulaması.</p></div>
-        <div class="go-service-item"><span class="go-service-ico">🛠️</span><h3>Ses Yalıtımı</h3><p>Kapı ve zemin yalıtımı ile yüksek ses kalitesi.</p></div>
-      </div>
-      <div class="go-feature-actions">
-        <a class="go-feature-cta" href="tel:05000000000">📞 Ses Sistemi Danışmanlığı</a>
+      <div class="go-ses-grid">
+        <div>
+          <div class="go-feature-head">
+            <span class="go-feature-badge">🔊 SES SİSTEMLERİ</span>
+            <h2>Araç Ses Sistemleri</h2>
+            <p>Net ve güçlü ses için profesyonel ses sistemi kurulumu. Aracınıza uygun amfi, subwoofer ve hoparlör seçimiyle montaj ve ince ayar.</p>
+          </div>
+          <div class="go-service-grid go-service-grid-3">
+            <div class="go-service-item"><span class="go-service-ico">🔈</span><h3>Komponent &amp; Koaksiyel Hoparlör</h3><p>Kapı ve arka hoparlör yenileme, temiz orta-yüksek sesler.</p></div>
+            <div class="go-service-item"><span class="go-service-ico">🎚️</span><h3>Amfi &amp; DSP</h3><p>Güçlü amfi ve DSP ile profesyonel ses ayarı ve denge.</p></div>
+            <div class="go-service-item"><span class="go-service-ico">🔊</span><h3>Subwoofer &amp; Bass</h3><p>Derin ve tok bas için araç içi/özde subwoofer uygulaması.</p></div>
+          </div>
+          <div class="go-feature-actions">
+            <a class="go-feature-cta" href="tel:05000000000">📞 Ses Sistemi Danışmanlığı</a>
+          </div>
+        </div>
+        <figure class="go-ses-photo">
+          <img src="site-gorseller/ses-sistemi.webp" alt="Araç ses sistemi uygulaması" loading="lazy">
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- UYGULAMA GALERİSİ -->
-  <section class="go-feature-section alt" id="galeri" aria-label="Uygulama ve ürün galerisi">
+  <!-- UYGULAMA GALERİSİ (uygun görseller gelene kadar gizli) -->
+  <section class="go-feature-section alt" id="galeri" style="display:none;" aria-label="Uygulama ve ürün galerisi">
     <div class="go-feature-inner">
       <div class="go-feature-head">
         <span class="go-feature-badge">📸 GALERİ</span>
@@ -364,18 +357,14 @@
         <p>Multimedya, yan basamak, body kit, aksesuar ve temizlik hizmetlerimizden örnekler.</p>
       </div>
       <div class="go-gallery-grid">
-        <figure><span class="go-gallery-ico">📺</span><img src="9%20inch.webp" alt="9 inç multimedya" loading="lazy"><figcaption>9" Multimedya Ekran</figcaption></figure>
-        <figure><span class="go-gallery-ico">📺</span><img src="10%20inch.webp" alt="10 inç multimedya" loading="lazy"><figcaption>10" Multimedya Ekran</figcaption></figure>
-        <figure><span class="go-gallery-ico">🧭</span><img src="bu%20arac%C4%B1n%203%20d%20g%C3%B6%C4%9F%C3%BCs%20resmi.svg" alt="3D göğüs görünümü" loading="lazy"><figcaption>3D Kokpit Görünümü</figcaption></figure>
-        <figure><span class="go-gallery-ico">🚘</span><img src="360/audi-q7/hd-kokpit.webp" alt="Multimedya kokpit uygulaması" loading="lazy"><figcaption>Multimedya &amp; Kokpit</figcaption></figure>
-        <figure><span class="go-gallery-ico">🪜</span><img src="yan%20basamak.webp" alt="yan basamak" loading="lazy"><figcaption>4x4 &amp; Yan Basamak</figcaption></figure>
-        <figure><span class="go-gallery-ico">🏎️</span><img src="body%20kit.webp" alt="body kit" loading="lazy"><figcaption>Body Kit</figcaption></figure>
-        <figure><span class="go-gallery-ico">🧰</span><img src="tavan%20%C3%BCr%C3%BCnleri.webp" alt="tavan ürünleri" loading="lazy"><figcaption>Tavan Ürünleri</figcaption></figure>
-        <figure><span class="go-gallery-ico">🛡️</span><img src="dodik.webp" alt="dodik" loading="lazy"><figcaption>Dodik &amp; Koruma</figcaption></figure>
-        <figure><span class="go-gallery-ico">✨</span><img src="ara%C3%A7%20aksesuarlar%C4%B1.webp" alt="araç aksesuarları" loading="lazy"><figcaption>Araç Aksesuarı</figcaption></figure>
-        <figure><span class="go-gallery-ico">🔩</span><img src="arka%20koruma.webp" alt="arka koruma" loading="lazy"><figcaption>Arka Koruma</figcaption></figure>
-        <figure><span class="go-gallery-ico">🚙</span><img src="%C3%B6n%20koruma%20.webp" alt="ön koruma" loading="lazy"><figcaption>Ön Koruma</figcaption></figure>
-        <figure><span class="go-gallery-ico">💧</span><img src="kire%C3%A7.webp" alt="cam kireç temizliği" loading="lazy"><figcaption>Cam Kireç Temizliği</figcaption></figure>
+        <figure><span class="go-gallery-ico">📺</span><img src="site-gorseller/galeri-kokpit1.webp" alt="Multimedya kokpit" loading="lazy"><figcaption>Multimedya &amp; Kokpit</figcaption></figure>
+        <figure><span class="go-gallery-ico">🧭</span><img src="site-gorseller/galeri-kokpit2.webp" alt="Gösterge paneli" loading="lazy"><figcaption>Gösterge Paneli</figcaption></figure>
+        <figure><span class="go-gallery-ico">🖥️</span><img src="site-gorseller/galeri-gosterge.webp" alt="Multimedya ekran" loading="lazy"><figcaption>Multimedya Ekran</figcaption></figure>
+        <figure><span class="go-gallery-ico">🎛️</span><img src="site-gorseller/galeri-direksiyon.webp" alt="Direksiyon kumanda" loading="lazy"><figcaption>Direksiyon Kumanda</figcaption></figure>
+        <figure><span class="go-gallery-ico">🚘</span><img src="site-gorseller/galeri-icmekan.webp" alt="Araç iç mekan" loading="lazy"><figcaption>İç Kuaför &amp; Detay</figcaption></figure>
+        <figure><span class="go-gallery-ico">🫧</span><img src="site-gorseller/galeri-yikama.webp" alt="Oto yıkama" loading="lazy"><figcaption>Oto Yıkama</figcaption></figure>
+        <figure><span class="go-gallery-ico">💡</span><img src="site-gorseller/galeri-far-detay.webp" alt="Far ve aydınlatma" loading="lazy"><figcaption>Far &amp; Aydınlatma</figcaption></figure>
+        <figure><span class="go-gallery-ico">✨</span><img src="site-gorseller/galeri-luxury.webp" alt="Araç detay" loading="lazy"><figcaption>Araç Detay</figcaption></figure>
       </div>
     </div>
   </section>
