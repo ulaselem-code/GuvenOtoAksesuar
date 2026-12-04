@@ -293,6 +293,7 @@ const HEADER_NAV_ITEMS = [
     { label: "Ses Sistemleri", anchor: "ses-sistemleri" },
     { label: "Yan Basamak", filterValue: "Yan Basamak" },
     { label: "Body Kit", filterValue: "Body Kit" },
+    { label: "Body Kit 3D", anchor: "bodykit-3d" },
     { label: "Aksesuarlar", filterValue: "Araç Aksesuarları" },
     { label: "Oto Yıkama", filterValue: "Oto Yıkama" },
     { label: "Cam Kireç Temizliği", filterValue: "Cam Kireç Temizliği" }
@@ -304,6 +305,7 @@ const SIDE_CATEGORIES = [
     { name: "Ses Sistemleri", anchor: "ses-sistemleri", icon: "🔊" },
     { name: "Yan Basamak", filterValue: "Yan Basamak", icon: "🪜" },
     { name: "Body Kit", filterValue: "Body Kit", icon: "🏎️" },
+    { name: "Body Kit 3D", anchor: "bodykit-3d", icon: "🧊" },
     { name: "Aksesuarlar", filterValue: "Araç Aksesuarları", icon: "✨" },
     { name: "Oto Yıkama", filterValue: "Oto Yıkama", icon: "🫧" },
     { name: "Cam Kireç Temizliği", filterValue: "Cam Kireç Temizliği", icon: "💧" },
@@ -1119,10 +1121,20 @@ function getProducts() {
     try {
         const saved = JSON.parse(localStorage.getItem("guvenOtoProducts") || "[]");
         const base = Array.isArray(saved) && saved.length > 0 ? [...saved, ...defaultProducts] : [...defaultProducts];
-        return [...base, ...extras];
+        return applyMultimediaMain([...base, ...extras]);
     } catch (_) {
-        return [...defaultProducts, ...extras];
+        return applyMultimediaMain([...defaultProducts, ...extras]);
     }
+}
+
+// Multimedia: galerideki "araca takili" fotoğrafı ana görsel yapar
+function applyMultimediaMain(list) {
+    const mm = window.MM_MAIN;
+    if (!mm) return list;
+    for (const p of list) {
+        if (mm[p.id] && p.img !== mm[p.id]) p.img = mm[p.id];
+    }
+    return list;
 }
 
 function saveCustomProducts(list) {
@@ -1160,6 +1172,7 @@ document.addEventListener("DOMContentLoaded", () => {
     safeRun(renderCatalog);
     safeRun(handleFileInput);
     safeRun(bindModals);
+    safeRun(initBodyKit3D);
 });
 
 function hideLegacyTopVehicleFinder() {
@@ -2316,6 +2329,41 @@ function yearGroupsMatch(a, b) {
     return false;
 }
 
+function pickCarModel(title) {
+    const t = (title || "").toLocaleLowerCase("tr-TR");
+    if (/(pickup|kamyonet|kamyon|ranger|hilux|\bl200\b|d-?max|amarok|navara|fullback|titano)/.test(t)) return { src: "3d/cars/arac-pickup.glb", label: "Pickup" };
+    if (/(suv|jip|jeep|crossover|\bq[3578]\b|touareg|tiguan|\bx[1-7]\b|pajero|duster|kuga|sportage|tucson|santa ?fe|cr-?v|rav4|outlander|vitara)/.test(t)) return { src: "3d/cars/arac-suv.glb", label: "SUV" };
+    if (/(spor|sport|coupe|kupe|\bgt\b|gti|\bm[34]\b|\brs\b|camaro|mustang|panamera|corvette)/.test(t)) return { src: "3d/cars/arac-spor.glb", label: "Spor" };
+    if (/(van|panelvan|transporter|caravelle|\bvito\b|sprinter|minib|doblo|berlingo|partner|rifter|caddy|tourneo|expert|jumpy)/.test(t)) return { src: "3d/cars/arac-van.glb", label: "Van" };
+    if (/(hatchback|\bhb\b|fiesta|polo|clio|golf|corsa|\bi20\b|ibiza|\b208\b|\b207\b|punto|yaris)/.test(t)) return { src: "3d/cars/arac-hatchback.glb", label: "Hatchback" };
+    return { src: "3d/cars/arac-sedan.glb", label: "Sedan" };
+}
+
+window.selectBodyKit3D = function (src) {
+    const viewer = document.getElementById("bk3dViewer");
+    if (viewer && src) viewer.setAttribute("src", src);
+    document.querySelectorAll("#bk3dTabs .go-bk3d-tab").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-car") === src);
+    });
+    const section = document.getElementById("bodykit-3d");
+    if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+window.openProduct3D = function (id) {
+    const p = getProducts().find((item) => Number(item.id) === Number(id));
+    if (!p) return;
+    const car = pickCarModel(p.title);
+    window.selectBodyKit3D(car.src);
+};
+
+function initBodyKit3D() {
+    document.querySelectorAll("#bk3dTabs .go-bk3d-tab").forEach((b) => {
+        if (b.dataset.bound) return;
+        b.dataset.bound = "1";
+        b.addEventListener("click", () => window.selectBodyKit3D(b.getAttribute("data-car")));
+    });
+}
+
 function renderCatalog() {
     const grid = document.getElementById("catalogGrid");
     const titleEl = document.getElementById("selectedVehicleTitle");
@@ -2422,6 +2470,7 @@ window.openProductDetail = function (id) {
 
     const images = Array.isArray(product.gallery) && product.gallery.length > 0 ? product.gallery : [product.img];
     const car360 = getCar360Config(product);
+    const detailCar = product.category === "Body Kit" ? pickCarModel(product.title) : null;
 
     const waText = encodeURIComponent(`Merhaba Güven Oto, "${product.title}" (${product.code || ""}) hakkında bilgi ve fiyat almak istiyorum.`);
 
@@ -2466,6 +2515,14 @@ window.openProductDetail = function (id) {
                     </div>
                 </div>
             </div>
+            ${detailCar ? `
+            <div style="margin-top:18px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+                    <span style="font-size:13px;font-weight:800;color:#0F172A;">🏎️ Araç Üzerinde 3D Görünüm (${detailCar.label})</span>
+                    <span style="font-size:11px;color:#94A3B8;">Temsili 3D araç modeli</span>
+                </div>
+                <model-viewer src="${detailCar.src}" camera-controls auto-rotate rotation-per-second="16deg" shadow-intensity="1" exposure="1.05" touch-action="pan-y" style="width:100%;height:340px;border-radius:14px;background:linear-gradient(160deg,#eef2f7,#dbe3ee);border:1px solid #E2E8F0;"></model-viewer>
+            </div>` : ""}
         </div>
     `;
 

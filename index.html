@@ -348,6 +348,30 @@
     </div>
   </section>
 
+  <!-- BODY KIT 3D ARAÇ GÖRÜNÜMÜ -->
+  <section class="go-feature-section" id="bodykit-3d" aria-label="Body Kit 3D Araç Görünümü">
+    <div class="go-feature-inner">
+      <div class="go-feature-head">
+        <span class="go-feature-badge">🏎️ BODY KIT &nbsp;•&nbsp; 3D GÖRÜNÜM</span>
+        <h2>Araç Üzerinde 3D Görünüm</h2>
+        <p>Kasa tipini seçin ve aracı 360° döndürerek inceleyin. Body kit, difüzör, spoiler ve panjur parçaları araca özel kalıpla monte edilir.</p>
+      </div>
+      <div class="go-bk3d-tabs" id="bk3dTabs">
+        <button type="button" class="go-bk3d-tab active" data-car="3d/cars/arac-sedan.glb">🚗 Sedan</button>
+        <button type="button" class="go-bk3d-tab" data-car="3d/cars/arac-suv.glb">🚙 SUV</button>
+        <button type="button" class="go-bk3d-tab" data-car="3d/cars/arac-pickup.glb">🛻 Pickup</button>
+        <button type="button" class="go-bk3d-tab" data-car="3d/cars/arac-spor.glb">🏎️ Spor</button>
+        <button type="button" class="go-bk3d-tab" data-car="3d/cars/arac-hatchback.glb">🚘 Hatchback</button>
+        <button type="button" class="go-bk3d-tab" data-car="3d/cars/arac-van.glb">🚐 Van</button>
+      </div>
+      <div class="go-bk3d-stage">
+        <model-viewer id="bk3dViewer" src="3d/cars/arac-sedan.glb" alt="Araç 3D modeli" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" touch-action="pan-y" camera-orbit="35deg 72deg 105%" min-field-of-view="20deg" max-field-of-view="55deg"></model-viewer>
+        <span class="go-bk3d-badge">TEMSİLİ 3D ARAÇ MODELİ</span>
+      </div>
+      <p class="go-feature-note">Not: 3D model temsilidir; sipariş edilen body kit parçası aracınıza özel üretilip monte edilir. Gerçek uygulama için bize ulaşın.</p>
+    </div>
+  </section>
+
   <!-- UYGULAMA GALERİSİ (uygun görseller gelene kadar gizli) -->
   <section class="go-feature-section alt" id="galeri" style="display:none;" aria-label="Uygulama ve ürün galerisi">
     <div class="go-feature-inner">
@@ -958,6 +982,7 @@
   <script src="products-extra.js"></script>
   <script src="products-omsa.js"></script>
   <script src="products-ck.js"></script>
+  <script src="multimedia-main-image.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
