@@ -582,8 +582,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2009–2012",
         price: "",
-        img: "cruze/captiva 2009 \u2013 2012-1.webp",
-        gallery: ["cruze/captiva 2009 \u2013 2012-1.webp", "cruze/captiva 2009 \u2013 2012-2.webp", "cruze/captiva 2009 \u2013 2012-3.webp"]
+        img: "cruze/captiva 2009 – 2012-1.webp",
+        gallery: ["cruze/captiva 2009 – 2012-1.webp", "cruze/captiva 2009 – 2012-2.webp", "cruze/captiva 2009 – 2012-3.webp"]
     },
     {
         id: 3304,
@@ -630,8 +630,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2009–2015",
         price: "",
-        img: "cruze/cruze 2009 \u2013 2015-1.webp",
-        gallery: ["cruze/cruze 2009 \u2013 2015-1.webp", "cruze/cruze 2009 \u2013 2015-2.webp"]
+        img: "cruze/cruze 2009 – 2015-1.webp",
+        gallery: ["cruze/cruze 2009 – 2015-1.webp", "cruze/cruze 2009 – 2015-2.webp"]
     },
     {
         id: 3308,
@@ -834,8 +834,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "Renault T...",
         price: "",
-        img: "dacia/DACIA SANDERO-STEPWAY-RENAULT-1.webp",
-        gallery: ["dacia/DACIA SANDERO-STEPWAY-RENAULT-1.webp", "dacia/DACIA SANDERO-STEPWAY-RENAULT-2.webp"]
+        img: "dacia/DACIA SANDERO-STEPWAY-RENAULT TAILANT-1.webp",
+        gallery: ["dacia/DACIA SANDERO-STEPWAY-RENAULT TAILANT-1.webp", "dacia/DACIA SANDERO-STEPWAY-RENAULT TAILANT-2.webp"]
     },
     {
         id: 3601,
@@ -1018,12 +1018,18 @@ let uploadedImageBase64 = "";
 let activeDetailProductId = null;
 let activeGalleryIndex = 0;
 
+function getExtraProducts() {
+    return Array.isArray(window.EXTRA_PRODUCTS) ? window.EXTRA_PRODUCTS : [];
+}
+
 function getProducts() {
+    const extras = getExtraProducts();
     try {
         const saved = JSON.parse(localStorage.getItem("guvenOtoProducts") || "[]");
-        return Array.isArray(saved) && saved.length > 0 ? [...saved, ...defaultProducts] : [...defaultProducts];
+        const base = Array.isArray(saved) && saved.length > 0 ? [...saved, ...defaultProducts] : [...defaultProducts];
+        return [...base, ...extras];
     } catch (_) {
-        return [...defaultProducts];
+        return [...defaultProducts, ...extras];
     }
 }
 
