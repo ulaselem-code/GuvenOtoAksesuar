@@ -167,7 +167,6 @@ const MODEL_YEAR_RANGES = {
 };
 
 const YEAR_RANGES = ["2024 -", "2022 -", "2016-2023", "2010-2022", "2007-2015", "2001-2006"];
-const removedCategories = ["3D Paspas", "Bagaj Havuzu", "Krom Aksesuar", "Kaput Rüzgarlığı", "Krom Paspas"];
 
 const ACCESSORY_SUBCATEGORIES = [
     "AKILLI DONANIM",
@@ -236,6 +235,25 @@ const HERO_SLIDES = [
 ];
 
 const defaultProducts = [
+    {
+        id: 1001,
+        code: "VW-PSB8-MM",
+        title: "Volkswagen Passat B8 / B8.5 Android Multimedya Teyp (10.25 İnç CarPlay • 360° Görünümlü)",
+        brand: "Volkswagen",
+        model: "Passat",
+        category: "Multimedya",
+        yearGroup: "B8 / B8.5 (2015 – 2023)",
+        price: "",
+        img: "9 inch.webp",
+        gallery: ["9 inch.webp"],
+        desc: "Passat B8 ve B8.5 kasalara birebir uyumlu, kablosuz Apple CarPlay & Android Auto destekli, direksiyon tuşları ve araç bilgi ekranı entegreli yeni nesil multimedya sistemi. Ürünü 360° interaktif kokpit görünümüyle inceleyebilirsiniz.",
+        features: [
+            "Passat B8 / B8.5 (2015–2023) birebir soket sokete uyum",
+            "Kablosuz Apple CarPlay ve Android Auto",
+            "Orijinal park sensörü, klima ve araç ayarları entegrasyonu",
+            "360° interaktif kokpit görünümü desteği"
+        ]
+    },
     { id: 2001, code: "AMK-2001", title: "VW Amarok Sideline Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-siyah-2022-ve-sonrasi-147708-19-B.webp" },
     { id: 2002, code: "AMK-2002", title: "VW Amarok Sideline Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-aluminyum-2022-ve-sonrasi-147666-19-B.webp" },
     { id: 2003, code: "AMK-2003", title: "VW Amarok Sideline Yan Basamak Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-krom-2022-ve-sonrasi-147624-19-B.webp" },
@@ -973,6 +991,32 @@ let uploadedImageBase64 = "";
 let activeDetailProductId = null;
 let activeGalleryIndex = 0;
 
+function getProducts() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("guvenOtoProducts") || "[]");
+        return Array.isArray(saved) && saved.length > 0 ? [...saved, ...defaultProducts] : [...defaultProducts];
+    } catch (_) {
+        return [...defaultProducts];
+    }
+}
+
+function saveCustomProducts(list) {
+    try {
+        localStorage.setItem("guvenOtoProducts", JSON.stringify(list));
+    } catch (err) {
+        console.warn("LocalStorage kayıt hatası:", err);
+    }
+}
+
+function getCustomOnlyProducts() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("guvenOtoProducts") || "[]");
+        return Array.isArray(saved) ? saved : [];
+    } catch (_) {
+        return [];
+    }
+}
+
 function safeRun(fn) {
     try {
         fn();
@@ -985,7 +1029,6 @@ document.addEventListener("DOMContentLoaded", () => {
     safeRun(removeDuplicateLegacyHeaders);
     safeRun(hideLegacyTopVehicleFinder);
     safeRun(injectCorporateCatalogStyles);
-    safeRun(injectBasicTypographyStyles);
     safeRun(buildCorporatePortalLayout);
     safeRun(ensureBrandsPopulated);
     safeRun(bindSidebarFilters);
@@ -1028,6 +1071,7 @@ function injectCorporateCatalogStyles() {
             background: #F4F6F9 !important;
             color: #0F172A;
             margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
         .go-corp-header {
             background: #FFFFFF;
@@ -1086,14 +1130,15 @@ function injectCorporateCatalogStyles() {
             border-bottom: 2px solid transparent;
             color: inherit;
             font: inherit;
+            font-weight: 600;
             cursor: pointer;
             padding: 6px 2px;
             white-space: nowrap;
         }
         .go-corp-nav button:hover,
         .go-corp-nav button.active {
-            color: #0F172A;
-            border-bottom-color: #0F172A;
+            color: #1D4ED8;
+            border-bottom-color: #1D4ED8;
         }
         .go-corp-right-tools {
             display: flex;
@@ -1127,6 +1172,7 @@ function injectCorporateCatalogStyles() {
             color: #FFFFFF;
             padding: 7px 11px;
             font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
         }
@@ -1137,6 +1183,7 @@ function injectCorporateCatalogStyles() {
             padding: 7px 11px;
             border-radius: 8px;
             font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
         }
@@ -1257,6 +1304,7 @@ function injectCorporateCatalogStyles() {
             border-radius: 8px;
             padding: 8px 10px;
             font-size: 13px;
+            font-weight: 500;
             color: #334155;
             cursor: pointer;
             text-align: left;
@@ -1269,6 +1317,7 @@ function injectCorporateCatalogStyles() {
         .go-side-cat-item.active {
             background: #EFF6FF;
             color: #1D4ED8;
+            font-weight: 700;
         }
         .go-corp-main {
             display: flex;
@@ -1294,6 +1343,7 @@ function injectCorporateCatalogStyles() {
             color: #93C5FD;
             border: 1px solid rgba(147, 197, 253, 0.35);
             font-size: 11px;
+            font-weight: 700;
             padding: 3px 10px;
             border-radius: 999px;
             margin-bottom: 10px;
@@ -1322,6 +1372,7 @@ function injectCorporateCatalogStyles() {
             border-radius: 8px;
             padding: 10px 16px;
             font-size: 13px;
+            font-weight: 700;
             cursor: pointer;
         }
         .go-hero-cta:hover {
@@ -1358,6 +1409,7 @@ function injectCorporateCatalogStyles() {
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 10px;
             font-size: 12px;
+            font-weight: 600;
             color: #334155;
         }
         .go-trust-item {
@@ -1379,6 +1431,7 @@ function injectCorporateCatalogStyles() {
         }
         .go-find-car-label {
             font-size: 14px;
+            font-weight: 800;
             color: #0F172A;
             white-space: nowrap;
         }
@@ -1400,37 +1453,130 @@ function injectCorporateCatalogStyles() {
             border: none;
             border-radius: 8px;
             font-size: 13px;
+            font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
         }
         .go-find-car-btn:hover {
             background: #1E40AF;
         }
-        #katalog-alani .catalog-layout,
-        #katalog-alani > div:has(#catalogGrid) {
-            display: block !important;
-            grid-template-columns: 1fr !important;
+        .catalog-header {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
         }
-        #katalog-alani aside,
-        #katalog-alani .filter-sidebar,
-        #katalog-alani .filters-sidebar,
-        #categoryFilterList,
-        #yearFilterList {
-            display: none !important;
+        .selected-vehicle-heading {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: #0F172A;
+        }
+        .clear-all-btn {
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            color: #334155;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .clear-all-btn:hover {
+            background: #E2E8F0;
+            color: #0F172A;
         }
         #catalogGrid {
-            width: 100% !important;
-            grid-column: 1 / -1 !important;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 14px;
+            width: 100%;
         }
         .catalog-card {
             border-radius: 12px !important;
             border: 1px solid #E2E8F0 !important;
             background: #FFFFFF !important;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .catalog-card:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
+        }
+        .catalog-card-img-wrap {
+            height: 155px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F8FAFC;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            padding: 8px;
+        }
+        .catalog-card-img-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .catalog-card-badge {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #1D4ED8;
+            background: #EFF6FF;
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+        .catalog-card-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0 0 6px;
+            line-height: 1.35;
+        }
+        .catalog-card-meta {
+            font-size: 11.5px;
+            color: #64748B;
+            margin-bottom: 10px;
+        }
+        .catalog-card-btn {
+            width: 100%;
+            background: #0F172A;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .catalog-card-btn:hover {
+            background: #1D4ED8;
+        }
+        .go-pd-box {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+        .go-pd-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 22px;
+            align-items: start;
         }
         .go-pd-gallery-wrap {
             display: grid;
@@ -1468,6 +1614,127 @@ function injectCorporateCatalogStyles() {
             object-fit: contain;
             display: block;
         }
+        .go-pd-main-img {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            height: 310px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+        .go-pd-main-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .info-strip {
+            max-width: 1280px;
+            margin: 0 auto 24px;
+            padding: 0 16px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .info-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .info-card h3 {
+            margin: 0 0 6px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #0F172A;
+        }
+        .info-card p {
+            margin: 0;
+            font-size: 12.5px;
+            color: #475569;
+            line-height: 1.5;
+        }
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 12px;
+            color: #64748B;
+            border-top: 1px solid #E2E8F0;
+            background: #FFFFFF;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-content {
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 22px;
+            width: 100%;
+            max-width: 420px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .modal-large {
+            max-width: 640px;
+        }
+        .modal-content h2 {
+            margin: 0 0 14px;
+            font-size: 16px;
+            font-weight: 800;
+        }
+        .modal-content label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 10px 0 4px;
+            color: #334155;
+        }
+        .modal-content input,
+        .modal-content select,
+        .modal-content textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 13px;
+            box-sizing: border-box;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .btn-primary-full {
+            width: 100%;
+            margin-top: 14px;
+            background: #1D4ED8;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .close, .close-upload {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #64748B;
+        }
         @media (max-width: 1120px) {
             .go-corp-container,
             .go-corp-container.has-acc-drawer {
@@ -1495,7 +1762,9 @@ function injectCorporateCatalogStyles() {
             .go-acc-sub-box {
                 position: static;
             }
-            .go-find-car-bar {
+            .go-find-car-bar,
+            .go-pd-grid,
+            .info-grid {
                 grid-template-columns: 1fr;
             }
             .go-hero-banner {
@@ -1553,10 +1822,6 @@ function buildCorporatePortalLayout() {
 
     if (document.getElementById("goCorporateShell")) return;
 
-    const oldBrands = document.getElementById("brandsTrack")?.closest("section")
-        || document.getElementById("brandsTrack")?.parentElement?.parentElement;
-    if (oldBrands) oldBrands.remove();
-
     const catalogSection = document.getElementById("katalog-alani");
     const parentTarget = catalogSection?.parentNode || document.body;
 
@@ -1613,7 +1878,7 @@ function buildCorporatePortalLayout() {
             </section>
 
             <section class="go-trust-strip">
-                <div class="go-trust-item">📦 Hızlı Kargo & Stok</div>
+                <div class="go-trust-item">📦 Hızlı Kargo &amp; Stok</div>
                 <div class="go-trust-item">🚗 Araca Özel Kalıp</div>
                 <div class="go-trust-item">🛠️ Uzman Montaj Desteği</div>
                 <div class="go-trust-item">🔒 Güvenli Katalog</div>
@@ -1663,1159 +1928,508 @@ function syncAccessorySubBoxVisibility(categoryName) {
     if (shell) {
         shell.classList.toggle("has-acc-drawer", isAccessory);
     }
-    if (!isAccessory) {
-        activeSubCategoryFilter = "";
-    }
-    document.querySelectorAll(".go-acc-sub-item").forEach((btn) => {
-        btn.classList.toggle("active", isAccessory && btn.getAttribute("data-subcat") === activeSubCategoryFilter);
-    });
 }
 
-function selectAccessorySubCategory(subCatName) {
-    if (activeDetailProductId) closeProductDetail();
-    activeCategoryFilter = "Araç Aksesuarları";
-    activeSubCategoryFilter = activeSubCategoryFilter === subCatName ? "" : subCatName;
-    syncActiveCategoryIndicators("Araç Aksesuarları");
-    syncAccessorySubBoxVisibility("Araç Aksesuarları");
-    renderCatalog();
-    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
-}
-
-window.selectAccessorySubCategory = selectAccessorySubCategory;
-
-function clearAccessorySubFilter() {
-    activeSubCategoryFilter = "";
-    syncAccessorySubBoxVisibility("Araç Aksesuarları");
-    renderCatalog();
-}
-
-window.clearAccessorySubFilter = clearAccessorySubFilter;
-
-function syncActiveCategoryIndicators(categoryName) {
-    document.querySelectorAll(".go-side-cat-item").forEach((el) => {
-        el.classList.toggle("active", Boolean(categoryName) && el.getAttribute("data-cat") === categoryName);
-    });
+function updateActiveNavStates() {
     document.querySelectorAll("#goHeaderNav button").forEach((btn) => {
-        const navVal = btn.getAttribute("data-nav");
-        if (!categoryName) {
-            btn.classList.toggle("active", navVal === "reset");
-        } else {
-            btn.classList.toggle("active", navVal === categoryName);
-        }
+        const navKey = btn.dataset.nav;
+        const isActive = (!activeCategoryFilter && navKey === "reset") || (activeCategoryFilter === navKey);
+        btn.classList.toggle("active", isActive);
     });
-    syncAccessorySubBoxVisibility(categoryName);
+    document.querySelectorAll("#goSideCategoryList .go-side-cat-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cat === activeCategoryFilter);
+    });
+    document.querySelectorAll("#goAccessorySubList .go-acc-sub-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.subcat === activeSubCategoryFilter);
+    });
 }
 
-function stepHeroSlide(delta) {
-    activeHeroIndex = (activeHeroIndex + delta + HERO_SLIDES.length) % HERO_SLIDES.length;
-    const s = HERO_SLIDES[activeHeroIndex];
-    const badge = document.getElementById("goHeroBadge");
-    const title = document.getElementById("goHeroTitle");
-    const sub = document.getElementById("goHeroSub");
-    const cta = document.getElementById("goHeroCta");
-    const img = document.getElementById("goHeroImg");
-    if (badge) badge.textContent = s.badge;
-    if (title) title.textContent = s.title;
-    if (sub) sub.textContent = s.sub;
-    if (cta) cta.textContent = `${s.cta} ›`;
-    if (img) {
-        delete img.dataset.fallbackTried;
-        img.style.display = "";
-        img.src = assetUrl(s.img);
-        img.alt = s.title;
+window.stepHeroSlide = function (dir) {
+    activeHeroIndex = (activeHeroIndex + dir + HERO_SLIDES.length) % HERO_SLIDES.length;
+    const slide = HERO_SLIDES[activeHeroIndex];
+    const badgeEl = document.getElementById("goHeroBadge");
+    const titleEl = document.getElementById("goHeroTitle");
+    const subEl = document.getElementById("goHeroSub");
+    const ctaEl = document.getElementById("goHeroCta");
+    const imgEl = document.getElementById("goHeroImg");
+
+    if (badgeEl) badgeEl.textContent = slide.badge;
+    if (titleEl) titleEl.textContent = slide.title;
+    if (subEl) subEl.textContent = slide.sub;
+    if (ctaEl) ctaEl.textContent = `${slide.cta} ›`;
+    if (imgEl) {
+        delete imgEl.dataset.fallbackTried;
+        imgEl.style.display = "";
+        imgEl.src = assetUrl(slide.img);
+        imgEl.alt = slide.title;
     }
-}
+};
 
-window.stepHeroSlide = stepHeroSlide;
+function ensureBrandsPopulated() {
+    const brands = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
+    const goBrand = document.getElementById("goCarBrand");
+    const prodBrand = document.getElementById("prodBrand");
 
-function selectSideCategory(catVal) {
-    quickCategoryFilter(catVal);
-}
-
-window.selectSideCategory = selectSideCategory;
-
-function runTopSearch() {
-    if (activeDetailProductId) closeProductDetail();
-    const topInput = document.getElementById("goTopSearchInput");
-    const sInput = document.getElementById("searchInput");
-    if (topInput && sInput) sInput.value = topInput.value.trim();
-    renderCatalog();
-    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
-}
-
-window.runTopSearch = runTopSearch;
-
-function getAvailableModelsForBrand(brand) {
-    if (!brand) return [];
-    const allProducts = getProductsData();
-    const matching = allProducts.filter((item) => {
-        if (!item.brand || item.brand === "Tüm Araçlar") return false;
-        if (item.brand.toLowerCase() !== brand.toLowerCase()) return false;
-        if (activeCategoryFilter && !categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
-        return Boolean(item.model && item.model.toLowerCase() !== "tümü");
-    });
-
-    const uniqueModels = [...new Set(matching.map((p) => String(p.model).trim()).filter(Boolean))];
-    const masterOrder = carData[brand] || [];
-    uniqueModels.sort((a, b) => {
-        const ia = masterOrder.indexOf(a);
-        const ib = masterOrder.indexOf(b);
-        if (ia !== -1 && ib !== -1) return ia - ib;
-        if (ia !== -1) return -1;
-        if (ib !== -1) return 1;
-        return a.localeCompare(b, "tr");
-    });
-    return uniqueModels;
-}
-
-function getAvailableYearsForSelection(brand, model) {
-    const allProducts = getProductsData();
-    const matching = allProducts.filter((item) => {
-        if (!item.yearGroup || item.yearGroup === "Tümü") return false;
-        if (!item.brand || item.brand === "Tüm Araçlar") return false;
-        if (item.brand.toLowerCase() !== brand.toLowerCase()) return false;
-        if (activeCategoryFilter && !categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
-        if (model) {
-            if (!item.model || item.model.toLowerCase() === "tümü") return false;
-            if (item.model.toLowerCase() !== model.toLowerCase()) return false;
-        }
-        return true;
-    });
-
-    const uniqueYears = [...new Set(matching.map((p) => String(p.yearGroup).trim()).filter(Boolean))];
-    const orderedMaster = MODEL_YEAR_RANGES?.[brand]?.[model] || YEAR_RANGES;
-    uniqueYears.sort((a, b) => {
-        const ia = orderedMaster.indexOf(a);
-        const ib = orderedMaster.indexOf(b);
-        if (ia !== -1 && ib !== -1) return ia - ib;
-        if (ia !== -1) return -1;
-        if (ib !== -1) return 1;
-        return a.localeCompare(b, "tr");
-    });
-    return uniqueYears;
-}
-
-function onGoBrandChange() {
-    const brand = document.getElementById("goCarBrand")?.value || "";
-    const modelSel = document.getElementById("goCarModel");
-    const yearSel = document.getElementById("goCarYear");
-    if (!modelSel) return;
-    modelSel.innerHTML = '<option value="">Model Seçiniz</option>';
-    if (yearSel) {
-        yearSel.innerHTML = '<option value="">Yıl / Kasa Seçiniz</option>';
-        yearSel.disabled = true;
+    if (goBrand && goBrand.options.length <= 1) {
+        brands.forEach((b) => {
+            const opt = document.createElement("option");
+            opt.value = b;
+            opt.textContent = b;
+            goBrand.appendChild(opt);
+        });
     }
-    if (brand) {
-        const availableModels = getAvailableModelsForBrand(brand);
-        if (availableModels.length > 0) {
-            modelSel.disabled = false;
-            availableModels.forEach((m) => {
-                modelSel.innerHTML += `<option value="${m}">${m}</option>`;
+
+    if (prodBrand && prodBrand.options.length === 0) {
+        const allOpt = document.createElement("option");
+        allOpt.value = "Tüm Araçlar";
+        allOpt.textContent = "Tüm Araçlar";
+        prodBrand.appendChild(allOpt);
+
+        brands.forEach((b) => {
+            const opt = document.createElement("option");
+            opt.value = b;
+            opt.textContent = b;
+            prodBrand.appendChild(opt);
+        });
+
+        prodBrand.addEventListener("change", () => {
+            const prodModel = document.getElementById("prodModel");
+            if (!prodModel) return;
+            prodModel.innerHTML = `<option value="Tümü">Tüm Modeller</option>`;
+            (carData[prodBrand.value] || []).forEach((m) => {
+                const o = document.createElement("option");
+                o.value = m;
+                o.textContent = m;
+                prodModel.appendChild(o);
             });
-        } else {
-            modelSel.innerHTML = '<option value="">Yüklü Model Yok</option>';
-            modelSel.disabled = true;
-        }
-    } else {
-        modelSel.disabled = true;
-    }
-}
-
-window.onGoBrandChange = onGoBrandChange;
-
-function onGoModelChange() {
-    const brand = document.getElementById("goCarBrand")?.value || "";
-    const model = document.getElementById("goCarModel")?.value || "";
-    const yearSel = document.getElementById("goCarYear");
-    if (!yearSel) return;
-    yearSel.innerHTML = '<option value="">Yıl / Kasa Seçiniz</option>';
-    if (model) {
-        const availableYears = getAvailableYearsForSelection(brand, model);
-        if (availableYears.length > 0) {
-            yearSel.disabled = false;
-            availableYears.forEach((r) => {
-                yearSel.innerHTML += `<option value="${r}">${r}</option>`;
-            });
-        } else {
-            yearSel.innerHTML = '<option value="">Yüklü Yıl Yok</option>';
-            yearSel.disabled = true;
-        }
-    } else {
-        yearSel.disabled = true;
-    }
-}
-
-window.onGoModelChange = onGoModelChange;
-
-function applyGoCarFilter() {
-    const brand = document.getElementById("goCarBrand")?.value || "";
-    const model = document.getElementById("goCarModel")?.value || "";
-    const year = document.getElementById("goCarYear")?.value || "";
-    if (!brand) {
-        alert("Lütfen önce araç markası seçiniz.");
-        return;
-    }
-    activeVehicle = { brand, model, year };
-    const infoStr = `${brand}${model ? " " + model : ""}${year ? " (" + year + ")" : ""}`;
-    const titleEl = document.getElementById("selectedVehicleTitle");
-    if (titleEl) titleEl.innerText = `${infoStr} — Uyumlu Ürünler`;
-    const resultText = document.getElementById("resultText");
-    if (resultText) resultText.innerHTML = `<strong>${infoStr}</strong> için ürünler listelenmiştir.`;
-    const resultBox = document.getElementById("filterResult");
-    if (resultBox) resultBox.style.display = "flex";
-    renderCatalog();
-    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
-}
-
-window.applyGoCarFilter = applyGoCarFilter;
-
-function bindSidebarFilters() {
-    document.addEventListener("change", (e) => {
-        const target = e.target;
-        if (!target || target.type !== "checkbox") return;
-        activeCategoryFilter = "";
-        activeSubCategoryFilter = "";
-        syncActiveCategoryIndicators("");
-        renderCatalog();
-    });
-
-    const searchInput = document.getElementById("searchInput");
-    if (searchInput) {
-        searchInput.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-                e.preventDefault();
-                searchCatalog();
-            }
         });
     }
 }
 
-function applySidebarFilters() {
-    activeCategoryFilter = "";
-    activeSubCategoryFilter = "";
+window.onGoBrandChange = function () {
+    const brand = document.getElementById("goCarBrand")?.value || "";
+    const modelSel = document.getElementById("goCarModel");
+    const yearSel = document.getElementById("goCarYear");
+    if (!modelSel || !yearSel) return;
+
+    modelSel.innerHTML = `<option value="">Model Seçiniz</option>`;
+    yearSel.innerHTML = `<option value="">Yıl / Kasa Seçiniz</option>`;
+    yearSel.disabled = true;
+
+    if (!brand || !carData[brand]) {
+        modelSel.disabled = true;
+        return;
+    }
+
+    carData[brand].forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        modelSel.appendChild(opt);
+    });
+    modelSel.disabled = false;
+};
+
+window.onGoModelChange = function () {
+    const brand = document.getElementById("goCarBrand")?.value || "";
+    const model = document.getElementById("goCarModel")?.value || "";
+    const yearSel = document.getElementById("goCarYear");
+    if (!yearSel) return;
+
+    yearSel.innerHTML = `<option value="">Yıl / Kasa Seçiniz</option>`;
+    if (!brand || !model) {
+        yearSel.disabled = true;
+        return;
+    }
+
+    const customYears = MODEL_YEAR_RANGES[brand]?.[model] || YEAR_RANGES;
+    customYears.forEach((y) => {
+        const opt = document.createElement("option");
+        opt.value = y;
+        opt.textContent = y;
+        yearSel.appendChild(opt);
+    });
+    yearSel.disabled = false;
+};
+
+window.applyGoCarFilter = function () {
+    const brand = document.getElementById("goCarBrand")?.value || "";
+    const model = document.getElementById("goCarModel")?.value || "";
+    const year = document.getElementById("goCarYear")?.value || "";
+    activeVehicle = { brand, model, year };
+    closeProductDetail();
     renderCatalog();
-}
+};
 
-window.applySidebarFilters = applySidebarFilters;
-
-function quickCategoryFilter(categoryName) {
-    if (activeDetailProductId) closeProductDetail();
-    activeCategoryFilter = categoryName;
-    if (categoryName !== "Araç Aksesuarları") {
+window.quickCategoryFilter = function (cat) {
+    activeCategoryFilter = cat || "";
+    if (cat !== "Araç Aksesuarları") {
         activeSubCategoryFilter = "";
     }
-    syncActiveCategoryIndicators(categoryName);
-    document.querySelectorAll('#categoryFilterList input[type="checkbox"]').forEach((cb) => {
-        cb.checked = cb.value === categoryName;
-    });
-    const curBrand = document.getElementById("goCarBrand")?.value || "";
-    if (curBrand) {
-        onGoBrandChange();
-        activeVehicle.model = "";
-        activeVehicle.year = "";
-    }
-    const titleEl = document.getElementById("selectedVehicleTitle");
-    if (titleEl && !activeVehicle.brand) titleEl.innerText = categoryName;
+    syncAccessorySubBoxVisibility(activeCategoryFilter);
+    updateActiveNavStates();
+    closeProductDetail();
     renderCatalog();
-    if (categoryName !== "Araç Aksesuarları") {
-        document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
-    }
-}
+};
 
-window.quickCategoryFilter = quickCategoryFilter;
+window.selectSideCategory = function (cat) {
+    window.quickCategoryFilter(cat);
+};
 
-function resetCatalogView() {
-    if (activeDetailProductId) closeProductDetail();
-    activeVehicle = { brand: "", model: "", year: "" };
+window.selectAccessorySubCategory = function (sub) {
+    activeCategoryFilter = "Araç Aksesuarları";
+    activeSubCategoryFilter = sub;
+    syncAccessorySubBoxVisibility(activeCategoryFilter);
+    updateActiveNavStates();
+    closeProductDetail();
+    renderCatalog();
+};
+
+window.clearAccessorySubFilter = function () {
+    activeSubCategoryFilter = "";
+    updateActiveNavStates();
+    renderCatalog();
+};
+
+window.runTopSearch = function () {
+    const topVal = document.getElementById("goTopSearchInput")?.value || "";
+    const sInput = document.getElementById("searchInput");
+    if (sInput) sInput.value = topVal;
+    closeProductDetail();
+    renderCatalog();
+};
+
+window.resetCatalogView = function () {
     activeCategoryFilter = "";
     activeSubCategoryFilter = "";
-    syncActiveCategoryIndicators("");
-    ensureBrandsPopulated();
+    activeVehicle = { brand: "", model: "", year: "" };
 
-    ["brandSelect", "goCarBrand"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.value = "";
-    });
-    ["modelSelect", "goCarModel"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-            el.innerHTML = '<option value="">Model Seçiniz</option>';
-            el.disabled = true;
-        }
-    });
-    ["yearSelect", "goCarYear"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-            el.innerHTML = '<option value="">Yıl / Kasa Seçiniz</option>';
-            el.disabled = true;
-        }
-    });
-    ["searchInput", "goTopSearchInput"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.value = "";
-    });
-    if (document.getElementById("filterResult")) document.getElementById("filterResult").style.display = "none";
-    if (document.getElementById("selectedVehicleTitle")) {
-        document.getElementById("selectedVehicleTitle").innerText = "En Çok İncelenen Multimedya & Aksesuar Ürünleri";
-    }
-    document.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
-        cb.checked = false;
-    });
+    const topSearch = document.getElementById("goTopSearchInput");
+    const hiddenSearch = document.getElementById("searchInput");
+    if (topSearch) topSearch.value = "";
+    if (hiddenSearch) hiddenSearch.value = "";
+
+    const bSel = document.getElementById("goCarBrand");
+    const mSel = document.getElementById("goCarModel");
+    const ySel = document.getElementById("goCarYear");
+    if (bSel) bSel.value = "";
+    if (mSel) { mSel.innerHTML = `<option value="">Model Seçiniz</option>`; mSel.disabled = true; }
+    if (ySel) { ySel.innerHTML = `<option value="">Yıl / Kasa Seçiniz</option>`; ySel.disabled = true; }
+
+    syncAccessorySubBoxVisibility("");
+    updateActiveNavStates();
+    closeProductDetail();
     renderCatalog();
-}
+};
 
-window.resetCatalogView = resetCatalogView;
-
-function searchCatalog() {
-    if (activeDetailProductId) closeProductDetail();
-    const typed = document.getElementById("searchInput")?.value.trim() || "";
-    const topInput = document.getElementById("goTopSearchInput");
-    if (topInput) topInput.value = typed;
-    if (!typed) {
-        resetCatalogView();
-        return;
-    }
-    renderCatalog();
-    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
-}
-
-window.searchCatalog = searchCatalog;
-
-function ensureBrandsPopulated() {
-    const allBrandNames = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
-    const opts = '<option value="">Marka Seçiniz</option>' + allBrandNames.map((b) => `<option value="${b}">${b}</option>`).join("");
-    ["brandSelect", "goCarBrand"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-            const prev = el.value;
-            el.innerHTML = opts;
-            if (prev && allBrandNames.includes(prev)) el.value = prev;
-        }
-    });
-
-    const prodBrandSelect = document.getElementById("prodBrand");
-    if (prodBrandSelect) {
-        prodBrandSelect.innerHTML = '<option value="Tüm Araçlar">Tüm Araçlar</option>' + allBrandNames.map((b) => `<option value="${b}">${b}</option>`).join("");
-        prodBrandSelect.onchange = updatePanelModels;
-    }
-}
-
-function updatePanelModels() {
-    const brand = document.getElementById("prodBrand")?.value || "";
-    const prodModelSelect = document.getElementById("prodModel");
-    if (!prodModelSelect) return;
-    prodModelSelect.innerHTML = '<option value="Tümü">Tüm Modeller</option>' + (carData[brand] || []).map((m) => `<option value="${m}">${m}</option>`).join("");
-}
-
-function updateModels() {
-    const brand = document.getElementById("brandSelect")?.value || "";
-    const modelSelect = document.getElementById("modelSelect");
-    const yearSelect = document.getElementById("yearSelect");
-    if (!modelSelect) return;
-    modelSelect.innerHTML = '<option value="">Model Seçiniz</option>';
-    if (yearSelect) {
-        yearSelect.innerHTML = '<option value="">Yıl Seçiniz</option>';
-        yearSelect.disabled = true;
-    }
-    if (brand) {
-        const availableModels = getAvailableModelsForBrand(brand);
-        if (availableModels.length > 0) {
-            modelSelect.disabled = false;
-            availableModels.forEach((m) => {
-                modelSelect.innerHTML += `<option value="${m}">${m}</option>`;
-            });
-        } else {
-            modelSelect.innerHTML = '<option value="">Yüklü Model Yok</option>';
-            modelSelect.disabled = true;
-        }
-    } else {
-        modelSelect.disabled = true;
-    }
-}
-
-window.updateModels = updateModels;
-
-function enableYears() {
-    const brandVal = document.getElementById("brandSelect")?.value || "";
-    const modelVal = document.getElementById("modelSelect")?.value || "";
-    const yearSelect = document.getElementById("yearSelect");
-    if (!yearSelect) return;
-    yearSelect.innerHTML = '<option value="">Yıl / Kasa Seçiniz</option>';
-    if (modelVal) {
-        const availableYears = getAvailableYearsForSelection(brandVal, modelVal);
-        if (availableYears.length > 0) {
-            yearSelect.disabled = false;
-            availableYears.forEach((r) => {
-                yearSelect.innerHTML += `<option value="${r}">${r}</option>`;
-            });
-        } else {
-            yearSelect.innerHTML = '<option value="">Yüklü Yıl Yok</option>';
-            yearSelect.disabled = true;
-        }
-    } else {
-        yearSelect.disabled = true;
-    }
-}
-
-window.enableYears = enableYears;
-
-function filterVehicle() {
-    const brand = document.getElementById("brandSelect")?.value || "";
-    const model = document.getElementById("modelSelect")?.value || "";
-    const year = document.getElementById("yearSelect")?.value || "";
-    if (!brand) {
-        alert("Lütfen önce araç markası seçiniz.");
-        return;
-    }
-    activeVehicle = { brand, model, year };
-    const infoStr = `${brand}${model ? " " + model : ""}${year ? " (" + year + ")" : ""}`;
-    const titleEl = document.getElementById("selectedVehicleTitle");
-    if (titleEl) titleEl.innerText = `${infoStr} — Uyumlu Ürünler`;
-    const resultText = document.getElementById("resultText");
-    if (resultText) resultText.innerHTML = `<strong>${infoStr}</strong> için ürünler listelenmiştir.`;
-    const resultBox = document.getElementById("filterResult");
-    if (resultBox) resultBox.style.display = "flex";
-    renderCatalog();
-    document.getElementById("katalog-alani")?.scrollIntoView({ behavior: "smooth" });
-}
-
-window.filterVehicle = filterVehicle;
-
-function getProductsData() {
-    const storageKey = "guven_oto_products_v35";
-    let list = [];
-    try {
-        list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
-    } catch (e) {
-        list = [...defaultProducts];
-    }
-    return list.filter((item) => !removedCategories.includes(item.category));
-}
-
-function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v35", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
-}
-
-function normalizeYearGroup(yearVal) {
-    if (!yearVal || yearVal === "Tümü" || YEAR_RANGES.includes(yearVal)) return yearVal || "";
-
-    for (const brandKey of Object.keys(MODEL_YEAR_RANGES)) {
-        const modelsObj = MODEL_YEAR_RANGES[brandKey];
-        for (const modelKey of Object.keys(modelsObj)) {
-            if (modelsObj[modelKey].includes(yearVal)) {
-                return yearVal;
-            }
-        }
-    }
-
-    const m = String(yearVal).match(/(19\d{2}|20\d{2})/);
-    const y = m ? parseInt(m[1], 10) : parseInt(yearVal, 10);
-    if (!y) return yearVal;
-    if (y >= 2024) return "2024 -";
-    if (y >= 2022) return "2022 -";
-    if (y >= 2016) return "2016-2023";
-    if (y >= 2010) return "2010-2022";
-    if (y >= 2007) return "2007-2015";
-    return "2001-2006";
-}
-
-function yearMatchesSelected(selectedYear, itemYear) {
-    if (!selectedYear || !itemYear || itemYear === "Tümü") return true;
-    const selNorm = String(selectedYear).trim();
-    const itemNorm = String(itemYear).trim();
-    if (selNorm === itemNorm) return true;
-
-    const hasCustomRange = Object.values(MODEL_YEAR_RANGES).some((mObj) =>
-        Object.values(mObj).some((arr) => arr.includes(selNorm) || arr.includes(itemNorm))
-    );
-    if (hasCustomRange) {
-        return selNorm === itemNorm;
-    }
-
-    return normalizeYearGroup(selNorm) === normalizeYearGroup(itemNorm);
-}
-
-function categoryMatchesCheckbox(itemCategory, checkedCategories) {
-    if (!checkedCategories || checkedCategories.length === 0) return true;
-    const cat = String(itemCategory || "").trim().toLowerCase();
-    return checkedCategories.some((chk) => {
-        const c = String(chk || "").trim().toLowerCase();
-        return cat === c;
-    });
+function bindSidebarFilters() {
+    updateActiveNavStates();
 }
 
 function renderCatalog() {
     const grid = document.getElementById("catalogGrid");
+    const titleEl = document.getElementById("selectedVehicleTitle");
+    const countBadge = document.getElementById("productCountBadge");
     if (!grid) return;
-    const allProducts = getProductsData();
 
-    const searchQuery = document.getElementById("searchInput")?.value.trim().toLowerCase() || "";
+    const searchVal = (document.getElementById("goTopSearchInput")?.value || document.getElementById("searchInput")?.value || "")
+        .trim()
+        .toLocaleLowerCase("tr-TR");
 
-    const filtered = allProducts.filter((item) => {
-        const isUniversal = item.brand === "Tüm Araçlar";
-        if (activeVehicle.brand) {
-            if (isUniversal) return false;
-            if (item.brand.toLowerCase() !== activeVehicle.brand.toLowerCase()) return false;
+    const allProducts = getProducts();
+    const filtered = allProducts.filter((p) => {
+        if (activeCategoryFilter && p.category !== activeCategoryFilter) return false;
+        if (activeSubCategoryFilter && (p.subCategory || "").toLocaleUpperCase("tr-TR") !== activeSubCategoryFilter) return false;
+
+        if (activeVehicle.brand && p.brand !== "Tüm Araçlar" && p.brand !== activeVehicle.brand) return false;
+        if (activeVehicle.model && p.model !== "Tümü" && p.model !== activeVehicle.model) return false;
+        if (activeVehicle.year && p.yearGroup && p.yearGroup !== "Tümü" && p.yearGroup !== activeVehicle.year) return false;
+
+        if (searchVal) {
+            const haystack = `${p.title} ${p.brand} ${p.model} ${p.category} ${p.yearGroup || ""} ${p.code || ""}`.toLocaleLowerCase("tr-TR");
+            if (!haystack.includes(searchVal)) return false;
         }
-        if (activeVehicle.model) {
-            if (isUniversal || !item.model || item.model.toLowerCase() === "tümü") return false;
-            if (item.model.toLowerCase() !== activeVehicle.model.toLowerCase()) return false;
-        }
-        if (activeVehicle.year) {
-            if (isUniversal || !yearMatchesSelected(activeVehicle.year, item.yearGroup)) return false;
-        }
-        if (activeCategoryFilter) {
-            if (isUniversal) return false;
-            if (!categoryMatchesCheckbox(item.category, [activeCategoryFilter])) return false;
-        }
-        if (activeCategoryFilter === "Araç Aksesuarları" && activeSubCategoryFilter) {
-            const hay = `${item.subCategory || ""} ${item.title || ""}`.toLowerCase();
-            if (!hay.includes(activeSubCategoryFilter.toLowerCase())) return false;
-        }
-        if (searchQuery && !`${item.code || ""} ${item.title} ${item.brand} ${item.model} ${item.category} ${item.subCategory || ""}`.toLowerCase().includes(searchQuery)) return false;
         return true;
     });
 
-    const badge = document.getElementById("productCountBadge");
-    if (badge) badge.innerText = `(${filtered.length})`;
+    if (countBadge) countBadge.textContent = `(${filtered.length})`;
 
-    const titleEl = document.getElementById("selectedVehicleTitle");
-    if (titleEl && !activeVehicle.brand) {
-        if (activeCategoryFilter === "Araç Aksesuarları" && activeSubCategoryFilter) {
-            titleEl.innerText = `Araç Aksesuarları • ${activeSubCategoryFilter}`;
-        } else {
-            titleEl.innerText = activeCategoryFilter
-                ? activeCategoryFilter
-                : "En Çok İncelenen Multimedya & Aksesuar Ürünleri";
-        }
+    if (titleEl) {
+        const parts = [];
+        if (activeVehicle.brand) parts.push(activeVehicle.brand);
+        if (activeVehicle.model) parts.push(activeVehicle.model);
+        if (activeVehicle.year) parts.push(activeVehicle.year);
+        if (activeCategoryFilter) parts.push(activeCategoryFilter);
+        if (activeSubCategoryFilter) parts.push(activeSubCategoryFilter);
+        titleEl.textContent = parts.length > 0 ? parts.join(" • ") : "Tüm Parça, Aksesuar & Yıkama Hizmetleri";
     }
 
-    grid.innerHTML = filtered.length === 0
-        ? `<div style="grid-column:1/-1;background:#FFFFFF;padding:28px;border-radius:12px;border:1px solid #E2E8F0;text-align:center;"><p style="color:#475569;margin-bottom:12px;">Seçili kriterlere uygun ürün bulunamadı.</p><button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button></div>`
-        : filtered.map((item) => `
-            <div class="catalog-card" onclick="openProductDetail('${item.id}')" style="cursor:pointer;">
-                ${item.img ? `<div class="catalog-img-box"><img src="${assetUrl(item.img)}" alt="${item.title}" onerror="handleImgFallback(this, '${item.img}')"></div>` : ""}
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
-                    <span style="font-size:10px;font-weight:800;color:#1D4ED8;background:#EFF6FF;padding:2px 8px;border-radius:6px;">${item.code || item.brand}</span>
-                    <span style="font-size:10px;font-weight:700;color:#475569;background:#F1F5F9;padding:2px 8px;border-radius:6px;">${item.subCategory || item.category}</span>
-                </div>
-                <p class="catalog-card-title">${item.title}</p>
-                ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : `<span style="font-size:12px;font-weight:600;color:#64748B;margin-top:auto;">Fiyat İçin Sorunuz</span>`}
+    if (filtered.length === 0) {
+        grid.innerHTML = `
+            <div style="grid-column:1/-1;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:32px;text-align:center;color:#64748B;">
+                Aradığınız kriterlere uygun ürün bulunamadı. <button type="button" class="clear-all-btn" style="margin-left:8px;" onclick="resetCatalogView()">Tümünü Göster</button>
             </div>
-        `).join("");
+        `;
+        return;
+    }
+
+    grid.innerHTML = filtered.map((p) => {
+        const isPassat360 = typeof window.isPassatB8MultimediaTitle === "function"
+            && window.isPassatB8MultimediaTitle(`${p.title} ${p.brand} ${p.model} ${p.yearGroup || ""}`);
+        return `
+            <article class="catalog-card" onclick="openProductDetail(${p.id})">
+                <div>
+                    <div class="catalog-card-img-wrap">
+                        <img src="${assetUrl(p.img)}" alt="${p.title}" loading="lazy" onerror="handleImgFallback(this, '${p.img}')">
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                        <span class="catalog-card-badge">${p.category}</span>
+                        ${isPassat360 ? `<span class="catalog-card-badge" style="background:#DBEAFE;color:#1E40AF;">360° Görünüm</span>` : ""}
+                    </div>
+                    <h3 class="catalog-card-title">${p.title}</h3>
+                    <div class="catalog-card-meta">${p.brand} ${p.model !== "Tümü" ? "• " + p.model : ""} ${p.yearGroup && p.yearGroup !== "Tümü" ? "• " + p.yearGroup : ""}</div>
+                </div>
+                <div>
+                    ${p.price ? `<div style="font-size:14px;font-weight:800;color:#0F172A;margin-bottom:8px;">${p.price}</div>` : ""}
+                    <button type="button" class="catalog-card-btn">${isPassat360 ? "360° İncele & Detay" : "Ürünü İncele"}</button>
+                </div>
+            </article>
+        `;
+    }).join("");
 }
 
-function openProductDetail(productId) {
-    const allProducts = getProductsData();
-    const product = allProducts.find((p) => String(p.id) === String(productId));
-    if (!product) return;
+window.openProductDetail = function (id) {
+    const product = getProducts().find((item) => Number(item.id) === Number(id));
+    const detailEl = document.getElementById("urunDetayAlani");
+    if (!product || !detailEl) return;
 
     activeDetailProductId = product.id;
+    activeGalleryIndex = 0;
 
-    const detailEl = document.getElementById("urunDetayAlani");
-    const catalogEl = document.getElementById("katalog-alani");
-    if (catalogEl) catalogEl.style.display = "none";
-    if (!detailEl) return;
+    const images = Array.isArray(product.gallery) && product.gallery.length > 0 ? product.gallery : [product.img];
+    const isPassat360 = typeof window.isPassatB8MultimediaTitle === "function"
+        && window.isPassatB8MultimediaTitle(`${product.title} ${product.brand} ${product.model} ${product.yearGroup || ""}`);
 
-    const gallery = Array.isArray(product.gallery) && product.gallery.length
-        ? product.gallery
-        : (product.img ? [product.img] : []);
+    const waText = encodeURIComponent(`Merhaba Güven Oto, "${product.title}" (${product.code || ""}) hakkında bilgi ve fiyat almak istiyorum.`);
 
-    if (activeGalleryIndex >= gallery.length) activeGalleryIndex = 0;
-
-    const isMultimedia = /multimedya|android|tesla/i.test(product.category || "") || /carplay|android|multimedya|audi|bmw|chevrolet|citroen|dacia|fiat/i.test(product.title || "");
-
-    const specs = isMultimedia
-        ? [
-            { label: "Bağlantı", value: "Kablosuz CarPlay & Android Auto" },
-            { label: "Ekran & Panel", value: "HD Dokunmatik IPS Ekran" },
-            { label: "Kamera Desteği", value: "Geri Görüş Kamerası Uyumlu" },
-            { label: "Entegrasyon", value: "Direksiyon Kumanda & CAN-Bus Uyumlu" },
-            { label: "Montaj Tipi", value: "Araca Özel Soket / Kalıp Uyumlu" }
-        ]
-        : [
-            { label: "Marka / Model", value: `${product.brand} • ${product.model || "Tümü"}` },
-            { label: "Yıl / Kasa", value: product.yearGroup || "Tümü" },
-            { label: "Kategori", value: product.subCategory ? `${product.category} (${product.subCategory})` : (product.category || "Genel") },
-            { label: "Uygulama", value: "Araca Özel Kalıp / Profesyonel Uyum" }
-        ];
-
-    detailEl.style.display = "block";
     detailEl.innerHTML = `
-        <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:20px;box-shadow:0 8px 24px rgba(15,23,42,0.05);">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid #F1F5F9;">
-                <button type="button" onclick="closeProductDetail()" style="background:#F1F5F9;color:#0F172A;border:1px solid #CBD5E1;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;">← Kataloga Dön</button>
-                <span style="font-size:12px;color:#64748B;">Ana sayfa › ${product.category} › ${product.brand} › ${product.model || "Tümü"} › <strong>${product.title}</strong></span>
+        <div class="go-pd-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
+                <span style="font-size:12px;font-weight:700;color:#64748B;">Ürün Kodu: ${product.code || "GVN-" + product.id}</span>
+                <button type="button" class="clear-all-btn" onclick="closeProductDetail()">✕ Detayı Kapat</button>
             </div>
-
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px;align-items:start;">
+            <div class="go-pd-grid">
                 <div class="go-pd-gallery-wrap">
-                    ${gallery.length > 0 ? `
-                        <div class="go-pd-thumbs-col" id="pdThumbsCol">
-                            ${gallery.map((g, idx) => `
-                                <button type="button" class="go-pd-thumb-btn ${idx === activeGalleryIndex ? "active" : ""}" onclick="selectDetailGallery(${idx})" title="Görsel ${idx + 1}">
-                                    <img src="${assetUrl(g)}" alt="${product.title} - ${idx + 1}" onerror="handleImgFallback(this, '${g}')">
-                                </button>
-                            `).join("")}
-                        </div>
-                    ` : ""}
-
-                    <div style="position:relative;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;min-height:300px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;">
-                        ${gallery.length
-                            ? `<img id="pdMainStageImg" src="${assetUrl(gallery[activeGalleryIndex])}" alt="${product.title}" onerror="handleImgFallback(this, '${gallery[activeGalleryIndex]}')" style="max-height:275px;max-width:100%;object-fit:contain;">`
-                            : `<div style="text-align:center;color:#64748B;padding:24px;">
-                                <div style="font-size:38px;margin-bottom:8px;">📺</div>
-                                <div style="font-size:13px;">Taslak Görsel Alanı</div>
-                                <div style="font-size:11px;color:#94A3B8;margin-top:4px;">${product.brand} — ${product.category}</div>
-                               </div>`
-                        }
-                        ${gallery.length > 1 ? `
-                            <button type="button" onclick="stepDetailGallery(-1)" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:rgba(15,23,42,0.72);color:#fff;border:none;border-radius:8px;width:32px;height:32px;cursor:pointer;">❮</button>
-                            <button type="button" onclick="stepDetailGallery(1)" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(15,23,42,0.72);color:#fff;border:none;border-radius:8px;width:32px;height:32px;cursor:pointer;">❯</button>
-                        ` : ""}
+                    <div class="go-pd-thumbs-col">
+                        ${images.map((imgPath, idx) => `
+                            <button type="button" class="go-pd-thumb-btn ${idx === 0 ? "active" : ""}" onclick="switchDetailImage(${idx}, '${imgPath}')">
+                                <img src="${assetUrl(imgPath)}" alt="Küçük görsel ${idx + 1}" onerror="handleImgFallback(this, '${imgPath}')">
+                            </button>
+                        `).join("")}
+                    </div>
+                    <div class="go-pd-main-img">
+                        <img id="pdMainImage" src="${assetUrl(images[0])}" alt="${product.title}" onerror="handleImgFallback(this, '${images[0]}')">
                     </div>
                 </div>
-
-                <div style="display:flex;flex-direction:column;gap:14px;">
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <span style="font-size:11px;color:#1D4ED8;background:#EFF6FF;padding:4px 10px;border-radius:999px;">${product.brand}</span>
-                        <span style="font-size:11px;color:#334155;background:#F1F5F9;padding:4px 10px;border-radius:999px;">${product.category}</span>
-                        <span style="font-size:11px;color:#475569;background:#F8FAFC;border:1px solid #E2E8F0;padding:4px 10px;border-radius:999px;">Yıl / Kasa: ${product.yearGroup || "Tümü"}</span>
-                    </div>
-
-                    <h2 id="pdDraftTitle" style="margin:0;font-size:22px;line-height:1.25;color:#0F172A;">${product.title}</h2>
-
-                    <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-                        <div>
-                            <div style="font-size:11px;color:#64748B;">Fiyat & Stok Bilgisi</div>
-                            <div style="font-size:18px;color:#1D4ED8;margin-top:2px;">${product.price || "Fiyat İçin İletişime Geçiniz"}</div>
-                        </div>
-                        <button type="button" onclick="alert('Ürün Kodu: ${product.code || product.id}\\nAraç: ${product.brand} ${product.model || ""} (${product.yearGroup || "Tümü"})')" style="background:#1D4ED8;color:#FFFFFF;border:none;border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer;">Uyumluluk / Fiyat Sor</button>
-                    </div>
-
-                    <p id="pdDraftDesc" style="margin:0;font-size:13px;line-height:1.55;color:#475569;">
-                        <strong>${product.brand} ${product.model || ""}</strong> (${product.yearGroup || "Tüm Yıllar"}) için <strong>${product.category}</strong> kategorisinde listelenen ürün detayıdır. Donanım ve paket özellikleri en sonda birlikte eklenecektir.
+                <div>
+                    <span class="catalog-card-badge">${product.category}</span>
+                    <h2 class="detail-title" style="margin:6px 0 10px;font-size:20px;font-weight:800;color:#0F172A;">${product.title}</h2>
+                    <p style="font-size:13px;color:#475569;margin:0 0 12px;line-height:1.55;">
+                        ${product.desc || `${product.brand} ${product.model !== "Tümü" ? product.model : ""} araçlar için özel uyumlu ${product.category.toLowerCase()} uygulaması.`}
                     </p>
-
-                    <div style="border-top:1px solid #F1F5F9;padding-top:12px;">
-                        <div style="font-size:13px;color:#0F172A;margin-bottom:8px;">Öne Çıkan Özellikler</div>
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
-                            ${specs.map((s) => `
-                                <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;">
-                                    <div style="font-size:11px;color:#64748B;">${s.label}</div>
-                                    <div style="font-size:12px;color:#0F172A;margin-top:2px;">${s.value}</div>
-                                </div>
-                            `).join("")}
-                        </div>
+                    ${Array.isArray(product.features) && product.features.length > 0 ? `
+                        <ul style="margin:0 0 16px;padding-left:18px;font-size:13px;color:#334155;line-height:1.6;">
+                            ${product.features.map((f) => `<li>${f}</li>`).join("")}
+                        </ul>
+                    ` : ""}
+                    ${product.price ? `<div style="font-size:20px;font-weight:900;color:#0F172A;margin-bottom:14px;">${product.price}</div>` : ""}
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <a href="https://wa.me/905000000000?text=${waText}" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;background:#16A34A;color:#FFFFFF;text-decoration:none;padding:11px 18px;border-radius:8px;font-size:13px;font-weight:700;">
+                            WhatsApp'tan Fiyat &amp; Randevu Al
+                        </a>
+                        ${isPassat360 ? `
+                            <button type="button" onclick="openPassat360Viewer()" style="background:#1D4ED8;color:#FFFFFF;border:none;padding:11px 16px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+                                360° Kokpit Görünümünü Aç
+                            </button>
+                        ` : ""}
                     </div>
                 </div>
             </div>
         </div>
     `;
-    detailEl.scrollIntoView({ behavior: "smooth" });
-}
 
-function selectDetailGallery(idx) {
+    detailEl.style.display = "block";
+    detailEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    if (isPassat360 && typeof window.openPassat360Viewer === "function") {
+        window.openPassat360Viewer();
+    } else if (typeof window.closePassat360Viewer === "function") {
+        window.closePassat360Viewer();
+    }
+};
+
+window.switchDetailImage = function (idx, imgPath) {
     activeGalleryIndex = idx;
-    if (activeDetailProductId) openProductDetail(activeDetailProductId);
-}
+    const mainImg = document.getElementById("pdMainImage");
+    if (mainImg) {
+        delete mainImg.dataset.fallbackTried;
+        mainImg.style.display = "";
+        mainImg.src = assetUrl(imgPath);
+    }
+    document.querySelectorAll(".go-pd-thumb-btn").forEach((btn, i) => {
+        btn.classList.toggle("active", i === idx);
+    });
+};
 
-window.selectDetailGallery = selectDetailGallery;
-
-function closeProductDetail() {
+window.closeProductDetail = function () {
     activeDetailProductId = null;
-    activeGalleryIndex = 0;
     const detailEl = document.getElementById("urunDetayAlani");
-    const catalogEl = document.getElementById("katalog-alani");
     if (detailEl) {
         detailEl.style.display = "none";
         detailEl.innerHTML = "";
     }
-    if (catalogEl) catalogEl.style.display = "";
-}
+    if (typeof window.closePassat360Viewer === "function") {
+        window.closePassat360Viewer();
+    }
+};
 
-window.closeProductDetail = closeProductDetail;
-
-function stepDetailGallery(delta) {
-    const product = getProductsData().find((p) => String(p.id) === String(activeDetailProductId));
-    if (!product || !Array.isArray(product.gallery) || product.gallery.length === 0) return;
-    activeGalleryIndex = (activeGalleryIndex + delta + product.gallery.length) % product.gallery.length;
-    openProductDetail(product.id);
-}
-
-window.stepDetailGallery = stepDetailGallery;
+window.close3DViewer = function () {
+    const sec = document.getElementById("viewer3DSection");
+    const frame = document.getElementById("dashboard3DFrame");
+    if (sec) sec.style.display = "none";
+    if (frame) frame.src = "";
+};
 
 function handleFileInput() {
     const fileInput = document.getElementById("prodFile");
     if (!fileInput) return;
-    fileInput.onchange = (e) => {
-        const file = e.target.files[0];
-        if (!file) {
-            uploadedImageBase64 = "";
-            return;
-        }
+    fileInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
-            uploadedImageBase64 = reader.result;
+            uploadedImageBase64 = reader.result || "";
         };
         reader.readAsDataURL(file);
-    };
+    });
 }
 
+function renderManageProductsList() {
+    const listEl = document.getElementById("manageProductsList");
+    if (!listEl) return;
+    const customList = getCustomOnlyProducts();
+    if (customList.length === 0) {
+        listEl.innerHTML = `<p style="font-size:12px;color:#64748B;">Henüz panelden eklenmiş özel ürün bulunmuyor.</p>`;
+        return;
+    }
+    listEl.innerHTML = customList.map((p) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:12.5px;">
+            <span><strong>${p.title}</strong> (${p.brand} - ${p.category})</span>
+            <button type="button" onclick="deleteCustomProduct(${p.id})" style="background:#FEE2E2;color:#B91C1C;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;font-weight:700;">Sil</button>
+        </div>
+    `).join("");
+}
+
+window.deleteCustomProduct = function (id) {
+    const updated = getCustomOnlyProducts().filter((item) => Number(item.id) !== Number(id));
+    saveCustomProducts(updated);
+    renderManageProductsList();
+    renderCatalog();
+};
+
 function bindModals() {
+    const openBtn = document.getElementById("openModalBtn");
     const authModal = document.getElementById("authModal");
     const uploadModal = document.getElementById("uploadModal");
-    const openBtn = document.getElementById("openModalBtn");
-    const closeAuth = document.querySelector(".close");
-    const closeUpload = document.querySelector(".close-upload");
+    const closeAuth = authModal?.querySelector(".close");
+    const closeUpload = uploadModal?.querySelector(".close-upload");
     const loginForm = document.getElementById("loginForm");
-    const addBtn = document.getElementById("addProductBtn");
+    const addProdBtn = document.getElementById("addProductBtn");
 
-    if (openBtn && authModal) openBtn.onclick = () => (authModal.style.display = "flex");
-    if (closeAuth && authModal) closeAuth.onclick = () => (authModal.style.display = "none");
-    if (closeUpload && uploadModal) closeUpload.onclick = () => (uploadModal.style.display = "none");
-
-    if (loginForm) {
-        loginForm.onsubmit = (e) => {
-            e.preventDefault();
-            const staff = document.getElementById("staffSelect").value;
-            const pass = document.getElementById("staffPassword").value;
-            if (staffPasswords[staff] === pass) {
-                if (authModal) authModal.style.display = "none";
-                if (uploadModal) uploadModal.style.display = "flex";
-                renderManageList();
-            } else {
-                alert("Hatalı şifre! Varsayılan şifre: 1234");
-            }
-        };
+    if (openBtn && authModal) {
+        openBtn.addEventListener("click", () => {
+            authModal.style.display = "flex";
+        });
     }
-
-    if (addBtn) {
-        addBtn.onclick = () => {
-            const title = document.getElementById("prodTitle").value.trim();
-            const brand = document.getElementById("prodBrand").value;
-            const model = document.getElementById("prodModel").value || "Tümü";
-            const category = document.getElementById("prodCategory").value;
-            const yearGroup = document.getElementById("prodYearGroup").value;
-            const urlInput = document.getElementById("prodUrl").value.trim();
-            const price = document.getElementById("prodPrice").value.trim();
-            if (!title) {
-                alert("Lütfen ürün veya hizmet adını giriniz.");
-                return;
+    if (closeAuth && authModal) {
+        closeAuth.addEventListener("click", () => {
+            authModal.style.display = "none";
+        });
+    }
+    if (closeUpload && uploadModal) {
+        closeUpload.addEventListener("click", () => {
+            uploadModal.style.display = "none";
+        });
+    }
+    if (loginForm) {
+        loginForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const staff = document.getElementById("staffSelect")?.value || "Dükkan Sahibi";
+            const pass = document.getElementById("staffPassword")?.value || "";
+            if (staffPasswords[staff] === pass) {
+                authModal.style.display = "none";
+                uploadModal.style.display = "flex";
+                renderManageProductsList();
+            } else {
+                const passInput = document.getElementById("staffPassword");
+                if (passInput) {
+                    passInput.value = "";
+                    passInput.placeholder = "Hatalı şifre! Tekrar deneyin (1234)";
+                }
             }
+        });
+    }
+    if (addProdBtn) {
+        addProdBtn.addEventListener("click", () => {
+            const title = (document.getElementById("prodTitle")?.value || "").trim();
+            if (!title) return;
 
-            const gallery = [];
-            if (uploadedImageBase64) gallery.push(uploadedImageBase64);
-            if (urlInput) {
-                urlInput.split(",").map((s) => s.trim()).filter(Boolean).forEach((u) => gallery.push(u));
-            }
+            const brand = document.getElementById("prodBrand")?.value || "Tüm Araçlar";
+            const model = document.getElementById("prodModel")?.value || "Tümü";
+            const category = document.getElementById("prodCategory")?.value || "Multimedya";
+            const yearGroup = (document.getElementById("prodYearGroup")?.value || "Tümü").trim();
+            const rawUrls = (document.getElementById("prodUrl")?.value || "")
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean);
+            const price = (document.getElementById("prodPrice")?.value || "").trim();
+            const desc = (document.getElementById("prodDesc")?.value || "").trim();
+            const features = (document.getElementById("prodFeatures")?.value || "")
+                .split("\n")
+                .map((s) => s.trim())
+                .filter(Boolean);
 
-            const list = getProductsData();
-            list.unshift({
+            const gallery = uploadedImageBase64 ? [uploadedImageBase64, ...rawUrls] : rawUrls;
+            const mainImg = gallery[0] || "9 inch.webp";
+
+            const newItem = {
                 id: Date.now(),
-                code: `GVN-${String(Date.now()).slice(-4)}`,
+                code: "GVN-" + String(Date.now()).slice(-4),
                 title,
                 brand,
                 model,
                 category,
                 yearGroup,
                 price,
-                img: gallery[0] || "",
-                gallery
-            });
-            saveProductsData(list);
-            ensureBrandsPopulated();
+                desc,
+                features,
+                img: mainImg,
+                gallery: gallery.length > 0 ? gallery : [mainImg]
+            };
+
+            const customList = getCustomOnlyProducts();
+            customList.unshift(newItem);
+            saveCustomProducts(customList);
+
+            uploadedImageBase64 = "";
+            document.getElementById("prodTitle").value = "";
+            document.getElementById("prodUrl").value = "";
+            document.getElementById("prodPrice").value = "";
+            document.getElementById("prodDesc").value = "";
+            document.getElementById("prodFeatures").value = "";
+
+            renderManageProductsList();
             renderCatalog();
-            renderManageList();
-            alert("Ürün başarıyla eklendi.");
-        };
+        });
     }
 }
-
-function renderManageList() {
-    const container = document.getElementById("manageProductsList");
-    if (!container) return;
-    const list = getProductsData();
-    container.innerHTML = list.map((item, idx) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:13px;">
-            <span><strong>[${item.brand} • ${item.category}]</strong> ${item.title}</span>
-            <button onclick="deleteProductByIndex(${idx})" style="background:#EF4444;color:#fff;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;">Sil</button>
-        </div>
-    `).join("");
-}
-
-function deleteProductByIndex(index) {
-    const list = getProductsData();
-    list.splice(index, 1);
-    saveProductsData(list);
-    ensureBrandsPopulated();
-    renderCatalog();
-    renderManageList();
-}
-
-window.deleteProductByIndex = deleteProductByIndex;
-
-function injectBasicTypographyStyles() {
-    if (!document.getElementById("guvenOtoPoppinsFont")) {
-        const fontLink = document.createElement("link");
-        fontLink.id = "guvenOtoPoppinsFont";
-        fontLink.rel = "stylesheet";
-        fontLink.href = "https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap";
-        document.head.appendChild(fontLink);
-    }
-
-    if (document.getElementById("guvenOtoTypographyOverride")) return;
-    const style = document.createElement("style");
-    style.id = "guvenOtoTypographyOverride";
-    style.textContent = `
-        body, p, span, a, button, input, select, textarea, label, li, div {
-            font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-        }
-        body {
-            font-weight: 500;
-        }
-        button, .go-find-car-btn, .go-hero-cta, .go-corp-panel-btn {
-            font-weight: 600;
-        }
-        h1, h2, h3, h4, h5, h6,
-        .go-corp-brand-name,
-        .go-corp-sidebar-title,
-        .go-hero-title,
-        #selectedVehicleTitle {
-            font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-            font-weight: 700;
-        }
-    `;
-    document.head.appendChild(style);
-}
-
-const VEHICLE_3D_MODELS = {
-    "audi|q7": {
-        title: "Audi Q7 — 3D Göğüs & Geniş Ekran İnceleme",
-        defaultImgs: [
-            "bu aracın 3 d göğüs resmi.svg",
-            "araba markaları/audi/audi q7/audi-q7-1.webp",
-            "audi/audi q7/audi-q7-1.webp",
-            "bu aracın 3 d göğüs resmi.jpg"
-        ]
-    }
-};
-
-function normalize3DKeyPart(val = "") {
-    return String(val || "").trim().toLowerCase();
-}
-
-function resolve3DDefaultCandidates(config) {
-    const rawList = [];
-    if (Array.isArray(config?.defaultImgs)) rawList.push(...config.defaultImgs);
-    if (config?.defaultImg) rawList.push(config.defaultImg);
-
-    const expanded = [];
-    for (const raw of rawList) {
-        if (!raw) continue;
-        const clean = String(raw).replace(/^\/+/, "");
-        expanded.push(clean);
-        if (clean.startsWith("araba markaları/")) {
-            expanded.push(clean.replace(/^araba markaları\//, ""));
-        } else if (!clean.startsWith("araba markaları/")) {
-            expanded.push("araba markaları/" + clean);
-        }
-    }
-    return [...new Set(expanded)].map((u) => encodeURI(u));
-}
-
-function build3DDashboardHtml(config) {
-    const candidatesJson = JSON.stringify(resolve3DDefaultCandidates(config));
-    return `<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${config.title}</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      background: #141619;
-      color: #f8fafc;
-      font-family: Inter, system-ui, -apple-system, sans-serif;
-      overflow: hidden;
-      user-select: none;
-    }
-    .topbar {
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      pointer-events: none;
-    }
-    .badge, .controls {
-      pointer-events: auto;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    button, label.btn {
-      background: #1d4ed8;
-      color: #fff;
-      border: none;
-      border-radius: 7px;
-      padding: 6px 10px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    button.secondary {
-      background: #334155;
-    }
-    label.btn input { display: none; }
-    .stage {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 1200px;
-      cursor: grab;
-    }
-    .stage:active { cursor: grabbing; }
-    .card-3d {
-      position: relative;
-      width: min(92vw, 960px);
-      aspect-ratio: 16 / 10;
-      transform-style: preserve-3d;
-      transition: transform 0.06s ease-out;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-      background: #1e293b;
-    }
-    .card-3d img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-    }
-    .empty-note {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 20px;
-      text-align: center;
-      color: #cbd5e1;
-      font-size: 13px;
-    }
-  </style>
-</head>
-<body>
-  <div class="topbar">
-    <div class="badge">Mouse ile sağ-sol / yukarı-aşağı sürükle • Tekerlek ile yakınlaştır</div>
-    <div class="controls">
-      <label class="btn">
-        Görsel Yükle
-        <input id="fileInput" type="file" accept="image/*,.svg" />
-      </label>
-      <button type="button" class="secondary" id="resetBtn">Açıyı Sıfırla</button>
-    </div>
-  </div>
-  <div class="stage" id="stage">
-    <div class="card-3d" id="card3d">
-      <img id="dashImg" src="" alt="${config.title}" style="display:none;" />
-      <div class="empty-note" id="emptyNote" style="display:flex;">
-        <strong>3D Göğüs Görseli</strong>
-        <span>Varsayılan görsel bulunamadı; yukarıdaki "Görsel Yükle" butonuyla seçebilir veya dosya yolunu tanımlayabilirsin.</span>
-      </div>
-    </div>
-  </div>
-  <script>
-    const stage = document.getElementById("stage");
-    const card = document.getElementById("card3d");
-    const resetBtn = document.getElementById("resetBtn");
-    const fileInput = document.getElementById("fileInput");
-    const dashImg = document.getElementById("dashImg");
-    const emptyNote = document.getElementById("emptyNote");
-    const defaultCandidates = ${candidatesJson};
-
-    let rotX = 0, rotY = 0, scale = 1;
-    let dragging = false, lastX = 0, lastY = 0;
-
-    function showImageUrl(url) {
-      if (!url) return;
-      dashImg.style.display = "block";
-      dashImg.src = url;
-      if (emptyNote) emptyNote.style.display = "none";
-    }
-
-    function tryLoadDefaultCandidates(index = 0) {
-      if (index >= defaultCandidates.length) {
-        dashImg.style.display = "none";
-        if (emptyNote) emptyNote.style.display = "flex";
-        return;
-      }
-      const probe = new Image();
-      probe.onload = () => showImageUrl(defaultCandidates[index]);
-      probe.onerror = () => tryLoadDefaultCandidates(index + 1);
-      probe.src = defaultCandidates[index];
-    }
-
-    tryLoadDefaultCandidates(0);
-
-    function applyTransform() {
-      card.style.transform = \`scale(\${scale}) rotateX(\${rotX}deg) rotateY(\${rotY}deg)\`;
-    }
-
-    stage.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("button, label")) return;
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      rotY = Math.max(-35, Math.min(35, rotY + dx * 0.22));
-      rotX = Math.max(-25, Math.min(25, rotX - dy * 0.18));
-      applyTransform();
-    });
-
-    window.addEventListener("pointerup", () => { dragging = false; });
-
-    stage.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      scale = Math.max(0.75, Math.min(1.6, scale + (e.deltaY < 0 ? 0.08 : -0.08)));
-      applyTransform();
-    }, { passive: false });
-
-    resetBtn.addEventListener("click", () => {
-      rotX = 0; rotY = 0; scale = 1;
-      applyTransform();
-    });
-
-    fileInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === "string") {
-          showImageUrl(reader.result);
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-  </script>
-</body>
-</html>`;
-}
-
-function open3DConfigInFrame(config, sectionEl, frameEl, titleEl) {
-    if (titleEl) titleEl.textContent = config.title;
-    if (frameEl.dataset.loadedKey !== config.title) {
-        frameEl.removeAttribute("src");
-        frameEl.srcdoc = build3DDashboardHtml(config);
-        frameEl.dataset.loadedKey = config.title;
-    }
-    sectionEl.style.display = "block";
-}
-
-function sync3DViewerState() {
-    const brandVal = normalize3DKeyPart(document.getElementById("goCarBrand")?.value);
-    const modelVal = normalize3DKeyPart(document.getElementById("goCarModel")?.value);
-    const sectionEl = document.getElementById("viewer3DSection");
-    const frameEl = document.getElementById("dashboard3DFrame");
-    const titleEl = document.getElementById("viewer3DTitle");
-
-    if (!sectionEl || !frameEl) return;
-
-    const config = VEHICLE_3D_MODELS[`${brandVal}|${modelVal}`];
-    if (config) {
-        open3DConfigInFrame(config, sectionEl, frameEl, titleEl);
-    } else {
-        close3DViewer();
-    }
-}
-
-function close3DViewer() {
-    const sectionEl = document.getElementById("viewer3DSection");
-    const frameEl = document.getElementById("dashboard3DFrame");
-    if (frameEl) {
-        frameEl.removeAttribute("src");
-        frameEl.srcdoc = "";
-        delete frameEl.dataset.loadedKey;
-    }
-    if (sectionEl) sectionEl.style.display = "none";
-}
-
-window.close3DViewer = close3DViewer;
-
-document.addEventListener("DOMContentLoaded", () => {
-    const goBrand = document.getElementById("goCarBrand");
-    const goModel = document.getElementById("goCarModel");
-
-    goBrand?.addEventListener("change", sync3DViewerState);
-    goModel?.addEventListener("change", sync3DViewerState);
-
-    const origReset = window.resetCatalogView;
-    if (typeof origReset === "function") {
-        window.resetCatalogView = function () {
-            close3DViewer();
-            return origReset.apply(this, arguments);
-        };
-    }
-});
-
-(function attachProductDetail3DHook() {
-    const origOpenDetail = window.openProductDetail;
-    const origCloseDetail = window.closeProductDetail;
-
-    if (typeof origOpenDetail === "function") {
-        window.openProductDetail = function (productId) {
-            const res = origOpenDetail.apply(this, arguments);
-            const allProducts = typeof getProductsData === "function" ? getProductsData() : [];
-            const product = allProducts.find((p) => String(p.id) === String(productId));
-            const sectionEl = document.getElementById("viewer3DSection");
-            const frameEl = document.getElementById("dashboard3DFrame");
-            const titleEl = document.getElementById("viewer3DTitle");
-
-            if (product && sectionEl && frameEl) {
-                const key = `${normalize3DKeyPart(product.brand)}|${normalize3DKeyPart(product.model)}`;
-                const cfg = VEHICLE_3D_MODELS[key];
-                if (cfg) {
-                    open3DConfigInFrame(cfg, sectionEl, frameEl, titleEl);
-                }
-            }
-            return res;
-        };
-    }
-
-    if (typeof origCloseDetail === "function") {
-        window.closeProductDetail = function () {
-            const res = origCloseDetail.apply(this, arguments);
-            if (typeof sync3DViewerState === "function") {
-                sync3DViewerState();
-            }
-            return res;
-        };
-    }
-})();
-
