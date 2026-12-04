@@ -8,147 +8,73 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* ==========================================================================
-       360° SPRITE GÖRÜNTÜLEYİCİ STİLLERİ
-       ========================================================================== */
-    .passat360-showcase {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 18px;
-      margin: 0 0 18px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-    }
-
-    .passat360-showcase__header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .passat360-showcase__title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .passat360-showcase__badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .car360 {
-      position: relative;
-      width: 100%;
-      max-width: 1120px;
-      aspect-ratio: 16 / 9;
-      margin: 0 auto;
-      overflow: hidden;
-      border-radius: 12px;
-      background: #0b0b0d;
-      cursor: grab;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: pan-y;
-      outline: none;
-    }
-
-    .car360.is-dragging {
-      cursor: grabbing;
-    }
-
-    .car360:focus-visible {
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
-    }
-
-    .car360__view {
-      position: absolute;
-      inset: 0;
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-position: center;
-      will-change: background-position;
-    }
-
-    .car360__hint {
-      position: absolute;
-      left: 50%;
-      bottom: 18px;
-      transform: translateX(-50%);
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: rgba(11, 13, 18, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      font: 500 13px/1.2 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      letter-spacing: 0.3px;
-      pointer-events: none;
-      transition: opacity 0.5s ease;
-      white-space: nowrap;
-      z-index: 2;
-    }
-
-    .car360__hint span {
-      margin-right: 6px;
-      opacity: 0.85;
-    }
-
-    .car360.is-touched .car360__hint {
-      opacity: 0;
-    }
-
-    .car360__loader {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 3px;
-      width: 30%;
-      background: #3b82f6;
-      animation: car360load 1.2s ease-in-out infinite;
-      z-index: 3;
-    }
-
-    .car360.is-ready .car360__loader {
-      display: none;
-    }
-
-    @keyframes car360load {
-      0%   { transform: translateX(-100%); }
-      100% { transform: translateX(400%); }
-    }
-  </style>
 </head>
 <body>
 
-  <!-- Gizli Arama & Yönetim Paneli Tetikleyicileri (app.js tarafından kurumsal başlığa bağlanır) -->
-  <input type="hidden" id="searchInput" value="">
-  <button type="button" id="openModalBtn" style="display:none;" aria-hidden="true">Panel</button>
+  <header class="go-topbar">
+    <div class="go-topbar-inner">
+      <a href="#katalog-alani" class="go-brand" onclick="resetCatalogView(); return false;">
+        <span class="go-brand-badge">GÜVEN OTO</span>
+        <span class="go-brand-sub">Yıkama, Multimedya &amp; Body Kit</span>
+      </a>
 
-  <!-- ANA KATALOG VE ÜRÜN DETAY ALANI (app.js otomatik olarak kurumsal yerleşime taşır) -->
+      <div class="go-search-wrap">
+        <input type="text" id="searchInput" placeholder="Marka, model, multimedya veya body kit ara...">
+      </div>
+
+      <div class="go-top-actions">
+        <button type="button" class="go-secondary-btn" onclick="openMultimediaPassatB8Flow()">Multimedya</button>
+        <button type="button" id="openModalBtn" class="go-primary-btn">Yönetim Paneli</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="go-hero-banner">
+    <div class="go-hero-content">
+      <h1 class="go-hero-title">Araç Modelinize Özel Multimedya, Body Kit &amp; Detay</h1>
+      <p class="go-hero-desc">Marka ve model seçerek uyumlu ürünleri inceleyin; Passat B8 Android Teyip seçiminde 360° kokpit görünümünü açın.</p>
+
+      <div class="go-car-finder" id="aracimiBulSection">
+        <select id="goCarBrand" onchange="onGoBrandChange()">
+          <option value="">1. Marka Seçiniz</option>
+        </select>
+        <select id="goCarModel" onchange="onGoModelChange()" disabled>
+          <option value="">2. Model Seçiniz</option>
+        </select>
+        <select id="goCarYear" onchange="applyGoCarFilter()" disabled>
+          <option value="">3. Yıl / Kasa Seçiniz</option>
+        </select>
+        <button type="button" class="clear-all-btn" onclick="resetCatalogView()">Sıfırla</button>
+      </div>
+    </div>
+
+    <div class="go-hero-visual">
+      <div class="go-stat-card">
+        <strong>360°</strong>
+        <span>Passat B8 Android Teyip Görünümü</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="go-trust-strip">
+    <span>Araca Özel Kalıp &amp; Soket Uyumu</span>
+    <span>•</span>
+    <span>CarPlay &amp; Android Auto Desteği</span>
+    <span>•</span>
+    <span>Haftanın 7 Günü 08:30 - 20:00</span>
+  </div>
+
+  <!-- ANA KATALOG VE ÜRÜN DETAY ALANI -->
   <section class="catalog-section" id="katalog-alani">
 
     <!-- ÜRÜN DETAY ALANI -->
     <section class="product-detail-section" id="urunDetayAlani" style="display:none; margin-bottom:18px;"></section>
 
-    <!-- 360° İNTERAKTİF GÖRÜNÜM ALANI -->
+    <!-- 360° İNTERAKTİF GÖRÜNÜM ALANI (Sadece Multimedya > Passat B8 > Passat Android Teyip altında açılır) -->
     <section class="passat360-showcase" id="passat360Showcase" style="display:none;" aria-label="360° Multimedya İnceleme">
       <div class="passat360-showcase__header">
         <h2 class="passat360-showcase__title">Volkswagen Passat B8 — 360° Multimedya &amp; Kokpit İnceleme</h2>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="passat360-showcase__actions">
           <span class="passat360-showcase__badge">360° İnteraktif Görünüm</span>
           <button type="button" class="clear-all-btn" onclick="closePassat360Viewer()">360° Görünümü Kapat</button>
         </div>
@@ -170,16 +96,15 @@
 
     <!-- DİĞER MODELLER 3D GÖRÜNTÜLEYİCİ ALANI -->
     <section class="product-detail-section" id="viewer3DSection" style="display:none; margin-bottom:18px;">
-      <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.05);">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-          <h2 id="viewer3DTitle" style="margin:0;font-size:18px;color:#0F172A;">3D Göğüs &amp; Geniş Ekran İnceleme</h2>
+      <div class="viewer3d-card">
+        <div class="viewer3d-header">
+          <h2 id="viewer3DTitle">3D Göğüs &amp; Geniş Ekran İnceleme</h2>
           <button type="button" class="clear-all-btn" onclick="close3DViewer()">3D Görünümü Kapat</button>
         </div>
-        <div style="width:100%;height:650px;border-radius:12px;overflow:hidden;border:1px solid #CBD5E1;background:#181818;">
+        <div class="viewer3d-frame-wrap">
           <iframe
             id="dashboard3DFrame"
             src=""
-            style="width:100%;height:100%;border:0;"
             allow="fullscreen"
             loading="lazy"
           ></iframe>
@@ -190,14 +115,33 @@
     <!-- KATALOG BAŞLIK VE ÜRÜN KARTLARI -->
     <div class="catalog-header">
       <h2 class="selected-vehicle-heading" id="selectedVehicleTitle">Tüm Parça, Aksesuar &amp; Yıkama Hizmetleri</h2>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span id="productCountBadge" style="font-size:13px;font-weight:700;color:#64748B;">(0)</span>
-        <button class="clear-all-btn" onclick="resetCatalogView()">Tümünü Göster / Temizle</button>
+      <div class="catalog-header-right">
+        <span id="productCountBadge">(0)</span>
+        <button type="button" class="clear-all-btn" onclick="resetCatalogView()">Tümünü Göster / Temizle</button>
       </div>
     </div>
 
     <div class="catalog-layout" id="catalogLayout">
-      <div class="catalog-grid" id="catalogGrid"></div>
+      <aside class="go-corp-sidebar">
+        <div class="go-corp-sidebar-title">Kategoriler</div>
+        <div id="goSideCategoryList"></div>
+      </aside>
+
+      <div class="catalog-main-col">
+        <!-- Multimedya seçildiğinde açılan model & teyip seçim paneli -->
+        <div id="multimediaSelectorPanel" class="mm-selector-panel" style="display:none;">
+          <div class="mm-step-row">
+            <span class="mm-step-label">Model Seçin:</span>
+            <div id="mmModelButtons" class="mm-btn-group"></div>
+          </div>
+          <div id="mmUnitRow" class="mm-step-row" style="display:none;">
+            <span class="mm-step-label">Multimedya Seçin:</span>
+            <div id="mmUnitButtons" class="mm-btn-group"></div>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
     </div>
   </section>
 
@@ -224,7 +168,7 @@
   </footer>
 
   <!-- YÖNETİM PANELİ GİRİŞ MODALI -->
-  <div id="authModal" class="modal">
+  <div id="authModal" class="modal" style="display:none;">
     <div class="modal-content">
       <span class="close">×</span>
       <h2>YÖNETİM PANELİ GİRİŞİ</h2>
@@ -244,177 +188,10 @@
   </div>
 
   <!-- ÜRÜN & HİZMET EKLEME MODALI -->
-  <div id="uploadModal" class="modal">
+  <div id="uploadModal" class="modal" style="display:none;">
     <div class="modal-content modal-large">
       <span class="close-upload">×</span>
       <h2 id="panelTitle">GÜVEN OTO // ÜRÜN &amp; HİZMET EKLE</h2>
 
       <div class="panel-section">
-        <label for="prodTitle">Ürün / Hizmet Adı</label>
-        <input type="text" id="prodTitle" placeholder="Örn: Volkswagen Passat B8 Android Multimedya">
-
-        <div class="two-col">
-          <div>
-            <label for="prodBrand">Araç Markası</label>
-            <select id="prodBrand"></select>
-          </div>
-          <div>
-            <label for="prodModel">Araç Modeli</label>
-            <select id="prodModel">
-              <option value="Tümü">Tüm Modeller</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="two-col">
-          <div>
-            <label for="prodCategory">Kategori</label>
-            <select id="prodCategory">
-              <option value="Multimedya">Multimedya</option>
-              <option value="Yan Basamak">Yan Basamak</option>
-              <option value="Body Kit">Body Kit</option>
-              <option value="Araç Aksesuarları">Araç Aksesuarları</option>
-              <option value="Dodik">Dodik</option>
-              <option value="Ön Korumalar">Ön Korumalar</option>
-              <option value="Arka Korumalar">Arka Korumalar</option>
-              <option value="Oto Yıkama">Oto Yıkama</option>
-              <option value="Cam Kireç Temizliği">Cam Kireç Temizliği</option>
-            </select>
-          </div>
-          <div>
-            <label for="prodYearGroup">Yıl / Kasa Aralığı</label>
-            <input type="text" id="prodYearGroup" placeholder="Örn: B8 / B8.5 (2015 – 2023) veya Tümü" value="Tümü">
-          </div>
-        </div>
-
-        <label for="prodFile">Bilgisayardan Fotoğraf Yükle</label>
-        <input type="file" id="prodFile" accept="image/*">
-
-        <label for="prodUrl">veya Görsel Adı / Linki (Birden fazla için virgül kullanın)</label>
-        <input type="text" id="prodUrl" placeholder="Örn: passat-b8-1.webp, passat-b8-2.webp">
-
-        <label for="prodPrice">Fiyat (İsteğe Bağlı)</label>
-        <input type="text" id="prodPrice" placeholder="Örn: 11.500 TL">
-
-        <label for="prodDesc">Ürün Açıklaması (İsteğe Bağlı)</label>
-        <textarea id="prodDesc" rows="2" placeholder="Ürün hakkında kısa açıklama yazın..."></textarea>
-
-        <label for="prodFeatures">Özellikler (Her satıra bir özellik yazın)</label>
-        <textarea id="prodFeatures" rows="2" placeholder="Örn:&#10;Araca özel birebir kalıp&#10;Kablosuz CarPlay ve Android Auto"></textarea>
-
-        <button id="addProductBtn" class="btn-primary-full">Ürünü / Hizmeti Kataloga Ekle</button>
-      </div>
-
-      <hr class="divider">
-
-      <div class="panel-section">
-        <h3>Kayıtlı Ürün &amp; Hizmetler</h3>
-        <div id="manageProductsList"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       360° SPRITE GÖRÜNTÜLEYİCİ MOTORU
-       ========================================================================== -->
-  <script>
-    (function () {
-      function initCar360(root) {
-        if (!root || root.dataset.car360Initialized === '1') return;
-        root.dataset.car360Initialized = '1';
-
-        const view = root.querySelector('.car360__view');
-        const spriteUrl = root.dataset.sprite;
-        const posterUrl = root.dataset.poster;
-        const totalFrames = parseInt(root.dataset.frames || '48', 10);
-        const cols = parseInt(root.dataset.cols || '8', 10);
-        const rows = parseInt(root.dataset.rows || '6', 10);
-
-        let currentFrame = Math.floor(totalFrames / 2);
-        let isDragging = false;
-        let startX = 0;
-        let startFrame = currentFrame;
-        let isReady = false;
-
-        if (posterUrl) {
-          view.style.backgroundImage = `url("${posterUrl}")`;
-        }
-
-        function renderFrame(index) {
-          const normalized = ((index % totalFrames) + totalFrames) % totalFrames;
-          currentFrame = normalized;
-
-          const col = normalized % cols;
-          const row = Math.floor(normalized / cols);
-
-          const posX = cols > 1 ? (col / (cols - 1)) * 100 : 0;
-          const posY = rows > 1 ? (row / (rows - 1)) * 100 : 0;
-
-          view.style.backgroundPosition = `${posX}% ${posY}%`;
-        }
-
-        const spriteImg = new Image();
-        spriteImg.onload = function () {
-          isReady = true;
-          root.classList.add('is-ready');
-          view.style.backgroundImage = `url("${spriteUrl}")`;
-          view.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
-          renderFrame(currentFrame);
-
-          let step = 0;
-          const sweepOffsets = [-2, -3, -2, 0, 2, 3, 2, 0];
-          const baseFrame = currentFrame;
-          const introTimer = setInterval(function () {
-            if (isDragging || root.classList.contains('is-touched') || step >= sweepOffsets.length) {
-              clearInterval(introTimer);
-              return;
-            }
-            renderFrame(baseFrame + sweepOffsets[step]);
-            step++;
-          }, 75);
-        };
-        spriteImg.onerror = function () {
-          root.classList.add('is-ready');
-        };
-        spriteImg.src = spriteUrl;
-
-        function onPointerDown(e) {
-          if (!isReady) return;
-          isDragging = true;
-          startX = e.clientX;
-          startFrame = currentFrame;
-          root.classList.add('is-dragging', 'is-touched');
-          if (root.setPointerCapture && e.pointerId !== undefined) {
-            root.setPointerCapture(e.pointerId);
-          }
-        }
-
-        function onPointerMove(e) {
-          if (!isDragging) return;
-          const deltaX = e.clientX - startX;
-          const pixelsPerFrame = Math.max(8, root.clientWidth / (totalFrames * 0.85));
-          const frameDelta = Math.round(deltaX / pixelsPerFrame);
-          renderFrame(startFrame - frameDelta);
-        }
-
-        function onPointerUp(e) {
-          if (!isDragging) return;
-          isDragging = false;
-          root.classList.remove('is-dragging');
-          if (root.releasePointerCapture && e.pointerId !== undefined) {
-            try { root.releasePointerCapture(e.pointerId); } catch (_) {}
-          }
-        }
-
-        root.addEventListener('pointerdown', onPointerDown);
-        window.addEventListener('pointermove', onPointerMove);
-        window.addEventListener('pointerup', onPointerUp);
-        window.addEventListener('pointercancel', onPointerUp);
-
-        root.addEventListener('keydown', function (e) {
-          if (!isReady) return;
-          if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            root.classList.add('is-touched');
-            renderFrame(currentFrame - 1);
-          } else if (e.key === '
+        <label for="prodTitle">Ürün / Hizmet Ad
