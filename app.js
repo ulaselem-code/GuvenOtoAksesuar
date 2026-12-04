@@ -5,7 +5,7 @@ const assetUrl = (f) => {
     if (!f) return "";
     if (/^(https?:\/\/|data:|blob:)/i.test(f)) return f;
     const clean = String(f).replace(/^\/+/, "");
-    if (clean.startsWith("araba markaları/")) {
+    if (clean.startsWith("araba markaları/") || clean.startsWith("360/") || !clean.includes("/")) {
         return encodeURI(clean);
     }
     return encodeURI(`${IMAGE_BASE_PATH}${clean}`);
@@ -34,6 +34,15 @@ function handleImgFallback(imgEl, rawPath) {
 }
 
 window.handleImgFallback = handleImgFallback;
+
+window.scrollToSection = function (id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const header = document.getElementById("goCorporateHeader");
+    const offset = header ? header.offsetHeight + 12 : 12;
+    const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top, behavior: "smooth" });
+};
 
 /* =========================================================================
    360° MULTİMEDYA GÖRÜNÜMLERİ
@@ -244,6 +253,8 @@ const ACCESSORY_SUBCATEGORIES = [
 const HEADER_NAV_ITEMS = [
     { label: "Ana sayfa", action: "reset" },
     { label: "Multimedya", filterValue: "Multimedya" },
+    { label: "Cam Filmi", anchor: "cam-filmi" },
+    { label: "Ses Sistemleri", anchor: "ses-sistemleri" },
     { label: "Yan Basamak", filterValue: "Yan Basamak" },
     { label: "Body Kit", filterValue: "Body Kit" },
     { label: "Aksesuarlar", filterValue: "Araç Aksesuarları" },
@@ -253,6 +264,8 @@ const HEADER_NAV_ITEMS = [
 
 const SIDE_CATEGORIES = [
     { name: "Multimedya", filterValue: "Multimedya", icon: "📺" },
+    { name: "Cam Filmi", anchor: "cam-filmi", icon: "🪟" },
+    { name: "Ses Sistemleri", anchor: "ses-sistemleri", icon: "🔊" },
     { name: "Yan Basamak", filterValue: "Yan Basamak", icon: "🪜" },
     { name: "Body Kit", filterValue: "Body Kit", icon: "🏎️" },
     { name: "Aksesuarlar", filterValue: "Araç Aksesuarları", icon: "✨" },
@@ -1864,13 +1877,14 @@ function buildCorporatePortalLayout() {
         header.innerHTML = `
             <div class="go-corp-header-inner">
                 <a class="go-corp-brand" onclick="resetCatalogView()">
-                    <span class="go-corp-brand-name">GÜVEN OTO</span>
-                    <span class="go-corp-brand-sub">YIKAMA • MULTİMEDYA • BODY KİT</span>
+                    <img class="go-corp-brand-logo" src="logo-guven-oto.svg" alt="Güven Oto logo">
                 </a>
                 <nav class="go-corp-nav" id="goHeaderNav">
                     ${HEADER_NAV_ITEMS.map((item) => item.action === "reset"
                         ? `<button type="button" data-nav="reset" class="active" onclick="resetCatalogView()">${item.label}</button>`
-                        : `<button type="button" data-nav="${item.filterValue}" onclick="quickCategoryFilter('${item.filterValue}')">${item.label}</button>`
+                        : item.anchor
+                            ? `<button type="button" data-nav="${item.anchor}" onclick="scrollToSection('${item.anchor}')">${item.label}</button>`
+                            : `<button type="button" data-nav="${item.filterValue}" onclick="quickCategoryFilter('${item.filterValue}')">${item.label}</button>`
                     ).join("")}
                 </nav>
                 <div class="go-corp-right-tools">
@@ -1898,7 +1912,7 @@ function buildCorporatePortalLayout() {
             <h2 class="go-corp-sidebar-title">Kategoriler</h2>
             <div id="goSideCategoryList">
                 ${SIDE_CATEGORIES.map((c) => `
-                    <button type="button" class="go-side-cat-item" data-cat="${c.filterValue}" onclick="selectSideCategory('${c.filterValue}')">
+                    <button type="button" class="go-side-cat-item" data-cat="${c.filterValue || c.anchor}" onclick="${c.anchor ? `scrollToSection('${c.anchor}')` : `selectSideCategory('${c.filterValue}')`}">
                         <span>${c.icon} ${c.name}</span>
                         <span>›</span>
                     </button>
