@@ -5,7 +5,7 @@ const assetUrl = (f) => {
     if (!f) return "";
     if (/^(https?:\/\/|data:|blob:)/i.test(f)) return f;
     const clean = String(f).replace(/^\/+/, "");
-    if (clean.startsWith("araba markaları/") || clean.startsWith("360/") || !clean.includes("/")) {
+    if (clean.startsWith("araba markaları/") || clean.startsWith("360/") || clean.startsWith("site-gorseller/") || !clean.includes("/")) {
         return encodeURI(clean);
     }
     return encodeURI(`${IMAGE_BASE_PATH}${clean}`);
@@ -42,6 +42,16 @@ window.scrollToSection = function (id) {
     const offset = header ? header.offsetHeight + 12 : 12;
     const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
     window.scrollTo({ top, behavior: "smooth" });
+};
+
+// Kategori/secim sonrasi kullaniciyi kataloga getirir (sayfa altina atmasini onler).
+window.scrollToCatalog = function () {
+    const sec = document.getElementById("katalog-alani");
+    if (!sec) return;
+    const header = document.getElementById("goCorporateHeader");
+    const offset = header ? header.offsetHeight + 12 : 12;
+    const top = sec.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 };
 
 /* =========================================================================
@@ -289,8 +299,8 @@ function productFeatures(p) {
 const HEADER_NAV_ITEMS = [
     { label: "Ana sayfa", action: "reset" },
     { label: "Multimedya", filterValue: "Multimedya" },
-    { label: "Cam Filmi", anchor: "cam-filmi" },
-    { label: "Ses Sistemleri", anchor: "ses-sistemleri" },
+    { label: "Cam Filmi", filterValue: "Cam Filmi" },
+    { label: "Ses Sistemleri", filterValue: "Ses Sistemleri" },
     { label: "Yan Basamak", filterValue: "Yan Basamak" },
     { label: "Body Kit", filterValue: "Body Kit" },
     { label: "Aksesuarlar", filterValue: "Araç Aksesuarları" },
@@ -300,8 +310,8 @@ const HEADER_NAV_ITEMS = [
 
 const SIDE_CATEGORIES = [
     { name: "Multimedya", filterValue: "Multimedya", icon: "📺" },
-    { name: "Cam Filmi", anchor: "cam-filmi", icon: "🪟" },
-    { name: "Ses Sistemleri", anchor: "ses-sistemleri", icon: "🔊" },
+    { name: "Cam Filmi", filterValue: "Cam Filmi", icon: "🪟" },
+    { name: "Ses Sistemleri", filterValue: "Ses Sistemleri", icon: "🔊" },
     { name: "Yan Basamak", filterValue: "Yan Basamak", icon: "🪜" },
     { name: "Body Kit", filterValue: "Body Kit", icon: "🏎️" },
     { name: "Aksesuarlar", filterValue: "Araç Aksesuarları", icon: "✨" },
@@ -319,7 +329,7 @@ const HERO_SLIDES = [
         sub: "CarPlay • Android Auto • 4GB/8GB RAM • Geri Görüş Kamerası • Araca Özel Kalıp",
         cta: "Multimedya Ürünlerini Gör",
         filterCategory: "Multimedya",
-        img: "9 inch.webp"
+        img: "audi/audi a3/audi-a3-1.webp"
     },
     {
         badge: "4X4 & PICK-UP DÜNYASI",
@@ -343,21 +353,20 @@ const defaultProducts = [
     {
         id: 1001,
         code: "VW-PSB8-MM",
-        view360: "passat-b8",
-        title: "Volkswagen Passat B8 / B8.5 Android Multimedya Teyp (10.25 İnç CarPlay • 360° Görünümlü)",
+        title: "Volkswagen Passat B8 / B8.5 Android Multimedya Teyp (10.25 İnç CarPlay)",
         brand: "Volkswagen",
         model: "Passat",
         category: "Multimedya",
         yearGroup: "B8 / B8.5 (2015 – 2023)",
         price: "",
-        img: "9 inch.webp",
-        gallery: ["9 inch.webp"],
-        desc: "Passat B8 ve B8.5 kasalara birebir uyumlu, kablosuz Apple CarPlay & Android Auto destekli, direksiyon tuşları ve araç bilgi ekranı entegreli yeni nesil multimedya sistemi. Ürünü 360° interaktif kokpit görünümüyle inceleyebilirsiniz.",
+        img: "passat-b8-multimedya-1.webp",
+        gallery: ["passat-b8-multimedya-1.webp", "passat-b8-multimedya-2.webp"],
+        desc: "Passat B8 ve B8.5 kasalara birebir uyumlu, kablosuz Apple CarPlay & Android Auto destekli, direksiyon tuşları ve araç bilgi ekranı entegreli yeni nesil multimedya sistemi.",
         features: [
             "Passat B8 / B8.5 (2015–2023) birebir soket sokete uyum",
             "Kablosuz Apple CarPlay ve Android Auto",
             "Orijinal park sensörü, klima ve araç ayarları entegrasyonu",
-            "360° interaktif kokpit görünümü desteği"
+            "10.25 inç dokunmatik ekran ve geri görüş kamerası desteği"
         ]
     },
     { id: 2001, code: "AMK-2001", title: "VW Amarok Sideline Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-siyah-2022-ve-sonrasi-147708-19-B.webp" },
@@ -379,6 +388,8 @@ const defaultProducts = [
     { id: 5, code: "GVN-AKS1", title: "Volkswagen Passat Yarasa Ayna Kapağı & Bagaj Spoyler Aksesuar", brand: "Volkswagen", model: "Passat", category: "Araç Aksesuarları", subCategory: "AYNA KAPAĞI", yearGroup: "B8 / B8.5 (2015 – 2023)", price: "", img: "araç aksesuarları.webp" },
     { id: 6, code: "GVN-YKM1", title: "İç & Dış Cilalı Köpük Oto Yıkama + Detaylı Jant Temizliği", brand: "Tüm Araçlar", model: "Tümü", category: "Oto Yıkama", yearGroup: "Tümü", price: "", img: "oto yıkama.webp" },
     { id: 7, code: "GVN-KRC1", title: "Profesyonel Cam Kireç & Su Lekesi Temizliği + Su İtici Kaplama", brand: "Tüm Araçlar", model: "Tümü", category: "Cam Kireç Temizliği", yearGroup: "Tümü", price: "", img: "kireç.webp" },
+    { id: 8, code: "GVN-CFM1", title: "Profesyonel Cam Filmi Uygulaması — ELGARD / GUARD / ANTMAX Isı ve UV Kontrol Filmi", brand: "Tüm Araçlar", model: "Tümü", category: "Cam Filmi", yearGroup: "Tümü", price: "", img: "site-gorseller/cam-filmi.webp", desc: "Isı yalıtımı, UV koruma, mahremiyet ve kırılmaya karşı güvenlik için araca özel, kabarcıksız profesyonel cam filmi uygulaması.", features: ["%05–%50 arası ton seçenekleri", "Isı ve UV yalıtımı", "Kabarcıksız profesyonel montaj"] },
+    { id: 9, code: "GVN-SES1", title: "Araç Ses Sistemleri Kurulumu — Amfi, DSP, Subwoofer ve Hoparlör Uygulaması", brand: "Tüm Araçlar", model: "Tümü", category: "Ses Sistemleri", yearGroup: "Tümü", price: "", img: "site-gorseller/ses-sistemi.webp", desc: "Net ve güçlü ses için profesyonel ses sistemi kurulumu; aracınıza uygun amfi, subwoofer ve hoparlör seçimiyle montaj ve ince ayar.", features: ["Komponent & koaksiyel hoparlör", "Amfi & DSP ayarı", "Subwoofer & bass uygulaması"] },
     {
         id: 3101,
         code: "AUD-A3-0512",
@@ -1125,7 +1136,31 @@ function getProducts() {
     }
 }
 
-// Camkiran body kit: araca takili (monte) gorselleri ana gorsel + galeriye ekler
+// Goruntedu tekrarini onler: ayni icerikli yerel gorseller (IMG_CANON) ve ayni
+// uzak gorsel (sorgu parametresi farkli) tek gorsele indirilir.
+function imageKey(u) {
+    let s = String(u || "").split("?")[0].replace(/\\/g, "/");
+    const base = "araba markaları/";
+    const rel = s.indexOf(base) === 0 ? s.slice(base.length) : s;
+    const canon = (window.IMG_CANON || {})[rel] || rel;
+    return canon.toLocaleLowerCase("tr-TR");
+}
+
+function dedupeImages(arr) {
+    const seen = new Set();
+    const out = [];
+    (arr || []).forEach((u) => {
+        if (!u) return;
+        const k = imageKey(u);
+        if (seen.has(k)) return;
+        seen.add(k);
+        out.push(u);
+    });
+    return out;
+}
+
+// Camkiran body kit: araca takili (monte) gorselleri ana gorsel + galeriye ekler.
+// Tum urunlerin galerisindeki tekrarlari da temizler (idempotent).
 function applyCkGallery(list) {
     const g = window.CK_GALLERY;
     const im = window.CK_INSTALL_MAP;
@@ -1134,10 +1169,12 @@ function applyCkGallery(list) {
         if (isCk && g && g[p.id]) {
             const ex = g[p.id];
             p.img = ex[0];
-            p.gallery = ex.concat(p.gallery || []).slice(0, 6);
+            p.gallery = dedupeImages(ex.concat(p.gallery || [])).slice(0, 6);
         } else if (!isCk && im && im[p.id]) {
             p.img = im[p.id];
-            p.gallery = [im[p.id]].concat(p.gallery || []).slice(0, 6);
+            p.gallery = dedupeImages([im[p.id]].concat(p.gallery || [])).slice(0, 6);
+        } else if (Array.isArray(p.gallery) && p.gallery.length) {
+            p.gallery = dedupeImages(p.gallery);
         }
     }
     return list;
@@ -1679,7 +1716,7 @@ function injectCorporateCatalogStyles() {
         }
         #catalogGrid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
             gap: 14px;
             width: 100%;
         }
@@ -2281,6 +2318,7 @@ window.quickCategoryFilter = function (cat) {
     updateActiveNavStates();
     closeProductDetail();
     renderCatalog();
+    window.scrollToCatalog();
 };
 
 window.selectSideCategory = function (cat) {
@@ -2294,6 +2332,7 @@ window.selectAccessorySubCategory = function (sub) {
     updateActiveNavStates();
     closeProductDetail();
     renderCatalog();
+    window.scrollToCatalog();
 };
 
 window.clearAccessorySubFilter = function () {
@@ -2308,6 +2347,7 @@ window.runTopSearch = function () {
     if (sInput) sInput.value = topVal;
     closeProductDetail();
     renderCatalog();
+    window.scrollToCatalog();
 };
 
 window.resetCatalogView = function () {
