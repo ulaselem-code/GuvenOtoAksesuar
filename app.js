@@ -1110,8 +1110,12 @@ function getOmsaProducts() {
     return Array.isArray(window.OMSA_PRODUCTS) ? window.OMSA_PRODUCTS : [];
 }
 
+function getCkProducts() {
+    return Array.isArray(window.CK_PRODUCTS) ? window.CK_PRODUCTS : [];
+}
+
 function getProducts() {
-    const extras = [...getExtraProducts(), ...getOmsaProducts()];
+    const extras = [...getExtraProducts(), ...getOmsaProducts(), ...getCkProducts()];
     try {
         const saved = JSON.parse(localStorage.getItem("guvenOtoProducts") || "[]");
         const base = Array.isArray(saved) && saved.length > 0 ? [...saved, ...defaultProducts] : [...defaultProducts];
