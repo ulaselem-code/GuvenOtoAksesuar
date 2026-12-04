@@ -1530,19 +1530,36 @@ function renderCatalog() {
 
     grid.innerHTML = filtered.length === 0
         ? `<div style="grid-column:1/-1;background:#FFFFFF;padding:28px;border-radius:12px;border:1px solid #E2E8F0;text-align:center;"><p style="color:#475569;margin-bottom:12px;">Seçili kriterlere uygun ürün bulunamadı.</p><button type="button" class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button></div>`
-        : filtered.map((item) => `
-            <div class="catalog-card" onclick="openProductDetail('${item.id}')">
-                ${item.img ? `<div class="catalog-card-img-wrap"><img src="${assetUrl(item.img)}" alt="${item.title}" onerror="handleImgFallback(this, '${item.img}')"></div>` : ""}
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                    <span style="font-size:10px;font-weight:800;color:#1D4ED8;background:#EFF6FF;padding:2px 8px;border-radius:6px;">${item.code || item.brand}</span>
-                    <span style="font-size:10px;font-weight:700;color:#475569;background:#F1F5F9;padding:2px 8px;border-radius:6px;">${item.subCategory || item.category}</span>
+        : filtered.map((item) => {
+            const secondImg = Array.isArray(item.gallery) && item.gallery.length > 1 ? item.gallery[1] : "";
+            return `
+                <div class="catalog-card" onclick="openProductDetail('${item.id}')">
+                    ${item.img ? `
+                        <div class="catalog-card-img-wrap"
+                            ${secondImg ? `onmouseenter="const im=this.querySelector('img'); if(im){ im.dataset.orig=im.src; im.src='${assetUrl(secondImg)}'; }" onmouseleave="const im=this.querySelector('img'); if(im && im.dataset.orig){ im.src=im.dataset.orig; }"` : ""}>
+                            <img src="${assetUrl(item.img)}" alt="${item.title}" onerror="handleImgFallback(this, '${item.img}')">
+                        </div>
+                    ` : ""}
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                        <span style="font-size:10px;font-weight:800;color:#1D4ED8;background:#EFF6FF;padding:2px 8px;border-radius:6px;">${item.code || item.brand}</span>
+                        <span style="font-size:10px;font-weight:700;color:#475569;background:#F1F5F9;padding:2px 8px;border-radius:6px;">${item.subCategory || item.category}</span>
+                    </div>
+                    <p class="catalog-card-title">${item.title}</p>
+                    <span class="catalog-card-meta">${item.brand}${item.model && item.model !== "Tümü" ? " • " + item.model : ""}${item.yearGroup && item.yearGroup !== "Tümü" ? " • " + item.yearGroup : ""}</span>
+                    ${item.price ? `<span style="font-size:13px;font-weight:700;color:#1D4ED8;">${item.price}</span>` : `<span style="font-size:12px;font-weight:600;color:#64748B;margin-top:auto;">Fiyat İçin Sorunuz</span>`}
                 </div>
-                <p class="catalog-card-title">${item.title}</p>
-                <span class="catalog-card-meta">${item.brand}${item.model && item.model !== "Tümü" ? " • " + item.model : ""}${item.yearGroup && item.yearGroup !== "Tümü" ? " • " + item.yearGroup : ""}</span>
-                ${item.price ? `<span style="font-size:13px;font-weight:700;color:#1D4ED8;">${item.price}</span>` : `<span style="font-size:12px;font-weight:600;color:#64748B;margin-top:auto;">Fiyat İçin Sorunuz</span>`}
-            </div>
-        `).join("");
+            `;
+        }).join("");
 }
+
+function selectGalleryImage(index) {
+    activeGalleryIndex = index;
+    if (activeDetailProductId) {
+        openProductDetail(activeDetailProductId);
+    }
+}
+
+window.selectGalleryImage = selectGalleryImage;
 
 function openProductDetail(productId) {
     const allProducts = getProductsData();
@@ -1550,7 +1567,6 @@ function openProductDetail(productId) {
     if (!product) return;
 
     activeDetailProductId = product.id;
-    activeGalleryIndex = 0;
 
     const detailEl = document.getElementById("urunDetayAlani");
     const catalogGrid = document.getElementById("catalogGrid");
@@ -1561,6 +1577,29 @@ function openProductDetail(productId) {
         ? product.gallery
         : (product.img ? [product.img] : []);
 
+    if (activeGalleryIndex >= gallery.length) {
+        activeGalleryIndex = 0;
+    }
+
+    const activeSrc = gallery[activeGalleryIndex] || "";
+    const featuresHtml = Array.isArray(product.features) && product.features.length
+        ? `<ul style="margin:0 0 14px 18px;font-size:13px;color:#334155;">${product.features.map((f) => `<li style="margin-bottom:4px;">${f}</li>`).join("")}</ul>`
+        : "";
+
+    const thumbsHtml = gallery.length > 1
+        ? `
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                ${gallery.map((gImg, idx) => `
+                    <button type="button"
+                        onclick="selectGalleryImage(${idx})"
+                        style="width:64px;height:48px;padding:2px;border-radius:8px;border:2px solid ${idx === activeGalleryIndex ? "#1D4ED8" : "#CBD5E1"};background:#F8FAFC;cursor:pointer;overflow:hidden;">
+                        <img src="${assetUrl(gImg)}" alt="${product.title} ${idx + 1}" onerror="handleImgFallback(this, '${gImg}')" style="width:100%;height:100%;object-fit:cover;border-radius:5px;">
+                    </button>
+                `).join("")}
+            </div>
+        `
+        : "";
+
     detailEl.style.display = "block";
     detailEl.innerHTML = `
         <div class="product-detail-card">
@@ -1570,14 +1609,16 @@ function openProductDetail(productId) {
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start;">
                 <div>
-                    ${gallery.length
-                        ? `<img src="${assetUrl(gallery[activeGalleryIndex])}" alt="${product.title}" onerror="handleImgFallback(this, '${gallery[activeGalleryIndex]}')" style="width:100%;max-height:300px;object-fit:contain;border-radius:10px;border:1px solid #E2E8F0;padding:8px;">`
+                    ${activeSrc
+                        ? `<img src="${assetUrl(activeSrc)}" alt="${product.title}" onerror="handleImgFallback(this, '${activeSrc}')" style="width:100%;max-height:320px;object-fit:contain;border-radius:10px;border:1px solid #E2E8F0;padding:8px;background:#F8FAFC;">`
                         : ""
                     }
+                    ${thumbsHtml}
                 </div>
                 <div>
                     <h2 style="margin:0 0 10px;font-size:20px;">${product.title}</h2>
                     <p style="margin:0 0 12px;font-size:13px;color:#475569;line-height:1.55;">${product.desc || `${product.brand} ${product.model || ""} (${product.yearGroup || "Tümü"}) için uyumlu ${product.category} ürünü.`}</p>
+                    ${featuresHtml}
                     <div style="font-size:16px;font-weight:700;color:#1D4ED8;margin-bottom:12px;">${product.price || "Fiyat İçin İletişime Geçiniz"}</div>
                     ${product.has360 ? `<button type="button" class="go-primary-btn" onclick="openMultimediaPassatB8Flow()">360° Görünümü Aç</button>` : ""}
                 </div>
