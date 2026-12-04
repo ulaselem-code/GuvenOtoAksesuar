@@ -3,126 +3,283 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Güven Oto Yıkama, Multimedya &amp; Body Kit</title>
+  <title>Güven Oto Yıkama, Multimedya & Body Kit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* ==========================================================================
+       PASSAT B8 360° SPRITE GÖRÜNTÜLEYİCİ STİLLERİ
+       ========================================================================== */
+    .passat360-showcase {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      margin: 0 0 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .passat360-showcase__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .passat360-showcase__title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .passat360-showcase__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .car360 {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #0b0b0d;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      outline: none;
+    }
+
+    .car360.is-dragging {
+      cursor: grabbing;
+    }
+
+    .car360:focus-visible {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+    }
+
+    .car360__view {
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      will-change: background-position, transform;
+      transition: transform 150ms ease-out;
+    }
+
+    .car360__zoom {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 4;
+    }
+
+    .car360__zoom button {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(11, 13, 18, 0.62);
+      color: #ffffff;
+      font: 700 16px/1 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .car360__zoom button:hover {
+      background: rgba(29, 78, 216, 0.9);
+    }
+
+    .car360.is-hd {
+      cursor: crosshair;
+    }
+
+    .car360.is-hd.is-dragging {
+      cursor: grabbing;
+    }
+
+    .car360__modes {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      display: none;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(11, 13, 18, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 4;
+    }
+
+    .car360__modes button {
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      font: 600 12px/1 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 8px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .car360__modes button:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .car360__modes button.is-active {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .car360__hint {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(11, 13, 18, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font: 500 13px/1.2 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: 0.3px;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .car360__hint span {
+      margin-right: 6px;
+      opacity: 0.85;
+    }
+
+    .car360.is-touched .car360__hint {
+      opacity: 0;
+    }
+
+    .car360__loader {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 30%;
+      background: #3b82f6;
+      animation: car360load 1.2s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    .car360.is-ready .car360__loader {
+      display: none;
+    }
+
+    @keyframes car360load {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(400%); }
+    }
+  </style>
 </head>
 <body>
 
-  <header class="go-topbar">
-    <div class="go-topbar-inner">
-      <a href="#katalog-alani" class="go-brand" onclick="resetCatalogView(); return false;">
-        <span class="go-brand-badge">GÜVEN OTO</span>
-        <span class="go-brand-sub">Yıkama, Multimedya &amp; Body Kit</span>
-      </a>
+  <!-- Gizli Arama & Yönetim Paneli Tetikleyicileri (app.js tarafından kurumsal başlığa bağlanır) -->
+  <input type="hidden" id="searchInput" value="">
+  <button type="button" id="openModalBtn" style="display:none;" aria-hidden="true">Panel</button>
 
-      <div class="go-search-wrap">
-        <input type="text" id="searchInput" placeholder="Marka, model, multimedya veya body kit ara...">
-      </div>
-
-      <div class="go-top-actions">
-        <button type="button" class="go-secondary-btn" onclick="openMultimediaPassatB8Flow()">Multimedya</button>
-        <button type="button" id="openModalBtn" class="go-primary-btn">Yönetim Paneli</button>
-      </div>
-    </div>
-  </header>
-
-  <section class="go-hero-banner">
-    <div class="go-hero-content">
-      <h1 class="go-hero-title">Araç Modelinize Özel Multimedya, Body Kit &amp; Detay</h1>
-      <p class="go-hero-desc">Marka ve model seçerek uyumlu ürünleri inceleyin; Passat B8 multimedya seçiminde 360° kokpit görünümünü açın.</p>
-
-      <div class="go-car-finder" id="aracimiBulSection">
-        <select id="goCarBrand" onchange="onGoBrandChange()">
-          <option value="">1. Marka Seçiniz</option>
-        </select>
-        <select id="goCarModel" onchange="onGoModelChange()" disabled>
-          <option value="">2. Model Seçiniz</option>
-        </select>
-        <select id="goCarYear" onchange="applyGoCarFilter()" disabled>
-          <option value="">3. Yıl / Kasa Seçiniz</option>
-        </select>
-        <button type="button" class="clear-all-btn" onclick="resetCatalogView()">Sıfırla</button>
-      </div>
-    </div>
-
-    <div class="go-hero-visual">
-      <div class="go-stat-card">
-        <strong>360°</strong>
-        <span>Passat B8 Multimedya Görünümü</span>
-      </div>
-    </div>
-  </section>
-
-  <div class="go-trust-strip">
-    <span>Araca Özel Kalıp &amp; Soket Uyumu</span>
-    <span>•</span>
-    <span>CarPlay &amp; Android Auto Desteği</span>
-    <span>•</span>
-    <span>Haftanın 7 Günü 08:30 - 20:00</span>
-  </div>
-
+  <!-- ANA KATALOG VE ÜRÜN DETAY ALANI (app.js otomatik olarak kurumsal yerleşime taşır) -->
   <section class="catalog-section" id="katalog-alani">
+
+    <!-- ÜRÜN DETAY ALANI -->
     <section class="product-detail-section" id="urunDetayAlani" style="display:none; margin-bottom:18px;"></section>
 
+    <!-- 360° MULTİMEDYA İNTERAKTİF GÖRÜNÜM ALANI (Araç seçildiğinde ilgili modelin sprite'ı açılır) -->
+    <section class="passat360-showcase" id="car360Showcase" style="display:none;" aria-label="360° Multimedya İnceleme">
+      <div class="passat360-showcase__header">
+        <h2 class="passat360-showcase__title" id="car360Title">360° Multimedya &amp; Kokpit İnceleme</h2>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="passat360-showcase__badge">360° İnteraktif Görünüm</span>
+          <button type="button" class="clear-all-btn" onclick="closeCar360Viewer()">360° Görünümü Kapat</button>
+        </div>
+      </div>
+
+      <div class="car360" id="car360Root" tabindex="0" role="img" aria-label="360 derece kokpit görünümü">
+        <div class="car360__view"></div>
+        <div class="car360__modes" id="car360Modes" role="tablist" aria-label="Görünüm modu">
+          <button type="button" data-mode="spin" role="tab" aria-selected="true">360° Döndür</button>
+          <button type="button" data-mode="hd" role="tab" aria-selected="false">HD Derinlik</button>
+        </div>
+        <div class="car360__hint"><span>↔</span> Sürükleyin • Tekerlekle yakınlaştırın</div>
+        <div class="car360__zoom" aria-label="Yakınlaştırma">
+          <button type="button" data-zoom="in" title="Yakınlaştır" aria-label="Yakınlaştır">+</button>
+          <button type="button" data-zoom="out" title="Uzaklaştır" aria-label="Uzaklaştır">−</button>
+          <button type="button" data-zoom="reset" title="Sıfırla" aria-label="Sıfırla">⤢</button>
+        </div>
+        <div class="car360__loader"></div>
+      </div>
+    </section>
+
+    <!-- AUDI Q7 / DİĞER MODELLER 3D GÖRÜNTÜLEYİCİ ALANI -->
+    <section class="product-detail-section" id="viewer3DSection" style="display:none; margin-bottom:18px;">
+      <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <h2 id="viewer3DTitle" style="margin:0;font-size:18px;color:#0F172A;">Audi Q7 — 3D Göğüs &amp; Geniş Ekran İnceleme</h2>
+          <button type="button" class="clear-all-btn" onclick="close3DViewer()">3D Görünümü Kapat</button>
+        </div>
+        <div style="width:100%;height:650px;border-radius:12px;overflow:hidden;border:1px solid #CBD5E1;background:#181818;">
+          <iframe
+            id="dashboard3DFrame"
+            src=""
+            style="width:100%;height:100%;border:0;"
+            allow="fullscreen"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG BAŞLIK VE ÜRÜN KARTLARI -->
     <div class="catalog-header">
       <h2 class="selected-vehicle-heading" id="selectedVehicleTitle">Tüm Parça, Aksesuar &amp; Yıkama Hizmetleri</h2>
-      <div class="catalog-header-right">
-        <span id="productCountBadge">(0)</span>
-        <button type="button" class="clear-all-btn" onclick="resetCatalogView()">Tümünü Göster / Temizle</button>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span id="productCountBadge" style="font-size:13px;font-weight:700;color:#64748B;">(0)</span>
+        <button class="clear-all-btn" onclick="resetCatalogView()">Tümünü Göster / Temizle</button>
       </div>
     </div>
 
     <div class="catalog-layout" id="catalogLayout">
-      <aside class="go-corp-sidebar">
-        <div class="go-corp-sidebar-title">Kategoriler</div>
-        <div id="goSideCategoryList"></div>
-      </aside>
-
-      <div class="catalog-main-col">
-        <div id="multimediaSelectorPanel" class="mm-selector-panel" style="display:none;">
-          <div class="mm-step-row">
-            <span class="mm-step-label">Model Seçin:</span>
-            <div id="mmModelButtons" class="mm-btn-group"></div>
-          </div>
-          <div id="mmUnitRow" class="mm-step-row" style="display:none;">
-            <span class="mm-step-label">Multimedya Seçin:</span>
-            <div id="mmUnitButtons" class="mm-btn-group"></div>
-          </div>
-        </div>
-
-        <!-- Passat B8 Multimedya seçildiğinde görünür -->
-        <section class="passat360-showcase" id="passat360Showcase" style="display:none;" aria-label="360° Multimedya İnceleme">
-          <div class="passat360-showcase__header">
-            <h3 class="passat360-showcase__title">Volkswagen Passat B8 — 360° Multimedya &amp; Kokpit İnceleme</h3>
-            <div class="passat360-showcase__actions">
-              <span class="passat360-showcase__badge">360° İnteraktif Görünüm</span>
-              <button type="button" class="clear-all-btn" onclick="closePassat360Viewer()">360° Görünümü Kapat</button>
-            </div>
-          </div>
-
-          <div class="car360"
-               id="passatB8Car360"
-               data-sprite="360/passat-b8/sprite.jpg"
-               data-poster="360/passat-b8/poster.jpg"
-               data-frames="48"
-               data-cols="8"
-               data-rows="6"
-               tabindex="0"
-               aria-label="Passat B8 multimedya 360° görünüm">
-            <div class="car360__view"></div>
-            <div class="car360__hint"><span>↔</span> Sürükleyerek inceleyin</div>
-            <div class="car360__loader"></div>
-          </div>
-        </section>
-
-        <div class="catalog-grid" id="catalogGrid"></div>
-      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
     </div>
   </section>
 
+  <!-- ALT BİLGİ ŞERİDİ -->
   <section class="info-strip" id="hakkimizda">
     <div class="info-grid">
       <div class="info-card">
@@ -144,9 +301,10 @@
     © 2026 Güven Oto Yıkama, Multimedya &amp; Body Kit. Tüm hakları saklıdır.
   </footer>
 
-  <div id="authModal" class="modal" style="display:none;">
+  <!-- YÖNETİM PANELİ GİRİŞ MODALI -->
+  <div id="authModal" class="modal">
     <div class="modal-content">
-      <span class="close">&times;</span>
+      <span class="close">×</span>
       <h2>YÖNETİM PANELİ GİRİŞİ</h2>
       <form id="loginForm">
         <label for="staffSelect">Yetkili Seçin:</label>
@@ -163,9 +321,10 @@
     </div>
   </div>
 
-  <div id="uploadModal" class="modal" style="display:none;">
+  <!-- ÜRÜN & HİZMET EKLEME MODALI -->
+  <div id="uploadModal" class="modal">
     <div class="modal-content modal-large">
-      <span class="close-upload">&times;</span>
+      <span class="close-upload">×</span>
       <h2 id="panelTitle">GÜVEN OTO // ÜRÜN &amp; HİZMET EKLE</h2>
 
       <div class="panel-section">
@@ -175,7 +334,7 @@
         <div class="two-col">
           <div>
             <label for="prodBrand">Araç Markası</label>
-            <select id="prodBrand" onchange="onProdBrandChange()"></select>
+            <select id="prodBrand"></select>
           </div>
           <div>
             <label for="prodModel">Araç Modeli</label>
@@ -202,7 +361,7 @@
           </div>
           <div>
             <label for="prodYearGroup">Yıl / Kasa Aralığı</label>
-            <input type="text" id="prodYearGroup" placeholder="Örn: B8 / B8.5 (2015 - 2023) veya Tümü" value="Tümü">
+            <input type="text" id="prodYearGroup" placeholder="Örn: B8 / B8.5 (2015 – 2023) veya Tümü" value="Tümü">
           </div>
         </div>
 
@@ -221,7 +380,7 @@
         <label for="prodFeatures">Özellikler (Her satıra bir özellik yazın)</label>
         <textarea id="prodFeatures" rows="2" placeholder="Örn:&#10;Araca özel birebir kalıp&#10;Kablosuz CarPlay ve Android Auto"></textarea>
 
-        <button type="button" id="addProductBtn" class="btn-primary-full">Ürünü / Hizmeti Kataloga Ekle</button>
+        <button id="addProductBtn" class="btn-primary-full">Ürünü / Hizmeti Kataloga Ekle</button>
       </div>
 
       <hr class="divider">
@@ -232,6 +391,479 @@
       </div>
     </div>
   </div>
+
+  <!-- ==========================================================================
+       360° GÖRÜNTÜLEYİCİ MOTORU (SPRITE veya TEK TEK KARE)
+       Kullanım:
+         openCar360({ sprite: "360/audi-q7/sprite.jpg", poster: "...", frames: 48, cols: 8, rows: 6 });
+         openCar360({ framesDir: "360/audi-q7/frames/", frameName: "frame-{i}.jpg", startIndex: 1, pad: 3, frames: 36 });
+         openCar360({ frameList: ["360/audi-q7/1.jpg", "360/audi-q7/2.jpg"], poster: "..." });
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      function getEls() {
+        return {
+          showcase: document.getElementById('car360Showcase'),
+          root: document.getElementById('car360Root'),
+          title: document.getElementById('car360Title'),
+          modes: document.getElementById('car360Modes')
+        };
+      }
+
+      function frameUrl(cfg, index) {
+        if (Array.isArray(cfg.frameList) && cfg.frameList.length > 0) {
+          return cfg.frameList[index % cfg.frameList.length];
+        }
+        var n = String(index + (cfg.startIndex == null ? 1 : cfg.startIndex));
+        var pad = cfg.pad || 0;
+        while (n.length < pad) n = '0' + n;
+        return (cfg.framesDir || '') + String(cfg.frameName || 'frame-{i}.jpg').replace('{i}', n);
+      }
+
+      function normalize(cfg) {
+        var c = {};
+        for (var k in cfg) {
+          if (Object.prototype.hasOwnProperty.call(cfg, k)) c[k] = cfg[k];
+        }
+        c.mode = c.sprite ? 'sprite' : 'frames';
+        if (Array.isArray(c.frameList) && c.frameList.length > 0) {
+          c.frames = c.frameList.length;
+        } else {
+          c.frames = parseInt(c.frames || (c.mode === 'sprite' ? 48 : 36), 10);
+        }
+        c.cols = parseInt(c.cols || 8, 10);
+        c.rows = parseInt(c.rows || Math.ceil(c.frames / c.cols), 10);
+        return c;
+      }
+
+      function build(el, cfg) {
+        var view = el.querySelector('.car360__view');
+        if (!view) return null;
+
+        var totalFrames = cfg.frames;
+        var cols = cfg.cols;
+        var rows = cfg.rows;
+        var currentFrame = Math.floor(totalFrames / 2);
+        var startFrame = currentFrame;
+        var startX = 0;
+        var startY = 0;
+        var isDragging = false;
+        var ready = false;
+        var destroyed = false;
+        var introTimer = null;
+        var preload = [];
+
+        var hint = el.querySelector('.car360__hint');
+        var modeBtns = el.querySelectorAll('[data-mode]');
+        var hasHd = !!cfg.hd;
+        var hdBaseZoom = cfg.hdZoom != null ? parseFloat(cfg.hdZoom) : 1.15;
+        var mode = 'spin';
+        var tiltX = 0;
+        var tiltY = 0;
+        var panX = 0;
+        var panY = 0;
+        var panStartX = 0;
+        var panStartY = 0;
+
+        var baseZoom = cfg.zoom ? parseFloat(cfg.zoom) : 1;
+        var maxZoom = cfg.maxZoom ? parseFloat(cfg.maxZoom) : 4;
+        var baseFocusX = cfg.focusX != null ? parseFloat(cfg.focusX) : 50;
+        var baseFocusY = cfg.focusY != null ? parseFloat(cfg.focusY) : 50;
+        var zoom = baseZoom;
+        var focusX = baseFocusX;
+        var focusY = baseFocusY;
+
+        function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+        function applyZoom() {
+          view.style.transformOrigin = focusX + '% ' + focusY + '%';
+          var t = '';
+          if (mode === 'hd') {
+            var maxPanX = Math.max(0, (el.clientWidth * (zoom - 1)) / 2);
+            var maxPanY = Math.max(0, (el.clientHeight * (zoom - 1)) / 2);
+            panX = clamp(panX, -maxPanX, maxPanX);
+            panY = clamp(panY, -maxPanY, maxPanY);
+            t = 'perspective(1400px) rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) +
+                'deg) translate3d(' + panX.toFixed(1) + 'px,' + panY.toFixed(1) + 'px,0) scale(' + zoom.toFixed(3) + ')';
+          } else if (zoom > 1.001) {
+            t = 'scale(' + zoom.toFixed(3) + ')';
+          }
+          view.style.transform = t;
+        }
+
+        function updateHint() {
+          if (!hint) return;
+          hint.innerHTML = mode === 'hd'
+            ? '<span>⊹</span> Fareyle gezinin • Tekerlekle yakınlaştırın'
+            : '<span>↔</span> Sürükleyin • Tekerlekle yakınlaştırın';
+        }
+
+        function syncModeButtons() {
+          for (var i = 0; i < modeBtns.length; i++) {
+            var on = modeBtns[i].getAttribute('data-mode') === mode;
+            modeBtns[i].classList.toggle('is-active', on);
+            modeBtns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+          }
+        }
+
+        function resetView() {
+          zoom = mode === 'hd' ? hdBaseZoom : baseZoom;
+          focusX = baseFocusX;
+          focusY = baseFocusY;
+          tiltX = 0;
+          tiltY = 0;
+          panX = 0;
+          panY = 0;
+          applyZoom();
+        }
+
+        function setMode(next) {
+          if (next !== 'spin' && next !== 'hd') return;
+          if (next === 'hd' && !hasHd) return;
+          mode = next;
+          el.classList.toggle('is-hd', mode === 'hd');
+          syncModeButtons();
+          updateHint();
+
+          if (mode === 'hd') {
+            if (introTimer) {
+              clearInterval(introTimer);
+              introTimer = null;
+            }
+            view.style.backgroundImage = 'url("' + cfg.hd + '")';
+            view.style.backgroundSize = 'cover';
+            view.style.backgroundPosition = cfg.hdPos || 'center';
+            zoom = hdBaseZoom;
+            focusX = baseFocusX;
+            focusY = baseFocusY;
+            tiltX = 0;
+            tiltY = 0;
+            panX = 0;
+            panY = 0;
+          } else {
+            zoom = baseZoom;
+            focusX = baseFocusX;
+            focusY = baseFocusY;
+            tiltX = 0;
+            tiltY = 0;
+            panX = 0;
+            panY = 0;
+            if (cfg.mode === 'sprite') {
+              view.style.backgroundImage = 'url("' + cfg.sprite + '")';
+              view.style.backgroundSize = (cols * 100) + '% ' + (rows * 100) + '%';
+            }
+            renderFrame(currentFrame);
+          }
+          applyZoom();
+        }
+
+        el.classList.remove('is-ready', 'is-dragging', 'is-touched');
+        el.style.aspectRatio = '';
+        view.style.backgroundSize = '';
+        view.style.backgroundPosition = 'center';
+        view.style.backgroundImage = cfg.poster ? 'url("' + cfg.poster + '")' : '';
+        applyZoom();
+
+        function renderFrame(index) {
+          if (mode === 'hd') return;
+          var n = ((index % totalFrames) + totalFrames) % totalFrames;
+          currentFrame = n;
+          if (cfg.mode === 'sprite') {
+            var col = n % cols;
+            var row = Math.floor(n / cols);
+            var posX = cols > 1 ? (col / (cols - 1)) * 100 : 0;
+            var posY = rows > 1 ? (row / (rows - 1)) * 100 : 0;
+            view.style.backgroundPosition = posX + '% ' + posY + '%';
+          } else {
+            view.style.backgroundImage = 'url("' + frameUrl(cfg, n) + '")';
+            view.style.backgroundPosition = 'center';
+          }
+        }
+
+        function runIntroSweep() {
+          if (mode === 'hd') return;
+          var step = 0;
+          var sweepOffsets = [-2, -3, -2, 0, 2, 3, 2, 0];
+          var baseFrame = currentFrame;
+          introTimer = setInterval(function () {
+            if (destroyed || isDragging || el.classList.contains('is-touched') || step >= sweepOffsets.length) {
+              clearInterval(introTimer);
+              introTimer = null;
+              return;
+            }
+            renderFrame(baseFrame + sweepOffsets[step]);
+            step++;
+          }, 75);
+        }
+
+        if (cfg.mode === 'sprite') {
+          var spriteImg = new Image();
+          spriteImg.onload = function () {
+            if (destroyed) return;
+            ready = true;
+            el.classList.add('is-ready');
+            if (spriteImg.naturalWidth && spriteImg.naturalHeight) {
+              var fw = spriteImg.naturalWidth / cols;
+              var fh = spriteImg.naturalHeight / rows;
+              if (fw > 0 && fh > 0) el.style.aspectRatio = fw + ' / ' + fh;
+            }
+            if (mode !== 'hd') {
+              view.style.backgroundImage = 'url("' + cfg.sprite + '")';
+              view.style.backgroundSize = (cols * 100) + '% ' + (rows * 100) + '%';
+              renderFrame(currentFrame);
+              runIntroSweep();
+            }
+          };
+          spriteImg.onerror = function () {
+            if (!destroyed) el.classList.add('is-ready');
+          };
+          spriteImg.src = cfg.sprite;
+        } else {
+          ready = true;
+          el.classList.add('is-ready');
+          for (var i = 0; i < totalFrames; i++) {
+            var img = new Image();
+            img.src = frameUrl(cfg, i);
+            preload.push(img);
+          }
+          var probe = new Image();
+          probe.onload = function () {
+            if (destroyed || !probe.naturalWidth || !probe.naturalHeight) return;
+            el.style.aspectRatio = probe.naturalWidth + ' / ' + probe.naturalHeight;
+          };
+          probe.src = frameUrl(cfg, 0);
+          preload.push(probe);
+          renderFrame(currentFrame);
+          runIntroSweep();
+        }
+
+        function onPointerDown(e) {
+          if (e.button === 2) return;
+          if (mode === 'spin' && !ready) return;
+          if (e.target && e.target.closest && (e.target.closest('.car360__zoom') || e.target.closest('.car360__modes'))) return;
+          isDragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          startFrame = currentFrame;
+          panStartX = panX;
+          panStartY = panY;
+          el.classList.add('is-dragging', 'is-touched');
+          if (el.setPointerCapture && e.pointerId !== undefined) {
+            try { el.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        }
+
+        function onPointerMove(e) {
+          if (!isDragging) return;
+          if (mode === 'hd') {
+            panX = clamp(panStartX + (e.clientX - startX), -90, 90);
+            panY = clamp(panStartY + (e.clientY - startY), -60, 60);
+            applyZoom();
+            return;
+          }
+          var deltaX = e.clientX - startX;
+          var pixelsPerFrame = Math.max(8, el.clientWidth / (totalFrames * 0.85));
+          renderFrame(startFrame - Math.round(deltaX / pixelsPerFrame));
+        }
+
+        function onHoverMove(e) {
+          if (mode !== 'hd' || isDragging) return;
+          var rect = el.getBoundingClientRect();
+          var nx = (e.clientX - rect.left) / rect.width - 0.5;
+          var ny = (e.clientY - rect.top) / rect.height - 0.5;
+          tiltY = clamp(nx * 7, -7, 7);
+          tiltX = clamp(-ny * 5, -5, 5);
+          applyZoom();
+        }
+
+        function onHoverOut() {
+          if (mode !== 'hd' || isDragging) return;
+          tiltX = 0;
+          tiltY = 0;
+          applyZoom();
+        }
+
+        function onPointerUp(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          el.classList.remove('is-dragging');
+          if (el.releasePointerCapture && e.pointerId !== undefined) {
+            try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+          }
+        }
+
+        function onKeyDown(e) {
+          if (mode !== 'hd' && !ready) return;
+          if (mode === 'hd') {
+            if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              panX = clamp(panX - 24, -90, 90);
+              applyZoom();
+            } else if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              panX = clamp(panX + 24, -90, 90);
+              applyZoom();
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              panY = clamp(panY - 24, -60, 60);
+              applyZoom();
+            } else if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              panY = clamp(panY + 24, -60, 60);
+              applyZoom();
+            }
+            return;
+          }
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            el.classList.add('is-touched');
+            renderFrame(currentFrame + (e.key === 'ArrowLeft' ? -1 : 1));
+          }
+        }
+
+        function onWheel(e) {
+          if (mode !== 'hd' && !ready) return;
+          e.preventDefault();
+          var rect = el.getBoundingClientRect();
+          focusX = ((e.clientX - rect.left) / rect.width) * 100;
+          focusY = ((e.clientY - rect.top) / rect.height) * 100;
+          zoom = clamp(zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12), 1, maxZoom);
+          el.classList.add('is-touched');
+          applyZoom();
+        }
+
+        function onDblClick() {
+          resetView();
+        }
+
+        function onZoomButtonClick(e) {
+          var modeBtn = e.target && e.target.closest ? e.target.closest('[data-mode]') : null;
+          if (modeBtn && el.contains(modeBtn)) {
+            e.preventDefault();
+            e.stopPropagation();
+            setMode(modeBtn.getAttribute('data-mode'));
+            return;
+          }
+          var btn = e.target && e.target.closest ? e.target.closest('[data-zoom]') : null;
+          if (!btn || !el.contains(btn)) return;
+          e.preventDefault();
+          e.stopPropagation();
+          var action = btn.getAttribute('data-zoom');
+          if (action === 'reset') {
+            resetView();
+            return;
+          }
+          zoom = clamp(zoom * (action === 'in' ? 1.25 : 1 / 1.25), 1, maxZoom);
+          el.classList.add('is-touched');
+          applyZoom();
+        }
+
+        el.addEventListener('pointerdown', onPointerDown);
+        el.addEventListener('pointermove', onHoverMove);
+        el.addEventListener('pointerleave', onHoverOut);
+        el.addEventListener('wheel', onWheel, { passive: false });
+        el.addEventListener('dblclick', onDblClick);
+        el.addEventListener('click', onZoomButtonClick);
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+        el.addEventListener('keydown', onKeyDown);
+
+        if (hasHd && cfg.hdDefault) {
+          setMode('hd');
+          var hdProbe = new Image();
+          hdProbe.onload = function () { if (!destroyed) el.classList.add('is-ready'); };
+          hdProbe.onerror = function () { if (!destroyed) el.classList.add('is-ready'); };
+          hdProbe.src = cfg.hd;
+          preload.push(hdProbe);
+        } else {
+          updateHint();
+          syncModeButtons();
+        }
+
+        return {
+          destroy: function () {
+            destroyed = true;
+            if (introTimer) {
+              clearInterval(introTimer);
+              introTimer = null;
+            }
+            el.removeEventListener('pointerdown', onPointerDown);
+            el.removeEventListener('pointermove', onHoverMove);
+            el.removeEventListener('pointerleave', onHoverOut);
+            el.removeEventListener('wheel', onWheel);
+            el.removeEventListener('dblclick', onDblClick);
+            el.removeEventListener('click', onZoomButtonClick);
+            window.removeEventListener('pointermove', onPointerMove);
+            window.removeEventListener('pointerup', onPointerUp);
+            window.removeEventListener('pointercancel', onPointerUp);
+            el.removeEventListener('keydown', onKeyDown);
+            el.classList.remove('is-hd', 'is-ready', 'is-dragging', 'is-touched');
+            view.style.transform = '';
+            view.style.transformOrigin = '';
+            preload.length = 0;
+          }
+        };
+      }
+
+      window.openCar360 = function (config) {
+        if (!config) return;
+        var e = getEls();
+        if (!e.showcase || !e.root) return;
+
+        var cfg = normalize(config);
+        if (e.title && cfg.title) e.title.textContent = cfg.title;
+        if (e.modes) e.modes.style.display = cfg.hd ? 'flex' : 'none';
+
+        if (e.root._car360 && e.root._car360.destroy) e.root._car360.destroy();
+
+        e.showcase.style.display = 'block';
+        e.root._car360 = build(e.root, cfg);
+        e.root.setAttribute('aria-label', cfg.title || '360 derece kokpit görünümü');
+      };
+
+      window.closeCar360Viewer = function () {
+        var e = getEls();
+        if (e.root && e.root._car360 && e.root._car360.destroy) {
+          e.root._car360.destroy();
+          e.root._car360 = null;
+        }
+        if (e.showcase) e.showcase.style.display = 'none';
+      };
+
+      /* Eski fonksiyon adlarıyla geriye dönük uyumluluk */
+      window.closePassat360Viewer = window.closeCar360Viewer;
+      window.initAllCar360 = function () { /* tek görüntüleyici kullanılıyor */ };
+
+      window.openPassat360Viewer = function () {
+        var presets = window.CAR360_PRESETS || {};
+        window.openCar360(presets['passat-b8'] || {
+          title: 'Volkswagen Passat B8 — 360° Multimedya & Kokpit İnceleme',
+          sprite: '360/passat-b8/sprite.jpg',
+          poster: '360/passat-b8/poster.jpg',
+          frames: 48,
+          cols: 8,
+          rows: 6
+        });
+      };
+
+      window.isPassatB8MultimediaTitle = function (text) {
+        var normalized = (text || '').toLocaleLowerCase('tr-TR');
+        var hasPassat = normalized.includes('passat');
+        var hasMultimediaOrB8 =
+          normalized.includes('b8') ||
+          normalized.includes('multimedya') ||
+          normalized.includes('multimedia') ||
+          normalized.includes('android') ||
+          normalized.includes('teyp') ||
+          normalized.includes('ekran') ||
+          normalized.includes('carplay');
+        return hasPassat && hasMultimediaOrB8;
+      };
+    })();
+  </script>
 
   <script src="products-extra.js"></script>
   <script src="app.js"></script>
