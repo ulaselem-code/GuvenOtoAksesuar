@@ -1,36 +1,901 @@
 const staffPasswords = { "Dükkan Sahibi": "1234", "Personel": "1234" };
-const IMAGE_BASE_PATH = "araba markaları/";
 
-const assetUrl = (f) => {
-    if (!f) return "";
-    if (/^(https?:\/\/|data:|blob:)/i.test(f)) return f;
-    const clean = String(f).replace(/^\/+/, "");
-    if (clean.startsWith("araba markaları/")) {
-        return encodeURI(clean);
-    }
-    return encodeURI(`${IMAGE_BASE_PATH}${clean}`);
-};
+const REPO_IMAGE_PATHS = [
+    "10 inch.webp",
+    "360/audi-q7/hd-kokpit.webp",
+    "360/audi-q7/poster.jpg",
+    "360/audi-q7/sprite.jpg",
+    "360/audi-q7/urun-q7.webp",
+    "360/passat-b8/poster.jpg",
+    "360/passat-b8/sprite.jpg",
+    "9 inch.webp",
+    "araba markaları/ayna-sinyali/3 SERISI IÇIN UYUMLU LED AYNA SINYALI (G20-G21-G28).webp",
+    "araba markaları/ayna-sinyali/3 SERISI IÇIN UYUMLU LED AYNA SINYALI (G20-G21-G28)-1.webp",
+    "araba markaları/ayna-sinyali/3 SERISI IÇIN UYUMLU LED AYNA SINYALI (G20-G21-G28)-2.webp",
+    "araba markaları/ayna-sinyali/3 SERISI IÇIN UYUMLU LED AYNA SINYALI (G20-G21-G28)-3.webp",
+    "araba markaları/ayna-sinyali/A3 08-10 & A4 07-09 &A5 07-09& Q3 11-18 LED AYNA SINYALI.webp",
+    "araba markaları/ayna-sinyali/A3 08-10 & A4 07-09 &A5 07-09& Q3 11-18 LED AYNA SINYALI-1.webp",
+    "araba markaları/ayna-sinyali/A4 2016+ & A5 2016+ IÇIN UYUMLU LED AYNA SINYALI.webp",
+    "araba markaları/ayna-sinyali/A4 2016+ & A5 2016+ IÇIN UYUMLU LED AYNA SINYALI-1.webp",
+    "araba markaları/ayna-sinyali/A4 2016+ & A5 2016+ IÇIN UYUMLU LED AYNA SINYALI-2.webp",
+    "araba markaları/ayna-sinyali/FIESTA 2008-2017 IÇIN UYUMLU AYNA SINYALI.webp",
+    "araba markaları/ayna-sinyali/FIESTA 2008-2017 IÇIN UYUMLU AYNA SINYALI-1.webp",
+    "araba markaları/ayna-sinyali/FIESTA 2008-2017 IÇIN UYUMLU AYNA SINYALI-2.webp",
+    "araba markaları/ayna-sinyali/FIESTA 2008-2017 IÇIN UYUMLU AYNA SINYALI-3.webp",
+    "araba markaları/ayna-sinyali/FOCUS IÇIN UYUMLU 2018+ LED AYNA SINYALI.webp",
+    "araba markaları/ayna-sinyali/FOCUS IÇIN UYUMLU 2018+ LED AYNA SINYALI-1.webp",
+    "araba markaları/ayna-sinyali/FOCUS IÇIN UYUMLU 2018+ LED AYNA SINYALI-2.webp",
+    "araba markaları/ayna-sinyali/FOCUS IÇIN UYUMLU 2018+ LED AYNA SINYALI-3.webp",
+    "araba markaları/ayna-sinyali/KODIAQ IÇIN UYUMLU LED AYNA SINYALI.webp",
+    "araba markaları/ayna-sinyali/KODIAQ IÇIN UYUMLU LED AYNA SINYALI-1.webp",
+    "araba markaları/ayna-sinyali/KODIAQ IÇIN UYUMLU LED AYNA SINYALI-2.webp",
+    "araba markaları/ayna-sinyali/KODIAQ IÇIN UYUMLU LED AYNA SINYALI-3.webp",
+    "araba markaları/ayna-sinyali/LED AYNA SINYALI (DISCOVERY 17 - EVOQUE 12).webp",
+    "araba markaları/ayna-sinyali/LED AYNA SINYALI (DISCOVERY 17 - EVOQUE 12)-1.webp",
+    "araba markaları/ayna-sinyali/LED AYNA SINYALI (DISCOVERY 17 - EVOQUE 12)-2.webp",
+    "araba markaları/ayna-sinyali/LED AYNA SINYALI (DISCOVERY 17 - EVOQUE 12)-3.webp",
+    "araba markaları/ayna-sinyali/LEON 2013+  IBIZA 2017+ IÇIN UYUMLU AYNA SINYALI-1.webp",
+    "araba markaları/ayna-sinyali/LEON 2013+  IBIZA 2017+ IÇIN UYUMLU AYNA SINYALI-2.webp",
+    "araba markaları/ayna-sinyali/LEON 2013+  IBIZA 2017+ IÇIN UYUMLU AYNA SINYALI-3.webp",
+    "araba markaları/ayna-sinyali/LEON 2013+  IBIZA 2017+ IÇIN UYUMLU AYNA SINYALI-4.webp",
+    "araba markaları/ayna-sinyali/OCTAVIA 2015-2020IÇIN UYUMLU IÇIN UYUMLU KAYAR LED AYNA SINYALI.webp",
+    "araba markaları/ayna-sinyali/OCTAVIA 2015-2020IÇIN UYUMLU IÇIN UYUMLU KAYAR LED AYNA SINYALI-1.webp",
+    "araba markaları/ayna-sinyali/OCTAVIA 2015-2020IÇIN UYUMLU IÇIN UYUMLU KAYAR LED AYNA SINYALI-2.webp",
+    "araba markaları/ayna-sinyali/OCTAVIA 2015-2020IÇIN UYUMLU IÇIN UYUMLU KAYAR LED AYNA SINYALI-3.webp",
+    "araba markaları/ayna-sinyali/POLO 2010-2017 IÇIN UYUMLU AYNA SINYALI.webp",
+    "araba markaları/ayna-sinyali/POLO 2010-2017 IÇIN UYUMLU AYNA SINYALI-1.webp",
+    "araba markaları/ayna-sinyali/POLO 2010-2017 IÇIN UYUMLU AYNA SINYALI-2.webp",
+    "araba markaları/ayna-sinyali/POLO 2010-2017 IÇIN UYUMLU AYNA SINYALI-3.webp",
+    "araba markaları/ayna-sinyali/SUPER B 2015+ IÇIN UYUMLU AYNA SINYALI.webp",
+    "araba markaları/ayna-sinyali/SUPER B 2015+ IÇIN UYUMLU AYNA SINYALI-1.webp",
+    "araba markaları/ayna-sinyali/SUPER B 2015+ IÇIN UYUMLU AYNA SINYALI-2.webp",
+    "araba markaları/ayna-sinyali/SUPER B 2015+ IÇIN UYUMLU AYNA SINYALI-3.webp",
+    "araba markaları/ayna-sinyali/W205-W213 LED AYNA SINYALI.webp",
+    "araba markaları/ayna-sinyali/W205-W213 LED AYNA SINYALI-1.webp",
+    "araba markaları/ayna-sinyali/W205-W213 LED AYNA SINYALI-2.webp",
+    "araba markaları/ayna-sinyali/W205-W213 LED AYNA SINYALI-3.webp",
+    "araba markaları/ayna-sinyali/W205-W213 LED AYNA SINYALI-4.webp",
+    "araba markaları/bmw/BMW E46 1999-2005.png",
+    "araba markaları/bmw/BMW E46 1999-2005-1.webp",
+    "araba markaları/bmw/BMW E46 1999-2005-2.webp",
+    "araba markaları/bmw/BMW E46 1999-2005-3.webp",
+    "araba markaları/bmw/BMW E87 KASA 1.png",
+    "araba markaları/bmw/BMW E87 KASA 1-1.webp",
+    "araba markaları/bmw/BMW E87 KASA 1-2.webp",
+    "araba markaları/bmw/BMW E90-E91-E92-E93 2005-2012.png",
+    "araba markaları/bmw/BMW E90-E91-E92-E93 2005-2012-1.webp",
+    "araba markaları/bmw/BMW E90-E91-E92-E93 2005-2012-2.webp",
+    "araba markaları/bmw/BMW E90-E91-E92-E93 2005-2012-3.webp",
+    "araba markaları/bmw/BMW F10 2013-2017.png",
+    "araba markaları/bmw/BMW F10 2013-2017-1.webp",
+    "araba markaları/bmw/BMW F10 2013-2017-2.webp",
+    "araba markaları/bmw/BMW F10 2013-2017-3.webp",
+    "araba markaları/bmw/BMW G30 5 SERİSİ 2017-2021.png",
+    "araba markaları/bmw/BMW G30 5 SERİSİ 2017-2021-1.webp",
+    "araba markaları/bmw/BMW G30 5 SERİSİ 2017-2021-2.webp",
+    "araba markaları/bmw/BMW G30 5 SERİSİ 2017-2021-3.webp",
+    "araba markaları/bmw/BMW G7 2010-2016.png",
+    "araba markaları/bmw/BMW G7 2010-2016-1.webp",
+    "araba markaları/bmw/BMW G7 2010-2016-2.webp",
+    "araba markaları/bmw/BMW G7 2010-2016-3.webp",
+    "araba markaları/bmw/BMW X3-X4 2010-2012.png",
+    "araba markaları/bmw/BMW X3-X4 2010-2012-1.webp",
+    "araba markaları/bmw/BMW X3-X4 2010-2012-2.webp",
+    "araba markaları/bmw/BMW X3-X4 2010-2012-3.webp",
+    "araba markaları/bmw/BMW X3-X4 2010-2016.png",
+    "araba markaları/bmw/BMW X3-X4 2010-2016-1.webp",
+    "araba markaları/bmw/BMW X3-X4 2010-2016-2.webp",
+    "araba markaları/bmw/BMW X5 2014-2017.png",
+    "araba markaları/bmw/BMW X5 2014-2017-1.webp",
+    "araba markaları/bmw/BMW X5 2014-2017-2.webp",
+    "araba markaları/bmw/BMW X5 2014-2017-3.webp",
+    "araba markaları/bmw/BMW X5 2014-2017-4.webp",
+    "araba markaları/bmw/BMW X6 2010-2014.png",
+    "araba markaları/bmw/BMW X6 2010-2014-1.webp",
+    "araba markaları/bmw/BMW X6 2010-2014-2.webp",
+    "araba markaları/bmw/BMW X6 2010-2014-3.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU M3 GORUNUM BODY KIT ARKA TAMPON.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU M3 GORUNUM BODY KIT ARKA TAMPON-1.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU M3 GORUNUM BODY KIT ARKA TAMPON-2.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU M3 GORUNUM BODY KIT ARKA TAMPON-3.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU M3 GORUNUM BODY KIT ARKA TAMPON-4.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU M3 GORUNUM MARSPIYEL.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU M3 GORUNUM MARSPIYEL-1.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU M3 GORUNUM MARSPIYEL-2.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU M3 GORUNUM MARSPIYEL-3.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT ARKA TAMPON.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT ARKA TAMPON-1.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT ARKA TAMPON-2.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT ARKA TAMPON-3.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT ARKA TAMPON-4.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT BODY KIT (ÖN-ARKA-YAN).webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT BODY KIT (ÖN-ARKA-YAN)-1.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT BODY KIT (ÖN-ARKA-YAN)-2.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT BODY KIT (ÖN-ARKA-YAN)-3.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT BODY KIT (ÖN-ARKA-YAN)-4.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT BODY KIT MARSPIYEL.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT BODY KIT MARSPIYEL-1.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT BODY KIT MARSPIYEL-2.webp",
+    "araba markaları/body-kit/3 SERISI F30 2012-2018 IÇIN UYUMLU MT BODY KIT MARSPIYEL-3.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU BODY KIT (TAIWAN - GOOD GO ).webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU BODY KIT (TAIWAN - GOOD GO )-1.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU BODY KIT (TAIWAN - GOOD GO )-2.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU BODY KIT (TAIWAN - GOOD GO )-3.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU BODY KIT (TAIWAN - GOOD GO )-4.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU BODY KIT (TAIWAN - GOOD GO )-5.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU G22 DÖNÜSÜM ÖN TAMPON & PANJUR SETI.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU G22 DÖNÜSÜM ÖN TAMPON & PANJUR SETI-1.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU G22 DÖNÜSÜM ÖN TAMPON & PANJUR SETI-2.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU G22 DÖNÜSÜM ÖN TAMPON & PANJUR SETI-3.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU G22 DÖNÜSÜM ÖN TAMPON & PANJUR SETI-4.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU G22 DÖNÜSÜM ÖN TAMPON & PANJUR SETI-5.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU M-TECH DÖNÜSÜM - FULL BODY KIT.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU M-TECH DÖNÜSÜM - FULL BODY KIT-1.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU M-TECH DÖNÜSÜM - FULL BODY KIT-2.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU M-TECH DÖNÜSÜM - FULL BODY KIT-3.webp",
+    "araba markaları/body-kit/3 SERISI G20 2019+ IÇIN UYUMLU M-TECH DÖNÜSÜM - FULL BODY KIT-4.webp",
+    "araba markaları/body-kit/4 SERISI F32 COUPE IÇIN UYUMLU M4 GÖRÜNÜM BODY KIT - 2 KAPI.webp",
+    "araba markaları/body-kit/4 SERISI F32 COUPE IÇIN UYUMLU M4 GÖRÜNÜM BODY KIT - 2 KAPI-1.webp",
+    "araba markaları/body-kit/4 SERISI F32 COUPE IÇIN UYUMLU M4 GÖRÜNÜM BODY KIT - 2 KAPI-2.webp",
+    "araba markaları/body-kit/4 SERISI F32 COUPE IÇIN UYUMLU M4 GÖRÜNÜM BODY KIT - 2 KAPI-4.webp",
+    "araba markaları/body-kit/4 SERISI F32 COUPE IÇIN UYUMLU M4 GÖRÜNÜM BODY KIT - 2 KAPI-5.webp",
+    "araba markaları/body-kit/4 SERISI F32 IÇIN UYUMLU 2014-2020 MARSPIYEL LİPİ PIANO BLACK.webp",
+    "araba markaları/body-kit/4 SERISI F32 IÇIN UYUMLU 2014-2020 MARSPIYEL LİPİ PIANO BLACK-1.webp",
+    "araba markaları/body-kit/4 SERISI F32 IÇIN UYUMLU 2014-2020 MARSPIYEL LİPİ PIANO BLACK-2.webp",
+    "araba markaları/body-kit/4 SERISI F32 IÇIN UYUMLU 2014-2020 MARSPIYEL LİPİ PIANO BLACK-3.webp",
+    "araba markaları/body-kit/4 SERISI F32 IÇIN UYUMLU 2014-2020 MARSPIYEL LİPİ PIANO BLACK-4.webp",
+    "araba markaları/body-kit/4 SERISI F36 SEDAN IÇIN UYUMLU M4 GÖRÜNÜM BODY KIT 4 KAPI.webp",
+    "araba markaları/body-kit/4 SERISI F36 SEDAN IÇIN UYUMLU M4 GÖRÜNÜM BODY KIT 4 KAPI-1.webp",
+    "araba markaları/body-kit/4 SERISI F36 SEDAN IÇIN UYUMLU M4 GÖRÜNÜM BODY KIT 4 KAPI-2.webp",
+    "araba markaları/body-kit/4 SERISI F36 SEDAN IÇIN UYUMLU M4 GÖRÜNÜM BODY KIT 4 KAPI-3.webp",
+    "araba markaları/body-kit/4 SERISI F36 SEDAN IÇIN UYUMLU M4 GÖRÜNÜM BODY KIT 4 KAPI-4.webp",
+    "araba markaları/body-kit/4 SERISI F36 SEDAN IÇIN UYUMLU M4 GÖRÜNÜM BODY KIT 4 KAPI-5.webp",
+    "araba markaları/body-kit/A3 2013-2016 HATCHBACK IÇIN UYUMLU RS3 ÖN TAMPON SET.webp",
+    "araba markaları/body-kit/A3 2013-2016 HATCHBACK IÇIN UYUMLU RS3 ÖN TAMPON SET-1.webp",
+    "araba markaları/body-kit/A3 2013-2016 HATCHBACK IÇIN UYUMLU RS3 ÖN TAMPON SET-2.webp",
+    "araba markaları/body-kit/A3 2013-2016 HATCHBACK IÇIN UYUMLU RS3 ÖN TAMPON SET-3.webp",
+    "araba markaları/body-kit/A3 2013-2016 HATCHBACK IÇIN UYUMLU RS3 ÖN TAMPON SET-4.webp",
+    "araba markaları/body-kit/A3 2013-2016 SEDAN IÇIN UYUMLU RS3 FULL ON TAMPON & PANJUR SET.webp",
+    "araba markaları/body-kit/A3 2013-2016 SEDAN IÇIN UYUMLU RS3 FULL ON TAMPON & PANJUR SET-1.webp",
+    "araba markaları/body-kit/A3 2013-2016 SEDAN IÇIN UYUMLU RS3 FULL ON TAMPON & PANJUR SET-3.webp",
+    "araba markaları/body-kit/A3 SEDAN 2013-2016 IÇIN UYUMLU RS3 ÖN TAMPON SETI (SEDAN) - SIS YUVASIZ MODEL.webp",
+    "araba markaları/body-kit/A4 2013-2015 IÇIN UYUMLU RS4 ÖN TAMPON SETI.webp",
+    "araba markaları/body-kit/A4 2013-2015 IÇIN UYUMLU RS4 ÖN TAMPON SETI-1.webp",
+    "araba markaları/body-kit/A4 2013-2015 IÇIN UYUMLU RS4 ÖN TAMPON SETI-2.webp",
+    "araba markaları/body-kit/A5 2012-2015 IÇIN UYUMLU RS5 FULL ON TAMPON & PANJUR SET.webp",
+    "araba markaları/body-kit/A5 2012-2015 IÇIN UYUMLU RS5 FULL ON TAMPON & PANJUR SET-2.webp",
+    "araba markaları/body-kit/A5 2012-2015 IÇIN UYUMLU RS5 FULL ON TAMPON & PANJUR SET-3.webp",
+    "araba markaları/body-kit/A6 2009-2011 IÇIN UYUMLU ÖN TAMPON SET RS6.webp",
+    "araba markaları/body-kit/A6 2009-2011 IÇIN UYUMLU ÖN TAMPON SET RS6-1.webp",
+    "araba markaları/body-kit/A6 2009-2011 IÇIN UYUMLU ÖN TAMPON SET RS6-2.webp",
+    "araba markaları/body-kit/A6 2009-2011 IÇIN UYUMLU ÖN TAMPON SET RS6-3.webp",
+    "araba markaları/body-kit/CIVIC FC5 2016-2020 IÇIN UYUMLU TYPE-R KAPUT.webp",
+    "araba markaları/body-kit/CIVIC FC5 2016-2020 IÇIN UYUMLU TYPE-R KAPUT-1.webp",
+    "araba markaları/body-kit/CIVIC FC5 2016-2020 IÇIN UYUMLU TYPE-R KAPUT-2.webp",
+    "araba markaları/body-kit/CIVIC FC5 2016-2020 IÇIN UYUMLU TYPE-R KAPUT-3.webp",
+    "araba markaları/body-kit/CIVIC FC5 2016-2020 IÇIN UYUMLU TYPE-R KAPUT-4.webp",
+    "araba markaları/body-kit/CIVIC FC5 2019+ MAKYAJLI KASA için ÖN TAMPON MUGEN ÖN EK.webp",
+    "araba markaları/body-kit/CIVIC FC5 2019+ MAKYAJLI KASA için ÖN TAMPON MUGEN ÖN EK-1.webp",
+    "araba markaları/body-kit/CIVIC FC5 2019+ MAKYAJLI KASA için ÖN TAMPON MUGEN ÖN EK-2.webp",
+    "araba markaları/body-kit/CIVIC FC5 2019+ MAKYAJLI KASA için ÖN TAMPON MUGEN ÖN EK-3.webp",
+    "araba markaları/body-kit/CIVIC FC5 2019+ MAKYAJLI KASA için ÖN TAMPON MUGEN ÖN EK-4.webp",
+    "araba markaları/body-kit/CIVIC FC5 2019+ MAKYAJLI KASA için ÖN TAMPON MUGEN ÖN EK-5.webp",
+    "araba markaları/body-kit/CIVIC FC5 2019-2021 IÇIN UYUMLU MAKYAJLI KASA MODULO ÖN EK (ASIAN)-1.webp",
+    "araba markaları/body-kit/CIVIC FC5 2019-2021 IÇIN UYUMLU MAKYAJLI KASA MODULO ÖN EK (ASIAN)-2.webp",
+    "araba markaları/body-kit/CIVIC FC5 2019-2021 IÇIN UYUMLU MAKYAJLI KASA MODULO ÖN EK (ASIAN)-3.webp",
+    "araba markaları/body-kit/W176 2016-2018 A SERISI AMG DONANIM IÇIN UYUMLU A45 ON AERO KIT.webp",
+    "araba markaları/body-kit/W176 2016-2018 A SERISI AMG DONANIM IÇIN UYUMLU A45 ON AERO KIT-1.webp",
+    "araba markaları/body-kit/W176 2016-2018 A SERISI AMG DONANIM IÇIN UYUMLU A45 ON AERO KIT-2.webp",
+    "araba markaları/body-kit/W176 2016-2018 A SERISI AMG DONANIM IÇIN UYUMLU A45 ON AERO KIT-3.webp",
+    "araba markaları/body-kit/W176 2016-2018 A SERISI AMG DONANIM IÇIN UYUMLU A45 ON AERO KIT-4.webp",
+    "araba markaları/body-kit/W176 A SERISI IÇIN UYUMLU A45 AMG GORUNUM FULL BODY KIT (2013-2018).webp",
+    "araba markaları/body-kit/W176 A SERISI IÇIN UYUMLU A45 AMG GORUNUM FULL BODY KIT (2013-2018)-1.webp",
+    "araba markaları/body-kit/W176 A SERISI IÇIN UYUMLU A45 AMG GORUNUM FULL BODY KIT (2013-2018)-2.webp",
+    "araba markaları/body-kit/W176 A SERISI IÇIN UYUMLU A45 AMG GORUNUM FULL BODY KIT (2013-2018)-3.webp",
+    "araba markaları/body-kit/W176 A SERISI IÇIN UYUMLU A45 AMG GORUNUM FULL BODY KIT (2013-2018)-4.webp",
+    "araba markaları/body-kit/W176 A SERISI IÇIN UYUMLU A45 AMG GORUNUM FULL BODY KIT (2013-2018)-5.webp",
+    "araba markaları/body-kit/W176 A SERISI IÇIN UYUMLU A45 AMG GORUNUM FULL BODY KIT (2013-2018)-6.webp",
+    "araba markaları/citroen/CITROEN BERLINGO 2015-2018.png",
+    "araba markaları/citroen/CITROEN BERLINGO 2015-2018-1.webp",
+    "araba markaları/citroen/CITROEN BERLINGO 2019.png",
+    "araba markaları/citroen/CITROEN BERLINGO 2019-1.webp",
+    "araba markaları/citroen/CITROEN BERLINGO 2019-2.webp",
+    "araba markaları/citroen/CITROEN BERLINGO 2019-3.webp",
+    "araba markaları/citroen/CITROEN C1 2005-2014.png",
+    "araba markaları/citroen/CITROEN C1 2005-2014-1.webp",
+    "araba markaları/citroen/CITROEN C1 2005-2014-2.webp",
+    "araba markaları/citroen/CITROEN C3 2010-2016.png",
+    "araba markaları/citroen/CITROEN C3 2010-2016-1.webp",
+    "araba markaları/citroen/CITROEN C3 2010-2016-2.webp",
+    "araba markaları/citroen/CITROEN C4 2004-2009.png",
+    "araba markaları/citroen/CITROEN C4 2004-2009-1.webp",
+    "araba markaları/citroen/CITROEN C4 2004-2009-2.webp",
+    "araba markaları/citroen/CITROEN C4 2004-2009-3.webp",
+    "araba markaları/citroen/CITROEN C5 2010-16.png",
+    "araba markaları/citroen/CITROEN C5 2010-16-1.webp",
+    "araba markaları/citroen/CITROEN C5 2010-16-2.webp",
+    "araba markaları/citroen/CITROEN C5 AIRCROS-1.webp",
+    "araba markaları/citroen/Citroen C Elysee & 301.png",
+    "araba markaları/citroen/Citroen C Elysee & 301-1.webp",
+    "araba markaları/citroen/Citroen C Elysee & 301-2.webp",
+    "araba markaları/cruze/aveo 2011-2015.png",
+    "araba markaları/cruze/aveo 2011-2015-1.webp",
+    "araba markaları/cruze/aveo 2011-2015-2.webp",
+    "araba markaları/cruze/aveo 2011-2015-3.webp",
+    "araba markaları/cruze/aveo 2011-2015-4.webp",
+    "araba markaları/cruze/captiva 2006-2011.png",
+    "araba markaları/cruze/captiva 2006-2011-1.webp",
+    "araba markaları/cruze/captiva 2009 – 2012-1.webp",
+    "araba markaları/cruze/captiva 2009 – 2012-2.webp",
+    "araba markaları/cruze/captiva 2009 – 2012-3.webp",
+    "araba markaları/cruze/captiva 2009.2012.png",
+    "araba markaları/cruze/captiva 2012-2014.png",
+    "araba markaları/cruze/captiva 2012-2014-1.webp",
+    "araba markaları/cruze/captiva 2012-2016.png",
+    "araba markaları/cruze/captiva 2012-2016-1.webp",
+    "araba markaları/cruze/captiva 2012-2016-2.webp",
+    "araba markaları/cruze/captiva 2012-2016-3.webp",
+    "araba markaları/cruze/chevrolet trax 2014-2016.png",
+    "araba markaları/cruze/cruze 2009 – 2015.png",
+    "araba markaları/cruze/cruze 2009 – 2015-1.webp",
+    "araba markaları/cruze/cruze 2009 – 2015-2.webp",
+    "araba markaları/cruze/cruze 2009-2012.png",
+    "araba markaları/cruze/cruze 2009-2012-1.webp",
+    "araba markaları/cruze/cruze 2009-2012-2.webp",
+    "araba markaları/cruze/cruze 2009-2012-3.webp",
+    "araba markaları/cruze/cruze 2012-2016.png",
+    "araba markaları/cruze/cruze 2012-2016-1.webp",
+    "araba markaları/cruze/trax 1.webp",
+    "araba markaları/cruze/trax 2.webp",
+    "araba markaları/dacia/DACIA DOKKER (2012-2020).png",
+    "araba markaları/dacia/DACIA DOKKER (2012-2020)-1.webp",
+    "araba markaları/dacia/DACIA DOKKER (2012-2020)-2.webp",
+    "araba markaları/dacia/DACIA DOKKER (2012-2020)-3.webp",
+    "araba markaları/dacia/DACIA LOGAN 2004-2007.png",
+    "araba markaları/dacia/DACIA LOGAN 2004-2007-1.webp",
+    "araba markaları/dacia/DACIA SANDERO (2015-2018).png",
+    "araba markaları/dacia/DACIA SANDERO (2015-2018)-1.webp",
+    "araba markaları/dacia/DACIA SANDERO (2015-2018)-2.webp",
+    "araba markaları/dacia/DACIA SANDERO (2015-2018)-3.webp",
+    "araba markaları/dacia/DACIA SANDERO (2017-2025).png",
+    "araba markaları/dacia/DACIA SANDERO (2017-2025)-1.webp",
+    "araba markaları/dacia/DACIA SANDERO (2017-2025)-2.webp",
+    "araba markaları/dacia/DACIA SANDERO (2017-2025)-3.webp",
+    "araba markaları/dacia/DACIA SANDERO-DUSTER (2010-2013).png",
+    "araba markaları/dacia/DACIA SANDERO-DUSTER (2010-2013)-1.webp",
+    "araba markaları/dacia/DACIA SANDERO-DUSTER (2010-2013)-2.webp",
+    "araba markaları/dacia/DACIA SANDERO-STEPWAY-RENAULT TAILANT.png",
+    "araba markaları/dacia/DACIA SANDERO-STEPWAY-RENAULT TAILANT-1.webp",
+    "araba markaları/dacia/DACIA SANDERO-STEPWAY-RENAULT TAILANT-2.webp",
+    "araba markaları/dacia/Dacia Duster 2020-2025.png",
+    "araba markaları/dacia/Dacia Duster 2020-2025-1.webp",
+    "araba markaları/dacia/Dacia Duster 2020-2025-2.webp",
+    "araba markaları/dacia/Dacia Duster 2020-2025-3.webp",
+    "araba markaları/fiat/FIAT 500 2007-2015.png",
+    "araba markaları/fiat/FIAT 500 2007-2015-1.webp",
+    "araba markaları/fiat/FIAT 500 2007-2015-2.webp",
+    "araba markaları/fiat/FIAT 500X 2014-19.png",
+    "araba markaları/fiat/FIAT 500X 2014-19-1.webp",
+    "araba markaları/fiat/FIAT 500X 2014-19-2.webp",
+    "araba markaları/fiat/FIAT 500X 2014-19-3.webp",
+    "araba markaları/fiat/FIAT DOBLO 2002-2009.png",
+    "araba markaları/fiat/FIAT DOBLO 2002-2009-1.webp",
+    "araba markaları/fiat/FIAT DOBLO 2002-2009-2.webp",
+    "araba markaları/fiat/FIAT LİNEA 2007-2015.png",
+    "araba markaları/fiat/FIAT LİNEA 2007-2015-1.webp",
+    "araba markaları/fiat/FIAT LİNEA 2007-2015-2.webp",
+    "araba markaları/fiat/FIAT LİNEA 2007-2015-3.webp",
+    "araba markaları/fiat/Fiat Albea.png",
+    "araba markaları/fiat/Fiat Albea-1.webp",
+    "araba markaları/fiat/Fiat Albea-2.webp",
+    "araba markaları/fiat/Fiat Doblo 2010-2015.png",
+    "araba markaları/fiat/Fiat Doblo 2010-2015-1.webp",
+    "araba markaları/fiat/Fiat Doblo 2010-2015-2.webp",
+    "araba markaları/fiat/Fiat Doblo 2010-2015-3.webp",
+    "araba markaları/fiat/Fiat Doblo 2015-2022.png",
+    "araba markaları/fiat/Fiat Doblo 2015-2022-1.webp",
+    "araba markaları/fiat/Fiat Doblo 2015-2022-2.webp",
+    "araba markaları/fiat/Fiat Ducato.png",
+    "araba markaları/fiat/Fiat Ducato-1.webp",
+    "araba markaları/fiat/Fiat Ducato-2.webp",
+    "araba markaları/fiat/Fiat Egea tuşlu.png",
+    "araba markaları/fiat/Fiat Egea tuşlu-1.webp",
+    "araba markaları/fiat/Fiat Egea tuşlu-2.webp",
+    "araba markaları/fiat/Fiat Egea.png",
+    "araba markaları/fiat/Fiat Egea-1.webp",
+    "araba markaları/fiat/Fiat Fiorino.png",
+    "araba markaları/fiat/Fiat Fiorino-1.webp",
+    "araba markaları/fiat/Fiat Fiorino-2.webp",
+    "araba markaları/fiat/Fiat Linea.png",
+    "araba markaları/fiat/Fiat Linea-1.webp",
+    "araba markaları/fiat/Fiat Linea-2.webp",
+    "araba markaları/ford/FORD CONNECT-1.webp",
+    "araba markaları/ford/FORD CONNECT-2.webp",
+    "araba markaları/ford/FORD COURIER-1.webp",
+    "araba markaları/ford/FORD COURIER-2.webp",
+    "araba markaları/ford/FORD COURIER-3.webp",
+    "araba markaları/ford/FORD FIESTA 2008-2014-1.webp",
+    "araba markaları/ford/FORD FIESTA 2008-2014-2.webp",
+    "araba markaları/ford/FORD FIESTA 2008-2014-3.webp",
+    "araba markaları/ford/Ford Focus (2005-2011)-1.webp",
+    "araba markaları/ford/Ford Focus (2005-2011)-2.webp",
+    "araba markaları/ford/Ford Focus (2005-2011)-3.webp",
+    "araba markaları/ford/FORD FOCUS 1998-2005-1.webp",
+    "araba markaları/ford/FORD FOCUS 2 DIJİTAL 1999-2011.webp",
+    "araba markaları/ford/FORD FOCUS 2 DIJİTAL 1999-2011-1.webp",
+    "araba markaları/ford/FORD FOCUS 2 DIJİTAL 1999-2011-2.webp",
+    "araba markaları/ford/Ford Focus 2012-2018-1.webp",
+    "araba markaları/ford/FORD FOCUS 2019-2025-1.webp",
+    "araba markaları/ford/FORD FOCUS 2019-2025-2.webp",
+    "araba markaları/ford/FORD FOCUS 2019-2025-3.webp",
+    "araba markaları/ford/Ford Focus-1.webp",
+    "araba markaları/ford/Ford Focus-2.webp",
+    "araba markaları/ford/Ford Kuga (2012-2018)-1.webp",
+    "araba markaları/ford/Ford Kuga (2012-2018)-2.webp",
+    "araba markaları/ford/Ford Kuga (2012-2018)-3.webp",
+    "araba markaları/ford/FORD KUGA 2013-2018-1.webp",
+    "araba markaları/ford/FORD KUGA 2013-2018-2.webp",
+    "araba markaları/ford/FORD KUGA 2013-2018-3.webp",
+    "araba markaları/ford/FORD MONDEO 2007-2010-1.webp",
+    "araba markaları/ford/FORD MONDEO 2007-2010-2.webp",
+    "araba markaları/ford/Ford Ranger 2006-2012-1.webp",
+    "araba markaları/ford/Ford Ranger 2006-2012-2.webp",
+    "araba markaları/ford/Ford Ranger 2006-2012-3.webp",
+    "araba markaları/ford/Ford Ranger 2011-2016-1.webp",
+    "araba markaları/ford/Ford Ranger 2011-2016-2.webp",
+    "araba markaları/ford/Ford Ranger 2011-2016-3.webp",
+    "araba markaları/ford/Ford Ranger 2016-2022-1.webp",
+    "araba markaları/ford/Ford Ranger 2016-2022-2.webp",
+    "araba markaları/ford/Ford Ranger 2016-2022-3.webp",
+    "araba markaları/ford/Ford S Max 2008-2011-1.webp",
+    "araba markaları/ford/Ford S Max 2008-2011-2.webp",
+    "araba markaları/ford/Ford S Max 2008-2011-3.webp",
+    "araba markaları/ford/FORD TRANSİT 2013-2019-1.webp",
+    "araba markaları/ford/FORD TRANSİT 2021-2025-1.webp",
+    "araba markaları/ford/Ford Transit Custom TOURNEO.webp",
+    "araba markaları/ford/Ford Transit Custom TOURNEO-1.webp",
+    "araba markaları/ford/Ford Transit Custom TOURNEO-2.webp",
+    "araba markaları/honda/Honda Accord 2008-2016-1.webp",
+    "araba markaları/honda/Honda Accord 2008-2016-2.webp",
+    "araba markaları/honda/HONDA CIVIC 2005-2008-1.webp",
+    "araba markaları/honda/HONDA CIVIC 2005-2008-2.webp",
+    "araba markaları/honda/HONDA CIVIC 2006-2011-1.webp",
+    "araba markaları/honda/HONDA CIVIC 2006-2011-2.webp",
+    "araba markaları/honda/HONDA CIVIC 2008-2011-1.webp",
+    "araba markaları/honda/HONDA CIVIC 2008-2011-2.webp",
+    "araba markaları/honda/HONDA CIVIC 2008-2011-3.webp",
+    "araba markaları/honda/Honda City 2008-2011-1.webp",
+    "araba markaları/honda/Honda City 2008-2011-2.webp",
+    "araba markaları/honda/Honda Civic 2012-2016-1.webp",
+    "araba markaları/honda/Honda Civic 2012-2016-2.webp",
+    "araba markaları/honda/Honda Civic 2016-2022-1.webp",
+    "araba markaları/honda/Honda Civic 2016-2022-2.webp",
+    "araba markaları/honda/Honda Civic 2016-2022-3.webp",
+    "araba markaları/honda/HONDA CR-V 2001-2006-1.webp",
+    "araba markaları/honda/HONDA CR-V 2001-2006-2.webp",
+    "araba markaları/honda/HONDA CR-V 2001-2006-3.webp",
+    "araba markaları/honda/Honda CR-V 2006-2011-1.webp",
+    "araba markaları/honda/Honda CR-V 2006-2011-2.webp",
+    "araba markaları/honda/Honda CR-V 2006-2011-3.webp",
+    "araba markaları/honda/Honda CR-V 2006-2011-4.webp",
+    "araba markaları/honda/Honda Crv 2012-2016-1.webp",
+    "araba markaları/honda/Honda Crv 2012-2016-2.webp",
+    "araba markaları/honda/Honda Jazz 2006-2009-1.webp",
+    "araba markaları/honda/Honda Jazz 2006-2009-2.webp",
+    "araba markaları/honda/Honda Jazz 2008-2013-1.webp",
+    "araba markaları/honda/Honda Jazz 2008-2013-2.webp",
+    "araba markaları/honda/HONDA JAZZ 2014-2019-1.webp",
+    "araba markaları/honda/HONDA JAZZ 2014-2019-2.webp",
+    "araba markaları/hyundai/HYUNDAI ELANTRA 2016-2019-1.webp",
+    "araba markaları/hyundai/HYUNDAI ELANTRA 2016-2019-2.webp",
+    "araba markaları/hyundai/HYUNDAI ELANTRA 2016-2019-3.webp",
+    "araba markaları/hyundai/HYUNDAI ELENTRA 2021-2025-1.webp",
+    "araba markaları/hyundai/HYUNDAI ELENTRA 2021-2025-2.webp",
+    "araba markaları/hyundai/HYUNDAI ELENTRA 2021-2025-3.webp",
+    "araba markaları/hyundai/HYUNDAI İ10 2010-2013-1.webp",
+    "araba markaları/hyundai/HYUNDAI İ10 2014-2017-1.webp",
+    "araba markaları/hyundai/HYUNDAI İ10 2014-2017-2.webp",
+    "araba markaları/hyundai/HYUNDAI İ10 2014-2017-3.webp",
+    "araba markaları/hyundai/HYUNDAI İ10 2019-2024-1.webp",
+    "araba markaları/hyundai/HYUNDAI İ10 2019-2024-2.webp",
+    "araba markaları/hyundai/HYUNDAI İ20 2008-2012-1.webp",
+    "araba markaları/hyundai/HYUNDAI İ20 2008-2012-2.webp",
+    "araba markaları/hyundai/HYUNDAI İ20 2018-2020-1.webp",
+    "araba markaları/hyundai/HYUNDAI İ20 2018-2020-2.webp",
+    "araba markaları/hyundai/HYUNDAI İ20 2020-2024-1.webp",
+    "araba markaları/hyundai/HYUNDAI İ20 2020-2024-2.webp",
+    "araba markaları/hyundai/HYUNDAI İ20 2020-2024-3.webp",
+    "araba markaları/hyundai/Hyundai Accent Blue-1.webp",
+    "araba markaları/hyundai/Hyundai Accent Blue-2.webp",
+    "araba markaları/hyundai/Hyundai Accent Blue-3.webp",
+    "araba markaları/hyundai/Hyundai Elantra 2012-2014-1.webp",
+    "araba markaları/hyundai/Hyundai Elantra 2012-2014-2.webp",
+    "araba markaları/hyundai/Hyundai Elantra 2012-2014-3.webp",
+    "araba markaları/hyundai/Hyundai Elantra 2014-2016-1.webp",
+    "araba markaları/hyundai/Hyundai Elantra 2014-2016-2.webp",
+    "araba markaları/hyundai/Hyundai Elantra 2014-2016-3.webp",
+    "araba markaları/hyundai/Hyundai İ20 (2013-2018)-1.webp",
+    "araba markaları/hyundai/Hyundai İ20 (2013-2018)-2.webp",
+    "araba markaları/hyundai/Hyundai İ30 (2009-2012)-1.webp",
+    "araba markaları/hyundai/Hyundai İ30 (2009-2012)-2.webp",
+    "araba markaları/hyundai/Hyundai İ30 (2009-2012)-3.webp",
+    "araba markaları/hyundai/Hyundai İx35-1.webp",
+    "araba markaları/hyundai/Hyundai İx35-2.webp",
+    "araba markaları/hyundai/HYUNDAİ İX45-1.webp",
+    "araba markaları/hyundai/HYUNDAİ İX45-2.webp",
+    "araba markaları/hyundai/Hyundai Santa Fe 2006-2012-1.webp",
+    "araba markaları/hyundai/Hyundai Santa Fe 2006-2012-2.webp",
+    "araba markaları/hyundai/Hyundai Santa Fe 2006-2012-3.webp",
+    "araba markaları/hyundai/Hyundai Tuscon-1.webp",
+    "araba markaları/jeep/Jeep Cherooke 2010-2016-1.webp",
+    "araba markaları/jeep/Jeep Cherooke 2010-2016-2.webp",
+    "araba markaları/jeep/Jeep Cherooke 2016-2020-1.webp",
+    "araba markaları/jeep/Jeep Cherooke 2016-2020-2.webp",
+    "araba markaları/jeep/Jeep Cherooke 2016-2020-3.webp",
+    "araba markaları/jeep/Jeep Renegade-1.webp",
+    "araba markaları/jeep/Jeep Renegade-2.webp",
+    "araba markaları/jeep/Jeep Renegade-3.webp",
+    "araba markaları/kia/Kia Ceed-1.webp",
+    "araba markaları/kia/Kia Ceed-2.webp",
+    "araba markaları/kia/Kia Cerato 2008-2012-1.webp",
+    "araba markaları/kia/Kia Cerato 2008-2012-2.webp",
+    "araba markaları/kia/Kia Cerato 2013-2017-1.webp",
+    "araba markaları/kia/Kia Cerato 2013-2017-2.webp",
+    "araba markaları/kia/Kia Cerato 2013-2017-3.webp",
+    "araba markaları/kia/Kia Cerato eski kasa-1.webp",
+    "araba markaları/kia/Kia Cerato eski kasa-2.webp",
+    "araba markaları/kia/Kia Cerato eski kasa-3.webp",
+    "araba markaları/kia/Kia K4-1.webp",
+    "araba markaları/kia/Kia K4-2.webp",
+    "araba markaları/kia/Kia Picanto-1.webp",
+    "araba markaları/kia/Kia Picanto-2.webp",
+    "araba markaları/kia/Kia Sorento 2009-2012-1.webp",
+    "araba markaları/kia/Kia Sorento 2009-2012-2.webp",
+    "araba markaları/kia/Kia Sportage 2004-2010-1.webp",
+    "araba markaları/kia/Kia Sportage 2004-2010-2.webp",
+    "araba markaları/kia/Kia Sportage 2004-2010-3.webp",
+    "araba markaları/kia/Kia Sportage 2010-2015-1.webp",
+    "araba markaları/kia/Kia Sportage 2010-2015-2.webp",
+    "araba markaları/kia/Kia Sportage 2010-2015-3.webp",
+    "araba markaları/kia/Kia Sportage 2015-2018-1.webp",
+    "araba markaları/kia/Kia Sportage 2015-2018-2.webp",
+    "araba markaları/kia/Kia Sportage 2015-2018-3.webp",
+    "araba markaları/kia/Kia Sportage 2018-2022-1.webp",
+    "araba markaları/kia/Kia Sportage 2018-2022-2.webp",
+    "araba markaları/mazda/Mazda 2 2007-2014-1.webp",
+    "araba markaları/mazda/Mazda 2 2007-2014-2.webp",
+    "araba markaları/mazda/Mazda 3 2009-2012-1.webp",
+    "araba markaları/mazda/Mazda 3 2009-2012-2.webp",
+    "araba markaları/mazda/Mazda 3 2009-2012-3.webp",
+    "araba markaları/mazda/Mazda 3 2010-2012-1.webp",
+    "araba markaları/mazda/Mazda 3 2010-2012-2.webp",
+    "araba markaları/mazda/Mazda 3 2010-2012-3.webp",
+    "araba markaları/mazda/Mazda 6 2008-2013-1.webp",
+    "araba markaları/mazda/Mazda 6 2008-2013-2.webp",
+    "araba markaları/mazda/Mazda 6 2008-2013-3.webp",
+    "araba markaları/mazda/Mazda6 2002-2008-1.webp",
+    "araba markaları/mazda/Mazda6 2002-2008-2.webp",
+    "araba markaları/mitsubishi/Mitsubishi Asx 2013-2018-1.webp",
+    "araba markaları/mitsubishi/Mitsubishi L200-1.webp",
+    "araba markaları/mitsubishi/Mitsubishi L200-2.webp",
+    "araba markaları/mitsubishi/Mitsubishi Lancer-1.webp",
+    "araba markaları/mitsubishi/Mitsubishi Lancer-2.webp",
+    "araba markaları/mitsubishi/Mitsubishi Outlander-1.webp",
+    "araba markaları/mitsubishi/Mitsubishi Outlander-2.webp",
+    "araba markaları/mitsubishi/Mitsubishi Outlander-3.webp",
+    "araba markaları/nissan/Nissan Juke-1.webp",
+    "araba markaları/nissan/Nissan Micra-1.webp",
+    "araba markaları/nissan/Nissan Micra-2.webp",
+    "araba markaları/nissan/Nissan Navara-1.webp",
+    "araba markaları/nissan/Nissan Navara-2.webp",
+    "araba markaları/nissan/Nissan Navara-3.webp",
+    "araba markaları/nissan/Nissan Quashqai 2008-2013-1.webp",
+    "araba markaları/nissan/Nissan Quashqai 2013-2019-1.webp",
+    "araba markaları/nissan/Nissan Quashqai 2013-2019-2.webp",
+    "araba markaları/nissan/Nissan Quashqai 2013-2019-3.webp",
+    "araba markaları/nissan/Nissan X Trail (2006-2012)-1.webp",
+    "araba markaları/nissan/Nissan X Trail (2006-2012)-2.webp",
+    "araba markaları/nissan/Nissan X Trail (2006-2012)-3.webp",
+    "araba markaları/nissan/Opel Astra H-1.webp",
+    "araba markaları/nissan/Opel Astra J (2010-2019)-1.webp",
+    "araba markaları/nissan/Opel Astra J (2010-2019)-2.webp",
+    "araba markaları/nissan/Opel İnsignia-1.webp",
+    "araba markaları/nissan/Opel İnsignia-2.webp",
+    "araba markaları/nissan/Opel İnsignia-3.webp",
+    "araba markaları/opel/OPEL VECTRA C-1.webp",
+    "araba markaları/opel/OPEL VECTRA C-2.webp",
+    "araba markaları/peugeot/PEUGEOT 107 2005-2014-2.webp",
+    "araba markaları/peugeot/Peugeot 206-1.webp",
+    "araba markaları/peugeot/Peugeot 206-2.webp",
+    "araba markaları/peugeot/Peugeot 207-1.webp",
+    "araba markaları/peugeot/Peugeot 207-2.webp",
+    "araba markaları/peugeot/Peugeot 208-2008-1.webp",
+    "araba markaları/peugeot/Peugeot 208-2008-2.webp",
+    "araba markaları/peugeot/Peugeot 301-1.webp",
+    "araba markaları/peugeot/Peugeot 307-1.webp",
+    "araba markaları/peugeot/Peugeot 307-2.webp",
+    "araba markaları/peugeot/Peugeot 308-1.webp",
+    "araba markaları/peugeot/Peugeot 308-2.webp",
+    "araba markaları/peugeot/Peugeot 407-1.webp",
+    "araba markaları/peugeot/Peugeot 508-1.webp",
+    "araba markaları/peugeot/Peugeot Bipper-1.webp",
+    "araba markaları/peugeot/Peugeot Bipper-2.webp",
+    "araba markaları/peugeot/Peugeot Bipper-3.webp",
+    "araba markaları/renault/Renault Clio 4 2013-2017-1.webp",
+    "araba markaları/renault/Renault Clio 4 2013-2017-2.webp",
+    "araba markaları/renault/Renault Clio 4 2013-2017-3.webp",
+    "araba markaları/renault/Renault Clio5-1.webp",
+    "araba markaları/renault/Renault Clio5-2.webp",
+    "araba markaları/renault/Renault Kadjar 2015-2020-1.webp",
+    "araba markaları/renault/Renault Kadjar 2015-2020-2.webp",
+    "araba markaları/renault/Renault Kadjar 2015-2020-3.webp",
+    "araba markaları/renault/Renault Megan3-1.webp",
+    "araba markaları/renault/Renault Megan3-2.webp",
+    "araba markaları/renault/Renault Megan4-1.webp",
+    "araba markaları/renault/Renault Megan4-2.webp",
+    "araba markaları/renault/Renault Megane 2 2004-2010-1.webp",
+    "araba markaları/renault/Renault Megane 2 2004-2010-2.webp",
+    "araba markaları/seat/Seat Altea Leon Toledo-1.webp",
+    "araba markaları/seat/Seat Altea Leon Toledo-2.webp",
+    "araba markaları/seat/Seat Altea Leon Toledo-3.webp",
+    "araba markaları/seat/Seat İbiza-1.webp",
+    "araba markaları/seat/Seat İbiza-2.webp",
+    "araba markaları/seat/Seat İbiza-3.webp",
+    "araba markaları/seat/Seat Leon-1.webp",
+    "araba markaları/seat/Seat Leon-2.webp",
+    "araba markaları/seat/Seat Leon-3.webp",
+    "araba markaları/skoda/Skoda Fabia-1.webp",
+    "araba markaları/skoda/Skoda Fabia-2.webp",
+    "araba markaları/skoda/Skoda Fabia-3.webp",
+    "araba markaları/skoda/Skoda Octavıa-1.webp",
+    "araba markaları/skoda/Skoda Octavıa-2.webp",
+    "araba markaları/skoda/Skoda Super B-1.webp",
+    "araba markaları/skoda/Skoda Super B-2.webp",
+    "araba markaları/skoda/Skoda Super B-3.webp",
+    "araba markaları/suzuki/Suzuki Grand Vitara-1.webp",
+    "araba markaları/suzuki/Suzuki Grand Vitara-3.webp",
+    "araba markaları/toyota/Suzuki Baleno 2014-2018-1.webp",
+    "araba markaları/toyota/Suzuki Baleno 2014-2018-2.webp",
+    "araba markaları/toyota/Suzuki Baleno 2014-2018-3.webp",
+    "araba markaları/toyota/Suzuki S Cross-1.webp",
+    "araba markaları/toyota/Suzuki S Cross-2.webp",
+    "araba markaları/toyota/Suzuki S Cross-3.webp",
+    "araba markaları/toyota/Suzuki Swift 2004-2010-1.webp",
+    "araba markaları/toyota/Suzuki Swift 2004-2010-2.webp",
+    "araba markaları/toyota/Suzuki Swift 2004-2010-3.webp",
+    "araba markaları/toyota/Suzuki Swift 2004-2010-4.webp",
+    "araba markaları/toyota/Suzuki Swift 2013-2016-1.webp",
+    "araba markaları/toyota/Suzuki Swift 2013-2016-2.webp",
+    "araba markaları/toyota/Suzuki Swift 2013-2016-3.webp",
+    "araba markaları/toyota/Suzuki Swift 2016-2019-1.webp",
+    "araba markaları/toyota/Suzuki Swift 2016-2019-2.webp",
+    "araba markaları/toyota/Suzuki Swift 2016-2019-3.webp",
+    "araba markaları/toyota/Suzuki Sx4 2006-2012-1.webp",
+    "araba markaları/toyota/Suzuki Sx4 2006-2012-2.webp",
+    "araba markaları/toyota/Suzuki Sx4 2006-2012-3.webp",
+    "araba markaları/toyota/TOYOTA AVENSİS-1.webp",
+    "araba markaları/toyota/Toyota Corolla 2004-2007-1.webp",
+    "araba markaları/toyota/Toyota Corolla 2004-2007-2.webp",
+    "araba markaları/toyota/Toyota Corolla 2004-2007-3.webp",
+    "araba markaları/toyota/Toyota Corolla 2004-2007-4.webp",
+    "araba markaları/toyota/Toyota Corolla 2006-2012-1.webp",
+    "araba markaları/toyota/Toyota Corolla 2006-2012-2.webp",
+    "araba markaları/toyota/Toyota Corolla 2013-2016-1.webp",
+    "araba markaları/toyota/Toyota Corolla 2013-2016-2.webp",
+    "araba markaları/toyota/Toyota Corolla 2013-2016-3.webp",
+    "araba markaları/toyota/Toyota Corolla 2017-2019-1.webp",
+    "araba markaları/toyota/Toyota Corolla 2017-2019-2.webp",
+    "araba markaları/toyota/Toyota Corolla 2017-2019-3.webp",
+    "araba markaları/toyota/Toyota Corolla 2017-2019-4.webp",
+    "araba markaları/toyota/Toyota Corolla 2019-2022-1.webp",
+    "araba markaları/toyota/Toyota Corolla 2019-2022-2.webp",
+    "araba markaları/toyota/Toyota Corolla 2019-2022-3.webp",
+    "araba markaları/toyota/Toyota Hilux 2008-2014-1.webp",
+    "araba markaları/toyota/Toyota Hilux 2008-2014-2.webp",
+    "araba markaları/toyota/Toyota Hilux 2008-2014-3.webp",
+    "araba markaları/toyota/Toyota Hilux 2020-2022-1.webp",
+    "araba markaları/toyota/Toyota Land Cruıser Vx100-1.webp",
+    "araba markaları/toyota/Toyota Land Cruıser Vx100-2.webp",
+    "araba markaları/toyota/Toyota Land Cruıser Vx100-3.webp",
+    "araba markaları/toyota/Toyota Prado 2004-2010-1.webp",
+    "araba markaları/toyota/Toyota Prado 2004-2010-2.webp",
+    "araba markaları/toyota/Toyota Rav4 2006-2012-1.webp",
+    "araba markaları/toyota/Toyota Rav4 2006-2012-2.webp",
+    "araba markaları/toyota/Toyota Rav4 2006-2012-3.webp",
+    "araba markaları/toyota/TOYOTA RAV4 2007-2012-1.webp",
+    "araba markaları/toyota/TOYOTA RAV4 2007-2012-2.webp",
+    "araba markaları/toyota/Toyota Rav4 2012-2016-1.webp",
+    "araba markaları/toyota/Toyota Rav4 2012-2016-2.webp",
+    "araba markaları/toyota/Toyota Rav4 2012-2016-3.webp",
+    "araba markaları/toyota/Toyota Raw4 2012-2018-1.webp",
+    "araba markaları/toyota/Toyota Raw4 2012-2018-2.webp",
+    "araba markaları/volkswagen/Volkswagen B7 2009-2015-1.webp",
+    "araba markaları/volkswagen/Volkswagen B7 2009-2015-2.webp",
+    "araba markaları/volkswagen/Volkswagen B7 2009-2015-3.webp",
+    "araba markaları/volkswagen/Volkswagen Jetta-1.webp",
+    "araba markaları/volkswagen/Volkswagen Jetta-2.webp",
+    "araba markaları/volkswagen/Volkswagen Jetta-3.webp",
+    "araba markaları/volkswagen/Volkswagen Jetta-4.webp",
+    "araba markaları/volkswagen/Volkswagen Polo 6 2012-2016-1.webp",
+    "araba markaları/volkswagen/Volkswagen Polo 6 2012-2016-2.webp",
+    "araba markaları/volkswagen/Volkswagen Polo 6 2012-2016-3.webp",
+    "araba markaları/volkswagen/Volkswagen Tiguan 2016-2019.webp",
+    "araba markaları/volkswagen/Volkswagen Tiguan 2016-2019-1.webp",
+    "araba markaları/volkswagen/Volkswagen Tiguan 2016-2019-2.webp",
+    "araba markaları/volkswagen/Volkswagen Tiguan-1.webp",
+    "araba markaları/volkswagen/Volkswagen Tiguan-2.webp",
+    "araba markaları/volkswagen/Volkswagen Tiguan-3.webp",
+    "araba markaları/volkswagen/Volkswagen Toureg-1.webp",
+    "araba markaları/volkswagen/Volkswagen Toureg-2.webp",
+    "araba markaları/volkswagen/Volkswagen Toureg-3.webp",
+    "araba markaları/yarasa-aynalar/A3 2013-2019.webp",
+    "araba markaları/yarasa-aynalar/A3 2013-2019-1.webp",
+    "araba markaları/yarasa-aynalar/ASTRA H 2011-2013-1.webp",
+    "araba markaları/yarasa-aynalar/ASTRA H 2011-2013-2.webp",
+    "araba markaları/yarasa-aynalar/astra j.webp",
+    "araba markaları/yarasa-aynalar/CIVIC FC5 2016-2020.webp",
+    "araba markaları/yarasa-aynalar/clio 4.webp",
+    "araba markaları/yarasa-aynalar/Duster 1.webp",
+    "araba markaları/yarasa-aynalar/Duster yarasa ayna.webp",
+    "araba markaları/yarasa-aynalar/Fiat Doblo.webp",
+    "araba markaları/yarasa-aynalar/FİAT EGEA.webp",
+    "araba markaları/yarasa-aynalar/Fiat Fiorino.webp",
+    "araba markaları/yarasa-aynalar/Opel Corsa F 2019.webp",
+    "araba markaları/yarasa-aynalar/peugeot Rifter 2019.webp",
+    "araba markaları/yarasa-aynalar/Renault Fluence.webp",
+    "araba markaları/yarasa-aynalar/Vw Caddy.webp",
+    "araba markaları/yarasa-aynalar/Vw Golf 6 2008-2012.webp",
+    "araba markaları/yarasa-aynalar/Vw Polo Mk6.5.webp",
+    "araç aksesuarları.webp",
+    "arka koruma.webp",
+    "Arka_Koruma-1_2048x2048.webp",
+    "audi/audi a3/AUDI A3 2003-2012.png",
+    "audi/audi a3/AUDI A3 2003-2012-1.webp",
+    "audi/audi a3/AUDI A3 2003-2012-2.webp",
+    "audi/audi a3/AUDI A3 2003-2012-3.webp",
+    "audi/audi a3/AUDI A3 2014-2020.png",
+    "audi/audi a3/AUDI A3 2014-2020-1.webp",
+    "audi/audi a3/AUDI A3 2014-2020-2.webp",
+    "audi/audi a3/AUDI A3 2014-2020-3.webp",
+    "audi/audi a3/audi-a3-1.webp",
+    "audi/audi a3/audi-a3-2.webp",
+    "audi/audi a3/audi-a3-3.webp",
+    "audi/audi a3/audi-a3-4.webp",
+    "audi/audi a3/Ekran görüntüsü 2026-12-03 114315.png",
+    "audi/audi a4/AUDI A4 2002-2009.png",
+    "audi/audi a4/AUDI A4 2002-2009-1.webp",
+    "audi/audi a4/AUDI A4 2002-2009-2.webp",
+    "audi/audi a4/AUDI A4 2002-2009-3.webp",
+    "audi/audi a4/AUDI A4 2003-2009.png",
+    "audi/audi a4/AUDI A4 2003-2009-1.webp",
+    "audi/audi a4/AUDI A4 2003-2009-2.webp",
+    "audi/audi a4/AUDI A4 2016-2021.png",
+    "audi/audi a4/AUDI A4 2016-2021-1.webp",
+    "audi/audi a4/AUDI A4 2016-2021-2.webp",
+    "audi/audi a4/audi-a4-1.webp",
+    "audi/audi a4/audi-a4-2.webp",
+    "audi/audi a4/audi-a4-3.webp",
+    "audi/audi a4/Ekran görüntüsü 2026-12-03 114540.png",
+    "audi/audi a6/AUDI A6 2006-2012.png",
+    "audi/audi a6/AUDI A6 2006-2012-1.webp",
+    "audi/audi a6/AUDI A6 2006-2012-2.webp",
+    "audi/audi a6/AUDI A6 2006-2012-3.webp",
+    "audi/audi a6/AUDI A6 2006-2012-4.webp",
+    "audi/audi a6/AUDI A6 2012-2017.png",
+    "audi/audi a6/AUDI A6 2012-2017-1.webp",
+    "audi/audi a6/AUDI A6 2012-2017-2.webp",
+    "audi/audi a6/AUDI A6 2012-2017-3.webp",
+    "audi/audi a6/AUDI A6 2014-2018.png",
+    "audi/audi a6/AUDI A6 2014-2018-1.webp",
+    "audi/audi a6/AUDI A6 2014-2018-2.webp",
+    "audi/audi a6/AUDI A6 2014-2018-3.webp",
+    "audi/audi a6/audi-a6-1.webp",
+    "audi/audi a6/audi-a6-2.webp",
+    "audi/audi a6/audi-a6-3.webp",
+    "audi/audi a6/Ekran görüntüsü 2026-12-03 114808.png",
+    "audi/audi q5/AUDI Q5 2009-2016.png",
+    "audi/audi q5/AUDI Q5 2009-2016-1.webp",
+    "audi/audi q5/AUDI Q5 2009-2016-2.webp",
+    "audi/audi q5/AUDI Q5 2009-2016-3.webp",
+    "audi/audi q5/AUDI Q5 2009-2016-4.webp",
+    "audi/audi q7/audi q7 2005-2009.png",
+    "audi/audi q7/audi q7 2010-2015.png",
+    "audi/audi q7/audi-q7-1.webp",
+    "audi/audi q7/audi-q7-2.webp",
+    "audi/audi q7/audi-q7-3.webp",
+    "audi/audi q7/audi-q7-4.webp",
+    "body kit.webp",
+    "Cam temizliği.webp",
+    "dodik.webp",
+    "kasa-ic-havuzu-1-parca-taban-plastik-140302-18-B.webp",
+    "kireç.webp",
+    "omsa-vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127640-16-B.webp",
+    "On_Koruma-1_2048x2048.webp",
+    "oto yıkama.webp",
+    "ön koruma .webp",
+    "passat.webp",
+    "tavan ürünleri.webp",
+    "Tavan_Urunleri-1_2048x2048.webp",
+    "tesla.webp",
+    "VW Amarok Dakar V2 Çelik Arka Tampon Ledli Kör Nokta Sistemi Özel Tasarım 2022 ve Sonrası.webp",
+    "vw-amarok-amazon-arka-basamak-cap76-krom-2022-ve-sonrasi-120369-15-B.webp",
+    "vw-amarok-amazon-arka-basamak-cap76-siyah-2022-ve-sonrasi-120370-15-B.webp",
+    "vw-amarok-amazon-krom-yan-basamak-cap76-2022-ve-sonrasi-120364-15-B.webp",
+    "vw-amarok-amazon-siyah-yan-basamak-cap76-2022-ve-sonrasi-120360-15-B.webp",
+    "vw-amarok-bagaj-kapagi-amortisoru-2022-ve-sonrasi-125727-15-B.webp",
+    "vw-amarok-blackline-yan-basamak-aluminyum-2022-ve-sonrasi-119902-15-B.webp",
+    "vw-amarok-blackline-yan-basamak-krom-2022-ve-sonrasi-119899-15-B.webp",
+    "vw-amarok-blackline-yan-basamak-siyah-2022-ve-sonrasi-119905-15-B.webp",
+    "vw-amarok-dakar-ceki-demiri-2022-ve-sonrasi-141075-18-B.webp",
+    "vw-amarok-dakar-kasa-ustu-ara-atki-2-parca-siyah-130-177cm-2023-ve-sonrasi-129975-16-B.webp",
+    "vw-amarok-dakar-yan-basamak-siyah-v1-2022-ve-sonrasi-127635-16-B.webp",
+    "vw-amarok-dakar-yan-basamak-siyah-v1-ledli-2022-ve-sonrasi-127533-16-B.webp",
+    "vw-amarok-dakar-yan-basamak-siyah-v2-2022-ve-sonrasi-127417-16-B.webp",
+    "vw-amarok-dakar-yan-basamak-siyah-v2-ledli-2022-ve-sonrasi-127288-16-B.webp",
+    "vw-amarok-kapi-dodik-seti-4-parca-2022-ve-sonrasi-123828-16-B.webp",
+    "vw-amarok-kasa-ic-havuzu-5-parca-set-2023-ve-sonrasi-140303-18-B.webp",
+    "vw-amarok-kasa-sizdirmazlik-kiti-4-parca-2022-ve-sonrasi-138021-17-B.webp",
+    "vw-amarok-omback-surgulu-bagaj-kapama-siyah-2022-ve-sonrasi-128684-16-B.webp",
+    "vw-amarok-omcap-camli-kabin-camp-paslanmaz-celik-2022-ve-sonrasi-132800-17-B.webp",
+    "vw-amarok-omcap-camli-kabin-paslanmaz-celik-2022-ve-sonrasi-132807-17-B.webp",
+    "vw-amarok-omcap-camli-kabin-paslanmaz-celik-surgulu-yan-camlar-2022-ve-sonrasi-132770-17-B.webp",
+    "vw-amarok-omcap-kapali-kabin-paslanmaz-celik-2022-ve-sonrasi-137721-17-B.webp",
+    "vw-amarok-omcap-yan-kapak-rafi-sol-taraf-1-adet-2022-ve-sonrasi-142124-18-B.webp",
+    "vw-amarok-proside-yan-basamak-krom-2022-ve-sonrasi-119927-15-B.webp",
+    "vw-amarok-proside-yan-basamak-siyah-2022-ve-sonrasi-119922-15-B.webp",
+    "vw-amarok-prosie-yan-basamak-aluminyum-2022-ve-sonrasi-119924-15-B.webp",
+    "vw-amarok-sideline-yan-basamak-aluminyum-2022-ve-sonrasi-147666-19-B.webp",
+    "vw-amarok-sideline-yan-basamak-krom-2022-ve-sonrasi-147624-19-B.webp",
+    "vw-amarok-sideline-yan-basamak-siyah-2022-ve-sonrasi-147708-19-B.webp",
+    "vw-amarok-solid-tavan-citasi-aluminyum-2022-ve-sonrasi-130679-17-B.webp",
+    "vw-amarok-solid-tavan-citasi-siyah-2022-ve-sonrasi-130683-17-B.webp",
+    "vw-amarok-solid-tavan-citasi-yapistirma-gri-2022-ve-sonrasi-138015-17-B.webp",
+    "vw-amarok-solid-tavan-citasi-yapistirma-siyah-2022-ve-sonrasi-138012-17-B.webp",
+    "vw-amarok-texas-on-alt-koruma-cap76-krom-2022-ve-sonrasi-138768-15-B.webp",
+    "vw-amarok-texas-on-alt-koruma-cap76-siyah-2022-ve-sonrasi-123800-15-B.webp",
+    "vw-amarok-yarasa-kapi-ustu-dodik-seti-6-parca-2022-ve-sonrasi-123834-16-B.webp",
+    "yan basamak.webp",
+    "Yan_Basamak-1_2048x2048.webp"
+];
 
-const fallbackAssetUrl = (f) => {
-    if (!f || /^(https?:\/\/|data:|blob:)/i.test(f)) return "";
-    const clean = String(f).replace(/^\/+/, "");
-    if (clean.startsWith("araba markaları/")) {
-        return encodeURI(clean.replace(/^araba markaları\//, ""));
+function normalizeKey(str) {
+    return String(str || "")
+        .replace(/İ/g, "I")
+        .replace(/ı/g, "i")
+        .replace(/Ş/g, "S")
+        .replace(/ş/g, "s")
+        .replace(/Ğ/g, "G")
+        .replace(/ğ/g, "g")
+        .replace(/Ü/g, "U")
+        .replace(/ü/g, "u")
+        .replace(/Ö/g, "O")
+        .replace(/ö/g, "o")
+        .replace(/Ç/g, "C")
+        .replace(/ç/g, "c")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+}
+
+function resolveRepoPath(rawPath) {
+    if (!rawPath || typeof rawPath !== "string") return "";
+    const trimmed = rawPath.trim().replace(/\\/g, "/").replace(/^\/+/, "");
+    if (!trimmed) return "";
+    if (/^(https?:\/\/|data:|blob:)/i.test(trimmed)) return trimmed;
+
+    if (REPO_IMAGE_PATHS.includes(trimmed)) {
+        return trimmed;
     }
-    return encodeURI(clean);
-};
+
+    const lowerMap = new Map(REPO_IMAGE_PATHS.map((p) => [p.toLowerCase(), p]));
+    if (lowerMap.has(trimmed.toLowerCase())) {
+        return lowerMap.get(trimmed.toLowerCase());
+    }
+
+    const noPrefix = trimmed.replace(/^araba markaları\//i, "");
+    if (lowerMap.has(noPrefix.toLowerCase())) {
+        return lowerMap.get(noPrefix.toLowerCase());
+    }
+
+    const withPrefix = `araba markaları/${noPrefix}`.toLowerCase();
+    if (lowerMap.has(withPrefix)) {
+        return lowerMap.get(withPrefix);
+    }
+
+    const targetBase = trimmed.split("/").pop().replace(/\.[^.]+$/, "");
+    const targetKey = normalizeKey(targetBase);
+
+    const exactKeyMatch = REPO_IMAGE_PATHS.find((p) => {
+        const pBase = p.split("/").pop().replace(/\.[^.]+$/, "");
+        return normalizeKey(pBase) === targetKey;
+    });
+    if (exactKeyMatch) return exactKeyMatch;
+
+    const partialKeyMatch = REPO_IMAGE_PATHS.find((p) => {
+        const pKey = normalizeKey(p.replace(/\.[^.]+$/, ""));
+        return targetKey && (pKey.includes(targetKey) || targetKey.includes(pKey));
+    });
+    if (partialKeyMatch) return partialKeyMatch;
+
+    return trimmed;
+}
+
+function encodeAssetPath(rawPath) {
+    const resolved = resolveRepoPath(rawPath);
+    if (!resolved) return "";
+    if (/^(https?:\/\/|data:|blob:)/i.test(resolved)) return resolved;
+    return encodeURI(resolved)
+        .replace(/&/g, "%26")
+        .replace(/\+/g, "%2B")
+        .replace(/#/g, "%23");
+}
+
+function buildAssetCandidates(rawPath) {
+    const resolved = resolveRepoPath(rawPath);
+    if (!resolved) return [];
+    if (/^(https?:\/\/|data:|blob:)/i.test(resolved)) return [resolved];
+
+    const list = [];
+    const primary = encodeAssetPath(resolved);
+    if (primary) list.push(primary);
+
+    const baseName = resolved.split("/").pop().replace(/\.[^.]+$/, "");
+    const baseKey = normalizeKey(baseName);
+    if (baseKey) {
+        REPO_IMAGE_PATHS.forEach((p) => {
+            if (p === resolved) return;
+            const pBaseKey = normalizeKey(p.split("/").pop().replace(/\.[^.]+$/, ""));
+            if (pBaseKey === baseKey || pBaseKey.startsWith(`${baseKey} `) || pBaseKey.startsWith(`${baseKey}-`)) {
+                const enc = encodeAssetPath(p);
+                if (enc && !list.includes(enc)) list.push(enc);
+            }
+        });
+    }
+    return list;
+}
+
+const assetUrl = (f) => encodeAssetPath(f);
 
 function handleImgFallback(imgEl, rawPath) {
     if (!imgEl || !rawPath) return;
-    if (!imgEl.dataset.fallbackTried) {
-        imgEl.dataset.fallbackTried = "1";
-        const fb = fallbackAssetUrl(rawPath);
-        if (fb && imgEl.getAttribute("src") !== fb) {
-            imgEl.src = fb;
-            return;
-        }
+    let candidates = [];
+    try {
+        candidates = JSON.parse(imgEl.dataset.candidates || "[]");
+    } catch (_) {
+        candidates = [];
     }
+    if (!Array.isArray(candidates) || candidates.length === 0) {
+        candidates = buildAssetCandidates(rawPath);
+    }
+    let nextIdx = parseInt(imgEl.dataset.candIdx || "0", 10) + 1;
+    while (nextIdx < candidates.length && candidates[nextIdx] === imgEl.getAttribute("src")) {
+        nextIdx += 1;
+    }
+    if (nextIdx < candidates.length) {
+        imgEl.dataset.candIdx = String(nextIdx);
+        imgEl.dataset.candidates = JSON.stringify(candidates);
+        imgEl.src = candidates[nextIdx];
+        return;
+    }
+    imgEl.onerror = null;
     imgEl.style.display = "none";
+}
+
+function applySmartImg(imgEl, rawPath) {
+    if (!imgEl) return;
+    const candidates = buildAssetCandidates(rawPath);
+    if (!candidates.length) {
+        imgEl.onerror = null;
+        imgEl.style.display = "none";
+        return;
+    }
+    imgEl.style.display = "";
+    imgEl.dataset.candidates = JSON.stringify(candidates);
+    imgEl.dataset.candIdx = "0";
+    imgEl.onerror = function () {
+        handleImgFallback(imgEl, rawPath);
+    };
+    imgEl.src = candidates[0];
 }
 
 window.handleImgFallback = handleImgFallback;
@@ -142,27 +1007,6 @@ const MODEL_YEAR_RANGES = {
         "Caddy": ["MK5 (2021 – Günümüz)", "MK4 (2015 – 2020)", "MK3 (2004 – 2015)"],
         "Polo": ["6R / 6C (2009 – 2017)", "9N / 9N3 (2002 – 2009)"],
         "Golf": ["Golf 8 (2020 – Günümüz)", "Golf 7 / 7.5 (2013 – 2019)", "Golf 6 (2009 – 2012)", "Golf 5 (2004 – 2008)"]
-    },
-    "Ford": {
-        "Tourneo Courier": ["Yeni Kasa (2024 – Günümüz)", "Makyajlı Kasa (2018 – 2023)", "İlk Kasa (2014 – 2018)"],
-        "Courier": ["Yeni Kasa (2024 – Günümüz)", "Makyajlı Kasa (2018 – 2023)", "İlk Kasa (2014 – 2018)"],
-        "Fiesta": ["MK8 (2017 – 2023)", "MK7 / 7.5 (2008 – 2017)", "MK6 (2002 – 2008)"],
-        "Focus": ["MK4 (2018 – Günümüz)", "MK3 / 3.5 (2011 – 2018)", "MK2 / 2.5 (2005 – 2011)", "MK1 (1998 – 2005)"]
-    },
-    "Honda": {
-        "Civic": ["FE1 (2022 – Günümüz)", "FC5 (2016 – 2021)", "FB7 (2012 – 2016)", "FD6 Uzay Kasa (2006 – 2011)", "ES7 (2001 – 2006)", "EK (1996 – 2001)"]
-    },
-    "Renault": {
-        "Megane": ["Megane 4 (2016 – Günümüz)", "Megane 3 (2009 – 2016)", "Megane 2 (2003 – 2009)"],
-        "Clio": ["Clio 5 (2019 – Günümüz)", "Clio 4 (2012 – 2019)", "Clio 3 (2005 – 2012)"],
-        "Fluence": ["2010 – 2016"]
-    },
-    "Opel": {
-        "Astra": ["1991 – 1998", "1998 – 2004", "2004 – 2010", "2009 – 2015", "2015 – 2021", "2021 – Günümüz"]
-    },
-    "Mercedes-Benz": {
-        "C Serisi": ["W206 (2021 -)", "W205 (2015-2021)", "W204 Makyajlı (2011-2014)", "W204 (2007-2010)", "W203 (2001-2007)"],
-        "E Serisi": ["W213 (2016-2023)", "W212 Makyajlı (2013-2016)", "W212 (2009-2012)", "W211 (2002-2009)"]
     }
 };
 
@@ -420,8 +1264,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "E87 Kasa",
         price: "",
-        img: "bmw/BMW E87 KASA 1-1.webp",
-        gallery: ["bmw/BMW E87 KASA 1-1.webp", "bmw/BMW E87 KASA 1-2.webp"]
+        img: "araba markaları/bmw/BMW E87 KASA 1-1.webp",
+        gallery: ["araba markaları/bmw/BMW E87 KASA 1-1.webp", "araba markaları/bmw/BMW E87 KASA 1-2.webp"]
     },
     {
         id: 3202,
@@ -432,8 +1276,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "E46 (1999-2005)",
         price: "",
-        img: "bmw/BMW E46 1999-2005-1.webp",
-        gallery: ["bmw/BMW E46 1999-2005-1.webp", "bmw/BMW E46 1999-2005-2.webp", "bmw/BMW E46 1999-2005-3.webp"]
+        img: "araba markaları/bmw/BMW E46 1999-2005-1.webp",
+        gallery: ["araba markaları/bmw/BMW E46 1999-2005-1.webp", "araba markaları/bmw/BMW E46 1999-2005-2.webp", "araba markaları/bmw/BMW E46 1999-2005-3.webp"]
     },
     {
         id: 3203,
@@ -444,8 +1288,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "E90-E91-E92-E93 (2005-2012)",
         price: "",
-        img: "bmw/BMW E90-E91-E92-E93 2005-2012-1.webp",
-        gallery: ["bmw/BMW E90-E91-E92-E93 2005-2012-1.webp", "bmw/BMW E90-E91-E92-E93 2005-2012-2.webp", "bmw/BMW E90-E91-E92-E93 2005-2012-3.webp"]
+        img: "araba markaları/bmw/BMW E90-E91-E92-E93 2005-2012-1.webp",
+        gallery: ["araba markaları/bmw/BMW E90-E91-E92-E93 2005-2012-1.webp", "araba markaları/bmw/BMW E90-E91-E92-E93 2005-2012-2.webp", "araba markaları/bmw/BMW E90-E91-E92-E93 2005-2012-3.webp"]
     },
     {
         id: 3204,
@@ -456,8 +1300,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "G7 (2010-2016)",
         price: "",
-        img: "bmw/BMW G7 2010-2016-1.webp",
-        gallery: ["bmw/BMW G7 2010-2016-1.webp", "bmw/BMW G7 2010-2016-2.webp", "bmw/BMW G7 2010-2016-3.webp"]
+        img: "araba markaları/bmw/BMW G7 2010-2016-1.webp",
+        gallery: ["araba markaları/bmw/BMW G7 2010-2016-1.webp", "araba markaları/bmw/BMW G7 2010-2016-2.webp", "araba markaları/bmw/BMW G7 2010-2016-3.webp"]
     },
     {
         id: 3205,
@@ -468,8 +1312,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "F10 (2013-2017)",
         price: "",
-        img: "bmw/BMW F10 2013-2017-1.webp",
-        gallery: ["bmw/BMW F10 2013-2017-1.webp", "bmw/BMW F10 2013-2017-2.webp", "bmw/BMW F10 2013-2017-3.webp"]
+        img: "araba markaları/bmw/BMW F10 2013-2017-1.webp",
+        gallery: ["araba markaları/bmw/BMW F10 2013-2017-1.webp", "araba markaları/bmw/BMW F10 2013-2017-2.webp", "araba markaları/bmw/BMW F10 2013-2017-3.webp"]
     },
     {
         id: 3206,
@@ -480,8 +1324,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "G30 (2017-2021)",
         price: "",
-        img: "bmw/BMW G30 5 SERİSİ 2017-2021-1.webp",
-        gallery: ["bmw/BMW G30 5 SERİSİ 2017-2021-1.webp", "bmw/BMW G30 5 SERİSİ 2017-2021-2.webp", "bmw/BMW G30 5 SERİSİ 2017-2021-3.webp"]
+        img: "araba markaları/bmw/BMW G30 5 SERİSİ 2017-2021-1.webp",
+        gallery: ["araba markaları/bmw/BMW G30 5 SERİSİ 2017-2021-1.webp", "araba markaları/bmw/BMW G30 5 SERİSİ 2017-2021-2.webp", "araba markaları/bmw/BMW G30 5 SERİSİ 2017-2021-3.webp"]
     },
     {
         id: 3207,
@@ -492,8 +1336,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2010-2012",
         price: "",
-        img: "bmw/BMW X3-X4 2010-2012-1.webp",
-        gallery: ["bmw/BMW X3-X4 2010-2012-1.webp", "bmw/BMW X3-X4 2010-2012-2.webp", "bmw/BMW X3-X4 2010-2012-3.webp"]
+        img: "araba markaları/bmw/BMW X3-X4 2010-2012-1.webp",
+        gallery: ["araba markaları/bmw/BMW X3-X4 2010-2012-1.webp", "araba markaları/bmw/BMW X3-X4 2010-2012-2.webp", "araba markaları/bmw/BMW X3-X4 2010-2012-3.webp"]
     },
     {
         id: 3208,
@@ -504,8 +1348,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2010-2016",
         price: "",
-        img: "bmw/BMW X3-X4 2010-2016-1.webp",
-        gallery: ["bmw/BMW X3-X4 2010-2016-1.webp", "bmw/BMW X3-X4 2010-2016-2.webp"]
+        img: "araba markaları/bmw/BMW X3-X4 2010-2016-1.webp",
+        gallery: ["araba markaları/bmw/BMW X3-X4 2010-2016-1.webp", "araba markaları/bmw/BMW X3-X4 2010-2016-2.webp"]
     },
     {
         id: 3209,
@@ -516,8 +1360,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2014-2017",
         price: "",
-        img: "bmw/BMW X5 2014-2017-1.webp",
-        gallery: ["bmw/BMW X5 2014-2017-1.webp", "bmw/BMW X5 2014-2017-2.webp", "bmw/BMW X5 2014-2017-3.webp", "bmw/BMW X5 2014-2017-4.webp"]
+        img: "araba markaları/bmw/BMW X5 2014-2017-1.webp",
+        gallery: ["araba markaları/bmw/BMW X5 2014-2017-1.webp", "araba markaları/bmw/BMW X5 2014-2017-2.webp", "araba markaları/bmw/BMW X5 2014-2017-3.webp", "araba markaları/bmw/BMW X5 2014-2017-4.webp"]
     },
     {
         id: 3210,
@@ -528,8 +1372,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2010-2014",
         price: "",
-        img: "bmw/BMW X6 2010-2014-1.webp",
-        gallery: ["bmw/BMW X6 2010-2014-1.webp", "bmw/BMW X6 2010-2014-2.webp", "bmw/BMW X6 2010-2014-3.webp"]
+        img: "araba markaları/bmw/BMW X6 2010-2014-1.webp",
+        gallery: ["araba markaları/bmw/BMW X6 2010-2014-1.webp", "araba markaları/bmw/BMW X6 2010-2014-2.webp", "araba markaları/bmw/BMW X6 2010-2014-3.webp"]
     },
     {
         id: 3301,
@@ -540,8 +1384,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2011-2015",
         price: "",
-        img: "cruze/aveo 2011-2015-1.webp",
-        gallery: ["cruze/aveo 2011-2015-1.webp", "cruze/aveo 2011-2015-2.webp", "cruze/aveo 2011-2015-3.webp", "cruze/aveo 2011-2015-4.webp"]
+        img: "araba markaları/cruze/aveo 2011-2015-1.webp",
+        gallery: ["araba markaları/cruze/aveo 2011-2015-1.webp", "araba markaları/cruze/aveo 2011-2015-2.webp", "araba markaları/cruze/aveo 2011-2015-3.webp", "araba markaları/cruze/aveo 2011-2015-4.webp"]
     },
     {
         id: 3302,
@@ -552,8 +1396,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2006-2011",
         price: "",
-        img: "cruze/captiva 2006-2011-1.webp",
-        gallery: ["cruze/captiva 2006-2011-1.webp"]
+        img: "araba markaları/cruze/captiva 2006-2011-1.webp",
+        gallery: ["araba markaları/cruze/captiva 2006-2011-1.webp"]
     },
     {
         id: 3303,
@@ -564,8 +1408,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2009–2012",
         price: "",
-        img: "cruze/captiva 2009 \u2013 2012-1.webp",
-        gallery: ["cruze/captiva 2009 \u2013 2012-1.webp", "cruze/captiva 2009 \u2013 2012-2.webp", "cruze/captiva 2009 \u2013 2012-3.webp"]
+        img: "araba markaları/cruze/captiva 2009 – 2012-1.webp",
+        gallery: ["araba markaları/cruze/captiva 2009 – 2012-1.webp", "araba markaları/cruze/captiva 2009 – 2012-2.webp", "araba markaları/cruze/captiva 2009 – 2012-3.webp"]
     },
     {
         id: 3304,
@@ -576,8 +1420,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2012-2014",
         price: "",
-        img: "cruze/captiva 2012-2014-1.webp",
-        gallery: ["cruze/captiva 2012-2014-1.webp"]
+        img: "araba markaları/cruze/captiva 2012-2014-1.webp",
+        gallery: ["araba markaları/cruze/captiva 2012-2014-1.webp"]
     },
     {
         id: 3305,
@@ -588,8 +1432,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2012-2016",
         price: "",
-        img: "cruze/captiva 2012-2016-1.webp",
-        gallery: ["cruze/captiva 2012-2016-1.webp", "cruze/captiva 2012-2016-2.webp", "cruze/captiva 2012-2016-3.webp"]
+        img: "araba markaları/cruze/captiva 2012-2016-1.webp",
+        gallery: ["araba markaları/cruze/captiva 2012-2016-1.webp", "araba markaları/cruze/captiva 2012-2016-2.webp", "araba markaları/cruze/captiva 2012-2016-3.webp"]
     },
     {
         id: 3306,
@@ -600,8 +1444,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2009-2012",
         price: "",
-        img: "cruze/cruze 2009-2012-1.webp",
-        gallery: ["cruze/cruze 2009-2012-1.webp", "cruze/cruze 2009-2012-2.webp", "cruze/cruze 2009-2012-3.webp"]
+        img: "araba markaları/cruze/cruze 2009-2012-1.webp",
+        gallery: ["araba markaları/cruze/cruze 2009-2012-1.webp", "araba markaları/cruze/cruze 2009-2012-2.webp", "araba markaları/cruze/cruze 2009-2012-3.webp"]
     },
     {
         id: 3307,
@@ -612,8 +1456,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2009–2015",
         price: "",
-        img: "cruze/cruze 2009 \u2013 2015-1.webp",
-        gallery: ["cruze/cruze 2009 \u2013 2015-1.webp", "cruze/cruze 2009 \u2013 2015-2.webp"]
+        img: "araba markaları/cruze/cruze 2009 – 2015-1.webp",
+        gallery: ["araba markaları/cruze/cruze 2009 – 2015-1.webp", "araba markaları/cruze/cruze 2009 – 2015-2.webp"]
     },
     {
         id: 3308,
@@ -624,8 +1468,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2012-2016",
         price: "",
-        img: "cruze/cruze 2012-2016-1.webp",
-        gallery: ["cruze/cruze 2012-2016-1.webp"]
+        img: "araba markaları/cruze/cruze 2012-2016-1.webp",
+        gallery: ["araba markaları/cruze/cruze 2012-2016-1.webp"]
     },
     {
         id: 3309,
@@ -636,8 +1480,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2014-2016",
         price: "",
-        img: "cruze/trax 1.webp",
-        gallery: ["cruze/trax 1.webp", "cruze/trax 2.webp"]
+        img: "araba markaları/cruze/trax 1.webp",
+        gallery: ["araba markaları/cruze/trax 1.webp", "araba markaları/cruze/trax 2.webp"]
     },
     {
         id: 3401,
@@ -648,8 +1492,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2015-2018",
         price: "",
-        img: "citroen/CITROEN BERLINGO 2015-2018-1.webp",
-        gallery: ["citroen/CITROEN BERLINGO 2015-2018-1.webp"]
+        img: "araba markaları/citroen/CITROEN BERLINGO 2015-2018-1.webp",
+        gallery: ["araba markaları/citroen/CITROEN BERLINGO 2015-2018-1.webp"]
     },
     {
         id: 3402,
@@ -660,8 +1504,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2019",
         price: "",
-        img: "citroen/CITROEN BERLINGO 2019-1.webp",
-        gallery: ["citroen/CITROEN BERLINGO 2019-1.webp", "citroen/CITROEN BERLINGO 2019-2.webp", "citroen/CITROEN BERLINGO 2019-3.webp"]
+        img: "araba markaları/citroen/CITROEN BERLINGO 2019-1.webp",
+        gallery: ["araba markaları/citroen/CITROEN BERLINGO 2019-1.webp", "araba markaları/citroen/CITROEN BERLINGO 2019-2.webp", "araba markaları/citroen/CITROEN BERLINGO 2019-3.webp"]
     },
     {
         id: 3403,
@@ -672,8 +1516,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2012-2020 (C-Elysée & 301)",
         price: "",
-        img: "citroen/Citroen C Elysee & 301-1.webp",
-        gallery: ["citroen/Citroen C Elysee & 301-1.webp", "citroen/Citroen C Elysee & 301-2.webp"]
+        img: "araba markaları/citroen/Citroen C Elysee & 301-1.webp",
+        gallery: ["araba markaları/citroen/Citroen C Elysee & 301-1.webp", "araba markaları/citroen/Citroen C Elysee & 301-2.webp"]
     },
     {
         id: 3404,
@@ -684,8 +1528,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2005-2014",
         price: "",
-        img: "citroen/CITROEN C1 2005-2014-1.webp",
-        gallery: ["citroen/CITROEN C1 2005-2014-1.webp", "citroen/CITROEN C1 2005-2014-2.webp"]
+        img: "araba markaları/citroen/CITROEN C1 2005-2014-1.webp",
+        gallery: ["araba markaları/citroen/CITROEN C1 2005-2014-1.webp", "araba markaları/citroen/CITROEN C1 2005-2014-2.webp"]
     },
     {
         id: 3405,
@@ -696,8 +1540,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2010-2016",
         price: "",
-        img: "citroen/CITROEN C3 2010-2016-1.webp",
-        gallery: ["citroen/CITROEN C3 2010-2016-1.webp", "citroen/CITROEN C3 2010-2016-2.webp"]
+        img: "araba markaları/citroen/CITROEN C3 2010-2016-1.webp",
+        gallery: ["araba markaları/citroen/CITROEN C3 2010-2016-1.webp", "araba markaları/citroen/CITROEN C3 2010-2016-2.webp"]
     },
     {
         id: 3406,
@@ -708,8 +1552,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2004-2009",
         price: "",
-        img: "citroen/CITROEN C4 2004-2009-1.webp",
-        gallery: ["citroen/CITROEN C4 2004-2009-1.webp", "citroen/CITROEN C4 2004-2009-2.webp", "citroen/CITROEN C4 2004-2009-3.webp"]
+        img: "araba markaları/citroen/CITROEN C4 2004-2009-1.webp",
+        gallery: ["araba markaları/citroen/CITROEN C4 2004-2009-1.webp", "araba markaları/citroen/CITROEN C4 2004-2009-2.webp", "araba markaları/citroen/CITROEN C4 2004-2009-3.webp"]
     },
     {
         id: 3407,
@@ -720,8 +1564,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2010-2016",
         price: "",
-        img: "citroen/CITROEN C5 2010-16-1.webp",
-        gallery: ["citroen/CITROEN C5 2010-16-1.webp", "citroen/CITROEN C5 2010-16-2.webp"]
+        img: "araba markaları/citroen/CITROEN C5 2010-16-1.webp",
+        gallery: ["araba markaları/citroen/CITROEN C5 2010-16-1.webp", "araba markaları/citroen/CITROEN C5 2010-16-2.webp"]
     },
     {
         id: 3408,
@@ -732,8 +1576,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2019-2024",
         price: "",
-        img: "citroen/CITROEN C5 AIRCROS-1.webp",
-        gallery: ["citroen/CITROEN C5 AIRCROS-1.webp"]
+        img: "araba markaları/citroen/CITROEN C5 AIRCROS-1.webp",
+        gallery: ["araba markaları/citroen/CITROEN C5 AIRCROS-1.webp"]
     },
     {
         id: 3501,
@@ -744,8 +1588,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2012-2020",
         price: "",
-        img: "dacia/DACIA DOKKER (2012-2020)-1.webp",
-        gallery: ["dacia/DACIA DOKKER (2012-2020)-1.webp", "dacia/DACIA DOKKER (2012-2020)-2.webp", "dacia/DACIA DOKKER (2012-2020)-3.webp"]
+        img: "araba markaları/dacia/DACIA DOKKER (2012-2020)-1.webp",
+        gallery: ["araba markaları/dacia/DACIA DOKKER (2012-2020)-1.webp", "araba markaları/dacia/DACIA DOKKER (2012-2020)-2.webp", "araba markaları/dacia/DACIA DOKKER (2012-2020)-3.webp"]
     },
     {
         id: 3502,
@@ -756,8 +1600,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2020-2025",
         price: "",
-        img: "dacia/Dacia Duster 2020-2025-1.webp",
-        gallery: ["dacia/Dacia Duster 2020-2025-1.webp", "dacia/Dacia Duster 2020-2025-2.webp", "dacia/Dacia Duster 2020-2025-3.webp"]
+        img: "araba markaları/dacia/Dacia Duster 2020-2025-1.webp",
+        gallery: ["araba markaları/dacia/Dacia Duster 2020-2025-1.webp", "araba markaları/dacia/Dacia Duster 2020-2025-2.webp", "araba markaları/dacia/Dacia Duster 2020-2025-3.webp"]
     },
     {
         id: 3503,
@@ -768,8 +1612,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2004-2007",
         price: "",
-        img: "dacia/DACIA LOGAN 2004-2007-1.webp",
-        gallery: ["dacia/DACIA LOGAN 2004-2007-1.webp"]
+        img: "araba markaları/dacia/DACIA LOGAN 2004-2007-1.webp",
+        gallery: ["araba markaları/dacia/DACIA LOGAN 2004-2007-1.webp"]
     },
     {
         id: 3504,
@@ -780,8 +1624,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2015-2018",
         price: "",
-        img: "dacia/DACIA SANDERO (2015-2018)-1.webp",
-        gallery: ["dacia/DACIA SANDERO (2015-2018)-1.webp", "dacia/DACIA SANDERO (2015-2018)-2.webp", "dacia/DACIA SANDERO (2015-2018)-3.webp"]
+        img: "araba markaları/dacia/DACIA SANDERO (2015-2018)-1.webp",
+        gallery: ["araba markaları/dacia/DACIA SANDERO (2015-2018)-1.webp", "araba markaları/dacia/DACIA SANDERO (2015-2018)-2.webp", "araba markaları/dacia/DACIA SANDERO (2015-2018)-3.webp"]
     },
     {
         id: 3505,
@@ -792,8 +1636,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2017-2025",
         price: "",
-        img: "dacia/DACIA SANDERO (2017-2025)-1.webp",
-        gallery: ["dacia/DACIA SANDERO (2017-2025)-1.webp", "dacia/DACIA SANDERO (2017-2025)-2.webp", "dacia/DACIA SANDERO (2017-2025)-3.webp"]
+        img: "araba markaları/dacia/DACIA SANDERO (2017-2025)-1.webp",
+        gallery: ["araba markaları/dacia/DACIA SANDERO (2017-2025)-1.webp", "araba markaları/dacia/DACIA SANDERO (2017-2025)-2.webp", "araba markaları/dacia/DACIA SANDERO (2017-2025)-3.webp"]
     },
     {
         id: 3506,
@@ -804,8 +1648,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2010-2013 (Sandero-Duster)",
         price: "",
-        img: "dacia/DACIA SANDERO-DUSTER (2010-2013)-1.webp",
-        gallery: ["dacia/DACIA SANDERO-DUSTER (2010-2013)-1.webp", "dacia/DACIA SANDERO-DUSTER (2010-2013)-2.webp"]
+        img: "araba markaları/dacia/DACIA SANDERO-DUSTER (2010-2013)-1.webp",
+        gallery: ["araba markaları/dacia/DACIA SANDERO-DUSTER (2010-2013)-1.webp", "araba markaları/dacia/DACIA SANDERO-DUSTER (2010-2013)-2.webp"]
     },
     {
         id: 3507,
@@ -816,8 +1660,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "Renault T...",
         price: "",
-        img: "dacia/DACIA SANDERO-STEPWAY-RENAULT-1.webp",
-        gallery: ["dacia/DACIA SANDERO-STEPWAY-RENAULT-1.webp", "dacia/DACIA SANDERO-STEPWAY-RENAULT-2.webp"]
+        img: "araba markaları/dacia/DACIA SANDERO-STEPWAY-RENAULT TAILANT-1.webp",
+        gallery: ["araba markaları/dacia/DACIA SANDERO-STEPWAY-RENAULT TAILANT-1.webp", "araba markaları/dacia/DACIA SANDERO-STEPWAY-RENAULT TAILANT-2.webp"]
     },
     {
         id: 3601,
@@ -828,8 +1672,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2007-2015",
         price: "",
-        img: "fiat/FIAT 500 2007-2015-1.webp",
-        gallery: ["fiat/FIAT 500 2007-2015-1.webp", "fiat/FIAT 500 2007-2015-2.webp"]
+        img: "araba markaları/fiat/FIAT 500 2007-2015-1.webp",
+        gallery: ["araba markaları/fiat/FIAT 500 2007-2015-1.webp", "araba markaları/fiat/FIAT 500 2007-2015-2.webp"]
     },
     {
         id: 3602,
@@ -840,8 +1684,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2014-2019",
         price: "",
-        img: "fiat/FIAT 500X 2014-19-1.webp",
-        gallery: ["fiat/FIAT 500X 2014-19-1.webp", "fiat/FIAT 500X 2014-19-2.webp", "fiat/FIAT 500X 2014-19-3.webp"]
+        img: "araba markaları/fiat/FIAT 500X 2014-19-1.webp",
+        gallery: ["araba markaları/fiat/FIAT 500X 2014-19-1.webp", "araba markaları/fiat/FIAT 500X 2014-19-2.webp", "araba markaları/fiat/FIAT 500X 2014-19-3.webp"]
     },
     {
         id: 3603,
@@ -852,8 +1696,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2002-2012",
         price: "",
-        img: "fiat/Fiat Albea-1.webp",
-        gallery: ["fiat/Fiat Albea-1.webp", "fiat/Fiat Albea-2.webp"]
+        img: "araba markaları/fiat/Fiat Albea-1.webp",
+        gallery: ["araba markaları/fiat/Fiat Albea-1.webp", "araba markaları/fiat/Fiat Albea-2.webp"]
     },
     {
         id: 3604,
@@ -864,8 +1708,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2002-2009",
         price: "",
-        img: "fiat/FIAT DOBLO 2002-2009-1.webp",
-        gallery: ["fiat/FIAT DOBLO 2002-2009-1.webp", "fiat/FIAT DOBLO 2002-2009-2.webp"]
+        img: "araba markaları/fiat/FIAT DOBLO 2002-2009-1.webp",
+        gallery: ["araba markaları/fiat/FIAT DOBLO 2002-2009-1.webp", "araba markaları/fiat/FIAT DOBLO 2002-2009-2.webp"]
     },
     {
         id: 3605,
@@ -876,8 +1720,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2010-2015",
         price: "",
-        img: "fiat/Fiat Doblo 2010-2015-1.webp",
-        gallery: ["fiat/Fiat Doblo 2010-2015-1.webp", "fiat/Fiat Doblo 2010-2015-2.webp", "fiat/Fiat Doblo 2010-2015-3.webp"]
+        img: "araba markaları/fiat/Fiat Doblo 2010-2015-1.webp",
+        gallery: ["araba markaları/fiat/Fiat Doblo 2010-2015-1.webp", "araba markaları/fiat/Fiat Doblo 2010-2015-2.webp", "araba markaları/fiat/Fiat Doblo 2010-2015-3.webp"]
     },
     {
         id: 3606,
@@ -888,8 +1732,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2015-2022",
         price: "",
-        img: "fiat/Fiat Doblo 2015-2022-1.webp",
-        gallery: ["fiat/Fiat Doblo 2015-2022-1.webp", "fiat/Fiat Doblo 2015-2022-2.webp"]
+        img: "araba markaları/fiat/Fiat Doblo 2015-2022-1.webp",
+        gallery: ["araba markaları/fiat/Fiat Doblo 2015-2022-1.webp", "araba markaları/fiat/Fiat Doblo 2015-2022-2.webp"]
     },
     {
         id: 3607,
@@ -900,8 +1744,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2006-2024",
         price: "",
-        img: "fiat/Fiat Ducato-1.webp",
-        gallery: ["fiat/Fiat Ducato-1.webp", "fiat/Fiat Ducato-2.webp"]
+        img: "araba markaları/fiat/Fiat Ducato-1.webp",
+        gallery: ["araba markaları/fiat/Fiat Ducato-1.webp", "araba markaları/fiat/Fiat Ducato-2.webp"]
     },
     {
         id: 3608,
@@ -912,8 +1756,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "Tuşlu",
         price: "",
-        img: "fiat/Fiat Egea tuşlu-1.webp",
-        gallery: ["fiat/Fiat Egea tuşlu-1.webp", "fiat/Fiat Egea tuşlu-2.webp"]
+        img: "araba markaları/fiat/Fiat Egea tuşlu-1.webp",
+        gallery: ["araba markaları/fiat/Fiat Egea tuşlu-1.webp", "araba markaları/fiat/Fiat Egea tuşlu-2.webp"]
     },
     {
         id: 3609,
@@ -924,8 +1768,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "Standart",
         price: "",
-        img: "fiat/Fiat Egea-1.webp",
-        gallery: ["fiat/Fiat Egea-1.webp"]
+        img: "araba markaları/fiat/Fiat Egea-1.webp",
+        gallery: ["araba markaları/fiat/Fiat Egea-1.webp"]
     },
     {
         id: 3610,
@@ -936,8 +1780,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2008-2024",
         price: "",
-        img: "fiat/Fiat Fiorino-1.webp",
-        gallery: ["fiat/Fiat Fiorino-1.webp", "fiat/Fiat Fiorino-2.webp"]
+        img: "araba markaları/fiat/Fiat Fiorino-1.webp",
+        gallery: ["araba markaları/fiat/Fiat Fiorino-1.webp", "araba markaları/fiat/Fiat Fiorino-2.webp"]
     },
     {
         id: 3611,
@@ -948,8 +1792,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "2007-2015",
         price: "",
-        img: "fiat/FIAT LİNEA 2007-2015-1.webp",
-        gallery: ["fiat/FIAT LİNEA 2007-2015-1.webp", "fiat/FIAT LİNEA 2007-2015-2.webp", "fiat/FIAT LİNEA 2007-2015-3.webp"]
+        img: "araba markaları/fiat/FIAT LİNEA 2007-2015-1.webp",
+        gallery: ["araba markaları/fiat/FIAT LİNEA 2007-2015-1.webp", "araba markaları/fiat/FIAT LİNEA 2007-2015-2.webp", "araba markaları/fiat/FIAT LİNEA 2007-2015-3.webp"]
     },
     {
         id: 3612,
@@ -960,8 +1804,8 @@ const defaultProducts = [
         category: "Multimedya",
         yearGroup: "Genel",
         price: "",
-        img: "fiat/Fiat Linea-1.webp",
-        gallery: ["fiat/Fiat Linea-1.webp", "fiat/Fiat Linea-2.webp"]
+        img: "araba markaları/fiat/Fiat Linea-1.webp",
+        gallery: ["araba markaları/fiat/Fiat Linea-1.webp", "araba markaları/fiat/Fiat Linea-2.webp"]
     }
 ];
 
@@ -990,9 +1834,26 @@ document.addEventListener("DOMContentLoaded", () => {
     safeRun(ensureBrandsPopulated);
     safeRun(bindSidebarFilters);
     safeRun(renderCatalog);
+    safeRun(hydrateSmartImages);
     safeRun(handleFileInput);
     safeRun(bindModals);
 });
+
+function hydrateSmartImages() {
+    document.querySelectorAll("img").forEach((img) => {
+        const currentSrc = img.getAttribute("src") || "";
+        if (!currentSrc || /^(https?:\/\/|data:|blob:)/i.test(currentSrc)) return;
+        const decoded = decodeURIComponent(currentSrc);
+        const candidates = buildAssetCandidates(decoded);
+        if (candidates.length > 0) {
+            img.dataset.candidates = JSON.stringify(candidates);
+            img.dataset.candIdx = "0";
+            img.onerror = function () {
+                handleImgFallback(img, decoded);
+            };
+        }
+    });
+}
 
 function hideLegacyTopVehicleFinder() {
     const legacyBrandSel = document.getElementById("brandSelect");
@@ -1608,7 +2469,7 @@ function buildCorporatePortalLayout() {
                     </div>
                 </div>
                 <div class="go-hero-visual">
-                    <img id="goHeroImg" src="${assetUrl(HERO_SLIDES[0].img)}" alt="${HERO_SLIDES[0].title}" onerror="handleImgFallback(this, '${HERO_SLIDES[0].img}')">
+                    <img id="goHeroImg" src="${assetUrl(HERO_SLIDES[0].img)}" alt="${HERO_SLIDES[0].title}">
                 </div>
             </section>
 
@@ -1636,6 +2497,9 @@ function buildCorporatePortalLayout() {
     } else {
         parentTarget.appendChild(shell);
     }
+
+    const heroImg = document.getElementById("goHeroImg");
+    if (heroImg) applySmartImg(heroImg, HERO_SLIDES[0].img);
 
     const topSearch = document.getElementById("goTopSearchInput");
     if (topSearch) {
@@ -1719,10 +2583,8 @@ function stepHeroSlide(delta) {
     if (sub) sub.textContent = s.sub;
     if (cta) cta.textContent = `${s.cta} ›`;
     if (img) {
-        delete img.dataset.fallbackTried;
-        img.style.display = "";
-        img.src = assetUrl(s.img);
         img.alt = s.title;
+        applySmartImg(img, s.img);
     }
 }
 
@@ -2082,7 +2944,7 @@ function filterVehicle() {
 window.filterVehicle = filterVehicle;
 
 function getProductsData() {
-    const storageKey = "guven_oto_products_v35";
+    const storageKey = "guven_oto_products_v36";
     let list = [];
     try {
         list = JSON.parse(localStorage.getItem(storageKey)) || [...defaultProducts];
@@ -2093,7 +2955,7 @@ function getProductsData() {
 }
 
 function saveProductsData(list) {
-    localStorage.setItem("guven_oto_products_v35", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
+    localStorage.setItem("guven_oto_products_v36", JSON.stringify(list.filter((item) => !removedCategories.includes(item.category))));
 }
 
 function normalizeYearGroup(yearVal) {
@@ -2192,9 +3054,11 @@ function renderCatalog() {
 
     grid.innerHTML = filtered.length === 0
         ? `<div style="grid-column:1/-1;background:#FFFFFF;padding:28px;border-radius:12px;border:1px solid #E2E8F0;text-align:center;"><p style="color:#475569;margin-bottom:12px;">Seçili kriterlere uygun ürün bulunamadı.</p><button class="clear-all-btn" onclick="resetCatalogView()">Tüm Ürünleri Göster</button></div>`
-        : filtered.map((item) => `
+        : filtered.map((item) => {
+            const resolvedImg = resolveRepoPath(item.img);
+            return `
             <div class="catalog-card" onclick="openProductDetail('${item.id}')" style="cursor:pointer;">
-                ${item.img ? `<div class="catalog-img-box"><img src="${assetUrl(item.img)}" alt="${item.title}" onerror="handleImgFallback(this, '${item.img}')"></div>` : ""}
+                ${resolvedImg ? `<div class="catalog-img-box"><img data-raw-img="${encodeURIComponent(resolvedImg)}" src="${assetUrl(resolvedImg)}" alt="${item.title}"></div>` : ""}
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
                     <span style="font-size:10px;font-weight:800;color:#1D4ED8;background:#EFF6FF;padding:2px 8px;border-radius:6px;">${item.code || item.brand}</span>
                     <span style="font-size:10px;font-weight:700;color:#475569;background:#F1F5F9;padding:2px 8px;border-radius:6px;">${item.subCategory || item.category}</span>
@@ -2202,7 +3066,13 @@ function renderCatalog() {
                 <p class="catalog-card-title">${item.title}</p>
                 ${item.price ? `<span class="catalog-card-price">${item.price}</span>` : `<span style="font-size:12px;font-weight:600;color:#64748B;margin-top:auto;">Fiyat İçin Sorunuz</span>`}
             </div>
-        `).join("");
+        `;
+        }).join("");
+
+    grid.querySelectorAll("img[data-raw-img]").forEach((img) => {
+        const raw = decodeURIComponent(img.getAttribute("data-raw-img") || "");
+        applySmartImg(img, raw);
+    });
 }
 
 function openProductDetail(productId) {
@@ -2217,9 +3087,10 @@ function openProductDetail(productId) {
     if (catalogEl) catalogEl.style.display = "none";
     if (!detailEl) return;
 
-    const gallery = Array.isArray(product.gallery) && product.gallery.length
+    const rawGallery = Array.isArray(product.gallery) && product.gallery.length
         ? product.gallery
         : (product.img ? [product.img] : []);
+    const gallery = rawGallery.map(resolveRepoPath).filter(Boolean);
 
     if (activeGalleryIndex >= gallery.length) activeGalleryIndex = 0;
 
@@ -2254,7 +3125,7 @@ function openProductDetail(productId) {
                         <div class="go-pd-thumbs-col" id="pdThumbsCol">
                             ${gallery.map((g, idx) => `
                                 <button type="button" class="go-pd-thumb-btn ${idx === activeGalleryIndex ? "active" : ""}" onclick="selectDetailGallery(${idx})" title="Görsel ${idx + 1}">
-                                    <img src="${assetUrl(g)}" alt="${product.title} - ${idx + 1}" onerror="handleImgFallback(this, '${g}')">
+                                    <img data-raw-img="${encodeURIComponent(g)}" src="${assetUrl(g)}" alt="${product.title} - ${idx + 1}">
                                 </button>
                             `).join("")}
                         </div>
@@ -2262,7 +3133,7 @@ function openProductDetail(productId) {
 
                     <div style="position:relative;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;min-height:300px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;">
                         ${gallery.length
-                            ? `<img id="pdMainStageImg" src="${assetUrl(gallery[activeGalleryIndex])}" alt="${product.title}" onerror="handleImgFallback(this, '${gallery[activeGalleryIndex]}')" style="max-height:275px;max-width:100%;object-fit:contain;">`
+                            ? `<img id="pdMainStageImg" data-raw-img="${encodeURIComponent(gallery[activeGalleryIndex])}" src="${assetUrl(gallery[activeGalleryIndex])}" alt="${product.title}" style="max-height:275px;max-width:100%;object-fit:contain;">`
                             : `<div style="text-align:center;color:#64748B;padding:24px;">
                                 <div style="font-size:38px;margin-bottom:8px;">📺</div>
                                 <div style="font-size:13px;">Taslak Görsel Alanı</div>
@@ -2312,6 +3183,12 @@ function openProductDetail(productId) {
             </div>
         </div>
     `;
+
+    detailEl.querySelectorAll("img[data-raw-img]").forEach((img) => {
+        const raw = decodeURIComponent(img.getAttribute("data-raw-img") || "");
+        applySmartImg(img, raw);
+    });
+
     detailEl.scrollIntoView({ behavior: "smooth" });
 }
 
@@ -2407,7 +3284,7 @@ function bindModals() {
             const gallery = [];
             if (uploadedImageBase64) gallery.push(uploadedImageBase64);
             if (urlInput) {
-                urlInput.split(",").map((s) => s.trim()).filter(Boolean).forEach((u) => gallery.push(u));
+                urlInput.split(",").map((s) => s.trim()).filter(Boolean).forEach((u) => gallery.push(resolveRepoPath(u)));
             }
 
             const list = getProductsData();
