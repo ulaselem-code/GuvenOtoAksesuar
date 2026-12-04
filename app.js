@@ -26,7 +26,8 @@ const DEFAULT_CAR_DATA = {
 const carData = window.CAR_DATA || DEFAULT_CAR_DATA;
 
 function makeThumb(label, bg1, bg2) {
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='${encodeURIComponent(bg1)}'/><stop offset='100%25' stop-color='${encodeURIComponent(bg2)}'/></linearGradient></defs><rect width='640' height='360' fill='url(%23g)'/><rect x='24' y='24' width='592' height='312' rx='18' fill='none' stroke='rgba(255,255,255,0.22)' stroke-width='2'/><text x='320' y='168' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='28' font-weight='800'>${encodeURIComponent(label)}</text><text x='320' y='206' text-anchor='middle' fill='rgba(255,255,255,0.78)' font-family='Inter,Arial,sans-serif' font-size='15'>GUVEN OTO KATALOG</text></svg>`;
+  const shortLabel = String(label || "URUN").slice(0, 26);
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='${encodeURIComponent(bg1)}'/><stop offset='100%25' stop-color='${encodeURIComponent(bg2)}'/></linearGradient></defs><rect width='640' height='360' fill='url(%23g)'/><rect x='24' y='24' width='592' height='312' rx='18' fill='none' stroke='rgba(255,255,255,0.22)' stroke-width='2'/><text x='320' y='168' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='22' font-weight='800'>${encodeURIComponent(shortLabel)}</text><text x='320' y='204' text-anchor='middle' fill='rgba(255,255,255,0.78)' font-family='Inter,Arial,sans-serif' font-size='14'>GUVEN OTO KATALOG</text></svg>`;
   return `data:image/svg+xml;utf8,${svg}`;
 }
 
@@ -54,78 +55,6 @@ const STARTER_PRODUCTS = [
     price: "10.800 TL",
     desc: "Passat B8 kokpit hatlarına uyumlu multimedya ve özel kalıp çerçeve kiti.",
     features: ["Birebir kokpit uyumu", "Geri görüş kamera girişi", "Bluetooth & GPS navigasyon"]
-  },
-  {
-    id: "starter_golf6_mm",
-    title: "Volkswagen Golf 6 Android Multimedya",
-    brand: "Volkswagen",
-    model: "Golf 6",
-    category: "Multimedya",
-    yearGroup: "2008 - 2012",
-    images: [makeThumb("GOLF 6 MULTIMEDYA", "#111827", "#374151")],
-    price: "9.500 TL",
-    desc: "Golf 6 için kesintisiz soket bağlantılı multimedya ekran.",
-    features: ["CarPlay & Android Auto", "Canbus uyumlu"]
-  },
-  {
-    id: "starter_clio4_mm",
-    title: "Renault Clio 4 Android Multimedya",
-    brand: "Renault",
-    model: "Clio 4",
-    category: "Multimedya",
-    yearGroup: "2012 - 2019",
-    images: [makeThumb("CLIO 4 MULTIMEDYA", "#1e293b", "#0f766e")],
-    price: "9.200 TL",
-    desc: "Clio 4 uyumlu çerçeve ve multimedya cihazı.",
-    features: ["Kablosuz bağlantı", "HD ekran"]
-  },
-  {
-    id: "starter_passat_bodykit",
-    title: "Volkswagen Passat B8 R-Line Body Kit Seti",
-    brand: "Volkswagen",
-    model: "Passat B8",
-    category: "Body Kit",
-    yearGroup: "2015 - 2023",
-    images: [makeThumb("PASSAT B8 BODY KIT", "#0f172a", "#475569")],
-    price: "16.000 TL",
-    desc: "Ön ek, marşpiyel ve arka difüzör uyumlu dış gövde seti.",
-    features: ["Esnek dayanıklı malzeme", "Boyaya hazır yüzey"]
-  },
-  {
-    id: "starter_tiguan_basamak",
-    title: "Volkswagen Tiguan Yan Basamak Takımı",
-    brand: "Volkswagen",
-    model: "Tiguan",
-    category: "Yan Basamak",
-    yearGroup: "2016 - 2023",
-    images: [makeThumb("TIGUAN YAN BASAMAK", "#1e293b", "#334155")],
-    price: "11.000 TL",
-    desc: "Araç altı şasi noktalarına montajlanan kaymaz yüzeyli yan basamak.",
-    features: ["Sağlam çelik ayak", "Kaymaz üst kaplama"]
-  },
-  {
-    id: "starter_detay_yikama",
-    title: "Cilalı Köpük Yıkama & İç Detay",
-    brand: "Tüm Araçlar",
-    model: "Tümü",
-    category: "Oto Yıkama",
-    yearGroup: "Tümü",
-    images: [makeThumb("CILALI KOPUK YIKAMA", "#0f172a", "#0284c7")],
-    price: "1.250 TL",
-    desc: "Boya dostu köpük yıkama, jant temizliği ve iç detaylı temizlik.",
-    features: ["Parlak koruma katmanı", "İç-dış komple temizlik"]
-  },
-  {
-    id: "starter_cam_kirec",
-    title: "Cam Kireç & Su Lekesi Temizliği",
-    brand: "Tüm Araçlar",
-    model: "Tümü",
-    category: "Cam Kireç Temizliği",
-    yearGroup: "Tümü",
-    images: [makeThumb("CAM KIREC TEMIZLIGI", "#0f172a", "#0369a1")],
-    price: "1.500 TL",
-    desc: "Cam yüzeylerde biriken kireç ve su lekelerinin polisaj ile giderilmesi.",
-    features: ["Net görüş açısı", "Yağmur kaydırıcı uygulama"]
   }
 ];
 
@@ -515,9 +444,13 @@ function renderSidebarCategories() {
 }
 
 function getProductImage(prod) {
-  if (Array.isArray(prod.images) && prod.images.length > 0) return prod.images[0];
-  if (typeof prod.image === "string" && prod.image.trim()) return prod.image.trim();
-  return makeThumb(prod.title || "URUN", "#1e293b", "#475569");
+  if (Array.isArray(prod.images) && prod.images.length > 0 && prod.images[0]) {
+    return prod.images[0];
+  }
+  if (typeof prod.image === "string" && prod.image.trim()) {
+    return prod.image.trim();
+  }
+  return makeThumb(prod.title || prod.model || prod.category || "URUN", "#1e293b", "#334155");
 }
 
 function renderCatalog() {
@@ -538,7 +471,10 @@ function renderCatalog() {
   }
 
   if (activeCategory === "Multimedya" && activeMmModel) {
-    list = list.filter(p => (p.model || "").toLowerCase().includes(activeMmModel.toLowerCase()) || (p.title || "").toLowerCase().includes(activeMmModel.toLowerCase()));
+    list = list.filter(p =>
+      (p.model || "").toLowerCase().includes(activeMmModel.toLowerCase()) ||
+      (p.title || "").toLowerCase().includes(activeMmModel.toLowerCase())
+    );
   }
 
   if (brand) {
@@ -583,13 +519,21 @@ function renderCatalog() {
   list.forEach(prod => {
     const card = document.createElement("div");
     card.className = "catalog-card";
+    const imgSrc = getProductImage(prod);
     card.innerHTML = `
       <div class="catalog-card-img-wrap">
-        <img src="${getProductImage(prod)}" alt="${prod.title || ""}" loading="lazy">
+        <img src="${imgSrc}" alt="${prod.title || ""}" loading="lazy">
       </div>
       <h3 class="catalog-card-title">${prod.title || "Ürün"}</h3>
       <div class="catalog-card-meta">${[prod.brand, prod.model, prod.category].filter(Boolean).join(" • ")}</div>
     `;
+    const imgEl = card.querySelector("img");
+    if (imgEl) {
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = makeThumb(prod.title || "URUN", "#1e293b", "#475569");
+      };
+    }
     card.onclick = () => openProductDetail(prod);
     grid.appendChild(card);
   });
