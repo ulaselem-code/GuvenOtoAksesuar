@@ -35,62 +35,6 @@ function handleImgFallback(imgEl, rawPath) {
 
 window.handleImgFallback = handleImgFallback;
 
-/* =========================================================================
-   360° MULTİMEDYA GÖRÜNÜMLERİ
-   Her araç için tek yapılacak: 360/<model>/ klasörüne sprite.jpg + poster.jpg
-   koyup aşağıya bir kayıt eklemek. Ürün kaydına "view360: '<anahtar>'" yazınca
-   ürün detayında 360° görüntüleyici otomatik açılır.
-
-   Tek tek fotoğraf yüklemek isterseniz sprite yerine kare listesi kullanın:
-   { title: "...", framesDir: "360/audi-q7/frames/", frameName: "frame-{i}.jpg",
-     startIndex: 1, pad: 3, frames: 36, poster: "360/audi-q7/poster.jpg" }
-   veya isimler karışıksa:
-   { title: "...", frameList: ["360/audi-q7/1.jpg", "360/audi-q7/2.jpg"], poster: "..." }
-
-   Yüksek çözünürlüklü TEK görselden "HD Derinlik" (parallax) modu eklemek için:
-   { ..., hd: "360/<model>/hd-kokpit.webp", hdDefault: true, hdZoom: 1.12 }
-   Panelde "360° Döndür" / "HD Derinlik" sekmeleri çıkar.
-   ========================================================================= */
-const CAR360_VIEWS = {
-    "passat-b8": {
-        title: "Volkswagen Passat B8 — 360° Multimedya & Kokpit İnceleme",
-        sprite: "360/passat-b8/sprite.jpg",
-        poster: "360/passat-b8/poster.jpg",
-        frames: 48,
-        cols: 8,
-        rows: 6
-    },
-    "audi-q7": {
-        title: "Audi Q7 — 360° Multimedya & Kokpit İnceleme",
-        sprite: "360/audi-q7/sprite.jpg",
-        poster: "360/audi-q7/poster.jpg",
-        frames: 44,
-        cols: 11,
-        rows: 4,
-        zoom: 1.45,
-        focusX: 51,
-        focusY: 43,
-        hd: "360/audi-q7/hd-kokpit.webp",
-        hdDefault: true,
-        hdZoom: 1.12,
-        hdPos: "center 35%"
-    }
-};
-
-window.CAR360_VIEWS = CAR360_VIEWS;
-window.CAR360_PRESETS = CAR360_VIEWS;
-
-function getCar360Config(product) {
-    if (!product) return null;
-    if (product.view360 && CAR360_VIEWS[product.view360]) return CAR360_VIEWS[product.view360];
-    if (typeof window.isPassatB8MultimediaTitle === "function"
-        && window.isPassatB8MultimediaTitle(`${product.title} ${product.brand} ${product.model} ${product.yearGroup || ""}`)) {
-        return CAR360_VIEWS["passat-b8"];
-    }
-    return null;
-}
-window.getCar360Config = getCar360Config;
-
 const carData = {
     "Abarth": ["500", "595", "695"],
     "Alfa Romeo": ["147", "156", "159", "Giulietta", "Giulia", "MiTo", "Stelvio", "Tonale"],
@@ -294,7 +238,6 @@ const defaultProducts = [
     {
         id: 1001,
         code: "VW-PSB8-MM",
-        view360: "passat-b8",
         title: "Volkswagen Passat B8 / B8.5 Android Multimedya Teyp (10.25 İnç CarPlay • 360° Görünümlü)",
         brand: "Volkswagen",
         model: "Passat",
@@ -465,7 +408,6 @@ const defaultProducts = [
     {
         id: 3106,
         code: "AUD-Q7-0509",
-        view360: "audi-q7",
         title: "Q7 Multimedya Sistemi",
         brand: "Audi",
         model: "Q7",
@@ -478,7 +420,6 @@ const defaultProducts = [
     {
         id: 3107,
         code: "AUD-Q7-1015",
-        view360: "audi-q7",
         title: "Q7 Multimedya Sistemi",
         brand: "Audi",
         model: "Q7",
@@ -1041,6 +982,33 @@ const defaultProducts = [
         gallery: ["fiat/Fiat Linea-1.webp", "fiat/Fiat Linea-2.webp"]
     }
 ];
+
+window.getCar360Config = function (productOrText) {
+    const raw = typeof productOrText === "string"
+        ? productOrText
+        : `${productOrText?.title || ""} ${productOrText?.brand || ""} ${productOrText?.model || ""} ${productOrText?.yearGroup || ""}`;
+    const t = raw.toLocaleLowerCase("tr-TR");
+
+    if (t.includes("passat") && (t.includes("b8") || t.includes("multimedya") || t.includes("android") || t.includes("teyp"))) {
+        return {
+            title: "Volkswagen Passat B8 — 360° Multimedya & Kokpit İnceleme",
+            sprite: "360/passat-b8/sprite.jpg",
+            poster: "360/passat-b8/poster.jpg",
+            ariaLabel: "Passat B8 multimedya 360° görünüm"
+        };
+    }
+
+    if (t.includes("q7") && (t.includes("2010") || t.includes("2015") || t.includes("1015"))) {
+        return {
+            title: "Audi Q7 (2010 – 2015) — 360° Multimedya & Kokpit İnceleme",
+            sprite: "360/audi-q7/sprite.jpg",
+            poster: "360/audi-q7/poster.jpg",
+            ariaLabel: "Audi Q7 2010-2015 multimedya 360° görünüm"
+        };
+    }
+
+    return null;
+};
 
 let activeHeroIndex = 0;
 let activeCategoryFilter = "";
@@ -2233,8 +2201,9 @@ function renderCatalog() {
     }
 
     grid.innerHTML = filtered.map((p) => {
-        const car360 = getCar360Config(p);
-        const has360 = !!car360;
+        const cfg360 = typeof window.getCar360Config === "function"
+            ? window.getCar360Config(p)
+            : null;
         return `
             <article class="catalog-card" onclick="openProductDetail(${p.id})">
                 <div>
@@ -2243,14 +2212,14 @@ function renderCatalog() {
                     </div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
                         <span class="catalog-card-badge">${p.category}</span>
-                        ${has360 ? `<span class="catalog-card-badge" style="background:#DBEAFE;color:#1E40AF;">360° Görünüm</span>` : ""}
+                        ${cfg360 ? `<span class="catalog-card-badge" style="background:#DBEAFE;color:#1E40AF;">360° Görünüm</span>` : ""}
                     </div>
                     <h3 class="catalog-card-title">${p.title}</h3>
                     <div class="catalog-card-meta">${p.brand} ${p.model !== "Tümü" ? "• " + p.model : ""} ${p.yearGroup && p.yearGroup !== "Tümü" ? "• " + p.yearGroup : ""}</div>
                 </div>
                 <div>
                     ${p.price ? `<div style="font-size:14px;font-weight:800;color:#0F172A;margin-bottom:8px;">${p.price}</div>` : ""}
-                    <button type="button" class="catalog-card-btn">${has360 ? "360° İncele & Detay" : "Ürünü İncele"}</button>
+                    <button type="button" class="catalog-card-btn">${cfg360 ? "360° İncele & Detay" : "Ürünü İncele"}</button>
                 </div>
             </article>
         `;
@@ -2266,9 +2235,12 @@ window.openProductDetail = function (id) {
     activeGalleryIndex = 0;
 
     const images = Array.isArray(product.gallery) && product.gallery.length > 0 ? product.gallery : [product.img];
-    const car360 = getCar360Config(product);
+    const cfg360 = typeof window.getCar360Config === "function"
+        ? window.getCar360Config(product)
+        : null;
 
     const waText = encodeURIComponent(`Merhaba Güven Oto, "${product.title}" (${product.code || ""}) hakkında bilgi ve fiyat almak istiyorum.`);
+    const cfg360Attr = cfg360 ? JSON.stringify(cfg360).replace(/"/g, "&quot;") : "";
 
     detailEl.innerHTML = `
         <div class="go-pd-box">
@@ -2305,8 +2277,8 @@ window.openProductDetail = function (id) {
                         <a href="https://wa.me/905000000000?text=${waText}" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;background:#16A34A;color:#FFFFFF;text-decoration:none;padding:11px 18px;border-radius:8px;font-size:13px;font-weight:700;">
                             WhatsApp'tan Fiyat &amp; Randevu Al
                         </a>
-                        ${car360 ? `
-                            <button type="button" onclick="openProduct360View(${product.id})" style="background:#1D4ED8;color:#FFFFFF;border:none;padding:11px 16px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
+                        ${cfg360 ? `
+                            <button type="button" onclick="openCar360Viewer(${cfg360Attr})" style="background:#1D4ED8;color:#FFFFFF;border:none;padding:11px 16px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">
                                 360° Kokpit Görünümünü Aç
                             </button>
                         ` : ""}
@@ -2319,18 +2291,10 @@ window.openProductDetail = function (id) {
     detailEl.style.display = "block";
     detailEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-    if (car360 && typeof window.openCar360 === "function") {
-        window.openCar360(car360);
-    } else if (typeof window.closeCar360Viewer === "function") {
-        window.closeCar360Viewer();
-    }
-};
-
-window.openProduct360View = function (id) {
-    const product = getProducts().find((item) => Number(item.id) === Number(id));
-    const cfg = getCar360Config(product);
-    if (cfg && typeof window.openCar360 === "function") {
-        window.openCar360(cfg);
+    if (cfg360 && typeof window.openCar360Viewer === "function") {
+        window.openCar360Viewer(cfg360);
+    } else if (typeof window.closePassat360Viewer === "function") {
+        window.closePassat360Viewer();
     }
 };
 
@@ -2354,24 +2318,9 @@ window.closeProductDetail = function () {
         detailEl.style.display = "none";
         detailEl.innerHTML = "";
     }
-    if (typeof window.closeCar360Viewer === "function") {
-        window.closeCar360Viewer();
-    } else if (typeof window.closePassat360Viewer === "function") {
+    if (typeof window.closePassat360Viewer === "function") {
         window.closePassat360Viewer();
     }
-};
-
-/* Gerçek 3D model (glb / Luma AI / Sketchfab embed) için hazır görüntüleyici.
-   Kullanım: open3DViewer("https://...", "Audi Q7 — 3D Göğüs İnceleme") */
-window.open3DViewer = function (url, title) {
-    const sec = document.getElementById("viewer3DSection");
-    const frame = document.getElementById("dashboard3DFrame");
-    const titleEl = document.getElementById("viewer3DTitle");
-    if (!sec || !frame || !url) return;
-    if (titleEl && title) titleEl.textContent = title;
-    frame.src = url;
-    sec.style.display = "block";
-    sec.scrollIntoView({ behavior: "smooth", block: "nearest" });
 };
 
 window.close3DViewer = function () {
