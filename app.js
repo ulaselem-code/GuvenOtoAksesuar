@@ -227,7 +227,7 @@ const HERO_SLIDES = [
     {
         badge: "SPORTİF TASARIM",
         title: "BODY KİT & AKSESUAR MODELLERİ",
-        sub: "Ön Tampon Eki • Difüzör • Araca Özel Uyumlu Kalıplar",
+        sub: "Ön Tampon Eki • Difüzör • Ayna Kapakları • Araca Özel Uyumlu Kalıplar",
         cta: "Body Kit Ürünlerini Gör",
         filterCategory: "Body Kit",
         img: "body kit.webp"
@@ -245,7 +245,7 @@ const defaultProducts = [
         yearGroup: "B8 / B8.5 (2015 – 2023)",
         price: "",
         img: "9 inch.webp",
-        gallery: ["9 inch.webp"],
+        gallery: ["9 inch.webp", "araç aksesuarları.webp"],
         desc: "Passat B8 ve B8.5 kasalara birebir uyumlu, kablosuz Apple CarPlay & Android Auto destekli, direksiyon tuşları ve araç bilgi ekranı entegreli yeni nesil multimedya sistemi. Ürünü 360° interaktif kokpit görünümüyle inceleyebilirsiniz.",
         features: [
             "Passat B8 / B8.5 (2015–2023) birebir soket sokete uyum",
@@ -254,9 +254,53 @@ const defaultProducts = [
             "360° interaktif kokpit görünümü desteği"
         ]
     },
-    { id: 2001, code: "AMK-2001", title: "VW Amarok Sideline Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-siyah-2022-ve-sonrasi-147708-19-B.webp" },
-    { id: 2002, code: "AMK-2002", title: "VW Amarok Sideline Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-aluminyum-2022-ve-sonrasi-147666-19-B.webp" },
-    { id: 2003, code: "AMK-2003", title: "VW Amarok Sideline Yan Basamak Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-sideline-yan-basamak-krom-2022-ve-sonrasi-147624-19-B.webp" },
+    {
+        id: 2001,
+        code: "AMK-2001",
+        title: "VW Amarok Sideline Yan Basamak Siyah 2022 ve Sonrası",
+        brand: "Volkswagen",
+        model: "Amarok",
+        category: "Yan Basamak",
+        yearGroup: "2022 -",
+        price: "",
+        img: "vw-amarok-sideline-yan-basamak-siyah-2022-ve-sonrasi-147708-19-B.webp",
+        gallery: [
+            "vw-amarok-sideline-yan-basamak-siyah-2022-ve-sonrasi-147708-19-B.webp",
+            "vw-amarok-sideline-yan-basamak-aluminyum-2022-ve-sonrasi-147666-19-B.webp",
+            "vw-amarok-sideline-yan-basamak-krom-2022-ve-sonrasi-147624-19-B.webp"
+        ]
+    },
+    {
+        id: 2002,
+        code: "AMK-2002",
+        title: "VW Amarok Sideline Yan Basamak Alüminyum 2022 ve Sonrası",
+        brand: "Volkswagen",
+        model: "Amarok",
+        category: "Yan Basamak",
+        yearGroup: "2022 -",
+        price: "",
+        img: "vw-amarok-sideline-yan-basamak-aluminyum-2022-ve-sonrasi-147666-19-B.webp",
+        gallery: [
+            "vw-amarok-sideline-yan-basamak-aluminyum-2022-ve-sonrasi-147666-19-B.webp",
+            "vw-amarok-sideline-yan-basamak-siyah-2022-ve-sonrasi-147708-19-B.webp",
+            "vw-amarok-sideline-yan-basamak-krom-2022-ve-sonrasi-147624-19-B.webp"
+        ]
+    },
+    {
+        id: 2003,
+        code: "AMK-2003",
+        title: "VW Amarok Sideline Yan Basamak Krom 2022 ve Sonrası",
+        brand: "Volkswagen",
+        model: "Amarok",
+        category: "Yan Basamak",
+        yearGroup: "2022 -",
+        price: "",
+        img: "vw-amarok-sideline-yan-basamak-krom-2022-ve-sonrasi-147624-19-B.webp",
+        gallery: [
+            "vw-amarok-sideline-yan-basamak-krom-2022-ve-sonrasi-147624-19-B.webp",
+            "vw-amarok-sideline-yan-basamak-siyah-2022-ve-sonrasi-147708-19-B.webp"
+        ]
+    },
     { id: 2004, code: "AMK-2004", title: "VW Amarok Amazon Siyah Yan Basamak Çap:76 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-amazon-siyah-yan-basamak-cap76-2022-ve-sonrasi-120360-15-B.webp" },
     { id: 2005, code: "AMK-2005", title: "VW Amarok Amazon Krom Yan Basamak Çap:76 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-amazon-krom-yan-basamak-cap76-2022-ve-sonrasi-120364-15-B.webp" },
     { id: 2006, code: "AMK-2006", title: "VW Amarok Blackline Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-blackline-yan-basamak-aluminyum-2022-ve-sonrasi-119902-15-B.webp" },
@@ -269,10 +313,143 @@ const defaultProducts = [
     { id: 2013, code: "AMK-2013", title: "VW Amarok Proside Yan Basamak Krom 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-proside-yan-basamak-krom-2022-ve-sonrasi-119927-15-B.webp" },
     { id: 2014, code: "AMK-2014", title: "VW Amarok Proside Yan Basamak Siyah 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-proside-yan-basamak-siyah-2022-ve-sonrasi-119922-15-B.webp" },
     { id: 2015, code: "AMK-2015", title: "VW Amarok Prosie Yan Basamak Alüminyum 2022 ve Sonrası", brand: "Volkswagen", model: "Amarok", category: "Yan Basamak", yearGroup: "2022 -", price: "", img: "vw-amarok-prosie-yan-basamak-aluminyum-2022-ve-sonrasi-119924-15-B.webp" },
-    { id: 4, code: "GVN-BDK1", title: "Volkswagen Passat B8 R-Line Ön Tampon Eki & Body Kit Seti", brand: "Volkswagen", model: "Passat", category: "Body Kit", yearGroup: "B8 / B8.5 (2015 – 2023)", price: "", img: "body kit.webp" },
-    { id: 5, code: "GVN-AKS1", title: "Volkswagen Passat Yarasa Ayna Kapağı & Bagaj Spoyler Aksesuar", brand: "Volkswagen", model: "Passat", category: "Araç Aksesuarları", subCategory: "AYNA KAPAĞI", yearGroup: "B8 / B8.5 (2015 – 2023)", price: "", img: "araç aksesuarları.webp" },
+
+    /* Body Kit & Aksesuar Ürünleri (Ayna Kapakları & Body Kitler Dahil) */
+    {
+        id: 4,
+        code: "GVN-BDK1",
+        title: "Volkswagen Passat B8 R-Line Ön Tampon Eki & Body Kit Seti",
+        brand: "Volkswagen",
+        model: "Passat",
+        category: "Body Kit",
+        subCategory: "BODY KİT TAMPON",
+        yearGroup: "B8 / B8.5 (2015 – 2023)",
+        price: "",
+        img: "body kit.webp",
+        gallery: ["body kit.webp", "araç aksesuarları.webp"]
+    },
+    {
+        id: 4001,
+        code: "GVN-BDK2",
+        title: "Spor Ön Tampon Lip & Marşpiyel Body Kit Seti",
+        brand: "Tüm Araçlar",
+        model: "Tümü",
+        category: "Body Kit",
+        subCategory: "BODY KİT TAMPON",
+        yearGroup: "Tümü",
+        price: "",
+        img: "body kit.webp",
+        gallery: ["body kit.webp"]
+    },
+    {
+        id: 4002,
+        code: "GVN-BDK3",
+        title: "Arka Difüzör & Egzoz Ucu Body Kit Tamamlama Seti",
+        brand: "Tüm Araçlar",
+        model: "Tümü",
+        category: "Body Kit",
+        subCategory: "DİFÜZÖR",
+        yearGroup: "Tümü",
+        price: "",
+        img: "body kit.webp",
+        gallery: ["body kit.webp"]
+    },
+    {
+        id: 5,
+        code: "GVN-AKS1",
+        title: "Volkswagen Passat Yarasa Ayna Kapağı & Bagaj Spoyler Aksesuar",
+        brand: "Volkswagen",
+        model: "Passat",
+        category: "Araç Aksesuarları",
+        subCategory: "AYNA KAPAĞI",
+        yearGroup: "B8 / B8.5 (2015 – 2023)",
+        price: "",
+        img: "araç aksesuarları.webp",
+        gallery: ["araç aksesuarları.webp", "body kit.webp"]
+    },
+    {
+        id: 5001,
+        code: "GVN-AYN1",
+        title: "Piano Black / Karbon Görünümlü Yarasa Ayna Kapağı Seti",
+        brand: "Tüm Araçlar",
+        model: "Tümü",
+        category: "Araç Aksesuarları",
+        subCategory: "AYNA KAPAĞI",
+        yearGroup: "Tümü",
+        price: "",
+        img: "araç aksesuarları.webp",
+        gallery: ["araç aksesuarları.webp"]
+    },
+    {
+        id: 5002,
+        code: "GVN-AYN2",
+        title: "M / R-Line Seri Uyumlu Ayna Kapağı Takımı",
+        brand: "Tüm Araçlar",
+        model: "Tümü",
+        category: "Araç Aksesuarları",
+        subCategory: "AYNA KAPAĞI",
+        yearGroup: "Tümü",
+        price: "",
+        img: "araç aksesuarları.webp",
+        gallery: ["araç aksesuarları.webp"]
+    },
+    {
+        id: 5003,
+        code: "GVN-TMP1",
+        title: "Ön & Arka Tampon Body Kit Eki (Aksesuar Serisi)",
+        brand: "Tüm Araçlar",
+        model: "Tümü",
+        category: "Araç Aksesuarları",
+        subCategory: "BODY KİT TAMPON",
+        yearGroup: "Tümü",
+        price: "",
+        img: "body kit.webp",
+        gallery: ["body kit.webp", "araç aksesuarları.webp"]
+    },
+    {
+        id: 5004,
+        code: "GVN-DIF1",
+        title: "Performans Arka Difüzör Aksesuarı",
+        brand: "Tüm Araçlar",
+        model: "Tümü",
+        category: "Araç Aksesuarları",
+        subCategory: "DİFÜZÖR",
+        yearGroup: "Tümü",
+        price: "",
+        img: "body kit.webp",
+        gallery: ["body kit.webp"]
+    },
+    {
+        id: 5005,
+        code: "GVN-DIS1",
+        title: "Dış Trim & Kapı / Cam Çıtası Aksesuar Seti",
+        brand: "Tüm Araçlar",
+        model: "Tümü",
+        category: "Araç Aksesuarları",
+        subCategory: "DIŞ AKSESUAR",
+        yearGroup: "Tümü",
+        price: "",
+        img: "araç aksesuarları.webp",
+        gallery: ["araç aksesuarları.webp"]
+    },
+    {
+        id: 5006,
+        code: "GVN-IC1",
+        title: "İç Konsol & Kokpit Aksesuar Düzenleyici Seti",
+        brand: "Tüm Araçlar",
+        model: "Tümü",
+        category: "Araç Aksesuarları",
+        subCategory: "İÇ AKSESUAR",
+        yearGroup: "Tümü",
+        price: "",
+        img: "araç aksesuarları.webp",
+        gallery: ["araç aksesuarları.webp"]
+    },
+
     { id: 6, code: "GVN-YKM1", title: "İç & Dış Cilalı Köpük Oto Yıkama + Detaylı Jant Temizliği", brand: "Tüm Araçlar", model: "Tümü", category: "Oto Yıkama", yearGroup: "Tümü", price: "", img: "oto yıkama.webp" },
     { id: 7, code: "GVN-KRC1", title: "Profesyonel Cam Kireç & Su Lekesi Temizliği + Su İtici Kaplama", brand: "Tüm Araçlar", model: "Tümü", category: "Cam Kireç Temizliği", yearGroup: "Tümü", price: "", img: "kireç.webp" },
+
+    /* Audi Multimedya */
     {
         id: 3101,
         code: "AUD-A3-0512",
@@ -429,6 +606,8 @@ const defaultProducts = [
         img: "audi/audi q7/audi-q7-1.webp",
         gallery: ["audi/audi q7/audi-q7-1.webp", "audi/audi q7/audi-q7-2.webp", "audi/audi q7/audi-q7-3.webp", "audi/audi q7/audi-q7-4.webp"]
     },
+
+    /* BMW Multimedya */
     {
         id: 3201,
         code: "BMW-E87-01",
@@ -549,6 +728,8 @@ const defaultProducts = [
         img: "bmw/BMW X6 2010-2014-1.webp",
         gallery: ["bmw/BMW X6 2010-2014-1.webp", "bmw/BMW X6 2010-2014-2.webp", "bmw/BMW X6 2010-2014-3.webp"]
     },
+
+    /* Chevrolet Multimedya */
     {
         id: 3301,
         code: "CHV-AVEO-1115",
@@ -657,6 +838,8 @@ const defaultProducts = [
         img: "cruze/trax 1.webp",
         gallery: ["cruze/trax 1.webp", "cruze/trax 2.webp"]
     },
+
+    /* Citroën Multimedya */
     {
         id: 3401,
         code: "CIT-BRL-1518",
@@ -753,6 +936,8 @@ const defaultProducts = [
         img: "citroen/CITROEN C5 AIRCROS-1.webp",
         gallery: ["citroen/CITROEN C5 AIRCROS-1.webp"]
     },
+
+    /* Dacia Multimedya */
     {
         id: 3501,
         code: "DAC-DOK-1220",
@@ -837,6 +1022,8 @@ const defaultProducts = [
         img: "dacia/DACIA SANDERO-STEPWAY-RENAULT TAILANT-1.webp",
         gallery: ["dacia/DACIA SANDERO-STEPWAY-RENAULT TAILANT-1.webp", "dacia/DACIA SANDERO-STEPWAY-RENAULT TAILANT-2.webp"]
     },
+
+    /* Fiat Multimedya */
     {
         id: 3601,
         code: "FIA-500-0715",
@@ -984,10 +1171,17 @@ const defaultProducts = [
 ];
 
 window.getCar360Config = function (productOrText) {
-    const raw = typeof productOrText === "string"
-        ? productOrText
-        : `${productOrText?.title || ""} ${productOrText?.brand || ""} ${productOrText?.model || ""} ${productOrText?.yearGroup || ""}`;
+    if (!productOrText) return null;
+    const isObj = typeof productOrText === "object";
+    const category = isObj ? String(productOrText.category || "") : "";
+    const raw = isObj
+        ? `${productOrText.title || ""} ${productOrText.brand || ""} ${productOrText.model || ""} ${productOrText.yearGroup || ""}`
+        : String(productOrText);
     const t = raw.toLocaleLowerCase("tr-TR");
+
+    if (category && category !== "Multimedya" && !t.includes("multimedya") && !t.includes("teyp") && !t.includes("android")) {
+        return null;
+    }
 
     if (t.includes("passat") && (t.includes("b8") || t.includes("multimedya") || t.includes("android") || t.includes("teyp"))) {
         return {
@@ -1432,6 +1626,10 @@ function injectCorporateCatalogStyles() {
             border-radius: 10px;
             background: rgba(255, 255, 255, 0.06);
             padding: 8px;
+            transition: transform 0.28s ease;
+        }
+        .go-hero-visual img:hover {
+            transform: scale(1.06);
         }
         .go-trust-strip {
             background: #FFFFFF;
@@ -1540,11 +1738,12 @@ function injectCorporateCatalogStyles() {
             flex-direction: column;
             justify-content: space-between;
             cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
         }
         .catalog-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
+            transform: translateY(-3px);
+            border-color: #93C5FD !important;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
         }
         .catalog-card-img-wrap {
             height: 155px;
@@ -1561,6 +1760,10 @@ function injectCorporateCatalogStyles() {
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .catalog-card:hover .catalog-card-img-wrap img {
+            transform: scale(1.14);
         }
         .catalog-card-badge {
             display: inline-block;
@@ -1594,6 +1797,7 @@ function injectCorporateCatalogStyles() {
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
+            transition: background 0.16s ease;
         }
         .catalog-card-btn:hover {
             background: #1D4ED8;
@@ -1613,7 +1817,7 @@ function injectCorporateCatalogStyles() {
         }
         .go-pd-gallery-wrap {
             display: grid;
-            grid-template-columns: 68px minmax(0, 1fr);
+            grid-template-columns: 72px minmax(0, 1fr);
             gap: 12px;
             align-items: start;
         }
@@ -1621,12 +1825,12 @@ function injectCorporateCatalogStyles() {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            max-height: 310px;
+            max-height: 320px;
             overflow-y: auto;
         }
         .go-pd-thumb-btn {
-            width: 64px;
-            height: 54px;
+            width: 68px;
+            height: 58px;
             border: 2px solid #E2E8F0;
             border-radius: 8px;
             padding: 3px;
@@ -1636,6 +1840,12 @@ function injectCorporateCatalogStyles() {
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            overflow: hidden;
+            transition: border-color 0.16s ease, transform 0.16s ease;
+        }
+        .go-pd-thumb-btn:hover {
+            border-color: #60A5FA;
+            transform: scale(1.05);
         }
         .go-pd-thumb-btn.active {
             border-color: #1D4ED8;
@@ -1646,21 +1856,32 @@ function injectCorporateCatalogStyles() {
             height: 100%;
             object-fit: contain;
             display: block;
+            transition: transform 0.22s ease;
+        }
+        .go-pd-thumb-btn:hover img {
+            transform: scale(1.12);
         }
         .go-pd-main-img {
             background: #F8FAFC;
             border: 1px solid #E2E8F0;
             border-radius: 12px;
-            height: 310px;
+            height: 320px;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 14px;
+            overflow: hidden;
+            position: relative;
         }
         .go-pd-main-img img {
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: zoom-in;
+        }
+        .go-pd-main-img:hover img {
+            transform: scale(1.22);
         }
         .info-strip {
             max-width: 1280px;
@@ -2002,6 +2223,7 @@ function ensureBrandsPopulated() {
     const brands = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
     const goBrand = document.getElementById("goCarBrand");
     const prodBrand = document.getElementById("prodBrand");
+    const prodCat = document.getElementById("prodCategory");
 
     if (goBrand && goBrand.options.length <= 1) {
         brands.forEach((b) => {
@@ -2035,6 +2257,16 @@ function ensureBrandsPopulated() {
                 o.textContent = m;
                 prodModel.appendChild(o);
             });
+        });
+    }
+
+    if (prodCat && prodCat.options.length === 0) {
+        const cats = SIDE_CATEGORIES.map((c) => c.filterValue);
+        cats.forEach((c) => {
+            const o = document.createElement("option");
+            o.value = c;
+            o.textContent = c;
+            prodCat.appendChild(o);
         });
     }
 }
@@ -2159,6 +2391,24 @@ function bindSidebarFilters() {
     updateActiveNavStates();
 }
 
+function isStrictMultimediaProduct(p) {
+    if (!p || p.category !== "Multimedya") return false;
+    const text = `${p.title || ""} ${p.code || ""} ${p.desc || ""}`.toLocaleLowerCase("tr-TR");
+    const nonMultimediaKeywords = [
+        "ayna kapağı",
+        "body kit",
+        "tampon",
+        "difüzör",
+        "spoyler",
+        "yan basamak",
+        "oto yıkama",
+        "kireç",
+        "dodik"
+    ];
+    if (nonMultimediaKeywords.some((kw) => text.includes(kw))) return false;
+    return true;
+}
+
 function renderCatalog() {
     const grid = document.getElementById("catalogGrid");
     const titleEl = document.getElementById("selectedVehicleTitle");
@@ -2171,15 +2421,26 @@ function renderCatalog() {
 
     const allProducts = getProducts();
     const filtered = allProducts.filter((p) => {
-        if (activeCategoryFilter && p.category !== activeCategoryFilter) return false;
-        if (activeSubCategoryFilter && (p.subCategory || "").toLocaleUpperCase("tr-TR") !== activeSubCategoryFilter) return false;
+        if (activeCategoryFilter) {
+            if (p.category !== activeCategoryFilter) return false;
+            if (activeCategoryFilter === "Multimedya" && !isStrictMultimediaProduct(p)) return false;
+        }
+        if (activeSubCategoryFilter) {
+            const sub = (p.subCategory || "").toLocaleUpperCase("tr-TR");
+            const titleUpper = (p.title || "").toLocaleUpperCase("tr-TR");
+            const matchesSub = sub === activeSubCategoryFilter
+                || (activeSubCategoryFilter === "AYNA KAPAĞI" && titleUpper.includes("AYNA KAPA"))
+                || (activeSubCategoryFilter === "BODY KİT TAMPON" && (titleUpper.includes("BODY KİT") || titleUpper.includes("TAMPON")))
+                || (activeSubCategoryFilter === "DİFÜZÖR" && titleUpper.includes("DİFÜZÖR"));
+            if (!matchesSub) return false;
+        }
 
         if (activeVehicle.brand && p.brand !== "Tüm Araçlar" && p.brand !== activeVehicle.brand) return false;
         if (activeVehicle.model && p.model !== "Tümü" && p.model !== activeVehicle.model) return false;
         if (activeVehicle.year && p.yearGroup && p.yearGroup !== "Tümü" && p.yearGroup !== activeVehicle.year) return false;
 
         if (searchVal) {
-            const haystack = `${p.title} ${p.brand} ${p.model} ${p.category} ${p.yearGroup || ""} ${p.code || ""}`.toLocaleLowerCase("tr-TR");
+            const haystack = `${p.title} ${p.brand} ${p.model} ${p.category} ${p.subCategory || ""} ${p.yearGroup || ""} ${p.code || ""}`.toLocaleLowerCase("tr-TR");
             if (!haystack.includes(searchVal)) return false;
         }
         return true;
@@ -2217,7 +2478,7 @@ function renderCatalog() {
                         <img src="${assetUrl(p.img)}" alt="${p.title}" loading="lazy" onerror="handleImgFallback(this, '${p.img}')">
                     </div>
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
-                        <span class="catalog-card-badge">${p.category}</span>
+                        <span class="catalog-card-badge">${p.subCategory ? `${p.category} • ${p.subCategory}` : p.category}</span>
                         ${cfg360 ? `<span class="catalog-card-badge" style="background:#DBEAFE;color:#1E40AF;">360° Görünüm</span>` : ""}
                     </div>
                     <h3 class="catalog-card-title">${p.title}</h3>
@@ -2240,7 +2501,12 @@ window.openProductDetail = function (id) {
     activeDetailProductId = product.id;
     activeGalleryIndex = 0;
 
-    const images = Array.isArray(product.gallery) && product.gallery.length > 0 ? product.gallery : [product.img];
+    const rawGallery = Array.isArray(product.gallery) && product.gallery.length > 0
+        ? product.gallery
+        : [product.img];
+    const images = rawGallery.filter(Boolean);
+    if (images.length === 0 && product.img) images.push(product.img);
+
     const cfg360 = typeof window.getCar360Config === "function"
         ? window.getCar360Config(product)
         : null;
@@ -2256,19 +2522,19 @@ window.openProductDetail = function (id) {
             </div>
             <div class="go-pd-grid">
                 <div class="go-pd-gallery-wrap">
-                    <div class="go-pd-thumbs-col">
+                    <div class="go-pd-thumbs-col" id="goPdThumbsCol">
                         ${images.map((imgPath, idx) => `
-                            <button type="button" class="go-pd-thumb-btn ${idx === 0 ? "active" : ""}" onclick="switchDetailImage(${idx}, '${imgPath}')">
-                                <img src="${assetUrl(imgPath)}" alt="Küçük görsel ${idx + 1}" onerror="handleImgFallback(this, '${imgPath}')">
+                            <button type="button" class="go-pd-thumb-btn ${idx === 0 ? "active" : ""}" onclick="switchDetailImage(${idx}, '${imgPath.replace(/'/g, "\\'")}')">
+                                <img src="${assetUrl(imgPath)}" alt="Küçük görsel ${idx + 1}" onerror="handleImgFallback(this, '${imgPath.replace(/'/g, "\\'")}')">
                             </button>
                         `).join("")}
                     </div>
                     <div class="go-pd-main-img">
-                        <img id="pdMainImage" src="${assetUrl(images[0])}" alt="${product.title}" onerror="handleImgFallback(this, '${images[0]}')">
+                        <img id="pdMainImage" src="${assetUrl(images[0])}" alt="${product.title}" onerror="handleImgFallback(this, '${images[0].replace(/'/g, "\\'")}')">
                     </div>
                 </div>
                 <div>
-                    <span class="catalog-card-badge">${product.category}</span>
+                    <span class="catalog-card-badge">${product.subCategory ? `${product.category} • ${product.subCategory}` : product.category}</span>
                     <h2 class="detail-title" style="margin:6px 0 10px;font-size:20px;font-weight:800;color:#0F172A;">${product.title}</h2>
                     <p style="font-size:13px;color:#475569;margin:0 0 12px;line-height:1.55;">
                         ${product.desc || `${product.brand} ${product.model !== "Tümü" ? product.model : ""} araçlar için özel uyumlu ${product.category.toLowerCase()} uygulaması.`}
@@ -2423,6 +2689,7 @@ function bindModals() {
             const brand = document.getElementById("prodBrand")?.value || "Tüm Araçlar";
             const model = document.getElementById("prodModel")?.value || "Tümü";
             const category = document.getElementById("prodCategory")?.value || "Multimedya";
+            const subCategory = (document.getElementById("prodSubCategory")?.value || "").trim();
             const yearGroup = (document.getElementById("prodYearGroup")?.value || "Tümü").trim();
             const rawUrls = (document.getElementById("prodUrl")?.value || "")
                 .split(",")
@@ -2445,6 +2712,7 @@ function bindModals() {
                 brand,
                 model,
                 category,
+                subCategory: subCategory || undefined,
                 yearGroup,
                 price,
                 desc,
