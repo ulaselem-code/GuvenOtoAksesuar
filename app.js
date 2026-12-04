@@ -35,6 +35,51 @@ function handleImgFallback(imgEl, rawPath) {
 
 window.handleImgFallback = handleImgFallback;
 
+function swapCardImage(wrapEl, nextRawPath) {
+    if (!wrapEl || !nextRawPath) return;
+    const img = wrapEl.querySelector("img");
+    if (!img) return;
+
+    if (!img.dataset.origRaw) {
+        img.dataset.origRaw = img.getAttribute("data-raw-src") || "";
+        img.dataset.origSrc = img.src;
+    }
+
+    const primaryUrl = assetUrl(nextRawPath);
+    const fbUrl = fallbackAssetUrl(nextRawPath);
+
+    const probe = new Image();
+    probe.onload = () => {
+        img.style.display = "";
+        img.src = primaryUrl;
+    };
+    probe.onerror = () => {
+        if (fbUrl && fbUrl !== primaryUrl) {
+            const fbProbe = new Image();
+            fbProbe.onload = () => {
+                img.style.display = "";
+                img.src = fbUrl;
+            };
+            fbProbe.onerror = () => {
+                // İkinci resim yoksa mevcut resmi bozma
+            };
+            fbProbe.src = fbUrl;
+        }
+    };
+    probe.src = primaryUrl;
+}
+
+function restoreCardImage(wrapEl) {
+    if (!wrapEl) return;
+    const img = wrapEl.querySelector("img");
+    if (!img || !img.dataset.origSrc) return;
+    img.style.display = "";
+    img.src = img.dataset.origSrc;
+}
+
+window.swapCardImage = swapCardImage;
+window.restoreCardImage = restoreCardImage;
+
 const carData = {
     "Abarth": ["500", "595", "695"],
     "Alfa Romeo": ["147", "156", "159", "Giulietta", "Giulia", "MiTo", "Stelvio", "Tonale"],
@@ -1536,8 +1581,8 @@ function renderCatalog() {
                 <div class="catalog-card" onclick="openProductDetail('${item.id}')">
                     ${item.img ? `
                         <div class="catalog-card-img-wrap"
-                            ${secondImg ? `onmouseenter="const im=this.querySelector('img'); if(im){ im.dataset.orig=im.src; im.src='${assetUrl(secondImg)}'; }" onmouseleave="const im=this.querySelector('img'); if(im && im.dataset.orig){ im.src=im.dataset.orig; }"` : ""}>
-                            <img src="${assetUrl(item.img)}" alt="${item.title}" onerror="handleImgFallback(this, '${item.img}')">
+                            ${secondImg ? `onmouseenter="swapCardImage(this, '${secondImg.replace(/'/g, "\\'")}')" onmouseleave="restoreCardImage(this)"` : ""}>
+                            <img src="${assetUrl(item.img)}" data-raw-src="${item.img}" alt="${item.title}" onerror="handleImgFallback(this, '${item.img}')">
                         </div>
                     ` : ""}
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
