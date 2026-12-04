@@ -1404,38 +1404,57 @@ function injectCorporateCatalogStyles() {
         }
         .go-hero-banner {
             position: relative;
-            background: linear-gradient(120deg, #090D16 0%, #111827 58%, #1E293B 100%);
+            background:
+                radial-gradient(680px 320px at 8% -10%, rgba(59, 130, 246, 0.30), transparent 62%),
+                radial-gradient(520px 300px at 100% 120%, rgba(220, 38, 38, 0.22), transparent 60%),
+                linear-gradient(120deg, #070B14 0%, #0F172A 55%, #1B2740 100%);
             color: #FFFFFF;
-            border-radius: 14px;
-            padding: 26px 28px;
+            border-radius: 18px;
+            padding: 30px 32px;
             display: grid;
-            grid-template-columns: 1.3fr 0.7fr;
-            gap: 18px;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 22px;
             align-items: center;
             overflow: hidden;
-            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22);
         }
+        .go-hero-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px);
+            background-size: 22px 22px;
+            -webkit-mask-image: linear-gradient(110deg, #000 8%, transparent 55%);
+            mask-image: linear-gradient(110deg, #000 8%, transparent 55%);
+            pointer-events: none;
+        }
+        .go-hero-banner > div { position: relative; z-index: 1; }
         .go-hero-badge {
             display: inline-block;
-            background: rgba(59, 130, 246, 0.22);
-            color: #93C5FD;
-            border: 1px solid rgba(147, 197, 253, 0.35);
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.28), rgba(59, 130, 246, 0.10));
+            color: #BFDBFE;
+            border: 1px solid rgba(147, 197, 253, 0.42);
             font-size: 11px;
             font-weight: 700;
-            padding: 3px 10px;
+            letter-spacing: 0.8px;
+            padding: 5px 12px;
             border-radius: 999px;
-            margin-bottom: 10px;
+            margin-bottom: 13px;
         }
         .go-hero-title {
-            font-size: 24px;
+            font-size: 28px;
             font-weight: 900;
-            line-height: 1.2;
-            margin: 0 0 8px;
+            line-height: 1.16;
+            letter-spacing: -0.4px;
+            margin: 0 0 10px;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
         }
         .go-hero-sub {
-            font-size: 13px;
+            font-size: 13.5px;
             color: #CBD5E1;
-            margin: 0 0 16px;
+            margin: 0 0 18px;
+            max-width: 560px;
         }
         .go-hero-actions {
             display: flex;
@@ -1444,39 +1463,52 @@ function injectCorporateCatalogStyles() {
             flex-wrap: wrap;
         }
         .go-hero-cta {
-            background: #DC2626;
+            background: linear-gradient(135deg, #EF4444, #B91C1C);
             color: #FFFFFF;
             border: none;
-            border-radius: 8px;
-            padding: 10px 16px;
-            font-size: 13px;
-            font-weight: 700;
+            border-radius: 11px;
+            padding: 13px 22px;
+            font-size: 14px;
+            font-weight: 800;
             cursor: pointer;
+            box-shadow: 0 10px 24px rgba(220, 38, 38, 0.38);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .go-hero-cta:hover {
-            background: #B91C1C;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(220, 38, 38, 0.5);
         }
         .go-hero-arrow {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.10);
             color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 8px;
-            width: 34px;
-            height: 34px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 999px;
+            width: 40px;
+            height: 40px;
             cursor: pointer;
+            font-size: 15px;
+            transition: background 0.15s ease, transform 0.15s ease;
         }
+        .go-hero-arrow:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
         .go-hero-visual {
             display: flex;
             justify-content: center;
             align-items: center;
         }
         .go-hero-visual img {
-            max-height: 170px;
+            max-height: 210px;
             max-width: 100%;
             object-fit: contain;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.06);
-            padding: 8px;
+            border-radius: 16px;
+            background: linear-gradient(160deg, #FFFFFF, #E7EDF6);
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.55), 0 0 60px rgba(59, 130, 246, 0.22);
+            animation: goHeroFloat 5s ease-in-out infinite;
+        }
+        @keyframes goHeroFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
         }
         .go-trust-strip {
             background: #FFFFFF;

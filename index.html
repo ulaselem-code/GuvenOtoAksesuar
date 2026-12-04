@@ -318,17 +318,20 @@
         <h2>Cam Kireç &amp; Su Lekesi Temizliği</h2>
         <p>Musluk suyunun camda bıraktığı kireç, su lekesi ve mat izleri özel ürün ve polisajla gideriyoruz; ardından su itici koruma uyguluyoruz.</p>
       </div>
-      <div class="go-beforeafter">
-        <figure>
-          <img src="kire%C3%A7.webp" alt="Öncesi: camda kireç ve su lekesi" loading="lazy">
-          <figcaption>ÖNCESİ • Kireç &amp; Su Lekesi</figcaption>
-        </figure>
-        <span class="go-ba-arrow">➜</span>
-        <figure>
-          <img src="Cam%20temizli%C4%9Fi.webp" alt="Sonrası: temiz ve korumalı cam" loading="lazy">
-          <figcaption>SONRASI • Temiz &amp; Su İtici</figcaption>
-        </figure>
+      <div class="go-ba-slider" style="--pos:50%" aria-label="Kireç temizliği öncesi sonrası karşılaştırma">
+        <img class="go-ba-img" src="Cam%20temizli%C4%9Fi.webp" alt="Temiz cam sonrası" loading="lazy">
+        <div class="go-ba-layer">
+          <img class="go-ba-img" src="Cam%20temizli%C4%9Fi.webp" alt="Kireçli cam öncesi" loading="lazy">
+          <span class="go-ba-spots"></span>
+        </div>
+        <span class="go-ba-tag go-ba-tag-left">ÖNCESİ • Kireç &amp; Su Lekesi</span>
+        <span class="go-ba-tag go-ba-tag-right">SONRASI • Temiz &amp; Su İtici</span>
+        <div class="go-ba-divider"></div>
+        <div class="go-ba-handle">⇄</div>
+        <input class="go-ba-range" type="range" min="0" max="100" value="50" aria-label="Öncesi sonrası karşılaştırma kaydırıcısı"
+               oninput="this.closest('.go-ba-slider').style.setProperty('--pos', this.value + '%')">
       </div>
+      <p class="go-feature-note">Karşılaştırmak için ortadaki tutamacı sağa-sola kaydırın.</p>
     </div>
   </section>
 
@@ -361,19 +364,18 @@
         <p>Multimedya, yan basamak, body kit, aksesuar ve temizlik hizmetlerimizden örnekler.</p>
       </div>
       <div class="go-gallery-grid">
-        <figure><img src="9%20inch.webp" alt="9 inç multimedya" loading="lazy"><figcaption>Multimedya Ekran</figcaption></figure>
-        <figure><img src="10%20inch.webp" alt="10 inç multimedya" loading="lazy"><figcaption>Multimedya Ekran</figcaption></figure>
-        <figure><img src="bu%20arac%C4%B1n%203%20d%20g%C3%B6%C4%9F%C3%BCs%20resmi.svg" alt="3D göğüs görünümü" loading="lazy"><figcaption>3D Kokpit Görünümü</figcaption></figure>
-        <figure><img src="360/audi-q7/hd-kokpit.webp" alt="Multimedya kokpit uygulaması" loading="lazy"><figcaption>Multimedya &amp; Kokpit</figcaption></figure>
-        <figure><img src="yan%20basamak.webp" alt="yan basamak" loading="lazy"><figcaption>Yan Basamak</figcaption></figure>
-        <figure><img src="body%20kit.webp" alt="body kit" loading="lazy"><figcaption>Body Kit</figcaption></figure>
-        <figure><img src="tavan%20%C3%BCr%C3%BCnleri.webp" alt="tavan ürünleri" loading="lazy"><figcaption>Tavan Ürünleri</figcaption></figure>
-        <figure><img src="dodik.webp" alt="dodik" loading="lazy"><figcaption>Dodik</figcaption></figure>
-        <figure><img src="ara%C3%A7%20aksesuarlar%C4%B1.webp" alt="araç aksesuarları" loading="lazy"><figcaption>Aksesuar</figcaption></figure>
-        <figure><img src="arka%20koruma.webp" alt="arka koruma" loading="lazy"><figcaption>Arka Koruma</figcaption></figure>
-        <figure><img src="%C3%B6n%20koruma%20.webp" alt="ön koruma" loading="lazy"><figcaption>Ön Koruma</figcaption></figure>
-        <figure><img src="kire%C3%A7.webp" alt="cam kireç temizliği" loading="lazy"><figcaption>Cam Kireç Temizliği</figcaption></figure>
-        <figure><img src="Cam%20temizli%C4%9Fi.webp" alt="cam temizliği" loading="lazy"><figcaption>Cam Bakımı</figcaption></figure>
+        <figure><span class="go-gallery-ico">📺</span><img src="9%20inch.webp" alt="9 inç multimedya" loading="lazy"><figcaption>9" Multimedya Ekran</figcaption></figure>
+        <figure><span class="go-gallery-ico">📺</span><img src="10%20inch.webp" alt="10 inç multimedya" loading="lazy"><figcaption>10" Multimedya Ekran</figcaption></figure>
+        <figure><span class="go-gallery-ico">🧭</span><img src="bu%20arac%C4%B1n%203%20d%20g%C3%B6%C4%9F%C3%BCs%20resmi.svg" alt="3D göğüs görünümü" loading="lazy"><figcaption>3D Kokpit Görünümü</figcaption></figure>
+        <figure><span class="go-gallery-ico">🚘</span><img src="360/audi-q7/hd-kokpit.webp" alt="Multimedya kokpit uygulaması" loading="lazy"><figcaption>Multimedya &amp; Kokpit</figcaption></figure>
+        <figure><span class="go-gallery-ico">🪜</span><img src="yan%20basamak.webp" alt="yan basamak" loading="lazy"><figcaption>4x4 &amp; Yan Basamak</figcaption></figure>
+        <figure><span class="go-gallery-ico">🏎️</span><img src="body%20kit.webp" alt="body kit" loading="lazy"><figcaption>Body Kit</figcaption></figure>
+        <figure><span class="go-gallery-ico">🧰</span><img src="tavan%20%C3%BCr%C3%BCnleri.webp" alt="tavan ürünleri" loading="lazy"><figcaption>Tavan Ürünleri</figcaption></figure>
+        <figure><span class="go-gallery-ico">🛡️</span><img src="dodik.webp" alt="dodik" loading="lazy"><figcaption>Dodik &amp; Koruma</figcaption></figure>
+        <figure><span class="go-gallery-ico">✨</span><img src="ara%C3%A7%20aksesuarlar%C4%B1.webp" alt="araç aksesuarları" loading="lazy"><figcaption>Araç Aksesuarı</figcaption></figure>
+        <figure><span class="go-gallery-ico">🔩</span><img src="arka%20koruma.webp" alt="arka koruma" loading="lazy"><figcaption>Arka Koruma</figcaption></figure>
+        <figure><span class="go-gallery-ico">🚙</span><img src="%C3%B6n%20koruma%20.webp" alt="ön koruma" loading="lazy"><figcaption>Ön Koruma</figcaption></figure>
+        <figure><span class="go-gallery-ico">💧</span><img src="kire%C3%A7.webp" alt="cam kireç temizliği" loading="lazy"><figcaption>Cam Kireç Temizliği</figcaption></figure>
       </div>
     </div>
   </section>
