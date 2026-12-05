@@ -1131,10 +1131,18 @@ function getProducts() {
     try {
         const saved = JSON.parse(localStorage.getItem("guvenOtoProducts") || "[]");
         const base = Array.isArray(saved) && saved.length > 0 ? [...saved, ...defaultProducts] : [...defaultProducts];
-        return applyCkGallery(applyMultimediaMain([...base, ...extras]));
+        return applyCkGallery(applyMultimediaMain(normalizeVehicleFields([...base, ...extras])));
     } catch (_) {
-        return applyCkGallery(applyMultimediaMain([...defaultProducts, ...extras]));
+        return applyCkGallery(applyMultimediaMain(normalizeVehicleFields([...defaultProducts, ...extras])));
     }
+}
+
+// Ice aktarilan urunlerin marka/model alanlarini basliktan tamamlar (arac filtresi icin).
+function normalizeVehicleFields(list) {
+    if (typeof window.normalizeProductVehicles === "function") {
+        try { return window.normalizeProductVehicles(list, carData); } catch (_) {}
+    }
+    return list;
 }
 
 // Goruntedu tekrarini onler: ayni icerikli yerel gorseller (IMG_CANON) ve ayni
@@ -2169,6 +2177,16 @@ function updateActiveNavStates() {
     });
 }
 
+// Arac filtresine (marka/model/yil) gore urun uyumunu kontrol eder.
+// "Tüm Araçlar" urunleri her araca uyar; markaya ozel urunlerde model TAM eslesmeli
+// (boylece model="Tümü" kalan marka urunleri yanlis model seciminde gorunmez).
+function productMatchesVehicle(p) {
+    if (activeVehicle.brand && p.brand !== "Tüm Araçlar" && p.brand !== activeVehicle.brand) return false;
+    if (activeVehicle.model && p.brand !== "Tüm Araçlar" && p.model !== activeVehicle.model) return false;
+    if (activeVehicle.year && p.yearGroup && p.yearGroup !== "Tümü" && !yearGroupsMatch(p.yearGroup, activeVehicle.year)) return false;
+    return true;
+}
+
 // Secili araca (marka/model/yil) uygun urunu olan kategorileri dondurur.
 // Arac secilmemisse null doner (tum kategoriler gorunur).
 function computeAvailableCategories(allProducts) {
@@ -2177,9 +2195,7 @@ function computeAvailableCategories(allProducts) {
     const avail = Object.create(null);
     for (const p of allProducts) {
         if (avail[p.category]) continue;
-        if (activeVehicle.brand && p.brand !== "Tüm Araçlar" && p.brand !== activeVehicle.brand) continue;
-        if (activeVehicle.model && p.model !== "Tümü" && p.model !== activeVehicle.model) continue;
-        if (activeVehicle.year && p.yearGroup && p.yearGroup !== "Tümü" && !yearGroupsMatch(p.yearGroup, activeVehicle.year)) continue;
+        if (!productMatchesVehicle(p)) continue;
         avail[p.category] = true;
     }
     return avail;
@@ -2523,9 +2539,7 @@ function renderCatalog() {
         if (activeCategoryFilter && p.category !== activeCategoryFilter) return false;
         if (activeSubCategoryFilter && (p.subCategory || "").toLocaleUpperCase("tr-TR") !== activeSubCategoryFilter) return false;
 
-        if (activeVehicle.brand && p.brand !== "Tüm Araçlar" && p.brand !== activeVehicle.brand) return false;
-        if (activeVehicle.model && p.model !== "Tümü" && p.model !== activeVehicle.model) return false;
-        if (activeVehicle.year && p.yearGroup && p.yearGroup !== "Tümü" && !yearGroupsMatch(p.yearGroup, activeVehicle.year)) return false;
+        if (!productMatchesVehicle(p)) return false;
 
         if (searchVal) {
             const haystack = `${p.title} ${p.brand} ${p.model} ${p.category} ${p.yearGroup || ""} ${p.code || ""}`.toLocaleLowerCase("tr-TR");
