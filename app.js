@@ -1106,6 +1106,7 @@ let activeHeroIndex = 0;
 let activeCategoryFilter = "";
 let activeSubCategoryFilter = "";
 let activeVehicle = { brand: "", model: "", year: "" };
+let vehicleAvailability = null;
 const CATALOG_STEP = 60;
 let catalogRenderLimit = CATALOG_STEP;
 let lastCatalogSignature = "";
@@ -1191,6 +1192,7 @@ function applyMultimediaMain(list) {
 }
 
 function saveCustomProducts(list) {
+    vehicleAvailability = null;
     try {
         localStorage.setItem("guvenOtoProducts", JSON.stringify(list));
     } catch (err) {
@@ -2167,6 +2169,34 @@ function updateActiveNavStates() {
     });
 }
 
+// Secili araca (marka/model/yil) uygun urunu olan kategorileri dondurur.
+// Arac secilmemisse null doner (tum kategoriler gorunur).
+function computeAvailableCategories(allProducts) {
+    const hasVehicle = !!(activeVehicle.brand || activeVehicle.model || activeVehicle.year);
+    if (!hasVehicle) return null;
+    const avail = Object.create(null);
+    for (const p of allProducts) {
+        if (avail[p.category]) continue;
+        if (activeVehicle.brand && p.brand !== "Tüm Araçlar" && p.brand !== activeVehicle.brand) continue;
+        if (activeVehicle.model && p.model !== "Tümü" && p.model !== activeVehicle.model) continue;
+        if (activeVehicle.year && p.yearGroup && p.yearGroup !== "Tümü" && !yearGroupsMatch(p.yearGroup, activeVehicle.year)) continue;
+        avail[p.category] = true;
+    }
+    return avail;
+}
+
+// Kategorisi olmayan menü ogelerini gizler (kenar menu + ust menu).
+function applyCategoryVisibility(avail) {
+    document.querySelectorAll("#goSideCategoryList .go-side-cat-item[data-cat]").forEach((btn) => {
+        btn.style.display = (!avail || avail[btn.dataset.cat]) ? "" : "none";
+    });
+    document.querySelectorAll("#goHeaderNav button[data-nav]").forEach((btn) => {
+        const nav = btn.dataset.nav;
+        if (nav === "reset") return;
+        btn.style.display = (!avail || avail[nav]) ? "" : "none";
+    });
+}
+
 window.stepHeroSlide = function (dir) {
     activeHeroIndex = (activeHeroIndex + dir + HERO_SLIDES.length) % HERO_SLIDES.length;
     const slide = HERO_SLIDES[activeHeroIndex];
@@ -2188,10 +2218,43 @@ window.stepHeroSlide = function (dir) {
     }
 };
 
+// Secili araca uygun urunu/verisi olan marka-model-yil bilgisini uretir.
+function refreshVehicleAvailability(allProducts) {
+    let all = allProducts;
+    if (!Array.isArray(all)) {
+        try { all = getProducts(); } catch (_) { all = []; }
+    }
+    const brands = new Set();
+    const modelsByBrand = Object.create(null);
+    const ygByBrandModel = Object.create(null);
+    for (const p of all) {
+        if (!p.brand || p.brand === "Tüm Araçlar") continue;
+        brands.add(p.brand);
+        const model = (p.model && p.model !== "Tümü") ? p.model : null;
+        if (model) {
+            (modelsByBrand[p.brand] || (modelsByBrand[p.brand] = new Set())).add(model);
+        }
+        if (p.yearGroup && p.yearGroup !== "Tümü") {
+            const key = p.brand + "\u0001" + (model || "*");
+            (ygByBrandModel[key] || (ygByBrandModel[key] = [])).push(p.yearGroup);
+        }
+    }
+    vehicleAvailability = { brands, modelsByBrand, ygByBrandModel };
+    return vehicleAvailability;
+}
+
+function getVehicleAvailability() {
+    if (!vehicleAvailability) refreshVehicleAvailability();
+    return vehicleAvailability;
+}
+
 function ensureBrandsPopulated() {
+    let allProducts = [];
+    try { allProducts = getProducts(); } catch (_) { allProducts = []; }
+
     // Ice aktarilan urunlerdeki marka/model'leri arac filtresine otomatik ekle
     try {
-        getProducts().forEach((p) => {
+        allProducts.forEach((p) => {
             if (!p.brand || p.brand === "Tüm Araçlar") return;
             if (!Array.isArray(carData[p.brand])) carData[p.brand] = [];
             if (p.model && p.model !== "Tümü" && !carData[p.brand].includes(p.model)) {
@@ -2199,12 +2262,17 @@ function ensureBrandsPopulated() {
             }
         });
     } catch (_) {}
+
     const brands = Object.keys(carData).sort((a, b) => a.localeCompare(b, "tr"));
+    const avail = refreshVehicleAvailability(allProducts);
+    const activeBrands = [...avail.brands].sort((a, b) => a.localeCompare(b, "tr"));
+
     const goBrand = document.getElementById("goCarBrand");
     const prodBrand = document.getElementById("prodBrand");
 
+    // Arac filtresinde SADECE urunu olan markalar gorunur (urunu olmayan markalar gizlenir)
     if (goBrand && goBrand.options.length <= 1) {
-        brands.forEach((b) => {
+        activeBrands.forEach((b) => {
             const opt = document.createElement("option");
             opt.value = b;
             opt.textContent = b;
@@ -2218,7 +2286,8 @@ function ensureBrandsPopulated() {
         allOpt.textContent = "Tüm Araçlar";
         prodBrand.appendChild(allOpt);
 
-        brands.forEach((b) => {
+        // Panelde de sadece urunu olan markalar gorunur
+        activeBrands.forEach((b) => {
             const opt = document.createElement("option");
             opt.value = b;
             opt.textContent = b;
@@ -2229,7 +2298,12 @@ function ensureBrandsPopulated() {
             const prodModel = document.getElementById("prodModel");
             if (!prodModel) return;
             prodModel.innerHTML = `<option value="Tümü">Tüm Modeller</option>`;
-            (carData[prodBrand.value] || []).forEach((m) => {
+            const a = getVehicleAvailability();
+            const modelSet = a.modelsByBrand[prodBrand.value] || new Set();
+            const list = (carData[prodBrand.value] || []).filter((m) => modelSet.has(m));
+            modelSet.forEach((m) => { if (!list.includes(m)) list.push(m); });
+            list.sort((x, y) => x.localeCompare(y, "tr"));
+            list.forEach((m) => {
                 const o = document.createElement("option");
                 o.value = m;
                 o.textContent = m;
@@ -2252,13 +2326,19 @@ window.onGoBrandChange = function () {
     if (!brand || !carData[brand]) {
         modelSel.disabled = true;
     } else {
-        carData[brand].forEach((m) => {
+        // Sadece o marka icin urunu olan modelleri goster
+        const avail = getVehicleAvailability();
+        const modelSet = avail.modelsByBrand[brand] || new Set();
+        const list = carData[brand].filter((m) => modelSet.has(m));
+        modelSet.forEach((m) => { if (!list.includes(m)) list.push(m); });
+        list.sort((a, b) => a.localeCompare(b, "tr"));
+        list.forEach((m) => {
             const opt = document.createElement("option");
             opt.value = m;
             opt.textContent = m;
             modelSel.appendChild(opt);
         });
-        modelSel.disabled = false;
+        modelSel.disabled = list.length === 0;
     }
 
     activeVehicle = { brand, model: "", year: "" };
@@ -2276,14 +2356,25 @@ window.onGoModelChange = function () {
     if (!brand || !model) {
         yearSel.disabled = true;
     } else {
-        const customYears = MODEL_YEAR_RANGES[brand]?.[model] || YEAR_RANGES;
-        customYears.forEach((y) => {
+        // Sadece o arac icin urunu olan yil/kasa seceneklerini goster
+        const baseYears = MODEL_YEAR_RANGES[brand]?.[model] || YEAR_RANGES;
+        const avail = getVehicleAvailability();
+        const groups = [];
+        ["*", model].forEach((k) => {
+            (avail.ygByBrandModel[brand + "\u0001" + k] || []).forEach((g) => groups.push(g));
+        });
+        let list = baseYears;
+        if (groups.length > 0) {
+            const filtered = baseYears.filter((y) => groups.some((g) => yearGroupsMatch(g, y)));
+            if (filtered.length > 0) list = filtered;
+        }
+        list.forEach((y) => {
             const opt = document.createElement("option");
             opt.value = y;
             opt.textContent = y;
             yearSel.appendChild(opt);
         });
-        yearSel.disabled = false;
+        yearSel.disabled = list.length === 0;
     }
 
     activeVehicle = { brand, model, year: "" };
@@ -2416,6 +2507,18 @@ function renderCatalog() {
     }
 
     const allProducts = getProducts();
+
+    // Arac secilince o araca urunu olmayan kategorileri menuden gizle;
+    // secili kategori artik yoksa filtreyi de temizle (bos liste olmasin).
+    const availCats = computeAvailableCategories(allProducts);
+    if (availCats && activeCategoryFilter && !availCats[activeCategoryFilter]) {
+        activeCategoryFilter = "";
+        activeSubCategoryFilter = "";
+        syncAccessorySubBoxVisibility(activeCategoryFilter);
+    }
+    applyCategoryVisibility(availCats);
+    updateActiveNavStates();
+
     const filtered = allProducts.filter((p) => {
         if (activeCategoryFilter && p.category !== activeCategoryFilter) return false;
         if (activeSubCategoryFilter && (p.subCategory || "").toLocaleUpperCase("tr-TR") !== activeSubCategoryFilter) return false;
